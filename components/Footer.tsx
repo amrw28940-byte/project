@@ -1,178 +1,127 @@
-"use client";
-import { motion } from "framer-motion";
 import Link from "next/link";
-import { FaWhatsapp, FaFacebook, FaLinkedin, FaYoutube } from "react-icons/fa";
+import Image from "next/image";
+import { FaFacebookF, FaLinkedinIn, FaWhatsapp } from "react-icons/fa";
+import { DISPLAY_PHONE, LOCATIONS, MAIN_NAV, SERVICES, SOCIALS, whatsappLink } from "@/lib/nav";
+
+const SOCIAL_ICONS = { whatsapp: FaWhatsapp, facebook: FaFacebookF, linkedin: FaLinkedinIn };
 
 export default function Footer() {
-  const designLinks = [
-    { title: "شركة تصميم مواقع الكترونية في السعودية", slug: "websitedesigncompanysaudiarabia" },
-    { title: "شركة تصميم مواقع الكترونية في الرياض", slug: "websitedesigncompanyriyadh" },
-    { title: "شركة تصميم مواقع الكترونية في جدة", slug: "websitedesigncompanyjeddah" },
-    { title: "شركة تصميم مواقع الكترونية في الكويت", slug: "websitedesigncompanykuwait" },
-    { title: "شركة تصميم مواقع الكترونية في الامارات", slug: "websitedesigncompanyuae" },
-    { title: "شركة تصميم مواقع الكترونية في الشارقة", slug: "websitedesigncompanysharjah" },
-    { title: "شركة تصميم مواقع الكترونية في دبي", slug: "websitedesigncompanydubai" },
-    { title: "شركة تصميم مواقع الكترونية في مصر", slug: "websitedesigncompanyegypt" },
-    { title: "شركة تصميم مواقع الكترونية في اسكندرية", slug: "websitedesigncompanyalexandria" },
-    { title: "شركة تصميم مواقع الكترونية في القاهرة", slug: "websitedesigncompanycairo" },
-  ];
-  const coreServicesLinks = [
-    { title: "تطوير مواقع Next.js فائقة السرعة", slug: "services/nextjs" },
-    { title: "تصميم مواقع ووردبريس وووكومرس", slug: "services/wordpress" },
-    { title: "تصميم متاجر شوبيفاي Shopify", slug: "services/shopify" },
-    { title: "تحسين محركات البحث وتصدر جوجل SEO", slug: "services/seo" },
-    { title: "تصميم صفحات الهبوط التسويقية CRO", slug: "services/landing-pages" },
-    { title: "تصميم فيديوهات بالذكاء الاصطناعي AI", slug: "services/vidioai" },
-    { title: "من نحن — م. عمرو محمد السيد", slug: "about" },
-    { title: "اتصل بنا واطلب عرض سعر", slug: "contact" },
-  ];
-
-  const socialIcons = [
-    { 
-      icon: <FaWhatsapp size={24} />, 
-      link: "https://wa.me/201020347946", 
-      label: "تواصل معنا عبر واتساب" 
-    }, 
-    { 
-      icon: <FaFacebook size={24} />, 
-      link: "https://www.facebook.com/nadersalm123", 
-      label: "تابعنا على فيسبوك" 
-    }, 
-    { 
-      icon: <FaLinkedin size={24} />, 
-      link: "https://www.linkedin.com/in/amr-salem-5765b0401/", 
-      label: "تابعنا على لينكد إن" 
-    }, 
-    { 
-      icon: <FaYoutube size={24} />, 
-      link: "https://wa.me/201020347946", 
-      label: "قناتنا على يوتيوب" 
-    },  
-  ];
+  const year = new Date().getFullYear();
 
   return (
-    <footer 
-      aria-label="تذييل الموقع والروابط الهامة"
-      className="relative w-full pt-20 pb-12 px-6 overflow-hidden bg-[#f3f7f4] border-t-8 border-emerald-500 shadow-[0_-25px_50px_rgba(0,0,0,0.1)]" 
-      dir="rtl"
-    >
-            <div 
-        aria-hidden="true"
-        style={{
-          position: "absolute",
-          inset: 0,
-          zIndex: 0,
-          pointerEvents: "none",
-          backgroundImage: `
-            linear-gradient(to right, rgba(4, 120, 87, 0.26) 1.5px, transparent 1.5px),
-            linear-gradient(to bottom, rgba(4, 120, 87, 0.26) 1.5px, transparent 1.5px)
-          `,
-          backgroundSize: "50px 50px",
-          filter: "drop-shadow(0 0 5px rgba(16, 185, 129, 0.3))",
-        }}
-      />
-      <div 
-        aria-hidden="true"
-        style={{
-          position: "absolute",
-          bottom: "0",
-          left: "50%",
-          transform: "translateX(-50%)",
-          width: "1000px",
-          height: "400px",
-          background: "radial-gradient(circle, rgba(16, 185, 129, 0.14) 0%, transparent 75%)",
-          zIndex: 0,
-          pointerEvents: "none",
-          filter: "blur(100px)",
-        }}
-      />
+    <footer className="grain relative overflow-hidden border-t border-white/[0.06] bg-night-950 text-white">
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand-400/50 to-transparent" />
+      <div aria-hidden className="pointer-events-none absolute -top-40 left-1/2 h-80 w-[60rem] -translate-x-1/2 rounded-full bg-brand-500/10 blur-3xl" />
 
-      <div className="max-w-7xl mx-auto relative z-10 flex flex-col items-center">
-                <div className="w-full mb-12">
-          <h2 className="text-2xl font-black text-slate-900 mb-6 border-r-4 border-emerald-600 pr-3">
-            أقسام وخدمات الاستوديو التخصصية
-          </h2>
-          <div className="flex flex-wrap gap-3.5">
-            {coreServicesLinks.map((srv, idx) => (
-              <motion.div
-                key={idx}
-                whileHover={{ scale: 1.03, y: -2 }}
-                className="bg-slate-900 border-2 border-emerald-500 px-4 py-2.5 rounded-2xl shadow-sm transition-all"
-              >
-                <Link 
-                  href={`/${srv.slug}`} 
-                  title={srv.title} 
-                  className="text-white font-black text-xs sm:text-sm hover:text-emerald-300 transition-colors block"
-                >
-                  {srv.title}
-                </Link>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-        <div className="w-full mb-16">
-          <h2 className="text-2xl font-black text-slate-900 mb-6 border-r-4 border-emerald-600 pr-3">
-            خدمات تصميم المواقع الإلكترونية في مصر والخليج
-          </h2>
-          <div className="flex flex-wrap gap-4">
-            {designLinks.map((link, index) => (
-              <motion.div
-                key={index}
-                whileHover={{ scale: 1.04, y: -3 }}
-                className="bg-white/95 backdrop-blur-sm border-2 border-emerald-500 px-4 py-3 rounded-2xl shadow-[0_10px_20px_rgba(0,0,0,0.06)] transition-all"
-              >
-                <Link 
-                  href={`/${link.slug}`} 
-                  title={link.title} 
-                  className="text-slate-900 font-black text-sm hover:text-emerald-800 transition-colors block"
-                >
-                  {link.title}
-                </Link>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-        <div className="w-full h-1 bg-emerald-600 rounded-full opacity-90 mb-8 shadow-[0_0_10px_rgba(16,185,129,0.3)]" />
-
-        <div className="flex flex-col md:flex-row items-center justify-between w-full gap-6">
-          <div className="text-center md:text-right">
-            <p className="text-slate-900 font-black text-lg">
-              جميع الحقوق محفوظة © {new Date().getFullYear()} — استوديو م. عمرو محمد السيد (عمرو سالم)
+      <div className="relative mx-auto max-w-7xl px-5 pb-10 pt-20 sm:px-8">
+        <div className="grid gap-12 lg:grid-cols-12">
+          {/* الهوية */}
+          <div className="lg:col-span-4">
+            <Link href="/" className="inline-flex items-center gap-3" aria-label="استوديو عمرو سالم — الرئيسية">
+              <span className="relative block size-12 overflow-hidden rounded-full bg-white ring-2 ring-brand-400/40">
+                <Image src="/brand/mark.webp" alt="" width={48} height={48} sizes="48px" className="size-full object-cover" />
+              </span>
+              <span className="flex flex-col leading-tight">
+                <span className="text-lg font-bold">عمرو سالم</span>
+                <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-brand-300/80" dir="ltr">
+                  Amr Salem Digital Studio
+                </span>
+              </span>
+            </Link>
+            <p className="mt-6 max-w-sm text-sm leading-7 text-muted">
+              استوديو لتصميم وتطوير المواقع والمتاجر الإلكترونية بـ Next.js وWordPress وShopify، مع تأسيس SEO احترافي
+              يضع موقعك في مقدمة نتائج البحث — منذ 2016.
             </p>
-            <p className="text-slate-700 font-bold text-xs sm:text-sm mt-1">
-              تصميم وتطوير مواقع احترافية وتحسين محركات البحث SEO | واتساب:{" "}
-              <a 
-                href="https://wa.me/201020347946" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                title="تواصل عبر واتساب مباشر"
-                className="text-emerald-800 font-black underline" 
-                dir="ltr"
-              >
-                01020347946
-              </a>
-            </p>
+            <ul className="mt-6 flex gap-2.5">
+              {SOCIALS.map((s) => {
+                const Icon = SOCIAL_ICONS[s.key];
+                return (
+                  <li key={s.key}>
+                    <a
+                      href={s.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={s.name}
+                      className="grid size-10 place-items-center rounded-full border border-white/10 bg-white/[0.03] text-white/70 transition hover:border-brand-400/50 hover:text-brand-300"
+                    >
+                      <Icon aria-hidden className="size-4" />
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
 
-          <div className="flex gap-4">
-            {socialIcons.map((social, index) => (
-              <motion.a
-                key={index}
-                href={social.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={social.label}
-                title={social.label}
-                whileHover={{ scale: 1.15, y: -4 }}
-                whileTap={{ scale: 0.95 }}
-                className="bg-white border-2 border-emerald-600 p-3 rounded-xl text-emerald-800 shadow-[0_8px_16px_rgba(0,0,0,0.08)] hover:bg-emerald-800 hover:text-white transition-all flex items-center justify-center"
-              >
-                {social.icon}
-              </motion.a>
-            ))}
-          </div>
+          {/* الخدمات */}
+          <nav aria-labelledby="footer-services" className="lg:col-span-3">
+            <h2 id="footer-services" className="mb-5 text-sm font-semibold text-white">
+              الخدمات
+            </h2>
+            <ul className="flex flex-col gap-3">
+              {SERVICES.map((s) => (
+                <li key={s.key}>
+                  <Link href={s.href} className="text-sm text-muted transition hover:text-brand-300">
+                    {s.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          {/* الدول والمدن */}
+          <nav aria-labelledby="footer-markets" className="lg:col-span-3">
+            <h2 id="footer-markets" className="mb-5 text-sm font-semibold text-white">
+              تصميم مواقع في مصر والخليج
+            </h2>
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-3">
+              {LOCATIONS.map((l) => (
+                <li key={l.href}>
+                  <Link
+                    href={l.href}
+                    title={`شركة تصميم مواقع الكترونية في ${l.name}`}
+                    className="text-sm text-muted transition hover:text-brand-300"
+                  >
+                    {l.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          {/* الاستوديو */}
+          <nav aria-labelledby="footer-studio" className="lg:col-span-2">
+            <h2 id="footer-studio" className="mb-5 text-sm font-semibold text-white">
+              الاستوديو
+            </h2>
+            <ul className="flex flex-col gap-3">
+              {MAIN_NAV.slice(1).map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className="text-sm text-muted transition hover:text-brand-300">
+                    {item.name}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <a
+                  href={whatsappLink()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-mono text-sm text-muted transition hover:text-brand-300"
+                  dir="ltr"
+                >
+                  {DISPLAY_PHONE}
+                </a>
+              </li>
+            </ul>
+          </nav>
         </div>
 
+        <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-white/[0.06] pt-8 text-xs text-subtle sm:flex-row">
+          <p>© {year} استوديو عمرو سالم الرقمي. جميع الحقوق محفوظة.</p>
+          <p className="font-mono" dir="ltr">
+            Built with Next.js
+          </p>
+        </div>
       </div>
     </footer>
   );

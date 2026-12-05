@@ -136,7 +136,7 @@ export default function Services() {
               >
                 <div
                   aria-hidden
-                  className="pointer-events-none absolute -top-24 end-0 size-64 rounded-full bg-brand-400/0 blur-3xl transition-colors duration-700 group-hover:bg-brand-400/15"
+                  className="pointer-events-none absolute -top-24 end-0 size-64 rounded-full bg-[radial-gradient(closest-side,rgb(52_211_153/0.18),transparent)] opacity-0 transition-opacity duration-700 group-hover:opacity-100"
                 />
                 <div className="flex-1">
                   <Visual k={s.key} />

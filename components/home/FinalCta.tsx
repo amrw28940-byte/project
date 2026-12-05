@@ -9,7 +9,7 @@ export default function FinalCta() {
       <Container>
         <div className="reveal grain relative overflow-hidden rounded-[2rem] border border-brand-400/20 bg-gradient-to-br from-night-800 via-night-900 to-night-950 px-6 py-16 text-center sm:px-12 sm:py-24">
           <div aria-hidden className="bg-grid absolute inset-0 opacity-70 [mask-image:radial-gradient(ellipse_at_center,#000,transparent_70%)]" />
-          <div aria-hidden className="absolute -top-32 left-1/2 size-[36rem] -translate-x-1/2 rounded-full bg-brand-400/20 blur-[110px]" />
+          <div aria-hidden className="absolute -top-32 left-1/2 size-[36rem] -translate-x-1/2 bg-[radial-gradient(closest-side,rgb(52_211_153/0.22),transparent)]" />
 
           <div className="relative mx-auto flex max-w-3xl flex-col items-center gap-7">
             <h2 id="cta-title" className="text-3xl font-bold leading-[1.25] tracking-tight text-balance sm:text-5xl sm:leading-[1.2]">

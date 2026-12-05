@@ -8,7 +8,8 @@
 @theme {
   /* الخطوط (المتغيرات بتيجي من next/font في الـ layout) */
   --font-sans: var(--font-plex-arabic), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  /* خط mono من النظام — بدون تحميل خط إضافي في المسار الحرج */
+  --font-mono: ui-monospace, SFMono-Regular, "Cascadia Mono", Menlo, Consolas, monospace;
 
   /* Navy — مشتق من لون اللوجو #183060 / #184860 */
   --color-night-50: #eef3f9;
@@ -126,8 +127,9 @@ body {
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    opacity: 0.05;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.06;
+    background-image: url("/brand/noise.webp");
+    background-size: 160px;
   }
 }
 

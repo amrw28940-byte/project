@@ -68,7 +68,7 @@ export default function HeroVisual({ textures, stills }: Props) {
           ready ? "pointer-events-none opacity-0" : "opacity-100"
         }`}
       >
-        <div aria-hidden className="absolute size-[70%] rounded-full bg-brand-400/15 blur-3xl" />
+        <div aria-hidden className="absolute size-[70%] bg-[radial-gradient(closest-side,rgb(52_211_153/0.2),transparent)]" />
         <div aria-hidden className="absolute aspect-square w-[78%] rounded-full border border-brand-400/20" />
         <div aria-hidden className="absolute aspect-square w-[58%] rounded-full border border-white/[0.06]" />
         <div className="relative grid place-items-center [transform-style:preserve-3d]">

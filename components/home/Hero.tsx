@@ -24,8 +24,8 @@ export default function Hero() {
     >
       {/* الخلفية */}
       <div aria-hidden className="bg-grid absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_30%,#000_30%,transparent_75%)]" />
-      <div aria-hidden className="absolute -top-48 start-1/4 -z-10 size-[42rem] rounded-full bg-brand-500/[0.13] blur-[120px]" />
-      <div aria-hidden className="absolute -bottom-40 end-0 -z-10 size-[36rem] rounded-full bg-night-600/40 blur-[120px]" />
+      <div aria-hidden className="absolute -top-48 start-1/4 -z-10 size-[42rem] bg-[radial-gradient(closest-side,rgb(16_185_129/0.16),transparent)]" />
+      <div aria-hidden className="absolute -bottom-40 end-0 -z-10 size-[36rem] bg-[radial-gradient(closest-side,rgb(24_72_96/0.45),transparent)]" />
 
       <Container className="grid min-h-[calc(100svh-68px)] items-center gap-6 pb-16 pt-10 lg:grid-cols-[1.08fr_1fr] lg:gap-4 lg:pb-20 lg:pt-6">
         <div className="relative z-10 flex flex-col items-start gap-7">
@@ -33,12 +33,12 @@ export default function Hero() {
 
           <h1
             id="hero-title"
-            className="animate-fade-up text-[2.35rem] font-bold leading-[1.2] tracking-tight text-balance [animation-delay:80ms] sm:text-6xl lg:text-[4.1rem] lg:leading-[1.15]"
+            className="text-[2.35rem] font-bold leading-[1.2] tracking-tight text-balance sm:text-6xl lg:text-[4.1rem] lg:leading-[1.15]"
           >
             تصميم مواقع ومتاجر إلكترونية <span className="text-gradient">تتصدّر جوجل</span> وتضاعف مبيعاتك
           </h1>
 
-          <p className="animate-fade-up max-w-xl text-base leading-8 text-muted [animation-delay:160ms] sm:text-lg sm:leading-9">
+          <p className="max-w-xl text-base leading-8 text-muted sm:text-lg sm:leading-9">
             استوديو عمرو سالم يبني مواقع ومتاجر فائقة السرعة بـ Next.js وWordPress وShopify، مع تأسيس SEO احترافي من أول
             سطر كود — للشركات والمتاجر في مصر والسعودية والإمارات والكويت.
           </p>

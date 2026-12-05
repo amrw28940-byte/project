@@ -11,13 +11,13 @@ export default function Footer() {
   return (
     <footer className="grain relative overflow-hidden border-t border-white/[0.06] bg-night-950 text-white">
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand-400/50 to-transparent" />
-      <div aria-hidden className="pointer-events-none absolute -top-40 left-1/2 h-80 w-[60rem] -translate-x-1/2 rounded-full bg-brand-500/10 blur-3xl" />
+      <div aria-hidden className="pointer-events-none absolute -top-40 left-1/2 h-80 w-[60rem] -translate-x-1/2 bg-[radial-gradient(closest-side,rgb(16_185_129/0.12),transparent)]" />
 
       <div className="relative mx-auto max-w-7xl px-5 pb-10 pt-20 sm:px-8">
         <div className="grid gap-12 lg:grid-cols-12">
           {/* الهوية */}
           <div className="lg:col-span-4">
-            <Link href="/" className="inline-flex items-center gap-3" aria-label="استوديو عمرو سالم — الرئيسية">
+            <Link href="/" className="inline-flex items-center gap-3">
               <span className="relative block size-12 overflow-hidden rounded-full bg-white ring-2 ring-brand-400/40">
                 <Image src="/brand/mark.webp" alt="" width={48} height={48} sizes="48px" className="size-full object-cover" />
               </span>

@@ -29,7 +29,7 @@ export default function About() {
     <section aria-labelledby="about-title" className="relative bg-night-950 py-24 text-white sm:py-32">
       <Container className="grid items-center gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
         <div className="reveal relative mx-auto w-full max-w-md">
-          <div aria-hidden className="absolute -inset-6 rounded-[2.5rem] bg-gradient-to-br from-brand-400/25 via-transparent to-tide-500/20 blur-2xl" />
+          <div aria-hidden className="absolute -inset-6 rounded-[2.5rem] bg-[radial-gradient(closest-side,rgb(52_211_153/0.22),transparent)]" />
           <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-gradient-to-b from-white to-paper-2 p-6">
             <Image
               src="/logo.webp"

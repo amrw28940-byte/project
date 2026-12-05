@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Sans_Arabic, Geist_Mono } from "next/font/google";
+import { IBM_Plex_Sans_Arabic } from "next/font/google";
 import "./globals.css";
 import { SITE_URL, SITE_NAME, SITE_LOCALE } from "@/lib/site";
 import Header from "../components/Header";
@@ -10,16 +10,11 @@ import WebMCPProvider from "../components/WebMCPProvider";
 const plexArabic = IBM_Plex_Sans_Arabic({
   variable: "--font-plex-arabic",
   subsets: ["arabic", "latin"],
-  weight: ["400", "500", "600", "700"],
+  // وزنين بس (400 + 700) — المتصفح بيستخدم الأقرب لـ 500/600؛ أقل ملفات خطوط = LCP أسرع
+  weight: ["400", "700"],
   display: "swap",
 });
 
-// للأرقام والتفاصيل التقنية الصغيرة فقط — مش محتاج preload
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-  preload: false,
-});
 
 export const viewport: Viewport = {
   themeColor: "#040b17",
@@ -53,7 +48,7 @@ export default function RootLayout({
     <html
       lang="ar"
       dir="rtl"
-      className={`${plexArabic.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${plexArabic.variable} h-full antialiased`}
     >
       <body className="relative min-h-full flex flex-col overflow-x-clip bg-white font-sans">
         <a

@@ -7,7 +7,7 @@ export default function ClientStrip() {
   const row = (hidden: boolean) => (
     <ul aria-hidden={hidden || undefined} className="flex shrink-0 items-center gap-14 pe-14">
       {items.map((d) => (
-        <li key={d} className="whitespace-nowrap font-mono text-sm tracking-wide text-white/40 transition hover:text-white/80">
+        <li key={d} className="whitespace-nowrap font-mono text-sm tracking-wide text-white/60 transition hover:text-white">
           {d}
         </li>
       ))}

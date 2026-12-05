@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { ORG_ID, organizationNode } from "@/lib/schema";
+import JsonLd from "@/components/JsonLd";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import DubaiDesignClient from './DubaiDesignClient';
 
@@ -39,11 +41,12 @@ export default function WebsiteDesignDubaiPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
+      organizationNode(),
       {
-        "@type": "ProfessionalService",
+        "@type": "Service",
+        "provider": { "@id": ORG_ID },
         "name": "شركة تصميم مواقع الكترونية في دبي - عمرو سالم",
         "description": "تصميم وبرمجة المواقع الإلكترونية والمتاجر الرقمية والمنصات العقارية والسياحية والطبية للشركات في إمارة دبي بأحدث تقنيات الويب Next.js و WordPress مع تهيئة كاملة لمحركات البحث SEO.",
-        "telephone": "+201020347946",
         "url": `${SITE_URL}/websitedesigncompanydubai`,
         "areaServed": [
           { "@type": "City", "name": "Dubai" },
@@ -56,7 +59,6 @@ export default function WebsiteDesignDubaiPage() {
           { "@type": "AdministrativeArea", "name": "Jebel Ali Free Zone (JAFZA), Dubai" },
           { "@type": "AdministrativeArea", "name": "Jumeirah & Al Barsha, Dubai" }
         ],
-        "priceRange": "$$$",
         "hasOfferCatalog": {
           "@type": "OfferCatalog",
           "name": "خدمات تصميم وتطوير المواقع في دبي",
@@ -126,10 +128,7 @@ export default function WebsiteDesignDubaiPage() {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <JsonLd data={jsonLd} />
       <DubaiDesignClient />
     </>
   );

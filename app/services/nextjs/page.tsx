@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { ORG_ID, organizationNode } from "@/lib/schema";
+import JsonLd from "@/components/JsonLd";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import NextjsServiceClient from './NextjsServiceClient';
 
@@ -37,16 +39,12 @@ export default function NextjsServicePage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
+      organizationNode(),
       {
         "@type": "Service",
         "name": "خدمة تصميم وبرمجة مواقع الكترونية Next.js - عمرو سالم",
         "description": "تصميم وتطوير المواقع الإلكترونية والمنصات المخصصة والمتاجر الرقمية فائقة السرعة باستخدام إطار العمل العالمي Next.js 15 و React و TypeScript و Tailwind CSS مع تهيئة شاملة لمحركات البحث SEO.",
-        "provider": {
-          "@type": "ProfessionalService",
-          "name": "Amr Salem Digital Studio",
-          "telephone": "+201020347946",
-          "url": `${SITE_URL}`
-        },
+        "provider": { "@id": ORG_ID },
         "areaServed": [
           { "@type": "Country", "name": "Egypt" },
           { "@type": "Country", "name": "Saudi Arabia" },
@@ -116,10 +114,7 @@ export default function NextjsServicePage() {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <JsonLd data={jsonLd} />
       <NextjsServiceClient />
     </>
   );

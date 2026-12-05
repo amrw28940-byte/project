@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { ORG_ID, organizationNode } from "@/lib/schema";
+import JsonLd from "@/components/JsonLd";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import SaudiDesignClient from './SaudiDesignClient';
 
@@ -38,11 +40,12 @@ export default function WebsiteDesignSaudiArabiaPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
+      organizationNode(),
       {
-        "@type": "ProfessionalService",
+        "@type": "Service",
+        "provider": { "@id": ORG_ID },
         "name": "شركة تصميم مواقع الكترونية في السعودية - عمرو سالم",
         "description": "تصميم وتطوير المواقع الإلكترونية والمتاجر الرقمية للشركات والمؤسسات في المملكة العربية السعودية بأحدث تقنيات الويب وNext.js.",
-        "telephone": "+201020347946",
         "url": `${SITE_URL}/websitedesigncompanysaudiarabia`,
         "areaServed": [
           { "@type": "Country", "name": "Saudi Arabia" },
@@ -53,7 +56,6 @@ export default function WebsiteDesignSaudiArabiaPage() {
           { "@type": "City", "name": "Medina" },
           { "@type": "City", "name": "Khobar" }
         ],
-        "priceRange": "$$$",
         "hasOfferCatalog": {
           "@type": "OfferCatalog",
           "name": "خدمات تصميم وتطوير المواقع في السعودية",
@@ -108,10 +110,7 @@ export default function WebsiteDesignSaudiArabiaPage() {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <JsonLd data={jsonLd} />
       <SaudiDesignClient />
     </>
   );

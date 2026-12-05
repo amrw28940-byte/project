@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { ORG_ID, organizationNode } from "@/lib/schema";
+import JsonLd from "@/components/JsonLd";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import JeddahDesignClient from './JeddahDesignClient';
 
@@ -39,11 +41,12 @@ export default function WebsiteDesignJeddahPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
+      organizationNode(),
       {
-        "@type": "ProfessionalService",
+        "@type": "Service",
+        "provider": { "@id": ORG_ID },
         "name": "شركة تصميم مواقع الكترونية في جدة - عمرو سالم",
         "description": "تصميم وبرمجة المواقع الإلكترونية والمتاجر الرقمية للشركات والمؤسسات والقطاع السياحي واللوجستي في مدينة جدة بأحدث تقنيات الويب Next.js و WordPress مع تهيئة كاملة لمحركات البحث SEO.",
-        "telephone": "+201020347946",
         "url": `${SITE_URL}/websitedesigncompanyjeddah`,
         "areaServed": [
           { "@type": "City", "name": "Jeddah" },
@@ -53,7 +56,6 @@ export default function WebsiteDesignJeddahPage() {
           { "@type": "AdministrativeArea", "name": "Al Salamah, Jeddah" },
           { "@type": "AdministrativeArea", "name": "Al Zahra, Jeddah" }
         ],
-        "priceRange": "$$$",
         "hasOfferCatalog": {
           "@type": "OfferCatalog",
           "name": "خدمات تصميم وتطوير المواقع في جدة",
@@ -116,10 +118,7 @@ export default function WebsiteDesignJeddahPage() {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <JsonLd data={jsonLd} />
       <JeddahDesignClient />
     </>
   );

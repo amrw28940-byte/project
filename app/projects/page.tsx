@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
+import { ORG_ID, WEBSITE_ID, organizationNode, breadcrumbNode } from "@/lib/schema";
+import JsonLd from "@/components/JsonLd";
 import ProjectsShowcaseClient from "./ProjectsShowcaseClient";
 export const metadata: Metadata = {
   title: "سابقة الأعمال والمشاريع الحية",
@@ -22,23 +24,28 @@ export const metadata: Metadata = {
 export default function ProjectsPage() {
   const portfolioSchema = {
     "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    name: "سابقة أعمال استوديو م. عمرو سالم الرقمي",
-    description:
-      "معرض أعمال تصميم وتطوير المواقع الإلكترونية، تطبيقات Next.js، المتاجر الإلكترونية، وتحسين محركات البحث SEO.",
-    url: `${SITE_URL}/projects`,
-    creator: {
-      "@type": "Person",
-      name: "م. عمرو سالم",
-    },
+    "@graph": [
+      organizationNode(),
+      {
+        "@type": "CollectionPage",
+        name: "سابقة الأعمال والمشاريع الحية",
+        description:
+          "معرض أعمال تصميم وتطوير المواقع الإلكترونية، تطبيقات Next.js، المتاجر الإلكترونية، وتحسين محركات البحث SEO.",
+        url: `${SITE_URL}/projects`,
+        inLanguage: "ar",
+        isPartOf: { "@id": WEBSITE_ID },
+        creator: { "@id": ORG_ID },
+      },
+      breadcrumbNode([
+        { name: "الرئيسية", path: "/" },
+        { name: "سابقة الأعمال", path: "/projects" },
+      ]),
+    ],
   };
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(portfolioSchema) }}
-      />
+      <JsonLd data={portfolioSchema} />
       <ProjectsShowcaseClient />
     </>
   );

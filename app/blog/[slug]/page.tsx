@@ -4,7 +4,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PortableText, type PortableTextComponents } from "@portabletext/react";
 import { client, urlFor } from "../../../sanity/lib/client";
-import { SITE_NAME, SITE_LOCALE, stripBrandSuffix } from "@/lib/site";
+import { SITE_NAME, SITE_LOCALE, absoluteUrl, stripBrandSuffix } from "@/lib/site";
+import { ORG_ID, PERSON_ID, organizationNode, personNode, breadcrumbNode } from "@/lib/schema";
+import JsonLd from "@/components/JsonLd";
 import {
   FaCalendarAlt,
   FaClock,
@@ -36,6 +38,7 @@ async function getPostData(slug: string) {
       category,
       readingTime,
       publishedAt,
+      "updatedAt": _updatedAt,
       views,
       fullHtmlCode,
       body[]{
@@ -121,9 +124,6 @@ export async function generateMetadata({
   const metaTitle = stripBrandSuffix(post.seoTitle || post.title);
   const canonicalPath = `/blog/${post.slug}`;
   const metaDescription = post.seoDescription || post.excerpt || "";
-  const ogImage = post.mainImage
-    ? urlFor(post.mainImage).width(1200).height(630).url()
-    : "/logo.webp";
 
   return {
     title: metaTitle,
@@ -140,14 +140,6 @@ export async function generateMetadata({
       locale: SITE_LOCALE,
       type: "article",
       publishedTime: post.publishedAt,
-      images: [
-        {
-          url: ogImage,
-          width: 1200,
-          height: 630,
-          alt: post.mainImage?.alt || post.title,
-        },
-      ],
     },
   };
 }
@@ -340,17 +332,36 @@ export default async function SinglePostPage({
   const mainImageAlt = post.mainImage?.alt || post.title;
   const mainImageTitle = post.mainImage?.title || post.title;
 
+  const postUrl = absoluteUrl(`/blog/${encodeURIComponent(post.slug)}`);
+  const headline = stripBrandSuffix(post.seoTitle || post.title);
+
   const articleSchema = {
     "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: post.seoTitle || post.title,
-    description: post.seoDescription || post.excerpt,
-    image: mainImageUrl,
-    datePublished: post.publishedAt,
-    author: {
-      "@type": "Person",
-      name: "م. عمرو محمد السيد (عمرو سالم)",
-    },
+    "@graph": [
+      organizationNode(),
+      personNode(),
+      {
+        "@type": "BlogPosting",
+        "@id": `${postUrl}#article`,
+        headline: headline.length > 110 ? post.title : headline,
+        description: post.seoDescription || post.excerpt,
+        image: [mainImageUrl.startsWith("http") ? mainImageUrl : absoluteUrl(mainImageUrl)],
+        datePublished: post.publishedAt,
+        dateModified: post.updatedAt || post.publishedAt,
+        inLanguage: "ar",
+        url: postUrl,
+        mainEntityOfPage: { "@type": "WebPage", "@id": postUrl },
+        author: { "@id": PERSON_ID },
+        publisher: { "@id": ORG_ID },
+        ...(post.category ? { articleSection: post.category } : {}),
+        ...(post.seoKeywords?.length ? { keywords: post.seoKeywords.join(", ") } : {}),
+      },
+      breadcrumbNode([
+        { name: "الرئيسية", path: "/" },
+        { name: "المدونة", path: "/blog" },
+        { name: post.title, path: `/blog/${encodeURIComponent(post.slug)}` },
+      ]),
+    ],
   };
 
   const faqSchema =
@@ -376,15 +387,9 @@ export default async function SinglePostPage({
       className="min-h-screen pt-36 pb-24 px-4 sm:px-6 lg:px-10 relative z-10 text-slate-900"
       dir="rtl"
     >
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
-      />
+      <JsonLd data={articleSchema} />
       {faqSchema && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-        />
+        <JsonLd data={faqSchema} />
       )}
 
       {/* حاوية عريضة تستوعب المقال + الشريط الجانبي الطولي + شبكة الـ 10 مقالات بالأسفل */}

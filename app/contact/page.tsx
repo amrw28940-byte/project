@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { ORG_ID, organizationNode } from "@/lib/schema";
+import JsonLd from "@/components/JsonLd";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import ContactClient from './ContactClient';
 
@@ -33,32 +35,13 @@ export default function ContactPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
+      organizationNode(),
       {
         "@type": "ContactPage",
         "name": "صفحة اتصل بنا - استوديو م. عمرو سالم الرقمي",
         "description": "تواصل معنا لطلب خدمات تصميم وبرمجة المواقع الإلكترونية والمتاجر الرقمية وتحسين محركات البحث SEO.",
         "url": `${SITE_URL}/contact`,
-        "mainEntity": {
-          "@type": "ProfessionalService",
-          "name": "Amr Salem Digital Studio",
-          "telephone": "+201020347946",
-          "contactPoint": [
-            {
-              "@type": "ContactPoint",
-              "telephone": "+201020347946",
-              "contactType": "sales",
-              "areaServed": ["EG", "SA", "AE", "KW"],
-              "availableLanguage": ["Arabic", "English"]
-            },
-            {
-              "@type": "ContactPoint",
-              "telephone": "+201020347946",
-              "contactType": "customer support",
-              "areaServed": ["EG", "SA", "AE", "KW"],
-              "availableLanguage": ["Arabic", "English"]
-            }
-          ]
-        }
+        "mainEntity": { "@id": ORG_ID }
       },
       {
         "@type": "FAQPage",
@@ -86,10 +69,7 @@ export default function ContactPage() {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <JsonLd data={jsonLd} />
       <ContactClient />
     </>
   );

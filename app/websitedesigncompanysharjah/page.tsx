@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { ORG_ID, organizationNode } from "@/lib/schema";
+import JsonLd from "@/components/JsonLd";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import SharjahDesignClient from './SharjahDesignClient';
 
@@ -39,11 +41,12 @@ export default function WebsiteDesignSharjahPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
+      organizationNode(),
       {
-        "@type": "ProfessionalService",
+        "@type": "Service",
+        "provider": { "@id": ORG_ID },
         "name": "شركة تصميم مواقع الكترونية في الشارقة - عمرو سالم",
         "description": "تصميم وبرمجة المواقع الإلكترونية والمتاجر الرقمية والمنصات الصناعية والعقارية والتعليمية للشركات والمؤسسات في إمارة الشارقة بأحدث تقنيات الويب Next.js و WordPress مع تهيئة كاملة لمحركات البحث SEO.",
-        "telephone": "+201020347946",
         "url": `${SITE_URL}/websitedesigncompanysharjah`,
         "areaServed": [
           { "@type": "City", "name": "Sharjah" },
@@ -57,7 +60,6 @@ export default function WebsiteDesignSharjahPage() {
           { "@type": "City", "name": "Khor Fakkan" },
           { "@type": "City", "name": "Kalba" }
         ],
-        "priceRange": "$$$",
         "hasOfferCatalog": {
           "@type": "OfferCatalog",
           "name": "خدمات تصميم وتطوير المواقع في الشارقة",
@@ -120,10 +122,7 @@ export default function WebsiteDesignSharjahPage() {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <JsonLd data={jsonLd} />
       <SharjahDesignClient />
     </>
   );

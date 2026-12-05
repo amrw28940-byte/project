@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { ORG_ID, organizationNode } from "@/lib/schema";
+import JsonLd from "@/components/JsonLd";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import WordpressServiceClient from './WordpressServiceClient';
 
@@ -38,16 +40,12 @@ export default function WordpressServicePage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
+      organizationNode(),
       {
         "@type": "Service",
         "name": "خدمة تصميم وبرمجة مواقع ووردبريس ومتاجر ووكومرس (WordPress Development) - عمرو سالم",
         "description": "تصميم وتطوير وتخصيص مواقع ووردبريس ومتاجر ووكومرس للشركات والمؤسسات والعيادات والبراندات في مصر والسعودية والإمارات والكويت، شامل برمجة الأكواد المخصصة PHP، تسريع الأداء، الحماية السيبرانية، وتهيئة محركات البحث SEO.",
-        "provider": {
-          "@type": "ProfessionalService",
-          "name": "Amr Salem Digital Studio",
-          "telephone": "+201020347946",
-          "url": `${SITE_URL}`
-        },
+        "provider": { "@id": ORG_ID },
         "areaServed": [
           { "@type": "Country", "name": "Egypt" },
           { "@type": "Country", "name": "Saudi Arabia" },
@@ -90,10 +88,7 @@ export default function WordpressServicePage() {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <JsonLd data={jsonLd} />
       <WordpressServiceClient />
     </>
   );

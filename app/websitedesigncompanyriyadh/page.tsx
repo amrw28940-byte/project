@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { ORG_ID, organizationNode } from "@/lib/schema";
+import JsonLd from "@/components/JsonLd";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import RiyadhDesignClient from './RiyadhDesignClient';
 
@@ -38,11 +40,12 @@ export default function WebsiteDesignRiyadhPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
+      organizationNode(),
       {
-        "@type": "ProfessionalService",
+        "@type": "Service",
+        "provider": { "@id": ORG_ID },
         "name": "شركة تصميم مواقع الكترونية في الرياض - عمرو سالم",
         "description": "تصميم وبرمجة المواقع الإلكترونية والمتاجر الرقمية للشركات والمؤسسات في مدينة الرياض بأحدث تقنيات الويب Next.js و WordPress مع تهيئة كاملة لمحركات البحث SEO.",
-        "telephone": "+201020347946",
         "url": `${SITE_URL}/websitedesigncompanyriyadh`,
         "areaServed": [
           { "@type": "City", "name": "Riyadh" },
@@ -51,7 +54,6 @@ export default function WebsiteDesignRiyadhPage() {
           { "@type": "AdministrativeArea", "name": "Al Yasmin, Riyadh" },
           { "@type": "AdministrativeArea", "name": "Al Narjis, Riyadh" }
         ],
-        "priceRange": "$$$",
         "hasOfferCatalog": {
           "@type": "OfferCatalog",
           "name": "خدمات تصميم وتطوير المواقع في الرياض",
@@ -114,10 +116,7 @@ export default function WebsiteDesignRiyadhPage() {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <JsonLd data={jsonLd} />
       <RiyadhDesignClient />
     </>
   );

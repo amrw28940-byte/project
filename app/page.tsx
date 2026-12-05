@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
-import { SITE_NAME } from "@/lib/site";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { ORG_ID, WEBSITE_ID, organizationNode, websiteNode, personNode } from "@/lib/schema";
+import JsonLd from "@/components/JsonLd";
 import Header from '../components/Header';
 import HeroSection from '../components/HeroSection';
 import ServicesMarquee from '../components/ServicesMarquee';
@@ -32,9 +34,28 @@ export const metadata: Metadata = {
   },
 };
 
+const homeJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    organizationNode(),
+    websiteNode(),
+    personNode(),
+    {
+      "@type": "WebPage",
+      "@id": `${SITE_URL}/#webpage`,
+      url: `${SITE_URL}/`,
+      name: `شركة تصميم مواقع وتحسين محركات البحث SEO | ${SITE_NAME}`,
+      inLanguage: "ar",
+      isPartOf: { "@id": WEBSITE_ID },
+      about: { "@id": ORG_ID },
+    },
+  ],
+};
+
 export default function HomePage() {
   return (
     <main className="min-h-screen relative pt-24 overflow-x-hidden">
+      <JsonLd data={homeJsonLd} />
       
       <FloatingSocials />
 

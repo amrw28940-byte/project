@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { ORG_ID, organizationNode } from "@/lib/schema";
+import JsonLd from "@/components/JsonLd";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import CairoDesignClient from './CairoDesignClient';
 
@@ -38,11 +40,12 @@ export default function WebsiteDesignCairoPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
+      organizationNode(),
       {
-        "@type": "ProfessionalService",
+        "@type": "Service",
+        "provider": { "@id": ORG_ID },
         "name": "شركة تصميم مواقع الكترونية في القاهرة - عمرو سالم",
         "description": "تصميم وبرمجة المواقع الإلكترونية والمتاجر الرقمية للشركات والمؤسسات التجارية والعقارية والخدمية في القاهرة الكبرى بأحدث تقنيات الويب Next.js و WordPress مع تهيئة كاملة لمحركات البحث SEO.",
-        "telephone": "+201020347946",
         "url": `${SITE_URL}/websitedesigncompanycairo`,
         "areaServed": [
           { "@type": "City", "name": "Cairo" },
@@ -53,7 +56,6 @@ export default function WebsiteDesignCairoPage() {
           { "@type": "AdministrativeArea", "name": "Maadi, Cairo" },
           { "@type": "AdministrativeArea", "name": "Downtown Cairo" }
         ],
-        "priceRange": "$$",
         "hasOfferCatalog": {
           "@type": "OfferCatalog",
           "name": "خدمات تصميم وتطوير المواقع في القاهرة",
@@ -108,10 +110,7 @@ export default function WebsiteDesignCairoPage() {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <JsonLd data={jsonLd} />
       <CairoDesignClient />
     </>
   );

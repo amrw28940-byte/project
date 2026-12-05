@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { ORG_ID, organizationNode } from "@/lib/schema";
+import JsonLd from "@/components/JsonLd";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import SeoServiceClient from './SeoServiceClient';
 
@@ -39,16 +41,12 @@ export default function SeoServicePage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
+      organizationNode(),
       {
         "@type": "Service",
         "name": "خدمة تحسين محركات البحث وتصدر نتائج جوجل (SEO Services) - عمرو سالم",
         "description": "خدمات متكاملة في تحسين محركات البحث (SEO) تشمل الفحص التقني الشامل، دراسة الكلمات المفتاحية الشرائية، تحسين المحتوى والـ On-Page SEO، بناء الروابط الخارجية (Backlinks)، والسيو المحلي (Google Maps SEO) للشركات والمتاجر في مصر والخليج.",
-        "provider": {
-          "@type": "ProfessionalService",
-          "name": "Amr Salem Digital Studio",
-          "telephone": "+201020347946",
-          "url": `${SITE_URL}`
-        },
+        "provider": { "@id": ORG_ID },
         "areaServed": [
           { "@type": "Country", "name": "Egypt" },
           { "@type": "Country", "name": "Saudi Arabia" },
@@ -91,10 +89,7 @@ export default function SeoServicePage() {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <JsonLd data={jsonLd} />
       <SeoServiceClient />
     </>
   );

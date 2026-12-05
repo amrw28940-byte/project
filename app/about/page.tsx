@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { ORG_ID, PERSON_ID, SOCIAL_LINKS, organizationNode } from "@/lib/schema";
+import JsonLd from "@/components/JsonLd";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import AboutPageClient from './AboutPageClient';
 
@@ -37,6 +39,7 @@ export default function AboutPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
+      organizationNode(),
       {
         "@type": "ProfilePage",
         "@id": `${SITE_URL}/about#profilepage`,
@@ -44,13 +47,13 @@ export default function AboutPage() {
         "name": "من نحن - م. عمرو محمد السيد (عمرو سالم) | استوديو هندسة الويب والـ SEO",
         "mainEntity": {
           "@type": "Person",
-          "@id": `${SITE_URL}/#person`,
+          "@id": PERSON_ID,
           "name": "عمرو محمد السيد",
           "alternateName": ["عمرو سالم", "Amr Mohamed El-Sayed", "Amr Salem"],
           "jobTitle": "Full-Stack Web Architect, E-Commerce Engineer & Senior SEO Specialist",
           "description": "مطور ويب وباحث تقني وخبير تحسين محركات البحث (SEO) بخبرة تزيد عن 11 عاماً في بناء منصات Next.js، WordPress، ومتاجر Shopify في مصر والخليج العربي.",
           "telephone": "+201020347946",
-          "url": `${SITE_URL}`,
+          "url": `${SITE_URL}/about`,
           "knowsAbout": [
             "Next.js 15 App Router",
             "React & TypeScript",
@@ -60,22 +63,8 @@ export default function AboutPage() {
             "Conversion Rate Optimization (CRO)",
             "AI Video Production & Digital Marketing"
           ],
-          "worksFor": {
-            "@type": "ProfessionalService",
-            "@id": `${SITE_URL}/#organization`,
-            "name": "Amr Salem Digital Studio - استوديو م. عمرو محمد السيد الرقمي",
-            "foundingDate": "2015",
-            "founder": {
-              "@id": `${SITE_URL}/#person`
-            },
-            "telephone": "+201020347946",
-            "areaServed": [
-              { "@type": "Country", "name": "Egypt" },
-              { "@type": "Country", "name": "Saudi Arabia" },
-              { "@type": "Country", "name": "United Arab Emirates" },
-              { "@type": "Country", "name": "Kuwait" }
-            ]
-          }
+          "worksFor": { "@id": ORG_ID },
+          "sameAs": SOCIAL_LINKS
         }
       },
       {
@@ -112,10 +101,7 @@ export default function AboutPage() {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <JsonLd data={jsonLd} />
       <AboutPageClient />
     </>
   );

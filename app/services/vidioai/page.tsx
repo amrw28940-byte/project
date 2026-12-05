@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { ORG_ID, organizationNode } from "@/lib/schema";
+import JsonLd from "@/components/JsonLd";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import AiVideoServiceClient from './AiVideoServiceClient';
 
@@ -36,16 +38,12 @@ export default function AiVideoServicePage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
+      organizationNode(),
       {
         "@type": "Service",
         "name": "خدمة تصميم وإنتاج فيديوهات الذكاء الاصطناعي (AI Video Production) - عمرو سالم",
         "description": "إنتاج وتصميم الفيديوهات الإعلانية والتسويقية وفيديوهات المنتجات والعقارات والمتحدثين الافتراضيين باستخدام تقنيات الذكاء الاصطناعي المتقدمة مع التعليق الصوتي الاحترافي والمونتاج السينمائي.",
-        "provider": {
-          "@type": "ProfessionalService",
-          "name": "Amr Salem Digital Studio",
-          "telephone": "+201020347946",
-          "url": `${SITE_URL}`
-        },
+        "provider": { "@id": ORG_ID },
         "areaServed": [
           { "@type": "Country", "name": "Egypt" },
           { "@type": "Country", "name": "Saudi Arabia" },
@@ -88,10 +86,7 @@ export default function AiVideoServicePage() {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <JsonLd data={jsonLd} />
       <AiVideoServiceClient />
     </>
   );

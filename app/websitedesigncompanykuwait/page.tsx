@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { ORG_ID, organizationNode } from "@/lib/schema";
+import JsonLd from "@/components/JsonLd";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import KuwaitDesignClient from './KuwaitDesignClient';
 
@@ -39,11 +41,12 @@ export default function WebsiteDesignKuwaitPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
+      organizationNode(),
       {
-        "@type": "ProfessionalService",
+        "@type": "Service",
+        "provider": { "@id": ORG_ID },
         "name": "شركة تصميم مواقع الكترونية في الكويت - عمرو سالم",
         "description": "تصميم وبرمجة المواقع الإلكترونية والمتاجر الرقمية للشركات والمؤسسات والعيادات في دولة الكويت بأحدث تقنيات الويب Next.js و WordPress مع ربط KNET وتهيئة كاملة لمحركات البحث SEO.",
-        "telephone": "+201020347946",
         "url": `${SITE_URL}/websitedesigncompanykuwait`,
         "areaServed": [
           { "@type": "Country", "name": "Kuwait" },
@@ -55,7 +58,6 @@ export default function WebsiteDesignKuwaitPage() {
           { "@type": "AdministrativeArea", "name": "Al Ahmadi" },
           { "@type": "AdministrativeArea", "name": "Mubarak Al-Kabeer" }
         ],
-        "priceRange": "$$$",
         "hasOfferCatalog": {
           "@type": "OfferCatalog",
           "name": "خدمات تصميم وتطوير المواقع في الكويت",
@@ -118,10 +120,7 @@ export default function WebsiteDesignKuwaitPage() {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <JsonLd data={jsonLd} />
       <KuwaitDesignClient />
     </>
   );

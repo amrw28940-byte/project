@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { ORG_ID, organizationNode } from "@/lib/schema";
+import JsonLd from "@/components/JsonLd";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import ShopifyServiceClient from './ShopifyServiceClient';
 
@@ -38,16 +40,12 @@ export default function ShopifyServicePage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
+      organizationNode(),
       {
         "@type": "Service",
         "name": "خدمة تصميم وبرمجة متاجر شوبيفاي الاحترافية (Shopify Development) - عمرو سالم",
         "description": "تصميم وتطوير وتخصيص متاجر شوبيفاي (Shopify & Headless Storefront API) للبراندات والشركات في مصر والسعودية والإمارات والكويت، شامل برمجة قوالب Liquid العربية RTL، ربط الدفع والشحن، وتهيئة محركات البحث SEO.",
-        "provider": {
-          "@type": "ProfessionalService",
-          "name": "Amr Salem Digital Studio",
-          "telephone": "+201020347946",
-          "url": `${SITE_URL}`
-        },
+        "provider": { "@id": ORG_ID },
         "areaServed": [
           { "@type": "Country", "name": "Egypt" },
           { "@type": "Country", "name": "Saudi Arabia" },
@@ -90,10 +88,7 @@ export default function ShopifyServicePage() {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <JsonLd data={jsonLd} />
       <ShopifyServiceClient />
     </>
   );

@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { ORG_ID, organizationNode } from "@/lib/schema";
+import JsonLd from "@/components/JsonLd";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import LandingPagesServiceClient from './LandingPagesServiceClient';
 
@@ -36,16 +38,12 @@ export default function LandingPagesServicePage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
+      organizationNode(),
       {
         "@type": "Service",
         "name": "خدمة تصميم وتطوير صفحات الهبوط التسويقية (Landing Pages) - عمرو سالم",
         "description": "تصميم وبرمجة صفحات هبوط إعلانية عالية التحويل (CRO) مخصصة لحملات Google Ads و Meta و Snapchat و TikTok مع كتابة المحتوى البيعي وربط البيكسلات وبوابات الدفع وأنظمة الـ CRM.",
-        "provider": {
-          "@type": "ProfessionalService",
-          "name": "Amr Salem Digital Studio",
-          "telephone": "+201020347946",
-          "url": `${SITE_URL}`
-        },
+        "provider": { "@id": ORG_ID },
         "areaServed": [
           { "@type": "Country", "name": "Egypt" },
           { "@type": "Country", "name": "Saudi Arabia" },
@@ -88,10 +86,7 @@ export default function LandingPagesServicePage() {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <JsonLd data={jsonLd} />
       <LandingPagesServiceClient />
     </>
   );

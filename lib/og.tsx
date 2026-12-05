@@ -147,3 +147,10 @@ export async function renderOgImage({ title, eyebrow, backgroundUrl }: OgOptions
     }
   );
 }
+
+/** مصنع لصفحات ثابتة: export default ogImageRoute({ title, eyebrow }) في opengraph-image.tsx */
+export function ogImageRoute(options: OgOptions) {
+  return function Image() {
+    return renderOgImage(options);
+  };
+}

@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { client, urlFor } from "../../sanity/lib/client";
-import { SITE_NAME, SITE_LOCALE } from "@/lib/site";
+import { SITE_NAME, SITE_LOCALE, SITE_URL, absoluteUrl } from "@/lib/site";
+import { ORG_ID, WEBSITE_ID, breadcrumbNode } from "@/lib/schema";
+import JsonLd from "@/components/JsonLd";
 import {
   FaCalendarAlt,
   FaClock,
@@ -54,11 +56,42 @@ async function getPosts() {
 export default async function BlogPage() {
   const posts = await getPosts();
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": `${SITE_URL}/blog#webpage`,
+        url: absoluteUrl("/blog"),
+        name: "المدونة التقنية ودليل الـ SEO",
+        inLanguage: "ar",
+        isPartOf: { "@id": WEBSITE_ID },
+        publisher: { "@id": ORG_ID },
+        mainEntity: {
+          "@type": "ItemList",
+          itemListElement: (posts as { slug?: string; title?: string }[])
+            .filter((p) => p.slug)
+            .map((p, i) => ({
+              "@type": "ListItem",
+              position: i + 1,
+              url: absoluteUrl(`/blog/${p.slug}`),
+              name: p.title,
+            })),
+        },
+      },
+      breadcrumbNode([
+        { name: "الرئيسية", path: "/" },
+        { name: "المدونة", path: "/blog" },
+      ]),
+    ],
+  };
+
   return (
     <section
       className="min-h-screen pt-36 pb-24 px-4 sm:px-8 md:px-16 relative z-10 text-slate-900"
       dir="rtl"
     >
+      <JsonLd data={jsonLd} />
       <div className="max-w-7xl mx-auto">
         {/* ترويسة صفحة المدونة */}
         <div className="text-center max-w-3xl mx-auto mb-16">

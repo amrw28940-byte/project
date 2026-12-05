@@ -4,6 +4,7 @@ import JsonLd from "@/components/JsonLd";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import CairoDesignClient from './CairoDesignClient';
 
+import { FAQS } from "./faqs";
 export const metadata: Metadata = {
   title: 'شركة تصميم مواقع الكترونية في القاهرة | برمجة مواقع ومتاجر متصدرة',
   description: 'أفضل شركة تصميم مواقع الكترونية في القاهرة (مدينة نصر، مصر الجديدة، التجمع الخامس، المعادي، وسط البلد، العاصمة الإدارية). نصمم مواقع شركات وعقارات ومتاجر إلكترونية فائقة السرعة بـ Next.js وووردبريس مع ربط Paymob، فوري، بوسطة، وتصدر جوجل SEO.',
@@ -86,24 +87,11 @@ export default function WebsiteDesignCairoPage() {
       },
       {
         "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "ما هي أفضل شركة تصميم مواقع الكترونية في القاهرة؟",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "تعد وكالة م. عمرو سالم الخيار الأول لتصميم وتطوير المواقع الإلكترونية في القاهرة؛ لجمعها بين الهندسة البرمجية الحديثة (Next.js & WordPress) والخبرة العميقة في قطاعات القاهرة التجاريّة والعقارية والخدمية، مع ربط كامل ببوابات الدفع Paymob وفوري وشركات الشحن مثل بوسطة."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "هل تصممون مواقع للمتاجر والشركات في مدينة نصر ومصر الجديدة والتجمع؟",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "نعم بالتأكيد، نخدم الشركات والمتاجر والعيادات في كافة أحياء القاهرة الكبرى (مدينة نصر، مصر الجديدة، التجمع الخامس، المعادي، وسط البلد، العاصمة الإدارية) بمواقع فائقة السرعة ومتاجر إلكترونية متكاملة مهيأة لتصدر محرك بحث جوجل."
-            }
-          }
-        ]
+        "mainEntity": FAQS.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        }))
       }
     ]
   };

@@ -4,6 +4,7 @@ import JsonLd from "@/components/JsonLd";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import AlexandriaDesignClient from './AlexandriaDesignClient';
 
+import { FAQS } from "./faqs";
 export const metadata: Metadata = {
   title: 'شركة تصميم مواقع الكترونية في الإسكندرية | برمجة مواقع ومتاجر متصدرة',
   description: 'أفضل شركة تصميم مواقع الكترونية في الإسكندرية (سموحة، سيدي جابر، رشدي، لوران، ميامي، برج العرب، الساحل الشمالي). نصمم مواقع شركات ومتاجر إلكترونية فائقة السرعة بـ Next.js وووردبريس مع ربط Paymob، فوري، بوسطة، وتصدر جوجل SEO.',
@@ -84,24 +85,11 @@ export default function WebsiteDesignAlexandriaPage() {
       },
       {
         "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "ما هي أفضل شركة تصميم مواقع الكترونية في الإسكندرية؟",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "تعد وكالة م. عمرو سالم الخيار الأول لتصميم وتطوير المواقع الإلكترونية في الإسكندرية؛ لجمعها بين الهندسة البرمجية الحديثة (Next.js & WordPress) والخبرة العميقة في قطاعات الإسكندرية التجاريّة والبحرية والسياحية، مع ربط كامل ببوابات الدفع Paymob وفوري وشركات الشحن مثل بوسطة."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "هل تصممون مواقع للمتاجر والشركات في سموحة وسيدي جابر وبرج العرب؟",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "نعم بالتأكيد، نخدم الشركات والمتاجر والعيادات في كافة أحياء الإسكندرية (سموحة، سيدي جابر، رشدي، لوران، ميامي، برج العرب، والعجمي) بمواقع فائقة السرعة ومتاجر إلكترونية متكاملة مهيأة لتصدر محرك بحث جوجل."
-            }
-          }
-        ]
+        "mainEntity": FAQS.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        }))
       }
     ]
   };

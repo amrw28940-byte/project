@@ -4,6 +4,7 @@ import JsonLd from "@/components/JsonLd";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import WordpressServiceClient from './WordpressServiceClient';
 
+import { FAQS } from "./faqs";
 export const metadata: Metadata = {
   title: 'تصميم مواقع ووردبريس احترافية | برمجة قوالب خاصة ومتاجر ووكومرس',
   description: 'أفضل شركة تصميم وتطوير مواقع ووردبريس (WordPress & WooCommerce) في مصر، السعودية، الإمارات، والكويت. نبرمج قوالب مخصصة خالية من البطء، متاجر إلكترونية متكاملة، ومواقع شركات وعيادات وعقارات فائقة السرعة ومؤمنة 100% ومؤسسة لتصدر نتائج جوجل SEO.',
@@ -56,32 +57,11 @@ export default function WordpressServicePage() {
       },
       {
         "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "ما الفرق بين تصميم ووردبريس الهندسي لديكم وبين القوالب الجاهزة التقليدية؟",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "القوالب الجاهزة التقليدية تكون محملة بآلاف الأسطر البرمجية غير الضرورية وعشرات الإضافات التي تبطئ الموقع وتعرضه للاختراق. نحن نبني مواقع ووردبريس بهندسة كود نظيفة (Custom PHP Shortcodes & Lightweight Architecture) تضمن سرعة تحميل فوق 95% على الجوال وأماناً سيبرانياً كاملاً."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "هل تدعم متاجر ووكومرس (WooCommerce) بوابات الدفع والشحن في مصر والخليج؟",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "نعم 100%، نقوم بربط متاجر ووكومرس بكافة بوابات الدفع مثل (Paymob، فوري، فودافون كاش، وفاليو في مصر) و (مدى، تابي، تمارا، Apple Pay، و كي نت KNET في السعودية والإمارات والكويت) مع الربط التلقائي لشركات الشحن مثل بوسطة وسمسا وأرامكس."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "هل أستطيع إدارة موقع ووردبريس وتعديل المحتوى والمنتجات بنفسي بسهولة؟",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "بالتأكيد، نجهز لك لوحة تحكم ووردبريس معربة بالكامل ومبسطة، تمكنك من إضافة الصفحات، المقالات، المشاريع، أو المنتجات وتعديل الأسعار والصور في دقائق دون الحاجة لأي خبرة برمجية، مع تقديم تدريب عملي مسجل ومباشر."
-            }
-          }
-        ]
+        "mainEntity": FAQS.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        }))
       }
     ]
   };

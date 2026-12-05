@@ -4,6 +4,7 @@ import JsonLd from "@/components/JsonLd";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import LandingPagesServiceClient from './LandingPagesServiceClient';
 
+import { FAQS } from "./faqs";
 export const metadata: Metadata = {
   title: 'تصميم صفحات الهبوط التسويقية | مضاعفة التحويلات وعائد الإعلانات ROAS',
   description: 'خدمة تصميم وبرمجة صفحات هبوط بيعية وتسويقية (Landing Pages) فائقة السرعة والإقناع. نضاعف مبيعات حملات جوجل، سناب شات، تيك توك، وميتا مع ربط الـ Pixels و Server-Side Tracking وأنظمة الدفع والـ CRM.',
@@ -54,32 +55,11 @@ export default function LandingPagesServicePage() {
       },
       {
         "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "لماذا أحتاج إلى صفحة هبوط مخصصة بدلاً من توجيه الإعلان للموقع الرئيسي؟",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "الموقع الرئيسي يحتوي على عشرات الروابط والقوائم التي تشتت الزائر القادم من الإعلان، بينما صفحة الهبوط (Landing Page) مصممة بهندسة نفسية وبيعية تركز على هدف واحد فقط (شراء منتج، حجز موعد، أو تسجيل بيانات) مما يضاعف معدل التحويل من 3 إلى 5 أضعاف."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "هل تشمل الخدمة كتابة المحتوى البيعي (Copywriting) وربط البيكسلات؟",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "نعم 100%، نقوم بصياغة المحتوى البيعي والتسويقي المقنع لصفحة الهبوط، مع الربط البرمجي الكامل لـ Meta Pixel، TikTok Pixel، Snap Pixel، و Google Tag Manager لضمان تتبع دقيق لكافة التحويلات."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "كم تستغرق مدة تصميم وبرمجة صفحة هبوط احترافية؟",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "تستغرق عملية تصميم، كتابة محتوى، برمجة، وربط صفحة الهبوط ما بين 3 إلى 7 أيام عمل لتكون جاهزة تماماً لإطلاق حملتك الإعلانية بأعلى كفاءة وسرعة."
-            }
-          }
-        ]
+        "mainEntity": FAQS.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        }))
       }
     ]
   };

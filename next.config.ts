@@ -2,19 +2,16 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   experimental: {
-    inlineCss: true,
     optimizePackageImports: ["react-icons", "lucide-react", "framer-motion"],
   },
 
   images: {
     formats: ["image/avif", "image/webp"],
-    minimumCacheTTL: 60,
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "**",
-      },
-    ],
+    minimumCacheTTL: 2678400,
+    // مطلوبة في Next 16: الجودات المسموح بها فقط
+    qualities: [70, 75, 80],
+    // المقالات بتستخدم صور Sanity فقط؛ منع استخدام الـ optimizer لأي دومين تاني
+    remotePatterns: [{ protocol: "https", hostname: "cdn.sanity.io" }],
   },
 
   compress: true,

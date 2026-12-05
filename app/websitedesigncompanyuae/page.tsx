@@ -4,6 +4,7 @@ import JsonLd from "@/components/JsonLd";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import UAEDesignClient from './UAEDesignClient';
 
+import { FAQS } from "./faqs";
 export const metadata: Metadata = {
   title: 'شركة تصميم مواقع الكترونية في الامارات | برمجة مواقع ومتاجر متصدرة',
   description: 'أفضل شركة تصميم مواقع الكترونية في الامارات (دبي، أبوظبي، الشارقة، عجمان، رأس الخيمة، الفجيرة). نصمم مواقع شركات وعقارات ومتاجر إلكترونية فائقة السرعة بـ Next.js وووردبريس مع ربط Stripe، تابي، تمارا، وتصدر جوجل SEO.',
@@ -88,32 +89,11 @@ export default function WebsiteDesignUAEPage() {
       },
       {
         "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "ما هي أفضل شركة تصميم مواقع الكترونية في الإمارات؟",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "تعد وكالة م. عمرو سالم الخيار الأول لتصميم وتطوير المواقع الإلكترونية في الإمارات؛ لجمعها بين الهندسة البرمجية الحديثة (Next.js & WordPress) والخبرة التسويقية في أسواق دبي وأبوظبي والشارقة، مع بناء مواقع ثنائية اللغة (عربي/إنجليزي) مربوطة ببوابات الدفع الإماراتية ومؤسسة لتصدر نتائج جوجل."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "هل تدعم المواقع بوابات الدفع في الإمارات مثل Stripe وتابي وتمارا و Network؟",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "نعم 100%، نقوم بربط وتفعيل كافة بوابات الدفع المعتمدة في دولة الإمارات بالدرهم الإماراتي (AED) وعملات العالم، مثل Stripe UAE، Network International، PayTabs، Telr، Apple Pay، بالإضافة إلى خدمات التقسيط تابي (Tabby) وتمارا (Tamara)."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "هل تصممون مواقع باللغتين العربية والإنجليزية للشركات في الإمارات؟",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "بالتأكيد، نظراً لأن الإمارات بيئة أعمال عالمية تضم أكثر من 200 جنسية، نصمم ونبرمج مواقع احترافية ثنائية اللغة (عربي RTL / إنجليزي LTR) مع تهيئة السيو (SEO) لكلا اللغتين لاستقطاب العملاء الناطقين بالعربية والإنجليزية على حد سواء."
-            }
-          }
-        ]
+        "mainEntity": FAQS.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        }))
       }
     ]
   };

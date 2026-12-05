@@ -7,6 +7,7 @@ import { client, urlFor } from "../../../sanity/lib/client";
 import { SITE_NAME, SITE_LOCALE, absoluteUrl, stripBrandSuffix } from "@/lib/site";
 import { ORG_ID, PERSON_ID, organizationNode, personNode, breadcrumbNode } from "@/lib/schema";
 import JsonLd from "@/components/JsonLd";
+
 import {
   FaCalendarAlt,
   FaClock,
@@ -22,6 +23,26 @@ import {
   FaLayerGroup,
   FaBolt,
 } from "react-icons/fa";
+
+// تنظيف كود HTML المقال المكتوب في Sanity قبل حقنه في الصفحة:
+// - لو الكود مستند كامل (<!DOCTYPE>/<html>/<head>/<body>) ناخد محتوى الـ body + أي <style> بس،
+//   علشان ما يبقاش في الصفحة <title> أو <html> تاني.
+// - عنوان المقال هو الـ h1 الوحيد في الصفحة؛ أي h1 جوه الكود يتحول h2.
+const demoteH1 = (html?: string) => {
+  let out = html || "";
+  const body = out.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
+  if (body) {
+    const styles: string[] = out.match(/<style[\s\S]*?<\/style>/gi) || [];
+    const bodyStyles: string[] = body[1].match(/<style[\s\S]*?<\/style>/gi) || [];
+    out = styles.filter((st) => !bodyStyles.includes(st)).join("\n") + body[1];
+  }
+  out = out
+    .replace(/<!DOCTYPE[^>]*>/gi, "")
+    .replace(/<\/?(html|head|body)\b[^>]*>/gi, "")
+    .replace(/<title>[\s\S]*?<\/title>/gi, "")
+    .replace(/<meta\b[^>]*>/gi, "");
+  return out.replace(/<(\/?)h1\b/gi, "<$1h2");
+};
 
 export const revalidate = 60;
 
@@ -39,6 +60,7 @@ async function getPostData(slug: string) {
       readingTime,
       publishedAt,
       "updatedAt": _updatedAt,
+      "createdAt": _createdAt,
       views,
       fullHtmlCode,
       body[]{
@@ -139,7 +161,7 @@ export async function generateMetadata({
       siteName: SITE_NAME,
       locale: SITE_LOCALE,
       type: "article",
-      publishedTime: post.publishedAt,
+      publishedTime: post.publishedAt || post.createdAt,
     },
   };
 }
@@ -248,7 +270,7 @@ const portableTextComponents: PortableTextComponents = {
       return (
         <div
           className="my-8 w-full overflow-x-auto custom-html-content"
-          dangerouslySetInnerHTML={{ __html: value.html }}
+          dangerouslySetInnerHTML={{ __html: demoteH1(value.html) }}
         />
       );
     },
@@ -346,7 +368,7 @@ export default async function SinglePostPage({
         headline: headline.length > 110 ? post.title : headline,
         description: post.seoDescription || post.excerpt,
         image: [mainImageUrl.startsWith("http") ? mainImageUrl : absoluteUrl(mainImageUrl)],
-        datePublished: post.publishedAt,
+        datePublished: post.publishedAt || post.createdAt,
         dateModified: post.updatedAt || post.publishedAt,
         inLanguage: "ar",
         url: postUrl,
@@ -478,7 +500,7 @@ export default async function SinglePostPage({
                 {post.fullHtmlCode && (
                   <div
                     className="mb-10 w-full overflow-x-auto custom-html-content text-slate-800 font-bold leading-loose"
-                    dangerouslySetInnerHTML={{ __html: post.fullHtmlCode }}
+                    dangerouslySetInnerHTML={{ __html: demoteH1(post.fullHtmlCode) }}
                   />
                 )}
 

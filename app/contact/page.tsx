@@ -4,6 +4,7 @@ import JsonLd from "@/components/JsonLd";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import ContactClient from './ContactClient';
 
+import { FAQS } from "./faqs";
 export const metadata: Metadata = {
   title: 'اتصل بنا | اطلب عرض سعر واستشارة مجانية لمشروعك',
   description: 'تواصل الآن مع م. عمرو سالم لتصميم وتطوير المواقع الإلكترونية بـ Next.js وووردبريس، المتاجر الإلكترونية، صفحات الهبوط، وفيديوهات الـ AI، وخدمات الـ SEO في مصر، السعودية، الإمارات، والكويت. استشارة فورية عبر واتساب 01020347946.',
@@ -45,24 +46,11 @@ export default function ContactPage() {
       },
       {
         "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "كم يستغرق الرد على طلب عرض السعر عبر الواتساب؟",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "يتم الرد على كافة الاستفسارات وطلبات عروض الأسعار عبر الواتساب (01020347946) خلال دقائق معدودة، مع تقديم استشارة أولية مجانية وخطة عمل واضحة لمشروعك."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "هل تقدمون خدماتكم للعملاء في السعودية والإمارات والكويت ومصر؟",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "نعم بالتأكيد، نخدم الشركات، المؤسسات، والمتاجر في مصر، المملكة العربية السعودية، دولة الإمارات، ودولة الكويت مع توفير كافة عمليات الربط المحلي لبوابات الدفع والشحن في كل دولة."
-            }
-          }
-        ]
+        "mainEntity": FAQS.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        }))
       }
     ]
   };

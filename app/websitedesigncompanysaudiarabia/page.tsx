@@ -4,6 +4,7 @@ import JsonLd from "@/components/JsonLd";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import SaudiDesignClient from './SaudiDesignClient';
 
+import { FAQS } from "./faqs";
 export const metadata: Metadata = {
   title: 'شركة تصميم مواقع الكترونية في السعودية | حلول رقمية بمعايير عالمية',
   description: 'أفضل شركة تصميم مواقع الكترونية في السعودية (الرياض، جدة، الدمام). نصمم مواقع شركات ومتاجر إلكترونية فائقة السرعة بـ Next.js وووردبريس مع ربط مدى، تمارا، تابي، وتصدر نتائج جوجل SEO.',
@@ -86,24 +87,11 @@ export default function WebsiteDesignSaudiArabiaPage() {
       },
       {
         "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "كم تكلفة تصميم موقع إلكتروني في السعودية؟",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "تختلف تكلفة تصميم الموقع الإلكتروني في السعودية بناءً على حجم المشروع، نوع التقنية المستخدمة (ووردبريس أو برمجة خاصة Next.js)، والخصائص المطلوبة مثل اللغات وبوابات الدفع. نقدم باقات مرنة ومخصصة تناسب الشركات الناشئة والكبرى."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "هل تدعم المواقع المتاجر الإلكترونية بوابات الدفع السعودية مثل مدى وتابي وتمارا؟",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "نعم بالتأكيد، نقوم بربط وتفعيل كافة بوابات الدفع المعتمدة في المملكة العربية السعودية مثل مدى، أبل باي، اس تي سي باي، بالإضافة إلى خدمات التقسيط الذكية مثل تابي وتمارا، مع شركات الشحن المحلية كأرامكس وسمسا وسبل."
-            }
-          }
-        ]
+        "mainEntity": FAQS.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        }))
       }
     ]
   };

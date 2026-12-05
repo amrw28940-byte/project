@@ -4,6 +4,7 @@ import JsonLd from "@/components/JsonLd";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import RiyadhDesignClient from './RiyadhDesignClient';
 
+import { FAQS } from "./faqs";
 export const metadata: Metadata = {
   title: 'شركة تصميم مواقع الكترونية في الرياض | برمجة مواقع ومتاجر متصدرة',
   description: 'أفضل شركة تصميم مواقع الكترونية في الرياض (الملقا، العليا، الياسمين، النرجس، KAFD). نصمم مواقع شركات ومتاجر إلكترونية فائقة السرعة بـ Next.js وووردبريس مع ربط مدى، تمارا، تابي، وتصدر جوجل SEO.',
@@ -84,32 +85,11 @@ export default function WebsiteDesignRiyadhPage() {
       },
       {
         "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "ما هي أفضل شركة تصميم مواقع الكترونية في الرياض؟",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "تعد وكالة م. عمرو سالم من أفضل شركات تصميم المواقع الإلكترونية في الرياض لجمعها بين البرمجة الحديثة فائقة السرعة (Next.js & WordPress) وبين الخبرة العميقة في السيو المحلي للسوق السعودي وربط أنظمة الدفع والشحن المعتمدة."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "كم تكلفة تصميم موقع إلكتروني لشركة أو متجر في الرياض؟",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "تتحدد التكلفة حسب نوع الموقع (تعريفي، متجر إلكتروني، أو منصة برمجة خاصة) وعدد الصفحات والخصائص المطلوبة. نوفر باقات مرنة تبدأ بأسعار تنافسية مع ضمان أعلى عائد على الاستثمار لشركتك في الرياض."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "هل تدعم المواقع الفوترة الإلكترونية وبوابات الدفع السعودية؟",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "نعم 100%، نقوم بربط مدى، Apple Pay، STC Pay، فيزا، ماستركارد، وخدمات التقسيط تابي وتمارا، بالإضافة إلى توافق الفواتير مع متطلبات ضريبة القيمة المضافة في المملكة."
-            }
-          }
-        ]
+        "mainEntity": FAQS.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        }))
       }
     ]
   };

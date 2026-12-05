@@ -4,6 +4,7 @@ import JsonLd from "@/components/JsonLd";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import KuwaitDesignClient from './KuwaitDesignClient';
 
+import { FAQS } from "./faqs";
 export const metadata: Metadata = {
   title: 'شركة تصميم مواقع الكترونية في الكويت | برمجة مواقع ومتاجر كي نت',
   description: 'أفضل شركة تصميم مواقع الكترونية في الكويت (العاصمة، حولي، السالمية، الفروانية، الجهراء، الأحمدي). نصمم مواقع شركات ومتاجر إلكترونية فائقة السرعة بـ Next.js وووردبريس مع ربط كي نت KNET، ماي فاتورة، وتصدر جوجل SEO.',
@@ -88,32 +89,11 @@ export default function WebsiteDesignKuwaitPage() {
       },
       {
         "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "ما هي أفضل شركة تصميم مواقع الكترونية في الكويت؟",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "تعد وكالة م. عمرو سالم الخيار الأمثل لتصميم وتطوير المواقع الإلكترونية في الكويت؛ لأننا ندمج بين البرمجة الحديثة الخارقة السرعة (Next.js & WordPress) وبين التكامل الشامل مع بوابات الدفع الكويتية مثل كي نت (KNET) وماي فاتورة وتاب، مع تأسيس كامل للسيو المحلي لتصدر بحث جوجل الكويت."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "هل تدعم المواقع والمتاجر الدفع عبر كي نت (KNET) وأبل باي في الكويت؟",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "نعم بالتأكيد 100%، نقوم بربط موقعك أو متجرك الإلكتروني ببوابة الدفع الأولى في الكويت كي نت (KNET) بالإضافة إلى Apple Pay والبطاقات الائتمانية عبر مزودين معتمدين في الكويت مثل MyFatoorah و Tap Payments و Upayments."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "كم تكلفة تصميم موقع إلكتروني أو متجر في الكويت؟",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "تعتمد التكلفة على نوع الموقع (تعريفي لشركة أو عيادة، متجر إلكتروني متكامل، أو منصة مبرمجة خصيصاً) والخصائص المطلوبة. نوفر باقات تنافسية مدروسة تناسب المبادرين وأصحاب المشاريع الصغيرة والشركات الكبرى في الكويت."
-            }
-          }
-        ]
+        "mainEntity": FAQS.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        }))
       }
     ]
   };

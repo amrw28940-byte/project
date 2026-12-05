@@ -4,6 +4,7 @@ import JsonLd from "@/components/JsonLd";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import DubaiDesignClient from './DubaiDesignClient';
 
+import { FAQS } from "./faqs";
 export const metadata: Metadata = {
   title: 'شركة تصميم مواقع الكترونية في دبي | برمجة مواقع ومتاجر متصدرة',
   description: 'أفضل شركة تصميم مواقع الكترونية في دبي (الخليج التجاري، دبي مارينا، DIFC، جميرا، JLT، جبل علي). نصمم مواقع عقارية، سياحية، شركات، ومتاجر إلكترونية فائقة السرعة بـ Next.js وووردبريس مع ربط Stripe، تابي، تمارا، وتصدر جوجل SEO.',
@@ -96,32 +97,11 @@ export default function WebsiteDesignDubaiPage() {
       },
       {
         "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "ما هي أفضل شركة تصميم مواقع الكترونية في دبي؟",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "تعد وكالة م. عمرو سالم الخيار الأول لتصميم وتطوير المواقع الإلكترونية في دبي؛ بفضل الجمع بين الهندسة البرمجية الحديثة (Next.js & WordPress) والفهم العميق لقطاعات دبي العقارية والسياحية والتجارية والطبية، مع بناء مواقع ثنائية ومتعددة اللغات مربوطة ببوابات الدفع في الإمارات وأنظمة الـ CRM ومؤسسة لتصدر نتائج جوجل."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "هل تصممون مواقع عقارية ومنصات تأجير سيارات ويخوت في دبي؟",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "نعم بالتأكيد، نمتلك خبرة متخصصة في بناء منصات العقارات (Off-Plan & Ready Properties) ومواقع تأجير السيارات الفارهة واليخوت في دبي، مع فلاتر بحث متقدمة، دعم تعدد اللغات والعملات، حجز مباشر عبر الموقع والواتساب، وربط فوري مع أنظمة إدارة المبيعات مثل Bitrix24 و HubSpot."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "هل تدعم المتاجر الإلكترونية في دبي الدفع عبر Stripe وتابي وتمارا و Apple Pay؟",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "نعم 100%، نقوم بربط وتفعيل كافة بوابات الدفع المعتمدة في دبي والإمارات بالدرهم الإماراتي (AED) وعملات العالم مثل Stripe UAE، Network International، PayTabs، Telr، Apple Pay، بالإضافة إلى تفعيل خدمات التقسيط تابي (Tabby) وتمارا (Tamara) وشركات التوصيل السريع في دبي."
-            }
-          }
-        ]
+        "mainEntity": FAQS.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        }))
       }
     ]
   };

@@ -4,6 +4,7 @@ import JsonLd from "@/components/JsonLd";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import SharjahDesignClient from './SharjahDesignClient';
 
+import { FAQS } from "./faqs";
 export const metadata: Metadata = {
   title: 'شركة تصميم مواقع الكترونية في الشارقة | برمجة مواقع ومتاجر متصدرة',
   description: 'أفضل شركة تصميم مواقع الكترونية في الشارقة (المجاز، مويلح، الخان، النهدة، الصناعية، SAIF Zone، الحمرية). نصمم مواقع شركات ومصانع وعقارات ومتاجر إلكترونية فائقة السرعة بـ Next.js وووردبريس مع ربط Stripe، تابي، تمارا، وتصدر جوجل SEO.',
@@ -90,32 +91,11 @@ export default function WebsiteDesignSharjahPage() {
       },
       {
         "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "ما هي أفضل شركة تصميم مواقع الكترونية في الشارقة؟",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "تعد وكالة م. عمرو سالم الخيار الأمثل لتصميم وتطوير المواقع الإلكترونية في إمارة الشارقة؛ لجمعها بين الهندسة البرمجية الحديثة (Next.js & WordPress) والخبرة العميقة في قطاعات الشارقة الصناعية والتجارية والتعليمية والعقارية، مع بناء مواقع ثنائية اللغة (عربي/إنجليزي) مربوطة ببوابات الدفع الإماراتية ومؤسسة لتصدر نتائج جوجل."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "هل تصممون مواقع للمصانع والشركات في المناطق الصناعية والحرة بالشارقة؟",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "نعم بالتأكيد، نمتلك خبرة واسعة في تصميم مواقع ومنصات B2B للمصانع والشركات في صناعية الشارقة (1-18)، المنطقة الحرة بمطار الشارقة (SAIF Zone)، والمنطقة الحرة بالحمرية (HFZA)، مع كتالوجات منتجات رقمية، ملفات مواصفات فنية PDF، ونماذج طلب عروض أسعار دولية ومحلية."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "هل تدعم المتاجر الإلكترونية في الشارقة الدفع عبر تابي وتمارا و Stripe؟",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "نعم 100%، نقوم بربط وتفعيل كافة بوابات الدفع المعتمدة في دولة الإمارات بالدرهم الإماراتي (AED) مثل Stripe UAE، Network International، PayTabs، Telr، Apple Pay، بالإضافة إلى تفعيل خدمات التقسيط تابي (Tabby) وتمارا (Tamara) وشركات التوصيل في الشارقة وكافة الإمارات."
-            }
-          }
-        ]
+        "mainEntity": FAQS.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        }))
       }
     ]
   };

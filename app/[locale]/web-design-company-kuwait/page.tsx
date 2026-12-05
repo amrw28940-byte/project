@@ -1,0 +1,111 @@
+import type { Metadata } from 'next';
+import { ORG_ID, organizationNode } from "@/lib/schema";
+import JsonLd from "@/components/JsonLd";
+import { SITE_URL, SITE_NAME } from "@/lib/site";
+import KuwaitDesignClient from './KuwaitDesignClient';
+
+import { FAQS } from "./faqs";
+export const metadata: Metadata = {
+  title: 'شركة تصميم مواقع الكترونية في الكويت | برمجة مواقع ومتاجر كي نت',
+  description: 'أفضل شركة تصميم مواقع الكترونية في الكويت (العاصمة، حولي، السالمية، الفروانية، الجهراء، الأحمدي). نصمم مواقع شركات ومتاجر إلكترونية فائقة السرعة بـ Next.js وووردبريس مع ربط كي نت KNET، ماي فاتورة، وتصدر جوجل SEO.',
+  keywords: [
+    'شركة تصميم مواقع الكترونية في الكويت',
+    'شركة تصميم مواقع بالكويت',
+    'تصميم مواقع الكويت',
+    'أفضل شركة تصميم مواقع في الكويت',
+    'تصميم متجر الكتروني الكويت',
+    'برمجة مواقع في الكويت',
+    'ربط كي نت للمواقع الكويت',
+    'تصميم مواقع شركات الكويت',
+    'تطوير مواقع Next.js الكويت',
+    'تصميم مواقع ووردبريس الكويت',
+    'شركة سيو في الكويت',
+    'تصميم مواقع حولي والسالمية',
+    'تصميم مواقع الفروانية والجهراء',
+    'عمرو سالم لتصميم المواقع الكويت'
+  ],
+  authors: [{ name: 'Amr Salem' }],
+  alternates: {
+    canonical: '/ar/web-design-company-kuwait',
+  },
+  openGraph: {
+    title: 'شركة تصميم مواقع الكترونية في الكويت | حلول رقمية بمعايير عالمية',
+    description: 'نبتكر للشركات، العيادات، والمتاجر في دولة الكويت منصات رقمية فائقة السرعة والأمان، متكاملة مع الدفع عبر KNET وماي فاتورة ومهيأة لتصدر نتائج جوجل.',
+    url: '/ar/web-design-company-kuwait',
+    siteName: SITE_NAME,
+    locale: 'ar_KW',
+    type: 'website',
+  },
+};
+
+export default function WebsiteDesignKuwaitPage() {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      organizationNode(),
+      {
+        "@type": "Service",
+        "provider": { "@id": ORG_ID },
+        "name": "شركة تصميم مواقع الكترونية في الكويت - عمرو سالم",
+        "description": "تصميم وبرمجة المواقع الإلكترونية والمتاجر الرقمية للشركات والمؤسسات والعيادات في دولة الكويت بأحدث تقنيات الويب Next.js و WordPress مع ربط KNET وتهيئة كاملة لمحركات البحث SEO.",
+        "url": `${SITE_URL}/ar/web-design-company-kuwait`,
+        "areaServed": [
+          { "@type": "Country", "name": "Kuwait" },
+          { "@type": "City", "name": "Kuwait City" },
+          { "@type": "AdministrativeArea", "name": "Hawalli" },
+          { "@type": "AdministrativeArea", "name": "Salmiya" },
+          { "@type": "AdministrativeArea", "name": "Farwaniya" },
+          { "@type": "AdministrativeArea", "name": "Al Jahra" },
+          { "@type": "AdministrativeArea", "name": "Al Ahmadi" },
+          { "@type": "AdministrativeArea", "name": "Mubarak Al-Kabeer" }
+        ],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "خدمات تصميم وتطوير المواقع في الكويت",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "تصميم مواقع الشركات والمؤسسات والعيادات في الكويت"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "برمجة مواقع خاصة فائقة السرعة بتقنية Next.js في الكويت"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "تصميم المتاجر الإلكترونية وربط كي نت KNET وماي فاتورة في الكويت"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": FAQS.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        }))
+      }
+    ]
+  };
+
+  return (
+    <>
+      <JsonLd data={jsonLd} />
+      <KuwaitDesignClient />
+    </>
+  );
+}
+export const dynamicParams = false;
+export function generateStaticParams() {
+  return [{ locale: "ar" }];
+}

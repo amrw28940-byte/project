@@ -1,20 +1,11 @@
 import Link from "next/link";
-import { ArrowLeft, Play } from "lucide-react";
-import { Container, SectionHeading, cx } from "@/components/ui";
+import { Play } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
+import { Container, ForwardArrow, SectionHeading, cx } from "@/components/ui";
 import { ServiceIcon } from "@/components/ServiceIcon";
 import { SERVICES, type ServiceKey } from "@/lib/nav";
-
-// خدمات مساندة (من قائمة الخدمات الحالية في الموقع)
-const EXTRAS = [
-  "صيانة المواقع الدورية",
-  "تحسين سرعة وأداء المواقع",
-  "إعداد التتبع وتحليل البيانات",
-  "ربط أنظمة الدفع والشحن",
-  "نقل المواقع بين المنصات",
-  "تحسين معدل التحويل CRO",
-  "فحص وتدقيق الأمان التقني",
-  "متاجر EasyOrders",
-];
+import { isAvailable, type Locale } from "@/i18n/routing";
+import { localizedPath } from "@/i18n/seo";
 
 const LAYOUT: Record<ServiceKey, string> = {
   nextjs: "lg:col-span-2",
@@ -25,8 +16,8 @@ const LAYOUT: Record<ServiceKey, string> = {
   ai: "lg:col-span-2",
 };
 
-/* زخارف بصرية خفيفة لكل خدمة — HTML/SVG فقط */
 function Visual({ k }: { k: ServiceKey }) {
+  const t = useTranslations("Services");
   switch (k) {
     case "nextjs":
       return (
@@ -75,7 +66,7 @@ function Visual({ k }: { k: ServiceKey }) {
             <span className="h-2 w-3/4 rounded-full bg-white/15" />
             <span className="h-2 w-1/2 rounded-full bg-white/10" />
           </div>
-          <span className="rounded-full bg-brand-400 px-3 py-1 text-[11px] font-semibold text-night-950">أضف للسلة</span>
+          <span className="rounded-full bg-brand-400 px-3 py-1 text-[11px] font-semibold text-night-950">{t("addToCart")}</span>
         </div>
       );
     case "wordpress":
@@ -90,7 +81,7 @@ function Visual({ k }: { k: ServiceKey }) {
       return (
         <div className="relative grid h-[76px] place-items-center rounded-xl border border-white/[0.07] bg-night-950/70">
           <span className="rounded-full bg-brand-400 px-5 py-2 text-xs font-semibold text-night-950 shadow-[0_8px_30px_-6px_rgb(52_211_153/0.8)]">
-            اطلب الآن
+            {t("orderNow")}
           </span>
         </div>
       );
@@ -111,29 +102,31 @@ function Visual({ k }: { k: ServiceKey }) {
 }
 
 export default function Services() {
+  const t = useTranslations("Services");
+  const locale = useLocale() as Locale;
+  const extras = t.raw("extras") as string[];
   return (
     <section id="services" aria-labelledby="services-title" className="relative bg-night-950 py-24 text-white sm:py-32">
       <Container>
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <SectionHeading
             id="services-title"
-            eyebrow="الخدمات"
+            eyebrow={t("eyebrow")}
             title={
               <>
-                كل ما يحتاجه مشروعك الرقمي <span className="text-gradient">تحت سقف واحد</span>
+                {t("title")} <span className="text-gradient">{t("titleHighlight")}</span>
               </>
             }
-            lead="من أول سطر كود لحد ما موقعك يتصدّر نتائج البحث ويبيع — تصميم، تطوير، سيو، ومحتوى."
+            lead={t("lead")}
           />
         </div>
 
         <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {SERVICES.map((s) => (
-            <li key={s.key} className={cx("reveal", LAYOUT[s.key])}>
-              <Link
-                href={s.href}
-                className="group border-glow relative flex h-full flex-col gap-6 overflow-hidden rounded-card p-6 transition-transform duration-500 ease-out-expo hover:-translate-y-1 sm:p-7"
-              >
+          {SERVICES.map((s) => {
+            const linked = isAvailable(s.href, locale);
+            const className = "group border-glow relative flex h-full flex-col gap-6 overflow-hidden rounded-card p-6 transition-transform duration-500 ease-out-expo hover:-translate-y-1 sm:p-7";
+            const content = (
+              <>
                 <div
                   aria-hidden
                   className="pointer-events-none absolute -top-24 end-0 size-64 rounded-full bg-[radial-gradient(closest-side,rgb(52_211_153/0.18),transparent)] opacity-0 transition-opacity duration-700 group-hover:opacity-100"
@@ -146,22 +139,35 @@ export default function Services() {
                     <span className="grid size-10 place-items-center rounded-xl border border-white/10 bg-white/[0.04] text-brand-300">
                       <ServiceIcon k={s.key} className="size-5" />
                     </span>
-                    <h3 className="text-lg font-semibold text-white sm:text-xl">{s.name}</h3>
+                    <h3 className="text-lg font-semibold text-white sm:text-xl">{t(`items.${s.key}.name`)}</h3>
                   </div>
-                  <p className="text-sm leading-7 text-muted">{s.description}</p>
-                  <span className="mt-1 inline-flex items-center gap-1.5 text-sm font-medium text-brand-300">
-                    تفاصيل الخدمة
-                    <ArrowLeft aria-hidden className="size-4 transition-transform duration-300 group-hover:-translate-x-1" />
-                  </span>
+                  <p className="text-sm leading-7 text-muted">{t(`items.${s.key}.description`)}</p>
+                  {linked ? (
+                    <span className="mt-1 inline-flex items-center gap-1.5 text-sm font-medium text-brand-300">
+                      {t("details")}
+                      <ForwardArrow group="card" />
+                    </span>
+                  ) : null}
                 </div>
-              </Link>
-            </li>
-          ))}
+              </>
+            );
+            return (
+              <li key={s.key} className={cx("reveal", LAYOUT[s.key])}>
+                {linked ? (
+                  <Link href={localizedPath(locale, s.href)} className={className}>
+                    {content}
+                  </Link>
+                ) : (
+                  <div className={className}>{content}</div>
+                )}
+              </li>
+            );
+          })}
         </ul>
 
         <div className="reveal mt-10 flex flex-wrap items-center gap-2.5">
-          <span className="me-2 text-sm text-subtle">خدمات مساندة:</span>
-          {EXTRAS.map((e) => (
+          <span className="me-2 text-sm text-subtle">{t("extrasLabel")}</span>
+          {extras.map((e) => (
             <span key={e} className="rounded-full border border-white/[0.08] bg-white/[0.03] px-3.5 py-1.5 text-xs text-white/70">
               {e}
             </span>

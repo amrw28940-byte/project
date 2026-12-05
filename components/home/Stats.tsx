@@ -1,20 +1,22 @@
+import { useTranslations } from "next-intl";
 import { Container } from "@/components/ui";
 import CountUp from "./CountUp";
 
-// أرقام موجودة بالفعل في محتوى الموقع (منذ 2016، +150 موقع ومتجر)
-const STATS = [
-  { to: 10, prefix: "+", label: "سنوات خبرة في هندسة الويب", note: "منذ 2016" },
-  { to: 150, prefix: "+", label: "موقع ومتجر إلكتروني تم إطلاقه", note: "من الصفر للإطلاق" },
-  { to: 6, prefix: "", label: "خدمات تخصصية متكاملة", note: "تصميم · تطوير · SEO" },
-  { to: 4, prefix: "", label: "أسواق رئيسية", note: "مصر · السعودية · الإمارات · الكويت" },
+const VALUES = [
+  { to: 10, prefix: "+" },
+  { to: 150, prefix: "+" },
+  { to: 6, prefix: "" },
+  { to: 4, prefix: "" },
 ];
 
 export default function Stats() {
+  const t = useTranslations("Stats");
+  const stats = (t.raw("items") as { label: string; note: string }[]).map((s, i) => ({ ...s, ...VALUES[i] }));
   return (
-    <section aria-label="أرقام الاستوديو" className="relative bg-night-950 pb-24 pt-8 text-white sm:pb-32">
+    <section aria-label={t("aria")} className="relative bg-night-950 pb-24 pt-8 text-white sm:pb-32">
       <Container>
         <dl className="grid overflow-hidden rounded-card border border-white/[0.08] bg-white/[0.02] sm:grid-cols-2 lg:grid-cols-4">
-          {STATS.map((s, i) => (
+          {stats.map((s, i) => (
             <div
               key={s.label}
               className={`reveal relative flex flex-col gap-2 p-7 sm:p-8 ${i > 0 ? "border-t border-white/[0.08] sm:border-t-0" : ""} ${

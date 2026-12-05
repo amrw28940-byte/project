@@ -4,10 +4,6 @@ import { useEffect, useRef, type VideoHTMLAttributes } from "react";
 
 type Props = Omit<VideoHTMLAttributes<HTMLVideoElement>, "src"> & { src: string };
 
-/**
- * فيديو خفيف: ما بيتحمّلش غير لما يقرب من الشاشة، وما بيشتغلش تلقائياً
- * لو الزائر مفعّل "تقليل الحركة" أو "توفير البيانات".
- */
 export default function LazyVideo({ src, autoPlay, ...rest }: Props) {
   const ref = useRef<HTMLVideoElement>(null);
 

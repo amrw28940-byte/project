@@ -15,7 +15,6 @@ export default function WebMCPProvider() {
     const controller = new AbortController();
     const { signal } = controller;
 
-    // 1. أداة البحث في مقالات المدونة
     modelContext.registerTool(
       {
         name: "search_blog_articles",
@@ -51,7 +50,6 @@ export default function WebMCPProvider() {
       { signal }
     );
 
-    // 2. أداة عرض خدمات الاستوديو
     modelContext.registerTool(
       {
         name: "get_studio_services",
@@ -84,7 +82,6 @@ export default function WebMCPProvider() {
       { signal }
     );
 
-    // 3. أداة تجهيز رابط استشارة واتساب مخصص
     modelContext.registerTool(
       {
         name: "request_whatsapp_consultation",
@@ -130,7 +127,6 @@ export default function WebMCPProvider() {
       { signal }
     );
 
-    // 4. أداة التنقل السريع داخل صفحات الموقع
     modelContext.registerTool(
       {
         name: "navigate_site",
@@ -140,7 +136,7 @@ export default function WebMCPProvider() {
           properties: {
             path: {
               type: "string",
-              description: "المسار المطلوب (مثال: / أو /blog).",
+              description: "المسار المطلوب (مثال: /ar أو /ar/blog أو /en).",
             },
           },
           required: ["path"],

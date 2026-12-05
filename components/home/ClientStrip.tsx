@@ -1,7 +1,8 @@
+import { useTranslations } from "next-intl";
 import { PROJECTS } from "@/lib/nav";
 
-/** شريط أسماء العملاء — النسخة التانية aria-hidden علشان قارئات الشاشة ما تكررش */
 export default function ClientStrip() {
+  const t = useTranslations("Clients");
   const items = PROJECTS.map((p) => p.domain);
 
   const row = (hidden: boolean) => (
@@ -15,8 +16,8 @@ export default function ClientStrip() {
   );
 
   return (
-    <section aria-label="عملاء وثقوا في الاستوديو" className="border-b border-white/[0.06] bg-night-950 py-9">
-      <p className="mb-6 text-center text-xs font-medium text-subtle">علامات تجارية في مصر والخليج وثقت في الاستوديو</p>
+    <section aria-label={t("aria")} className="border-b border-white/[0.06] bg-night-950 py-9">
+      <p className="mb-6 text-center text-xs font-medium text-subtle">{t("label")}</p>
       <div className="mask-fade-x overflow-hidden" dir="ltr">
         <div className="marquee-track flex w-max animate-marquee">
           {row(false)}

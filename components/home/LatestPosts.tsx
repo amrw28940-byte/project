@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
-import { ButtonLink, Container, SectionHeading } from "@/components/ui";
+import { getTranslations } from "next-intl/server";
+import { ButtonLink, Container, ForwardArrow, SectionHeading } from "@/components/ui";
 import { client, urlFor } from "@/sanity/lib/client";
 
 type Post = {
@@ -33,6 +33,7 @@ async function getPosts(): Promise<Post[]> {
 const dateFmt = new Intl.DateTimeFormat("ar-EG", { year: "numeric", month: "long", day: "numeric" });
 
 export default async function LatestPosts() {
+  const t = await getTranslations("Blog");
   const posts = await getPosts();
   if (posts.length === 0) return null;
 
@@ -43,16 +44,16 @@ export default async function LatestPosts() {
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <SectionHeading
             id="blog-title"
-            eyebrow="المدونة"
+            eyebrow={t("eyebrow")}
             title={
               <>
-                أحدث المقالات في <span className="text-gradient">التطوير والسيو</span>
+                {t("title")} <span className="text-gradient">{t("titleHighlight")}</span>
               </>
             }
           />
-          <ButtonLink href="/blog" variant="ghost" className="reveal self-start lg:self-auto">
-            كل المقالات
-            <ArrowLeft aria-hidden className="size-4 transition-transform group-hover/btn:-translate-x-1" />
+          <ButtonLink href="/ar/blog" variant="ghost" className="reveal self-start lg:self-auto">
+            {t("all")}
+            <ForwardArrow />
           </ButtonLink>
         </div>
 
@@ -60,7 +61,7 @@ export default async function LatestPosts() {
           {posts.map((post) => (
             <li key={post._id} className="reveal">
               <Link
-                href={`/blog/${post.slug}`}
+                href={`/ar/blog/${post.slug}`}
                 className="group flex h-full flex-col overflow-hidden rounded-card border border-white/[0.08] bg-white/[0.02] transition-colors duration-500 hover:border-brand-400/30"
               >
                 <div className="relative aspect-[16/10] overflow-hidden bg-surface">

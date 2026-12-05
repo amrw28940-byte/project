@@ -1,7 +1,3 @@
-// كيانات Structured Data مشتركة (JSON-LD) — مصدر واحد لكل الصفحات.
-// ملحوظة: الكيان الأساسي Organization وليس ProfessionalService، لأن الأخير نوع من
-// LocalBusiness وجوجل يطلب له عنواناً فعلياً (address) غير متوفر حالياً.
-
 import { SITE_NAME, SITE_URL, absoluteUrl } from "./site";
 
 export const ORG_ID = `${SITE_URL}/#organization`;
@@ -64,7 +60,7 @@ export function personNode(extra: Record<string, unknown> = {}) {
     "@id": PERSON_ID,
     name: "عمرو سالم",
     alternateName: ["Amr Salem", "عمرو محمد السيد", "Amr Mohamed El-Sayed"],
-    url: absoluteUrl("/about"),
+    url: absoluteUrl("/ar/about"),
     jobTitle: "Full-Stack Web Developer & SEO Specialist",
     worksFor: { "@id": ORG_ID },
     sameAs: SOCIAL_LINKS,
@@ -78,7 +74,7 @@ export function websiteNode() {
     "@id": WEBSITE_ID,
     url: `${SITE_URL}/`,
     name: SITE_NAME,
-    inLanguage: "ar",
+    inLanguage: ["ar", "en", "fr", "de", "es", "it", "ru"],
     publisher: { "@id": ORG_ID },
   };
 }

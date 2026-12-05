@@ -1,9 +1,3 @@
-/**
- * مشهد Three.js للـ Hero: حلقة من كروت عائمة فيها مشاريع حقيقية من سابقة الأعمال،
- * حوالين نواة wireframe مضيئة، وسط حقل جزيئات emerald.
- *
- * بيتحمّل ديناميكياً بعد ما الصفحة تخلص (ديسكتوب فقط) علشان ما يأثرش على LCP.
- */
 import {
   AdditiveBlending,
   BufferAttribute,
@@ -41,7 +35,7 @@ export type SceneOptions = {
 const EMERALD = new Color("#34d399");
 const TEAL = new Color("#63adad");
 
-const CARD_VERT = /* glsl */ `
+const CARD_VERT = `
   varying vec2 vUv;
   void main() {
     vUv = uv;
@@ -49,8 +43,7 @@ const CARD_VERT = /* glsl */ `
   }
 `;
 
-// كارت بحواف دائرية (SDF) + إطار emerald مضيء. الوجه الخلفي زجاج داكن بإطار فقط.
-const CARD_FRAG = /* glsl */ `
+const CARD_FRAG = `
   uniform sampler2D uMap;
   uniform float uHasMap;
   uniform float uHover;
@@ -77,7 +70,6 @@ const CARD_FRAG = /* glsl */ `
     float alpha;
     if (gl_FrontFacing) {
       vec3 tex = uHasMap > 0.5 ? texture2D(uMap, vUv).rgb : vec3(0.03, 0.07, 0.14);
-      // تظليل خفيف من فوق لتحت لإحساس الزجاج
       float sheen = smoothstep(0.55, 1.0, vUv.y) * 0.08;
       color = tex * (0.86 + uHover * 0.14) + sheen;
       color = mix(color, emerald, edge * (0.55 + uHover * 0.45));
@@ -110,9 +102,8 @@ export function createHeroScene({ canvas, textures, onReady }: SceneOptions) {
   const camera = new PerspectiveCamera(34, 1, 0.1, 100);
   camera.position.set(0, 0.5, 11);
 
-  /* ---------------- الكروت (سابقة الأعمال) ---------------- */
   const CARD_W = 1.85;
-  const CARD_H = CARD_W * (857 / 640); // نفس نسبة صور /work/*-tex.webp
+  const CARD_H = CARD_W * (857 / 640);
   const RADIUS = 3.9;
   const count = textures.length;
 
@@ -145,9 +136,8 @@ export function createHeroScene({ canvas, textures, onReady }: SceneOptions) {
     const angle = (i / count) * Math.PI * 2;
     mesh.position.set(Math.sin(angle) * RADIUS, 0, Math.cos(angle) * RADIUS);
     mesh.lookAt(0, 0, 0);
-    mesh.rotateY(Math.PI); // الوجه للخارج
+    mesh.rotateY(Math.PI);
     mesh.userData.index = i;
-    // الكروت تترسم الأول وتكتب depth — كده خطوط النواة ما تظهرش فوق الكارت الأمامي
     mesh.renderOrder = -1;
     carousel.add(mesh);
     cards.push({ mesh, mat, phase: i * 1.37, hover: 0 });
@@ -170,7 +160,6 @@ export function createHeroScene({ canvas, textures, onReady }: SceneOptions) {
   });
   if (count === 0) onReady?.();
 
-  /* ---------------- النواة المضيئة ---------------- */
   const core = new Group();
   scene.add(core);
 
@@ -186,14 +175,13 @@ export function createHeroScene({ canvas, textures, onReady }: SceneOptions) {
   );
   core.add(icoInner);
 
-  // هالة (glow) — دايرة بتدرّج شعاعي
   const haloMat = new ShaderMaterial({
     transparent: true,
     depthWrite: false,
     blending: AdditiveBlending,
     uniforms: { uColor: { value: EMERALD.clone() }, uStrength: { value: 0.55 } },
     vertexShader: CARD_VERT,
-    fragmentShader: /* glsl */ `
+    fragmentShader: `
       uniform vec3 uColor; uniform float uStrength; varying vec2 vUv;
       void main() {
         float d = length(vUv - 0.5) * 2.0;
@@ -205,7 +193,6 @@ export function createHeroScene({ canvas, textures, onReady }: SceneOptions) {
   const halo = new Mesh(new PlaneGeometry(7, 7), haloMat);
   core.add(halo);
 
-  // حلقة مدارية رفيعة تحت الكروت
   const orbit = new Mesh(
     new RingGeometry(RADIUS + 0.9, RADIUS + 0.93, 160),
     new ShaderMaterial({
@@ -215,7 +202,7 @@ export function createHeroScene({ canvas, textures, onReady }: SceneOptions) {
       side: DoubleSide,
       uniforms: { uColor: { value: EMERALD.clone() } },
       vertexShader: CARD_VERT,
-      fragmentShader: /* glsl */ `
+      fragmentShader: `
         uniform vec3 uColor; varying vec2 vUv;
         void main() { gl_FragColor = vec4(uColor * 0.45, 0.45); }
       `,
@@ -225,7 +212,6 @@ export function createHeroScene({ canvas, textures, onReady }: SceneOptions) {
   orbit.position.y = -CARD_H * 0.62;
   carousel.add(orbit);
 
-  /* ---------------- حقل الجزيئات ---------------- */
   const PARTICLES = 1400;
   const positions = new Float32Array(PARTICLES * 3);
   const colors = new Float32Array(PARTICLES * 3);
@@ -249,7 +235,7 @@ export function createHeroScene({ canvas, textures, onReady }: SceneOptions) {
     blending: AdditiveBlending,
     vertexColors: true,
     uniforms: { uPixelRatio: { value: renderer.getPixelRatio() } },
-    vertexShader: /* glsl */ `
+    vertexShader: `
       uniform float uPixelRatio;
       varying vec3 vColor;
       void main() {
@@ -259,7 +245,7 @@ export function createHeroScene({ canvas, textures, onReady }: SceneOptions) {
         gl_Position = projectionMatrix * mv;
       }
     `,
-    fragmentShader: /* glsl */ `
+    fragmentShader: `
       varying vec3 vColor;
       void main() {
         float d = length(gl_PointCoord - 0.5);
@@ -272,7 +258,6 @@ export function createHeroScene({ canvas, textures, onReady }: SceneOptions) {
   particles.renderOrder = 2;
   scene.add(particles);
 
-  /* ---------------- التفاعل ---------------- */
   const pointer = new Vector2(0, 0);
   const pointerTarget = new Vector2(0, 0);
   const ndc = new Vector2(10, 10);
@@ -294,14 +279,12 @@ export function createHeroScene({ canvas, textures, onReady }: SceneOptions) {
   window.addEventListener("pointermove", onPointerMove, { passive: true });
   canvas.addEventListener("pointerleave", onPointerLeave);
 
-  /* ---------------- المقاس ---------------- */
   let camDistance = 11;
   const resize = () => {
     const { clientWidth: w, clientHeight: h } = canvas;
     if (!w || !h) return;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    // مسافة الكاميرا محسوبة بحيث الحلقة كلها تدخل في عرض الـ canvas
     const halfFov = ((camera.fov / 2) * Math.PI) / 180;
     const needed = RADIUS + CARD_W * 0.5 + 0.15;
     camDistance = Math.max(9.5, needed / (Math.tan(halfFov) * camera.aspect));
@@ -311,7 +294,6 @@ export function createHeroScene({ canvas, textures, onReady }: SceneOptions) {
   ro.observe(canvas);
   resize();
 
-  /* ---------------- الحلقة الرئيسية ---------------- */
   const clock = new Clock();
   let raf = 0;
   let running = false;
@@ -325,7 +307,6 @@ export function createHeroScene({ canvas, textures, onReady }: SceneOptions) {
     pointer.lerp(pointerTarget, 0.05);
     fadeIn = Math.min(1, fadeIn + dt * 0.8);
 
-    // hover على الكروت
     raycaster.setFromCamera(ndc, camera);
     const hit = raycaster.intersectObjects(cards.map((c) => c.mesh), false)[0];
     hovered = hit ? (hit.object.userData.index as number) : -1;
@@ -371,7 +352,6 @@ export function createHeroScene({ canvas, textures, onReady }: SceneOptions) {
     cancelAnimationFrame(raf);
   };
 
-  // وقف الرسم لما المشهد يطلع برّه الشاشة أو التاب يتخفي — يوفر بطارية و INP
   let visible = true;
   const io = new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;

@@ -31,7 +31,7 @@ export async function GET(request: Request) {
         title: p.title,
         category: p.category || "عام",
         excerpt: p.excerpt || "",
-        url: `${SITE_URL}/blog/${p.slug}`,
+        url: `${SITE_URL}/ar/blog/${p.slug}`,
       })),
     });
   } catch (error) {

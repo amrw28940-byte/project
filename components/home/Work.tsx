@@ -1,11 +1,15 @@
 import Image from "next/image";
-import { ArrowLeft, ArrowUpLeft } from "lucide-react";
-import { ButtonLink, Container, SectionHeading, cx } from "@/components/ui";
+import { useLocale, useTranslations } from "next-intl";
+import { ButtonLink, Container, ForwardArrow, OutArrow, SectionHeading, cx } from "@/components/ui";
 import { PROJECTS } from "@/lib/nav";
+import { isAvailable, type Locale } from "@/i18n/routing";
+import { localizedPath } from "@/i18n/seo";
 
 const FEATURED = PROJECTS.slice(0, 6);
 
 export default function Work() {
+  const t = useTranslations("Work");
+  const locale = useLocale() as Locale;
   return (
     <section id="work" aria-labelledby="work-title" className="relative bg-night-950 py-24 text-white sm:py-32">
       <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
@@ -13,18 +17,20 @@ export default function Work() {
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <SectionHeading
             id="work-title"
-            eyebrow="سابقة الأعمال"
+            eyebrow={t("eyebrow")}
             title={
               <>
-                مشاريع حقيقية، <span className="text-gradient">على الهواء الآن</span>
+                {t("title")} <span className="text-gradient">{t("titleHighlight")}</span>
               </>
             }
-            lead="مختارات من مواقع ومتاجر صممناها وطوّرناها لعملاء في مصر والخليج — كل مشروع مبني على أهداف عمل واضحة."
+            lead={t("lead")}
           />
-          <ButtonLink href="/projects" variant="ghost" className="reveal self-start lg:self-auto">
-            كل الأعمال
-            <ArrowLeft aria-hidden className="size-4 transition-transform group-hover/btn:-translate-x-1" />
-          </ButtonLink>
+          {isAvailable("/projects", locale) ? (
+            <ButtonLink href={localizedPath(locale, "/projects")} variant="ghost" className="reveal self-start lg:self-auto">
+              {t("all")}
+              <ForwardArrow />
+            </ButtonLink>
+          ) : null}
         </div>
 
         <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -39,7 +45,7 @@ export default function Work() {
                 <div className="relative aspect-[4/5] overflow-hidden">
                   <Image
                     src={`/work/${p.slug}.webp`}
-                    alt={`تصميم موقع ${p.name} — ${p.tag}`}
+                    alt={t("imageAlt", { name: p.name, tag: t(`tags.${p.slug}`) })}
                     fill
                     sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
                     className="object-cover transition-transform duration-[1.2s] ease-out-expo group-hover:scale-[1.04]"
@@ -52,11 +58,11 @@ export default function Work() {
                 <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5">
                   <div>
                     <h3 className="text-lg font-semibold text-white">{p.name}</h3>
-                    <p className="mt-1 text-sm text-muted">{p.tag}</p>
+                    <p className="mt-1 text-sm text-muted">{t(`tags.${p.slug}`)}</p>
                   </div>
                   <span className="grid size-10 shrink-0 place-items-center rounded-full border border-white/15 bg-white/[0.06] text-white transition-colors duration-300 group-hover:border-brand-400 group-hover:bg-brand-400 group-hover:text-night-950">
-                    <ArrowUpLeft aria-hidden className="size-4" />
-                    <span className="sr-only">زيارة موقع {p.name} (يفتح في نافذة جديدة)</span>
+                    <OutArrow className="size-4" />
+                    <span className="sr-only">{t("visit", { name: p.name })}</span>
                   </span>
                 </div>
               </a>

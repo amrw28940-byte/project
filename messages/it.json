@@ -1,0 +1,167 @@
+{
+  "Meta": {
+    "homeTitle": "Web agency: realizzazione siti web e SEO | Amr Salem Studio",
+    "homeDescription": "Web agency specializzata nella realizzazione di siti web veloci in Next.js, siti WordPress ed e-commerce Shopify, con posizionamento SEO integrato fin dal primo giorno per scalare Google.",
+    "ogDescription": "Trasformiamo la tua visione digitale in un sito veloce e curato, progettato per arrivare in cima ai risultati di ricerca.",
+    "ogTitle": "Siti web che si posizionano su Google",
+    "orgDescription": "Studio di web design e sviluppo: Next.js, WordPress, Shopify e ottimizzazione per i motori di ricerca (SEO)."
+  },
+  "Common": {
+    "skip": "Vai al contenuto",
+    "brandName": "Amr Salem",
+    "consultMessage": "Ciao Amr, vorrei prenotare una consulenza gratuita per parlare del mio progetto.",
+    "bookConsult": "Prenota una consulenza gratuita",
+    "freeConsult": "Consulenza gratuita",
+    "whatsapp": "Scrivici su WhatsApp",
+    "newTab": "si apre in una nuova scheda"
+  },
+  "Nav": {
+    "home": "Home",
+    "services": "Servizi",
+    "work": "Progetti",
+    "blog": "Blog",
+    "about": "Chi sono",
+    "contact": "Contatti",
+    "mainNav": "Navigazione principale",
+    "mobileNav": "Menu mobile",
+    "openMenu": "Apri il menu",
+    "closeMenu": "Chiudi il menu",
+    "language": "Lingua",
+    "languageNotAvailable": "Non ancora tradotta — home"
+  },
+  "Services": {
+    "eyebrow": "Servizi",
+    "title": "Tutto ciò che serve al tuo progetto digitale,",
+    "titleHighlight": "sotto un unico tetto",
+    "lead": "Dalla prima riga di codice fino a quando il tuo sito si posiziona e vende: design, sviluppo, SEO e contenuti.",
+    "details": "Scopri il servizio",
+    "extrasLabel": "Servizi di supporto:",
+    "extras": ["Manutenzione periodica del sito", "Ottimizzazione di velocità e prestazioni", "Configurazione di tracciamento e analytics", "Integrazione di pagamenti e spedizioni", "Migrazione tra piattaforme", "Ottimizzazione delle conversioni (CRO)", "Audit tecnico di sicurezza", "Negozi EasyOrders"],
+    "addToCart": "Aggiungi al carrello",
+    "orderNow": "Ordina ora",
+    "items": {
+      "nextjs": { "name": "Sviluppo Next.js", "description": "Siti e web app velocissimi con Next.js e React, progettati per posizionarsi su Google fin dal primo giorno." },
+      "seo": { "name": "Posizionamento SEO", "description": "SEO tecnica, locale e semantica che porta il tuo sito in prima pagina e attira visitatori che acquistano davvero." },
+      "shopify": { "name": "Negozi Shopify", "description": "E-commerce Shopify professionali con pagamenti e spedizioni integrati, progettati per aumentare le conversioni." },
+      "wordpress": { "name": "Siti WordPress", "description": "Siti aziendali e negozi WooCommerce su misura, veloci e semplici da gestire." },
+      "landing": { "name": "Landing page di marketing", "description": "Landing page di vendita ad alta conversione per le tue campagne su Google, Meta e TikTok." },
+      "ai": { "name": "Video con intelligenza artificiale", "description": "Video pubblicitari e di marketing realizzati con l'AI per il tuo brand e il tuo negozio online." }
+    }
+  },
+  "Hero": {
+    "eyebrow": "Disponibile per nuovi progetti",
+    "titleStart": "Siti web ed e-commerce che",
+    "titleHighlight": "scalano Google",
+    "titleEnd": "e moltiplicano le vendite",
+    "lead": "Amr Salem Studio realizza siti e negozi online velocissimi con Next.js, WordPress e Shopify, con una SEO professionale integrata dalla prima riga di codice, per aziende in Egitto, Arabia Saudita, Emirati Arabi Uniti e Kuwait.",
+    "ctaSecondary": "Guarda i progetti",
+    "years": "Anni di esperienza",
+    "sites": "Siti e negozi",
+    "markets": "Mercati: Egitto e Golfo",
+    "projectAlt": "Progetto {name} — {tag}"
+  },
+  "Clients": {
+    "label": "Brand di Egitto e Golfo che si affidano allo studio",
+    "aria": "Clienti che si affidano allo studio"
+  },
+  "Work": {
+    "eyebrow": "Portfolio",
+    "title": "Progetti reali,",
+    "titleHighlight": "online adesso",
+    "lead": "Una selezione di siti e negozi che abbiamo progettato e sviluppato per clienti in Egitto e nel Golfo, ciascuno costruito su obiettivi di business chiari.",
+    "all": "Tutti i progetti",
+    "imageAlt": "Realizzazione sito {name} — {tag}",
+    "visit": "Visita il sito di {name} (si apre in una nuova scheda)",
+    "tags": {
+      "pest-control-sa": "Servizi per la casa — Arabia Saudita",
+      "thelighthousee": "Turismo e immersioni",
+      "mdadak": "Piattaforma formativa e servizi",
+      "ahmtegypttravel": "Viaggi e prenotazioni",
+      "purehuskgold": "Negozio online e landing page",
+      "amnkhaligi": "Sistemi di sicurezza — Golfo",
+      "uniquee-ws": "Agenzia digitale e software",
+      "adsagencymarketing": "Marketing digitale e pubblicità",
+      "cobra-plast": "Industria della plastica",
+      "elsubaie": "Società commerciale",
+      "halaselim": "Personal brand e consulenza",
+      "travelfriend-ag": "Programmi turistici internazionali"
+    }
+  },
+  "Stats": {
+    "aria": "Lo studio in numeri",
+    "items": [
+      { "label": "Anni di esperienza nello sviluppo web", "note": "Dal 2016" },
+      { "label": "Siti e negozi online lanciati", "note": "Da zero al lancio" },
+      { "label": "Servizi specializzati e integrati", "note": "Design · Sviluppo · SEO" },
+      { "label": "Mercati principali", "note": "Egitto · Arabia Saudita · EAU · Kuwait" }
+    ]
+  },
+  "Process": {
+    "eyebrow": "Metodo",
+    "title": "Passi chiari dall'idea",
+    "titleHighlight": "al lancio",
+    "lead": "Rapporto diretto con lo sviluppatore, senza intermediari, e totale trasparenza in ogni fase.",
+    "steps": [
+      { "title": "Analisi e consulenza", "text": "Capiamo la tua attività, i tuoi clienti e i concorrenti, e fissiamo obiettivi chiari prima di qualsiasi design." },
+      { "title": "Strategia e parole chiave", "text": "Ricerca delle parole chiave e struttura delle pagine al servizio della SEO e del percorso del cliente fino all'acquisto." },
+      { "title": "Design ed esperienza utente", "text": "Interfacce moderne e ottimizzate per il mobile, basate sulla tua identità e pensate per convertire." },
+      { "title": "Sviluppo e lancio", "text": "Codice pulito e veloce, pagamenti, spedizioni e tracciamento integrati, test di prestazioni e SEO tecnica prima del lancio." },
+      { "title": "Assistenza e crescita", "text": "Formazione per gestire il sito, proprietà al 100% tua, supporto tecnico diretto e miglioramento continuo." }
+    ]
+  },
+  "About": {
+    "eyebrow": "Chi sono",
+    "title": "L'ingegneria del software incontra",
+    "titleHighlight": "marketing e SEO",
+    "bio": "Sono Amr Salem, sviluppatore specializzato nella progettazione e nello sviluppo di siti e web app (Next.js e WordPress) e di soluzioni e-commerce (Shopify e WooCommerce), oltre che nella SEO tecnica e semantica. Oltre dieci anni di esperienza nel trasformare sfide tecniche in piattaforme digitali veloci e redditizie.",
+    "points": ["Rapporto diretto con lo sviluppatore, senza intermediari, per la massima precisione e rapidità", "SEO e ottimizzazione delle conversioni (CRO) in ogni riga di codice", "Proprietà al 100% del cliente, con formazione completa e supporto continuo", "Soluzioni su misura per il mercato egiziano e del Golfo"],
+    "stack": "Tecnologie",
+    "more": "Scopri di più su di me",
+    "badge": "Sviluppatore Full-Stack ed esperto SEO",
+    "imageAlt": "Amr Salem — sviluppatore Full-Stack ed esperto SEO"
+  },
+  "Testimonials": {
+    "eyebrow": "Recensioni",
+    "title": "Cosa dicono",
+    "titleHighlight": "i nostri clienti",
+    "items": [
+      { "name": "Ahmed Ali", "role": "Titolare di negozio online", "text": "Un'esperienza fantastica! Un team molto professionale, il design era straordinario e i risultati hanno superato le mie aspettative." },
+      { "name": "Sara Mahmoud", "role": "Responsabile marketing", "text": "Professionalità, rapidità di esecuzione e risultati concreti nel posizionamento SEO del nostro sito." },
+      { "name": "Khaled Ibrahim", "role": "Fondatore di startup", "text": "Il miglior investimento per il nostro progetto tecnologico: un team che non smette mai di proporre idee innovative." },
+      { "name": "Nour Youssef", "role": "Stilista", "text": "Il negozio che hanno progettato per noi ha aumentato sensibilmente le vendite in tempi record." },
+      { "name": "Omar Kamal", "role": "Consulente aziendale", "text": "Design semplice e prestazioni potenti. Next.js ha reso il mio sito velocissimo." },
+      { "name": "Laila Hassan", "role": "Blogger", "text": "Ottima assistenza post-vendita, sempre disponibili per qualsiasi domanda o miglioramento." }
+    ]
+  },
+  "Blog": {
+    "eyebrow": "Blog",
+    "title": "Ultimi articoli su",
+    "titleHighlight": "sviluppo e SEO",
+    "all": "Tutti gli articoli"
+  },
+  "Cta": {
+    "title": "Hai un progetto?",
+    "titleHighlight": "Costruiamolo bene fin dall'inizio.",
+    "lead": "Raccontaci la tua idea: ti ricontatteremo con una consulenza gratuita e un piano chiaro, in linea con i tuoi obiettivi e il tuo budget.",
+    "secondary": "Pagina contatti"
+  },
+  "Footer": {
+    "tagline": "Studio di progettazione e sviluppo di siti ed e-commerce con Next.js, WordPress e Shopify, con una SEO professionale che porta il tuo sito in cima ai risultati di ricerca. Dal 2016.",
+    "services": "Servizi",
+    "markets": "Siti web in Egitto e nel Golfo",
+    "marketTitle": "Web agency a {city}",
+    "studio": "Studio",
+    "languages": "Lingue",
+    "rights": "Amr Salem Digital Studio. Tutti i diritti riservati.",
+    "social": { "whatsapp": "WhatsApp", "facebook": "Facebook", "linkedin": "LinkedIn" }
+  },
+  "Locations": {
+    "saudi-arabia": "Arabia Saudita", "riyadh": "Riad", "jeddah": "Gedda", "uae": "Emirati Arabi Uniti", "dubai": "Dubai",
+    "sharjah": "Sharja", "kuwait": "Kuwait", "egypt": "Egitto", "cairo": "Il Cairo", "alexandria": "Alessandria d'Egitto"
+  },
+  "NotFound": {
+    "title": "Pagina non trovata",
+    "text": "Questo link non esiste o è stato spostato. Torna alla home o scopri i nostri servizi.",
+    "back": "Torna alla home"
+  }
+}

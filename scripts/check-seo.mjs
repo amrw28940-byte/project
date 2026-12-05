@@ -1,8 +1,3 @@
-// فحص SEO سريع لكل صفحات الموقع على سيرفر شغال:
-//   node scripts/check-seo.mjs http://localhost:3000
-// بيتأكد من: canonical على الدومين الصح، عنوان بدون تكرار للاسم، og:image،
-// JSON-LD سليم وفيه الحقول الأساسية، وأسئلة FAQPage موجودة فعلاً في نص الصفحة.
-
 const BASE = (process.argv[2] || "http://localhost:3000").replace(/\/$/, "");
 const SITE = "https://amrsalm.com";
 
@@ -41,7 +36,7 @@ function nodesOf(data) {
 }
 
 for (const path of paths) {
-  const res = await fetch(BASE + encodeURI(decodeURI(path)));
+  const res = await fetch(BASE + encodeURI(decodeURI(path)), { headers: { "user-agent": "Mozilla/5.0 (compatible; Googlebot/2.1)" } });
   if (!res.ok) {
     fail(path, `HTTP ${res.status}`);
     continue;
@@ -68,7 +63,6 @@ for (const path of paths) {
   const blocks = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
   if (blocks.length === 0) fail(path, "مفيش JSON-LD");
 
-  // نص الصفحة الظاهر (تقريبي) للتحقق من أسئلة FAQ
   const visible = norm(
     html
       .replace(/<script[\s\S]*?<\/script>/g, " ")

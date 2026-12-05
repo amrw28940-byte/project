@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 
-/** عدّاد بيبدأ لما يظهر على الشاشة. الرقم النهائي موجود في الـ HTML من السيرفر (SEO + بدون JS). */
 export default function CountUp({ to, prefix = "", suffix = "" }: { to: number; prefix?: string; suffix?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   const [value, setValue] = useState(to);

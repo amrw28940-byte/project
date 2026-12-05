@@ -1,13 +1,14 @@
 import type { MetadataRoute } from "next";
 import { client } from "@/sanity/lib/client";
 import { absoluteUrl } from "@/lib/site";
+import { AVAILABLE, LOCALES, type StaticPathname as AppPathname } from "@/i18n/routing";
+import { localizedPath } from "@/i18n/seo";
 
-// يتجدد كل ساعة علشان المقالات الجديدة تظهر من غير build جديد
 export const revalidate = 3600;
 
 type Freq = NonNullable<MetadataRoute.Sitemap[number]["changeFrequency"]>;
 
-const STATIC_ROUTES: { path: string; priority: number; changeFrequency: Freq }[] = [
+const STATIC_ROUTES: { path: AppPathname; priority: number; changeFrequency: Freq }[] = [
   { path: "/", priority: 1, changeFrequency: "weekly" },
   { path: "/about", priority: 0.7, changeFrequency: "monthly" },
   { path: "/contact", priority: 0.7, changeFrequency: "monthly" },
@@ -19,18 +20,18 @@ const STATIC_ROUTES: { path: string; priority: number; changeFrequency: Freq }[]
   { path: "/services/shopify", priority: 0.9, changeFrequency: "monthly" },
   { path: "/services/wordpress", priority: 0.9, changeFrequency: "monthly" },
   { path: "/services/landing-pages", priority: 0.9, changeFrequency: "monthly" },
-  { path: "/services/vidioai", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/services/ai-video", priority: 0.8, changeFrequency: "monthly" },
 
-  { path: "/websitedesigncompanysaudiarabia", priority: 0.9, changeFrequency: "monthly" },
-  { path: "/websitedesigncompanyriyadh", priority: 0.8, changeFrequency: "monthly" },
-  { path: "/websitedesigncompanyjeddah", priority: 0.8, changeFrequency: "monthly" },
-  { path: "/websitedesigncompanykuwait", priority: 0.9, changeFrequency: "monthly" },
-  { path: "/websitedesigncompanyuae", priority: 0.9, changeFrequency: "monthly" },
-  { path: "/websitedesigncompanydubai", priority: 0.8, changeFrequency: "monthly" },
-  { path: "/websitedesigncompanysharjah", priority: 0.8, changeFrequency: "monthly" },
-  { path: "/websitedesigncompanyegypt", priority: 0.9, changeFrequency: "monthly" },
-  { path: "/websitedesigncompanycairo", priority: 0.8, changeFrequency: "monthly" },
-  { path: "/websitedesigncompanyalexandria", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/web-design-company-saudi-arabia", priority: 0.9, changeFrequency: "monthly" },
+  { path: "/web-design-company-riyadh", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/web-design-company-jeddah", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/web-design-company-kuwait", priority: 0.9, changeFrequency: "monthly" },
+  { path: "/web-design-company-uae", priority: 0.9, changeFrequency: "monthly" },
+  { path: "/web-design-company-dubai", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/web-design-company-sharjah", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/web-design-company-egypt", priority: 0.9, changeFrequency: "monthly" },
+  { path: "/web-design-company-cairo", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/web-design-company-alexandria", priority: 0.8, changeFrequency: "monthly" },
 ];
 
 type PostEntry = { slug: string; updatedAt: string };
@@ -50,18 +51,41 @@ async function getPosts(): Promise<PostEntry[]> {
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const posts = await getPosts();
 
-  const staticEntries: MetadataRoute.Sitemap = STATIC_ROUTES.map((r) => ({
-    url: absoluteUrl(r.path),
-    changeFrequency: r.changeFrequency,
-    priority: r.priority,
-  }));
+  const staticEntries: MetadataRoute.Sitemap = STATIC_ROUTES.flatMap((r) => {
+    const locales = AVAILABLE[r.path];
+    const languages =
+      locales.length > 1
+        ? {
+            ...Object.fromEntries(locales.map((l) => [l, absoluteUrl(localizedPath(l, r.path))])),
+            ...(r.path === "/" ? { "x-default": absoluteUrl("/") } : {}),
+          }
+        : undefined;
+    return locales.map((l) => ({
+      url: absoluteUrl(localizedPath(l, r.path)),
+      changeFrequency: r.changeFrequency,
+      priority: r.priority,
+      ...(languages ? { alternates: { languages } } : {}),
+    }));
+  });
+
+  const rootEntry: MetadataRoute.Sitemap[number] = {
+    url: absoluteUrl("/"),
+    changeFrequency: "weekly",
+    priority: 1,
+    alternates: {
+      languages: {
+        ...Object.fromEntries(LOCALES.map((l) => [l, absoluteUrl(localizedPath(l, "/"))])),
+        "x-default": absoluteUrl("/"),
+      },
+    },
+  };
 
   const postEntries: MetadataRoute.Sitemap = posts.map((p) => ({
-    url: absoluteUrl(`/blog/${encodeURIComponent(p.slug)}`),
+    url: absoluteUrl(`/ar/blog/${encodeURIComponent(p.slug)}`),
     lastModified: p.updatedAt,
     changeFrequency: "monthly",
     priority: 0.6,
   }));
 
-  return [...staticEntries, ...postEntries];
+  return [rootEntry, ...staticEntries, ...postEntries];
 }

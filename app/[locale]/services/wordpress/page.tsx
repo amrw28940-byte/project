@@ -1,0 +1,79 @@
+import type { Metadata } from 'next';
+import { ORG_ID, organizationNode } from "@/lib/schema";
+import JsonLd from "@/components/JsonLd";
+import { SITE_URL, SITE_NAME } from "@/lib/site";
+import WordpressServiceClient from './WordpressServiceClient';
+
+import { FAQS } from "./faqs";
+export const metadata: Metadata = {
+  title: 'تصميم مواقع ووردبريس احترافية | برمجة قوالب خاصة ومتاجر ووكومرس',
+  description: 'أفضل شركة تصميم وتطوير مواقع ووردبريس (WordPress & WooCommerce) في مصر، السعودية، الإمارات، والكويت. نبرمج قوالب مخصصة خالية من البطء، متاجر إلكترونية متكاملة، ومواقع شركات وعيادات وعقارات فائقة السرعة ومؤمنة 100% ومؤسسة لتصدر نتائج جوجل SEO.',
+  keywords: [
+    'تصميم مواقع ووردبريس',
+    'تصميم موقع ووردبريس',
+    'شركة تصميم مواقع ووردبريس',
+    'مطور ووردبريس محترف',
+    'خبير ووردبريس',
+    'تصميم متجر ووكومرس WooCommerce',
+    'برمجة قوالب ووردبريس خاصة',
+    'تسريع مواقع ووردبريس',
+    'حماية وتأمين ووردبريس',
+    'تصميم مواقع شركات بالووردبريس',
+    'سيو ووردبريس WordPress SEO',
+    'Headless WordPress Next.js',
+    'عمرو سالم لتصميم مواقع ووردبريس'
+  ],
+  authors: [{ name: 'Amr Salem' }],
+  alternates: {
+    canonical: '/ar/services/wordpress',
+  },
+  openGraph: {
+    title: 'خدمة تصميم وبرمجة مواقع ووردبريس (WordPress) | سرعة، أمان، وصدارة في جوجل',
+    description: 'نحول نظام ووردبريس إلى منصة رقمية خارقة السرعة والأمان لشركتك أو متجرك الإلكتروني، مع لوحة تحكم عربية سهلة وتكامل شامل مع بوابات الدفع والشحن في مصر والخليج.',
+    url: '/ar/services/wordpress',
+    siteName: SITE_NAME,
+    locale: 'ar_SA',
+    type: 'website',
+  },
+};
+
+export default function WordpressServicePage() {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      organizationNode(),
+      {
+        "@type": "Service",
+        "name": "خدمة تصميم وبرمجة مواقع ووردبريس ومتاجر ووكومرس (WordPress Development) - عمرو سالم",
+        "description": "تصميم وتطوير وتخصيص مواقع ووردبريس ومتاجر ووكومرس للشركات والمؤسسات والعيادات والبراندات في مصر والسعودية والإمارات والكويت، شامل برمجة الأكواد المخصصة PHP، تسريع الأداء، الحماية السيبرانية، وتهيئة محركات البحث SEO.",
+        "provider": { "@id": ORG_ID },
+        "areaServed": [
+          { "@type": "Country", "name": "Egypt" },
+          { "@type": "Country", "name": "Saudi Arabia" },
+          { "@type": "Country", "name": "United Arab Emirates" },
+          { "@type": "Country", "name": "Kuwait" }
+        ],
+        "serviceType": "WordPress & WooCommerce Web Development"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": FAQS.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        }))
+      }
+    ]
+  };
+
+  return (
+    <>
+      <JsonLd data={jsonLd} />
+      <WordpressServiceClient />
+    </>
+  );
+}
+export const dynamicParams = false;
+export function generateStaticParams() {
+  return [{ locale: "ar" }];
+}

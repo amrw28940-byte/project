@@ -1,0 +1,167 @@
+{
+  "Meta": {
+    "homeTitle": "Web Design & SEO Agency – Fast Next.js Websites | Amr Salem Studio",
+    "homeDescription": "Web design agency building fast Next.js websites, WordPress sites and Shopify stores, with technical SEO built in from day one to rank on Google. Founded by developer Amr Salem in 2016.",
+    "ogDescription": "We turn your digital vision into a fast, beautifully designed website built to rank at the top of search results.",
+    "ogTitle": "Web design that ranks on Google",
+    "orgDescription": "Web design and development studio: Next.js, WordPress, Shopify and search engine optimization (SEO)."
+  },
+  "Common": {
+    "skip": "Skip to content",
+    "brandName": "Amr Salem",
+    "consultMessage": "Hi Amr, I'd like to book a free consultation to discuss my project.",
+    "bookConsult": "Book a free consultation",
+    "freeConsult": "Free consultation",
+    "whatsapp": "Chat on WhatsApp",
+    "newTab": "opens in a new tab"
+  },
+  "Nav": {
+    "home": "Home",
+    "services": "Services",
+    "work": "Work",
+    "blog": "Blog",
+    "about": "About",
+    "contact": "Contact",
+    "mainNav": "Main navigation",
+    "mobileNav": "Mobile menu",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "language": "Language",
+    "languageNotAvailable": "Not translated yet — home page"
+  },
+  "Services": {
+    "eyebrow": "Services",
+    "title": "Everything your digital project needs,",
+    "titleHighlight": "under one roof",
+    "lead": "From the first line of code until your site ranks and sells — design, development, SEO and content.",
+    "details": "Service details",
+    "extrasLabel": "Supporting services:",
+    "extras": ["Ongoing website maintenance", "Speed & performance optimization", "Analytics & tracking setup", "Payment & shipping integrations", "Platform migrations", "Conversion rate optimization (CRO)", "Technical security audits", "EasyOrders stores"],
+    "addToCart": "Add to cart",
+    "orderNow": "Order now",
+    "items": {
+      "nextjs": { "name": "Next.js Development", "description": "Lightning-fast websites and web apps built with Next.js and React, engineered to rank on Google from day one." },
+      "seo": { "name": "Search Engine Optimization (SEO)", "description": "Technical, local and semantic SEO that lifts your site to page one and brings visitors who actually buy." },
+      "shopify": { "name": "Shopify Store Design", "description": "Professional Shopify stores with payments and shipping connected, designed to raise your conversion rate." },
+      "wordpress": { "name": "WordPress Website Design", "description": "Custom, fast business websites and WooCommerce stores that are easy for you to manage." },
+      "landing": { "name": "Marketing Landing Pages", "description": "High-converting sales landing pages for your Google, Meta and TikTok ad campaigns." },
+      "ai": { "name": "AI Video Production", "description": "AI-generated ads and marketing videos for your brand and online store." }
+    }
+  },
+  "Hero": {
+    "eyebrow": "Available for new projects",
+    "titleStart": "Websites and online stores that",
+    "titleHighlight": "rank on Google",
+    "titleEnd": "and grow your sales",
+    "lead": "Amr Salem Studio builds lightning-fast websites and stores with Next.js, WordPress and Shopify, with professional SEO built in from the first line of code — for businesses in Egypt, Saudi Arabia, the UAE and Kuwait.",
+    "ctaSecondary": "See my work",
+    "years": "Years of experience",
+    "sites": "Websites & stores",
+    "markets": "Markets: Egypt & the Gulf",
+    "projectAlt": "{name} project — {tag}"
+  },
+  "Clients": {
+    "label": "Brands across Egypt and the Gulf that trust the studio",
+    "aria": "Clients who trust the studio"
+  },
+  "Work": {
+    "eyebrow": "Portfolio",
+    "title": "Real projects,",
+    "titleHighlight": "live right now",
+    "lead": "A selection of websites and stores we designed and built for clients in Egypt and the Gulf — each one built around clear business goals.",
+    "all": "All work",
+    "imageAlt": "{name} website design — {tag}",
+    "visit": "Visit the {name} website (opens in a new tab)",
+    "tags": {
+      "pest-control-sa": "Home services — Saudi Arabia",
+      "thelighthousee": "Tourism & diving",
+      "mdadak": "Education & services platform",
+      "ahmtegypttravel": "Travel & bookings",
+      "purehuskgold": "Online store & landing page",
+      "amnkhaligi": "Security systems — Gulf",
+      "uniquee-ws": "Digital agency & software",
+      "adsagencymarketing": "Digital marketing & ads",
+      "cobra-plast": "Plastics manufacturing",
+      "elsubaie": "Business & trading company",
+      "halaselim": "Personal & consulting platform",
+      "travelfriend-ag": "International tour packages"
+    }
+  },
+  "Stats": {
+    "aria": "Studio in numbers",
+    "items": [
+      { "label": "Years of web engineering experience", "note": "Since 2016" },
+      { "label": "Websites and online stores launched", "note": "From scratch to launch" },
+      { "label": "Specialized, integrated services", "note": "Design · Development · SEO" },
+      { "label": "Core markets", "note": "Egypt · Saudi Arabia · UAE · Kuwait" }
+    ]
+  },
+  "Process": {
+    "eyebrow": "How I work",
+    "title": "Clear steps from idea",
+    "titleHighlight": "to launch",
+    "lead": "You work directly with the developer — no middlemen, full transparency at every stage.",
+    "steps": [
+      { "title": "Discovery & consultation", "text": "We learn your business, customers and competitors, and set clear goals for the site before any design." },
+      { "title": "Strategy & keywords", "text": "Keyword research and a page structure that serve SEO and the customer journey from first visit to purchase." },
+      { "title": "Design & user experience", "text": "Modern, mobile-first interfaces built on your brand identity and designed to convert." },
+      { "title": "Development & launch", "text": "Clean, fast code; payments, shipping and tracking connected; performance and technical SEO tested before launch." },
+      { "title": "Support & growth", "text": "Training to manage your site, 100% ownership, direct technical support and continuous improvement." }
+    ]
+  },
+  "About": {
+    "eyebrow": "About me",
+    "title": "Software engineering meets",
+    "titleHighlight": "marketing and SEO",
+    "bio": "I'm Amr Salem, a developer specializing in website and web app design and development (Next.js and WordPress) and e-commerce solutions (Shopify and WooCommerce), along with technical and semantic SEO. Over ten years of experience turning technical challenges into fast, high-return digital platforms.",
+    "points": ["Work directly with the developer — no middlemen — for maximum precision and speed", "SEO and conversion rate optimization (CRO) built into every line of code", "100% ownership for the client, with full training and ongoing support", "Tailored solutions for the Egyptian and Gulf markets"],
+    "stack": "Tech stack",
+    "more": "More about me",
+    "badge": "Full-Stack Developer & SEO Expert",
+    "imageAlt": "Amr Salem — Full-Stack Developer and SEO Expert"
+  },
+  "Testimonials": {
+    "eyebrow": "Testimonials",
+    "title": "What our",
+    "titleHighlight": "clients say",
+    "items": [
+      { "name": "Ahmed Ali", "role": "Online store owner", "text": "A great experience! A very professional team — the design was stunning and the results exceeded my expectations." },
+      { "name": "Sara Mahmoud", "role": "Marketing manager", "text": "Professional to work with, fast delivery, and tangible results in improving our site's SEO rankings." },
+      { "name": "Khaled Ibrahim", "role": "Startup founder", "text": "The best investment we made in our tech project — a team that never stops bringing innovative ideas." },
+      { "name": "Nour Youssef", "role": "Fashion designer", "text": "The store they designed for us noticeably increased our sales in record time." },
+      { "name": "Omar Kamal", "role": "Business consultant", "text": "Simple design and powerful performance. Next.js made my website really fast." },
+      { "name": "Laila Hassan", "role": "Blogger", "text": "Excellent after-sales service — always there to help with any question or improvement." }
+    ]
+  },
+  "Blog": {
+    "eyebrow": "Blog",
+    "title": "Latest articles on",
+    "titleHighlight": "development and SEO",
+    "all": "All articles"
+  },
+  "Cta": {
+    "title": "Have a project?",
+    "titleHighlight": "Let's build it right the first time.",
+    "lead": "Tell us about your idea and we'll get back to you with a free consultation and a clear plan that fits your goals and budget.",
+    "secondary": "Contact page"
+  },
+  "Footer": {
+    "tagline": "A studio designing and developing websites and online stores with Next.js, WordPress and Shopify, with professional SEO that puts your site at the top of search results — since 2016.",
+    "services": "Services",
+    "markets": "Web design in Egypt & the Gulf",
+    "marketTitle": "Web design company in {city}",
+    "studio": "Studio",
+    "languages": "Languages",
+    "rights": "Amr Salem Digital Studio. All rights reserved.",
+    "social": { "whatsapp": "WhatsApp", "facebook": "Facebook", "linkedin": "LinkedIn" }
+  },
+  "Locations": {
+    "saudi-arabia": "Saudi Arabia", "riyadh": "Riyadh", "jeddah": "Jeddah", "uae": "UAE", "dubai": "Dubai",
+    "sharjah": "Sharjah", "kuwait": "Kuwait", "egypt": "Egypt", "cairo": "Cairo", "alexandria": "Alexandria"
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "text": "This link doesn't exist or has moved. Head back to the home page or browse our services.",
+    "back": "Back to home"
+  }
+}

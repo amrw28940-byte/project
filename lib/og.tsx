@@ -1,4 +1,3 @@
-// قالب صور المشاركة (Open Graph) — يُستخدم في opengraph-image للرئيسية والمقالات.
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
@@ -10,29 +9,32 @@ export const OG_CONTENT_TYPE = "image/png";
 const assets = join(process.cwd(), "assets");
 
 async function loadAssets() {
-  const [bold, regular, logo] = await Promise.all([
+  const [bold, regular, sansBold, sansRegular, logo] = await Promise.all([
     readFile(join(assets, "fonts/IBMPlexSansArabic-Bold.ttf")),
     readFile(join(assets, "fonts/IBMPlexSansArabic-Regular.ttf")),
+    readFile(join(assets, "fonts/IBMPlexSans-Bold.ttf")),
+    readFile(join(assets, "fonts/IBMPlexSans-Regular.ttf")),
     readFile(join(assets, "og-logo.png")),
   ]);
-  return { bold, regular, logoSrc: `data:image/png;base64,${logo.toString("base64")}` };
+  return { bold, regular, sansBold, sansRegular, logoSrc: `data:image/png;base64,${logo.toString("base64")}` };
 }
 
 type OgOptions = {
   title: string;
   eyebrow?: string;
-  /** صورة خلفية اختيارية (مثلاً الصورة البارزة للمقال) */
   backgroundUrl?: string | null;
+  dir?: "rtl" | "ltr";
 };
 
-export async function renderOgImage({ title, eyebrow, backgroundUrl }: OgOptions) {
-  const { bold, regular, logoSrc } = await loadAssets();
+export async function renderOgImage({ title, eyebrow, backgroundUrl, dir = "rtl" }: OgOptions) {
+  const { bold, regular, sansBold, sansRegular, logoSrc } = await loadAssets();
+  const rtl = dir === "rtl";
   const fontSize = title.length > 70 ? 50 : title.length > 40 ? 58 : 68;
 
   return new ImageResponse(
     (
       <div
-        dir="rtl"
+        dir={dir}
         style={{
           width: "100%",
           height: "100%",
@@ -66,7 +68,7 @@ export async function renderOgImage({ title, eyebrow, backgroundUrl }: OgOptions
           style={{
             position: "relative",
             display: "flex",
-            flexDirection: "row-reverse",
+            flexDirection: rtl ? "row-reverse" : "row",
             alignItems: "center",
             width: "100%",
             height: "100%",
@@ -79,7 +81,7 @@ export async function renderOgImage({ title, eyebrow, backgroundUrl }: OgOptions
               display: "flex",
               flexDirection: "column",
               justifyContent: "center",
-              alignItems: "flex-end",
+              alignItems: rtl ? "flex-end" : "flex-start",
               flex: 1,
               gap: 28,
             }}
@@ -107,7 +109,7 @@ export async function renderOgImage({ title, eyebrow, backgroundUrl }: OgOptions
                 fontSize,
                 fontWeight: 700,
                 lineHeight: 1.35,
-                textAlign: "right",
+                textAlign: rtl ? "right" : "left",
               }}
             >
               {title}
@@ -143,12 +145,13 @@ export async function renderOgImage({ title, eyebrow, backgroundUrl }: OgOptions
       fonts: [
         { name: "Plex Arabic", data: bold, weight: 700, style: "normal" },
         { name: "Plex Arabic", data: regular, weight: 400, style: "normal" },
+        { name: "Plex Sans", data: sansBold, weight: 700, style: "normal" },
+        { name: "Plex Sans", data: sansRegular, weight: 400, style: "normal" },
       ],
     }
   );
 }
 
-/** مصنع لصفحات ثابتة: export default ogImageRoute({ title, eyebrow }) في opengraph-image.tsx */
 export function ogImageRoute(options: OgOptions) {
   return function Image() {
     return renderOgImage(options);

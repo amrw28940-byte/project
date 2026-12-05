@@ -1,9 +1,5 @@
 import { ChevronDown } from "lucide-react";
 
-/**
- * قائمة أسئلة شائعة بـ <details> — بدون JavaScript، وكل الأسئلة والإجابات موجودة في الـ HTML
- * (مطلوب علشان FAQPage schema يكون مطابق للمحتوى الظاهر).
- */
 export default function FaqList({ title, items }: { title: string; items: { q: string; a: string }[] }) {
   return (
     <section aria-labelledby="faq-title" className="border-b-4 border-emerald-500 bg-white px-4 py-24 md:px-10">

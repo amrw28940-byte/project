@@ -1,0 +1,167 @@
+{
+  "Meta": {
+    "homeTitle": "Webdesign Agentur & SEO – schnelle Next.js Websites | Amr Salem Studio",
+    "homeDescription": "Webdesign Agentur für schnelle Next.js Websites, WordPress-Webseiten und Shopify-Shops – mit technischer Suchmaschinenoptimierung (SEO) ab der ersten Zeile Code für Top-Rankings bei Google.",
+    "ogDescription": "Wir verwandeln Ihre digitale Vision in eine schnelle, hochwertig gestaltete Website, die ganz oben in den Suchergebnissen steht.",
+    "ogTitle": "Webdesign, das bei Google rankt",
+    "orgDescription": "Studio für Webdesign und Webentwicklung: Next.js, WordPress, Shopify und Suchmaschinenoptimierung (SEO)."
+  },
+  "Common": {
+    "skip": "Zum Inhalt springen",
+    "brandName": "Amr Salem",
+    "consultMessage": "Hallo Amr, ich möchte ein kostenloses Beratungsgespräch zu meinem Projekt vereinbaren.",
+    "bookConsult": "Kostenlose Beratung buchen",
+    "freeConsult": "Kostenlose Beratung",
+    "whatsapp": "Per WhatsApp schreiben",
+    "newTab": "öffnet in neuem Tab"
+  },
+  "Nav": {
+    "home": "Start",
+    "services": "Leistungen",
+    "work": "Referenzen",
+    "blog": "Blog",
+    "about": "Über mich",
+    "contact": "Kontakt",
+    "mainNav": "Hauptnavigation",
+    "mobileNav": "Mobiles Menü",
+    "openMenu": "Menü öffnen",
+    "closeMenu": "Menü schließen",
+    "language": "Sprache",
+    "languageNotAvailable": "Noch nicht übersetzt – Startseite"
+  },
+  "Services": {
+    "eyebrow": "Leistungen",
+    "title": "Alles, was Ihr digitales Projekt braucht –",
+    "titleHighlight": "aus einer Hand",
+    "lead": "Von der ersten Codezeile bis Ihre Website rankt und verkauft – Design, Entwicklung, SEO und Content.",
+    "details": "Zur Leistung",
+    "extrasLabel": "Ergänzende Leistungen:",
+    "extras": ["Regelmäßige Website-Wartung", "Optimierung von Ladezeit und Performance", "Tracking- und Analytics-Einrichtung", "Anbindung von Zahlung und Versand", "Plattform-Migrationen", "Conversion-Optimierung (CRO)", "Technische Sicherheitsprüfung", "EasyOrders-Shops"],
+    "addToCart": "In den Warenkorb",
+    "orderNow": "Jetzt bestellen",
+    "items": {
+      "nextjs": { "name": "Next.js Entwicklung", "description": "Blitzschnelle Websites und Web-Apps mit Next.js und React – vom ersten Tag an für Google-Rankings gebaut." },
+      "seo": { "name": "Suchmaschinenoptimierung (SEO)", "description": "Technisches, lokales und semantisches SEO, das Ihre Website auf Seite 1 bringt – mit Besuchern, die wirklich kaufen." },
+      "shopify": { "name": "Shopify Shop erstellen", "description": "Professionelle Shopify-Shops mit angebundener Zahlung und Versand, gestaltet für eine höhere Conversion-Rate." },
+      "wordpress": { "name": "WordPress Webdesign", "description": "Individuelle, schnelle Unternehmenswebsites und WooCommerce-Shops, die Sie einfach selbst pflegen." },
+      "landing": { "name": "Marketing-Landingpages", "description": "Verkaufsstarke Landingpages mit hoher Conversion für Ihre Kampagnen auf Google, Meta und TikTok." },
+      "ai": { "name": "KI-Videos", "description": "Werbe- und Marketingvideos mit künstlicher Intelligenz für Ihre Marke und Ihren Onlineshop." }
+    }
+  },
+  "Hero": {
+    "eyebrow": "Verfügbar für neue Projekte",
+    "titleStart": "Websites und Onlineshops, die",
+    "titleHighlight": "bei Google ranken",
+    "titleEnd": "und Ihren Umsatz steigern",
+    "lead": "Amr Salem Studio entwickelt blitzschnelle Websites und Shops mit Next.js, WordPress und Shopify – mit professionellem SEO ab der ersten Codezeile. Für Unternehmen in Ägypten, Saudi-Arabien, den VAE und Kuwait.",
+    "ctaSecondary": "Referenzen ansehen",
+    "years": "Jahre Erfahrung",
+    "sites": "Websites & Shops",
+    "markets": "Märkte: Ägypten & Golfregion",
+    "projectAlt": "Projekt {name} – {tag}"
+  },
+  "Clients": {
+    "label": "Marken aus Ägypten und der Golfregion, die dem Studio vertrauen",
+    "aria": "Kunden, die dem Studio vertrauen"
+  },
+  "Work": {
+    "eyebrow": "Referenzen",
+    "title": "Echte Projekte,",
+    "titleHighlight": "jetzt online",
+    "lead": "Eine Auswahl an Websites und Shops, die wir für Kunden in Ägypten und der Golfregion gestaltet und entwickelt haben – jedes Projekt mit klaren Geschäftszielen.",
+    "all": "Alle Referenzen",
+    "imageAlt": "Webdesign für {name} – {tag}",
+    "visit": "Website von {name} besuchen (öffnet in neuem Tab)",
+    "tags": {
+      "pest-control-sa": "Haushaltsservices – Saudi-Arabien",
+      "thelighthousee": "Tourismus & Tauchen",
+      "mdadak": "Bildungs- und Serviceplattform",
+      "ahmtegypttravel": "Reisen & Buchungen",
+      "purehuskgold": "Onlineshop & Landingpage",
+      "amnkhaligi": "Sicherheitssysteme – Golfregion",
+      "uniquee-ws": "Digitalagentur & Software",
+      "adsagencymarketing": "Digitales Marketing & Werbung",
+      "cobra-plast": "Kunststoffindustrie",
+      "elsubaie": "Handelsunternehmen",
+      "halaselim": "Personal Brand & Beratung",
+      "travelfriend-ag": "Internationale Reiseprogramme"
+    }
+  },
+  "Stats": {
+    "aria": "Das Studio in Zahlen",
+    "items": [
+      { "label": "Jahre Erfahrung in der Webentwicklung", "note": "Seit 2016" },
+      { "label": "Gelaunchte Websites und Onlineshops", "note": "Von null bis zum Launch" },
+      { "label": "Spezialisierte, integrierte Leistungen", "note": "Design · Entwicklung · SEO" },
+      { "label": "Kernmärkte", "note": "Ägypten · Saudi-Arabien · VAE · Kuwait" }
+    ]
+  },
+  "Process": {
+    "eyebrow": "Arbeitsweise",
+    "title": "Klare Schritte von der Idee",
+    "titleHighlight": "bis zum Launch",
+    "lead": "Direkter Kontakt mit dem Entwickler, ohne Zwischenhändler – volle Transparenz in jeder Phase.",
+    "steps": [
+      { "title": "Analyse & Beratung", "text": "Wir verstehen Ihr Geschäft, Ihre Kunden und Wettbewerber und definieren klare Ziele, bevor es ans Design geht." },
+      { "title": "Strategie & Keywords", "text": "Keyword-Recherche und eine Seitenstruktur, die SEO und die Customer Journey vom ersten Besuch bis zum Kauf unterstützen." },
+      { "title": "Design & User Experience", "text": "Moderne, mobil optimierte Oberflächen, basierend auf Ihrer Marke und auf Conversion ausgelegt." },
+      { "title": "Entwicklung & Launch", "text": "Sauberer, schneller Code, Anbindung von Zahlung, Versand und Tracking, Performance- und SEO-Tests vor dem Launch." },
+      { "title": "Betreuung & Wachstum", "text": "Schulung zur Pflege der Website, 100 % Eigentum für Sie, direkter Support und kontinuierliche Optimierung." }
+    ]
+  },
+  "About": {
+    "eyebrow": "Über mich",
+    "title": "Softwareentwicklung trifft",
+    "titleHighlight": "Marketing und SEO",
+    "bio": "Ich bin Amr Salem, Entwickler mit Schwerpunkt auf Design und Entwicklung von Websites und Web-Apps (Next.js und WordPress) sowie E-Commerce-Lösungen (Shopify und WooCommerce), dazu technische und semantische Suchmaschinenoptimierung. Über zehn Jahre Erfahrung darin, technische Herausforderungen in schnelle, renditestarke digitale Plattformen zu verwandeln.",
+    "points": ["Direkte Zusammenarbeit mit dem Entwickler – ohne Zwischenhändler, für maximale Präzision und Tempo", "SEO und Conversion-Optimierung (CRO) in jeder Codezeile", "100 % Eigentum für den Kunden, mit umfassender Schulung und laufendem Support", "Maßgeschneiderte Lösungen für den ägyptischen und den Golf-Markt"],
+    "stack": "Technologien",
+    "more": "Mehr über mich",
+    "badge": "Full-Stack-Entwickler & SEO-Experte",
+    "imageAlt": "Amr Salem – Full-Stack-Entwickler und SEO-Experte"
+  },
+  "Testimonials": {
+    "eyebrow": "Kundenstimmen",
+    "title": "Das sagen",
+    "titleHighlight": "unsere Kunden",
+    "items": [
+      { "name": "Ahmed Ali", "role": "Onlineshop-Inhaber", "text": "Eine tolle Erfahrung! Ein sehr professionelles Team, ein beeindruckendes Design und Ergebnisse über meinen Erwartungen." },
+      { "name": "Sara Mahmoud", "role": "Marketingleiterin", "text": "Professionelle Zusammenarbeit, schnelle Umsetzung und spürbare Ergebnisse bei den SEO-Rankings unserer Website." },
+      { "name": "Khaled Ibrahim", "role": "Startup-Gründer", "text": "Die beste Investition in unser Tech-Projekt – ein Team, das ständig innovative Ideen liefert." },
+      { "name": "Nour Youssef", "role": "Modedesignerin", "text": "Der Shop, den sie für uns gestaltet haben, hat unseren Umsatz in Rekordzeit deutlich gesteigert." },
+      { "name": "Omar Kamal", "role": "Unternehmensberater", "text": "Schlichtes Design, starke Performance. Mit Next.js ist meine Website sehr schnell geworden." },
+      { "name": "Laila Hassan", "role": "Bloggerin", "text": "Hervorragender Service nach dem Launch – immer erreichbar bei Fragen oder Weiterentwicklungen." }
+    ]
+  },
+  "Blog": {
+    "eyebrow": "Blog",
+    "title": "Neueste Artikel zu",
+    "titleHighlight": "Entwicklung und SEO",
+    "all": "Alle Artikel"
+  },
+  "Cta": {
+    "title": "Sie haben ein Projekt?",
+    "titleHighlight": "Lassen Sie es uns von Anfang an richtig bauen.",
+    "lead": "Erzählen Sie uns von Ihrer Idee – wir melden uns mit einer kostenlosen Beratung und einem klaren Plan, passend zu Ihren Zielen und Ihrem Budget.",
+    "secondary": "Kontaktseite"
+  },
+  "Footer": {
+    "tagline": "Studio für Design und Entwicklung von Websites und Onlineshops mit Next.js, WordPress und Shopify – mit professionellem SEO, das Ihre Website an die Spitze der Suchergebnisse bringt. Seit 2016.",
+    "services": "Leistungen",
+    "markets": "Webdesign in Ägypten & am Golf",
+    "marketTitle": "Webdesign Agentur in {city}",
+    "studio": "Studio",
+    "languages": "Sprachen",
+    "rights": "Amr Salem Digital Studio. Alle Rechte vorbehalten.",
+    "social": { "whatsapp": "WhatsApp", "facebook": "Facebook", "linkedin": "LinkedIn" }
+  },
+  "Locations": {
+    "saudi-arabia": "Saudi-Arabien", "riyadh": "Riad", "jeddah": "Dschidda", "uae": "VAE", "dubai": "Dubai",
+    "sharjah": "Schardscha", "kuwait": "Kuwait", "egypt": "Ägypten", "cairo": "Kairo", "alexandria": "Alexandria"
+  },
+  "NotFound": {
+    "title": "Seite nicht gefunden",
+    "text": "Dieser Link existiert nicht oder wurde verschoben. Zurück zur Startseite oder zu unseren Leistungen.",
+    "back": "Zur Startseite"
+  }
+}

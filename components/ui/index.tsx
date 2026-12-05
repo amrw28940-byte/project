@@ -1,9 +1,6 @@
 import Link from "next/link";
+import { ArrowLeft, ArrowUpLeft } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
-
-/* ---------------------------------------------------------------------------
-   مكونات التصميم الأساسية (Server Components — بدون JavaScript على المتصفح)
---------------------------------------------------------------------------- */
 
 export function cx(...classes: (string | false | null | undefined)[]) {
   return classes.filter(Boolean).join(" ");
@@ -106,4 +103,23 @@ export function SectionHeading({
       {lead ? <p className="text-base leading-8 text-muted sm:text-lg text-pretty">{lead}</p> : null}
     </div>
   );
+}
+
+export function ForwardArrow({ className, group = "btn" }: { className?: string; group?: "btn" | "card" }) {
+  return (
+    <ArrowLeft
+      aria-hidden
+      className={cx(
+        "size-4 shrink-0 transition-transform duration-300 ltr:-scale-x-100",
+        group === "btn"
+          ? "rtl:group-hover/btn:-translate-x-1 ltr:group-hover/btn:translate-x-1"
+          : "rtl:group-hover:-translate-x-1 ltr:group-hover:translate-x-1",
+        className
+      )}
+    />
+  );
+}
+
+export function OutArrow({ className }: { className?: string }) {
+  return <ArrowUpLeft aria-hidden className={cx("ltr:-scale-x-100", className)} />;
 }

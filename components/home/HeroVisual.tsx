@@ -4,9 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 
 type Props = {
-  /** صور المشاريع المستخدمة كـ textures في المشهد ثلاثي الأبعاد */
   textures: string[];
-  /** 3 مشاريع للتكوين الثابت (موبايل / reduced motion / قبل تحميل المشهد) */
   stills: { src: string; alt: string }[];
 };
 
@@ -34,7 +32,6 @@ export default function HeroVisual({ textures, stills }: Props) {
     let dispose: (() => void) | undefined;
     let cancelled = false;
 
-    // نستنى لحد ما المتصفح يفضى بعد التحميل علشان المشهد ما ينافسش الـ LCP
     const idle =
       window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 1200) as unknown as number);
     const cancelIdle = window.cancelIdleCallback ?? window.clearTimeout;
@@ -61,7 +58,6 @@ export default function HeroVisual({ textures, stills }: Props) {
 
   return (
     <div className="relative h-full w-full">
-      {/* التكوين الثابت — HTML عادي بيتعرض فوراً */}
       <div
         aria-hidden={ready}
         className={`absolute inset-0 grid place-items-center transition-opacity duration-1000 [perspective:1400px] ${
@@ -98,7 +94,6 @@ export default function HeroVisual({ textures, stills }: Props) {
         </div>
       </div>
 
-      {/* المشهد ثلاثي الأبعاد — ديسكتوب فقط */}
       <canvas
         ref={canvasRef}
         aria-hidden

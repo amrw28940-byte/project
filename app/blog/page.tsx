@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { client, urlFor } from "../../sanity/lib/client";
+import { SITE_NAME, SITE_LOCALE } from "@/lib/site";
 import {
   FaCalendarAlt,
   FaClock,
@@ -14,11 +15,20 @@ import {
 export const revalidate = 60; // تحديث تلقائي للمقالات كل 60 ثانية
 
 export const metadata: Metadata = {
-  title: "المدونة التقنية ودليل الـ SEO | استوديو م. عمرو سالم الرقمي",
+  title: "المدونة التقنية ودليل الـ SEO",
   description:
     "مقالات وشروحات متخصصة في تطوير المواقع بـ Next.js وووردبريس ومتاجر شوبيفاي وأسرار تصدر نتائج البحث الأولى في جوجل (SEO) بقلم م. عمرو محمد السيد.",
   alternates: {
     canonical: "/blog",
+  },
+  openGraph: {
+    title: "المدونة التقنية ودليل الـ SEO",
+    description:
+      "مقالات وشروحات متخصصة في تطوير المواقع بـ Next.js وووردبريس ومتاجر شوبيفاي وأسرار تصدر نتائج البحث الأولى في جوجل (SEO).",
+    url: "/blog",
+    siteName: SITE_NAME,
+    locale: SITE_LOCALE,
+    type: "website",
   },
 };
 

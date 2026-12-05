@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
+import { SITE_URL, SITE_NAME } from "@/lib/site";
 import SaudiDesignClient from './SaudiDesignClient';
 
 export const metadata: Metadata = {
-  title: 'شركة تصميم مواقع الكترونية في السعودية | حلول رقمية بمعايير عالمية | عمرو سالم',
+  title: 'شركة تصميم مواقع الكترونية في السعودية | حلول رقمية بمعايير عالمية',
   description: 'أفضل شركة تصميم مواقع الكترونية في السعودية (الرياض، جدة، الدمام). نصمم مواقع شركات ومتاجر إلكترونية فائقة السرعة بـ Next.js وووردبريس مع ربط مدى، تمارا، تابي، وتصدر نتائج جوجل SEO.',
   keywords: [
     'شركة تصميم مواقع الكترونية في السعودية',
@@ -20,13 +21,13 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: 'Amr Salem' }],
   alternates: {
-    canonical: 'https://yourwebsite.com/websitedesigncompanysaudiarabia',
+    canonical: '/websitedesigncompanysaudiarabia',
   },
   openGraph: {
     title: 'شركة تصميم مواقع الكترونية في السعودية | تصدر السوق السعودي',
     description: 'نحول رؤيتك التجارية في المملكة إلى منصة رقمية فائقة السرعة والأمان، متوافقة مع أنظمة الدفع والشحن السعودية ومعايير السيو القياسية.',
-    url: 'https://yourwebsite.com/websitedesigncompanysaudiarabia',
-    siteName: 'Amr Salem Digital Studio',
+    url: '/websitedesigncompanysaudiarabia',
+    siteName: SITE_NAME,
     locale: 'ar_SA',
     type: 'website',
   },
@@ -41,8 +42,8 @@ export default function WebsiteDesignSaudiArabiaPage() {
         "@type": "ProfessionalService",
         "name": "شركة تصميم مواقع الكترونية في السعودية - عمرو سالم",
         "description": "تصميم وتطوير المواقع الإلكترونية والمتاجر الرقمية للشركات والمؤسسات في المملكة العربية السعودية بأحدث تقنيات الويب وNext.js.",
-        "telephone": "+2010120347946",
-        "url": "https://yourwebsite.com/websitedesigncompanysaudiarabia",
+        "telephone": "+201020347946",
+        "url": `${SITE_URL}/websitedesigncompanysaudiarabia`,
         "areaServed": [
           { "@type": "Country", "name": "Saudi Arabia" },
           { "@type": "City", "name": "Riyadh" },

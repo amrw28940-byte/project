@@ -19,6 +19,20 @@ const nextConfig: NextConfig = {
 
   compress: true,
 
+  // روابط *.vercel.app الخاصة بنسخة الإنتاج تتحول للدومين الأساسي.
+  // الشرط على VERCEL_ENV علشان روابط الـ Preview تفضل شغالة.
+  async redirects() {
+    if (process.env.VERCEL_ENV !== "production") return [];
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "(?<sub>.+)\\.vercel\\.app" }],
+        destination: "https://amrsalm.com/:path*",
+        permanent: true,
+      },
+    ];
+  },
+
   async headers() {
     return [
       {

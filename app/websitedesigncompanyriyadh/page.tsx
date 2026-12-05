@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
+import { SITE_URL, SITE_NAME } from "@/lib/site";
 import RiyadhDesignClient from './RiyadhDesignClient';
 
 export const metadata: Metadata = {
-  title: 'شركة تصميم مواقع الكترونية في الرياض | برمجة مواقع ومتاجر متصدرة | عمرو سالم',
+  title: 'شركة تصميم مواقع الكترونية في الرياض | برمجة مواقع ومتاجر متصدرة',
   description: 'أفضل شركة تصميم مواقع الكترونية في الرياض (الملقا، العليا، الياسمين، النرجس، KAFD). نصمم مواقع شركات ومتاجر إلكترونية فائقة السرعة بـ Next.js وووردبريس مع ربط مدى، تمارا، تابي، وتصدر جوجل SEO.',
   keywords: [
     'شركة تصميم مواقع الكترونية في الرياض',
@@ -21,13 +22,13 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: 'Amr Salem' }],
   alternates: {
-    canonical: 'https://yourwebsite.com/websitedesigncompanyriyadh',
+    canonical: '/websitedesigncompanyriyadh',
   },
   openGraph: {
     title: 'شركة تصميم مواقع الكترونية في الرياض | واجهات رقمية تليق بالعاصمة',
     description: 'نبتكر للشركات والمؤسسات والمتاجر في الرياض منصات رقمية فائقة السرعة والأمان، متوافقة مع أنظمة الدفع والشحن السعودية ومعايير السيو القياسية.',
-    url: 'https://yourwebsite.com/websitedesigncompanyriyadh',
-    siteName: 'Amr Salem Digital Studio',
+    url: '/websitedesigncompanyriyadh',
+    siteName: SITE_NAME,
     locale: 'ar_SA',
     type: 'website',
   },
@@ -41,8 +42,8 @@ export default function WebsiteDesignRiyadhPage() {
         "@type": "ProfessionalService",
         "name": "شركة تصميم مواقع الكترونية في الرياض - عمرو سالم",
         "description": "تصميم وبرمجة المواقع الإلكترونية والمتاجر الرقمية للشركات والمؤسسات في مدينة الرياض بأحدث تقنيات الويب Next.js و WordPress مع تهيئة كاملة لمحركات البحث SEO.",
-        "telephone": "+2010120347946",
-        "url": "https://yourwebsite.com/websitedesigncompanyriyadh",
+        "telephone": "+201020347946",
+        "url": `${SITE_URL}/websitedesigncompanyriyadh`,
         "areaServed": [
           { "@type": "City", "name": "Riyadh" },
           { "@type": "AdministrativeArea", "name": "Al Malqa, Riyadh" },

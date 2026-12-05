@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
+import { SITE_URL, SITE_NAME } from "@/lib/site";
 import WordpressServiceClient from './WordpressServiceClient';
 
 export const metadata: Metadata = {
-  title: 'تصميم مواقع ووردبريس احترافية | برمجة قوالب خاصة ومتاجر ووكومرس | عمرو سالم',
+  title: 'تصميم مواقع ووردبريس احترافية | برمجة قوالب خاصة ومتاجر ووكومرس',
   description: 'أفضل شركة تصميم وتطوير مواقع ووردبريس (WordPress & WooCommerce) في مصر، السعودية، الإمارات، والكويت. نبرمج قوالب مخصصة خالية من البطء، متاجر إلكترونية متكاملة، ومواقع شركات وعيادات وعقارات فائقة السرعة ومؤمنة 100% ومؤسسة لتصدر نتائج جوجل SEO.',
   keywords: [
     'تصميم مواقع ووردبريس',
@@ -21,14 +22,14 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: 'Amr Salem' }],
   alternates: {
-    canonical: 'https://yourwebsite.com/services/wordpress',
+    canonical: '/services/wordpress',
   },
   openGraph: {
     title: 'خدمة تصميم وبرمجة مواقع ووردبريس (WordPress) | سرعة، أمان، وصدارة في جوجل',
     description: 'نحول نظام ووردبريس إلى منصة رقمية خارقة السرعة والأمان لشركتك أو متجرك الإلكتروني، مع لوحة تحكم عربية سهلة وتكامل شامل مع بوابات الدفع والشحن في مصر والخليج.',
-    url: 'https://yourwebsite.com/services/wordpress',
-    siteName: 'Amr Salem Digital Studio',
-    locale: 'ar_EG',
+    url: '/services/wordpress',
+    siteName: SITE_NAME,
+    locale: 'ar_SA',
     type: 'website',
   },
 };
@@ -45,7 +46,7 @@ export default function WordpressServicePage() {
           "@type": "ProfessionalService",
           "name": "Amr Salem Digital Studio",
           "telephone": "+201020347946",
-          "url": "https://yourwebsite.com"
+          "url": `${SITE_URL}`
         },
         "areaServed": [
           { "@type": "Country", "name": "Egypt" },

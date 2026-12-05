@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
+import { SITE_URL, SITE_NAME } from "@/lib/site";
 import JeddahDesignClient from './JeddahDesignClient';
 
 export const metadata: Metadata = {
-  title: 'شركة تصميم مواقع الكترونية في جدة | برمجة مواقع ومتاجر متصدرة | عمرو سالم',
+  title: 'شركة تصميم مواقع الكترونية في جدة | برمجة مواقع ومتاجر متصدرة',
   description: 'أفضل شركة تصميم مواقع الكترونية في جدة (طريق الملك، التحلية، الروضة، أبحر، الشاطئ، السلامة). نصمم مواقع شركات، سياحة، استيراد، ومتاجر إلكترونية فائقة السرعة بـ Next.js وووردبريس مع ربط مدى، تمارا، تابي، وتصدر جوجل SEO.',
   keywords: [
     'شركة تصميم مواقع الكترونية في جدة',
@@ -22,13 +23,13 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: 'Amr Salem' }],
   alternates: {
-    canonical: 'https://yourwebsite.com/websitedesigncompanyjeddah',
+    canonical: '/websitedesigncompanyjeddah',
   },
   openGraph: {
     title: 'شركة تصميم مواقع الكترونية في جدة | واجهات رقمية لعروس البحر الأحمر',
     description: 'نبتكر للشركات، المتاجر، والمنشآت السياحية والتجارية في جدة منصات رقمية فائقة السرعة والأمان، متوافقة مع أنظمة الدفع والشحن السعودية ومعايير السيو القياسية.',
-    url: 'https://yourwebsite.com/websitedesigncompanyjeddah',
-    siteName: 'Amr Salem Digital Studio',
+    url: '/websitedesigncompanyjeddah',
+    siteName: SITE_NAME,
     locale: 'ar_SA',
     type: 'website',
   },
@@ -42,8 +43,8 @@ export default function WebsiteDesignJeddahPage() {
         "@type": "ProfessionalService",
         "name": "شركة تصميم مواقع الكترونية في جدة - عمرو سالم",
         "description": "تصميم وبرمجة المواقع الإلكترونية والمتاجر الرقمية للشركات والمؤسسات والقطاع السياحي واللوجستي في مدينة جدة بأحدث تقنيات الويب Next.js و WordPress مع تهيئة كاملة لمحركات البحث SEO.",
-        "telephone": "+2010120347946",
-        "url": "https://yourwebsite.com/websitedesigncompanyjeddah",
+        "telephone": "+201020347946",
+        "url": `${SITE_URL}/websitedesigncompanyjeddah`,
         "areaServed": [
           { "@type": "City", "name": "Jeddah" },
           { "@type": "AdministrativeArea", "name": "Al Rawdah, Jeddah" },

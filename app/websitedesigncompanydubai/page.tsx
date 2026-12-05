@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
+import { SITE_URL, SITE_NAME } from "@/lib/site";
 import DubaiDesignClient from './DubaiDesignClient';
 
 export const metadata: Metadata = {
-  title: 'شركة تصميم مواقع الكترونية في دبي | برمجة مواقع ومتاجر متصدرة | عمرو سالم',
+  title: 'شركة تصميم مواقع الكترونية في دبي | برمجة مواقع ومتاجر متصدرة',
   description: 'أفضل شركة تصميم مواقع الكترونية في دبي (الخليج التجاري، دبي مارينا، DIFC، جميرا، JLT، جبل علي). نصمم مواقع عقارية، سياحية، شركات، ومتاجر إلكترونية فائقة السرعة بـ Next.js وووردبريس مع ربط Stripe، تابي، تمارا، وتصدر جوجل SEO.',
   keywords: [
     'شركة تصميم مواقع الكترونية في دبي',
@@ -22,13 +23,13 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: 'Amr Salem' }],
   alternates: {
-    canonical: 'https://yourwebsite.com/websitedesigncompanydubai',
+    canonical: '/websitedesigncompanydubai',
   },
   openGraph: {
     title: 'شركة تصميم مواقع الكترونية في دبي | واجهات رقمية عالمية المستوى',
     description: 'نبتكر للشركات، المطورين العقاريين، العيادات، والمتاجر في دبي منصات رقمية فائقة السرعة والأمان، ثنائية ومتعددة اللغات (AR/EN/RU)، متوافقة مع بوابات الدفع في دبي ومعايير تصدر جوجل SEO.',
-    url: 'https://yourwebsite.com/websitedesigncompanydubai',
-    siteName: 'Amr Salem Digital Studio',
+    url: '/websitedesigncompanydubai',
+    siteName: SITE_NAME,
     locale: 'ar_AE',
     type: 'website',
   },
@@ -42,8 +43,8 @@ export default function WebsiteDesignDubaiPage() {
         "@type": "ProfessionalService",
         "name": "شركة تصميم مواقع الكترونية في دبي - عمرو سالم",
         "description": "تصميم وبرمجة المواقع الإلكترونية والمتاجر الرقمية والمنصات العقارية والسياحية والطبية للشركات في إمارة دبي بأحدث تقنيات الويب Next.js و WordPress مع تهيئة كاملة لمحركات البحث SEO.",
-        "telephone": "+2010120347946",
-        "url": "https://yourwebsite.com/websitedesigncompanydubai",
+        "telephone": "+201020347946",
+        "url": `${SITE_URL}/websitedesigncompanydubai`,
         "areaServed": [
           { "@type": "City", "name": "Dubai" },
           { "@type": "AdministrativeArea", "name": "Business Bay, Dubai" },

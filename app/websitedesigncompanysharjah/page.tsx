@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
+import { SITE_URL, SITE_NAME } from "@/lib/site";
 import SharjahDesignClient from './SharjahDesignClient';
 
 export const metadata: Metadata = {
-  title: 'شركة تصميم مواقع الكترونية في الشارقة | برمجة مواقع ومتاجر متصدرة | عمرو سالم',
+  title: 'شركة تصميم مواقع الكترونية في الشارقة | برمجة مواقع ومتاجر متصدرة',
   description: 'أفضل شركة تصميم مواقع الكترونية في الشارقة (المجاز، مويلح، الخان، النهدة، الصناعية، SAIF Zone، الحمرية). نصمم مواقع شركات ومصانع وعقارات ومتاجر إلكترونية فائقة السرعة بـ Next.js وووردبريس مع ربط Stripe، تابي، تمارا، وتصدر جوجل SEO.',
   keywords: [
     'شركة تصميم مواقع الكترونية في الشارقة',
@@ -22,13 +23,13 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: 'Amr Salem' }],
   alternates: {
-    canonical: 'https://yourwebsite.com/websitedesigncompanysharjah',
+    canonical: '/websitedesigncompanysharjah',
   },
   openGraph: {
     title: 'شركة تصميم مواقع الكترونية في الشارقة | حلول رقمية للصناعة والتجارة والأعمال',
     description: 'نبتكر للشركات، المصانع، المعارض، والمتاجر في إمارة الشارقة منصات رقمية فائقة السرعة والأمان، ثنائية اللغة (عربي/إنجليزي)، متوافقة مع بوابات الدفع الإماراتية ومعايير تصدر جوجل SEO.',
-    url: 'https://yourwebsite.com/websitedesigncompanysharjah',
-    siteName: 'Amr Salem Digital Studio',
+    url: '/websitedesigncompanysharjah',
+    siteName: SITE_NAME,
     locale: 'ar_AE',
     type: 'website',
   },
@@ -42,8 +43,8 @@ export default function WebsiteDesignSharjahPage() {
         "@type": "ProfessionalService",
         "name": "شركة تصميم مواقع الكترونية في الشارقة - عمرو سالم",
         "description": "تصميم وبرمجة المواقع الإلكترونية والمتاجر الرقمية والمنصات الصناعية والعقارية والتعليمية للشركات والمؤسسات في إمارة الشارقة بأحدث تقنيات الويب Next.js و WordPress مع تهيئة كاملة لمحركات البحث SEO.",
-        "telephone": "+2010120347946",
-        "url": "https://yourwebsite.com/websitedesigncompanysharjah",
+        "telephone": "+201020347946",
+        "url": `${SITE_URL}/websitedesigncompanysharjah`,
         "areaServed": [
           { "@type": "City", "name": "Sharjah" },
           { "@type": "AdministrativeArea", "name": "Al Majaz, Sharjah" },

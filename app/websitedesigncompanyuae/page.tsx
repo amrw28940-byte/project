@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
+import { SITE_URL, SITE_NAME } from "@/lib/site";
 import UAEDesignClient from './UAEDesignClient';
 
 export const metadata: Metadata = {
-  title: 'شركة تصميم مواقع الكترونية في الامارات | برمجة مواقع ومتاجر متصدرة | عمرو سالم',
+  title: 'شركة تصميم مواقع الكترونية في الامارات | برمجة مواقع ومتاجر متصدرة',
   description: 'أفضل شركة تصميم مواقع الكترونية في الامارات (دبي، أبوظبي، الشارقة، عجمان، رأس الخيمة، الفجيرة). نصمم مواقع شركات وعقارات ومتاجر إلكترونية فائقة السرعة بـ Next.js وووردبريس مع ربط Stripe، تابي، تمارا، وتصدر جوجل SEO.',
   keywords: [
     'شركة تصميم مواقع الكترونية في الامارات',
@@ -21,13 +22,13 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: 'Amr Salem' }],
   alternates: {
-    canonical: 'https://yourwebsite.com/websitedesigncompanyuae',
+    canonical: '/websitedesigncompanyuae',
   },
   openGraph: {
     title: 'شركة تصميم مواقع الكترونية في الامارات | هندسة رقمية بمعايير عالمية',
     description: 'نحول رؤيتك الاستثمارية في دولة الإمارات إلى منصة رقمية فائقة السرعة والأمان، ثنائية اللغة (عربي/إنجليزي)، متوافقة مع بوابات الدفع الإماراتية ومعايير تصدر جوجل SEO.',
-    url: 'https://yourwebsite.com/websitedesigncompanyuae',
-    siteName: 'Amr Salem Digital Studio',
+    url: '/websitedesigncompanyuae',
+    siteName: SITE_NAME,
     locale: 'ar_AE',
     type: 'website',
   },
@@ -41,8 +42,8 @@ export default function WebsiteDesignUAEPage() {
         "@type": "ProfessionalService",
         "name": "شركة تصميم مواقع الكترونية في الامارات - عمرو سالم",
         "description": "تصميم وبرمجة المواقع الإلكترونية والمتاجر الرقمية والمنصات العقارية والسياحية للشركات في دولة الإمارات العربية المتحدة بأحدث تقنيات الويب Next.js و WordPress مع تهيئة كاملة لمحركات البحث SEO.",
-        "telephone": "+2010120347946",
-        "url": "https://yourwebsite.com/websitedesigncompanyuae",
+        "telephone": "+201020347946",
+        "url": `${SITE_URL}/websitedesigncompanyuae`,
         "areaServed": [
           { "@type": "Country", "name": "United Arab Emirates" },
           { "@type": "City", "name": "Dubai" },

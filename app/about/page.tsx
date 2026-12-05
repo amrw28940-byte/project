@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { SITE_URL, SITE_NAME } from "@/lib/site";
 import AboutPageClient from './AboutPageClient';
 
 export const metadata: Metadata = {
@@ -20,14 +21,14 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: 'Amr Mohamed El-Sayed (Amr Salem)' }],
   alternates: {
-    canonical: 'https://yourwebsite.com/about',
+    canonical: '/about',
   },
   openGraph: {
     title: 'من نحن | م. عمرو محمد السيد — 11 عاماً من الريادة في هندسة الويب والـ SEO',
     description: 'قصة 11 عاماً من الخبرة التقنية وبناء أكثر من 180 مشروعاً رقمياً متصدراً في مصر، السعودية، الإمارات، والكويت بأحدث تقنيات Next.js و WordPress و Shopify.',
-    url: 'https://yourwebsite.com/about',
-    siteName: 'Amr Salem Digital Studio',
-    locale: 'ar_EG',
+    url: '/about',
+    siteName: SITE_NAME,
+    locale: 'ar_SA',
     type: 'profile',
   },
 };
@@ -38,18 +39,18 @@ export default function AboutPage() {
     "@graph": [
       {
         "@type": "ProfilePage",
-        "@id": "https://yourwebsite.com/about#profilepage",
-        "url": "https://yourwebsite.com/about",
+        "@id": `${SITE_URL}/about#profilepage`,
+        "url": `${SITE_URL}/about`,
         "name": "من نحن - م. عمرو محمد السيد (عمرو سالم) | استوديو هندسة الويب والـ SEO",
         "mainEntity": {
           "@type": "Person",
-          "@id": "https://yourwebsite.com/#person",
+          "@id": `${SITE_URL}/#person`,
           "name": "عمرو محمد السيد",
           "alternateName": ["عمرو سالم", "Amr Mohamed El-Sayed", "Amr Salem"],
           "jobTitle": "Full-Stack Web Architect, E-Commerce Engineer & Senior SEO Specialist",
           "description": "مطور ويب وباحث تقني وخبير تحسين محركات البحث (SEO) بخبرة تزيد عن 11 عاماً في بناء منصات Next.js، WordPress، ومتاجر Shopify في مصر والخليج العربي.",
           "telephone": "+201020347946",
-          "url": "https://yourwebsite.com",
+          "url": `${SITE_URL}`,
           "knowsAbout": [
             "Next.js 15 App Router",
             "React & TypeScript",
@@ -61,11 +62,11 @@ export default function AboutPage() {
           ],
           "worksFor": {
             "@type": "ProfessionalService",
-            "@id": "https://yourwebsite.com/#organization",
+            "@id": `${SITE_URL}/#organization`,
             "name": "Amr Salem Digital Studio - استوديو م. عمرو محمد السيد الرقمي",
             "foundingDate": "2015",
             "founder": {
-              "@id": "https://yourwebsite.com/#person"
+              "@id": `${SITE_URL}/#person`
             },
             "telephone": "+201020347946",
             "areaServed": [

@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
+import { SITE_URL, SITE_NAME } from "@/lib/site";
 import AlexandriaDesignClient from './AlexandriaDesignClient';
 
 export const metadata: Metadata = {
-  title: 'شركة تصميم مواقع الكترونية في الإسكندرية | برمجة مواقع ومتاجر متصدرة | عمرو سالم',
+  title: 'شركة تصميم مواقع الكترونية في الإسكندرية | برمجة مواقع ومتاجر متصدرة',
   description: 'أفضل شركة تصميم مواقع الكترونية في الإسكندرية (سموحة، سيدي جابر، رشدي، لوران، ميامي، برج العرب، الساحل الشمالي). نصمم مواقع شركات ومتاجر إلكترونية فائقة السرعة بـ Next.js وووردبريس مع ربط Paymob، فوري، بوسطة، وتصدر جوجل SEO.',
   keywords: [
     'شركة تصميم مواقع الكترونية في الإسكندرية',
@@ -20,14 +21,14 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: 'Amr Salem' }],
   alternates: {
-    canonical: 'https://yourwebsite.com/websitedesigncompanyalexandria',
+    canonical: '/websitedesigncompanyalexandria',
   },
   openGraph: {
     title: 'شركة تصميم مواقع الكترونية في الإسكندرية | هندسة رقمية لعروس المتوسط',
     description: 'نبتكر للشركات، المتاجر، والمنشآت التجارية والسياحية في الإسكندرية منصات رقمية فائقة السرعة والأمان، متوافقة مع بوابات الدفع والشحن ومعايير تصدر جوجل SEO.',
-    url: 'https://yourwebsite.com/websitedesigncompanyalexandria',
-    siteName: 'Amr Salem Digital Studio',
-    locale: 'ar_EG',
+    url: '/websitedesigncompanyalexandria',
+    siteName: SITE_NAME,
+    locale: 'ar_SA',
     type: 'website',
   },
 };
@@ -40,8 +41,8 @@ export default function WebsiteDesignAlexandriaPage() {
         "@type": "ProfessionalService",
         "name": "شركة تصميم مواقع الكترونية في الإسكندرية - عمرو سالم",
         "description": "تصميم وبرمجة المواقع الإلكترونية والمتاجر الرقمية للشركات والمؤسسات التجارية والسياحية في محافظة الإسكندرية بأحدث تقنيات الويب Next.js و WordPress مع تهيئة كاملة لمحركات البحث SEO.",
-        "telephone": "+2010120347946",
-        "url": "https://yourwebsite.com/websitedesigncompanyalexandria",
+        "telephone": "+201020347946",
+        "url": `${SITE_URL}/websitedesigncompanyalexandria`,
         "areaServed": [
           { "@type": "City", "name": "Alexandria" },
           { "@type": "AdministrativeArea", "name": "Smouha, Alexandria" },

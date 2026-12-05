@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
+import { SITE_URL, SITE_NAME } from "@/lib/site";
 import NextjsServiceClient from './NextjsServiceClient';
 
 export const metadata: Metadata = {
-  title: 'تصميم مواقع الكترونية Next.js | برمجة وتطوير تطبيقات الويب السريعة | عمرو سالم',
+  title: 'تصميم مواقع الكترونية Next.js | برمجة وتطوير تطبيقات الويب السريعة',
   description: 'خدمة تصميم وبرمجة وتطوير مواقع Next.js 15 و React المتطورة. نصمم مواقع شركات، منصات عقارية وسياحية، ومتاجر Headless E-Commerce فائقة السرعة (99% PageSpeed) ومهيأة لتصدر نتائج جوجل SEO في مصر والسعودية والإمارات والكويت.',
   keywords: [
     'تصميم مواقع الكترونية next js',
@@ -20,14 +21,14 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: 'Amr Salem' }],
   alternates: {
-    canonical: 'https://yourwebsite.com/services/nextjs',
+    canonical: '/services/nextjs',
   },
   openGraph: {
     title: 'خدمة تصميم وبرمجة مواقع Next.js | سرعة خارقة وصدارة مطلقة في جوجل',
     description: 'نحول أفكارك وشركتك إلى منصة رقمية خارقة السرعة باستخدام أحدث معمارية Next.js 15 App Router و React و Tailwind CSS مع تأسيس SEO تقني متكامل.',
-    url: 'https://yourwebsite.com/services/nextjs',
-    siteName: 'Amr Salem Digital Studio',
-    locale: 'ar_EG',
+    url: '/services/nextjs',
+    siteName: SITE_NAME,
+    locale: 'ar_SA',
     type: 'website',
   },
 };
@@ -43,8 +44,8 @@ export default function NextjsServicePage() {
         "provider": {
           "@type": "ProfessionalService",
           "name": "Amr Salem Digital Studio",
-          "telephone": "+2010120347946",
-          "url": "https://yourwebsite.com"
+          "telephone": "+201020347946",
+          "url": `${SITE_URL}`
         },
         "areaServed": [
           { "@type": "Country", "name": "Egypt" },

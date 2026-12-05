@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PortableText, type PortableTextComponents } from "@portabletext/react";
 import { client, urlFor } from "../../../sanity/lib/client";
+import { SITE_NAME, SITE_LOCALE, stripBrandSuffix } from "@/lib/site";
 import {
   FaCalendarAlt,
   FaClock,
@@ -112,11 +113,13 @@ export async function generateMetadata({
 
   if (!post) {
     return {
-      title: "المقال غير موجود | استوديو م. عمرو سالم",
+      title: "المقال غير موجود",
+      robots: { index: false },
     };
   }
 
-  const metaTitle = post.seoTitle || `${post.title} | م. عمرو سالم`;
+  const metaTitle = stripBrandSuffix(post.seoTitle || post.title);
+  const canonicalPath = `/blog/${post.slug}`;
   const metaDescription = post.seoDescription || post.excerpt || "";
   const ogImage = post.mainImage
     ? urlFor(post.mainImage).width(1200).height(630).url()
@@ -126,9 +129,15 @@ export async function generateMetadata({
     title: metaTitle,
     description: metaDescription,
     keywords: post.seoKeywords || [],
+    alternates: {
+      canonical: canonicalPath,
+    },
     openGraph: {
       title: metaTitle,
       description: metaDescription,
+      url: canonicalPath,
+      siteName: SITE_NAME,
+      locale: SITE_LOCALE,
       type: "article",
       publishedTime: post.publishedAt,
       images: [

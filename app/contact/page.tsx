@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
+import { SITE_URL, SITE_NAME } from "@/lib/site";
 import ContactClient from './ContactClient';
 
 export const metadata: Metadata = {
-  title: 'اتصل بنا | اطلب عرض سعر واستشارة مجانية لمشروعك | عمرو سالم',
+  title: 'اتصل بنا | اطلب عرض سعر واستشارة مجانية لمشروعك',
   description: 'تواصل الآن مع م. عمرو سالم لتصميم وتطوير المواقع الإلكترونية بـ Next.js وووردبريس، المتاجر الإلكترونية، صفحات الهبوط، وفيديوهات الـ AI، وخدمات الـ SEO في مصر، السعودية، الإمارات، والكويت. استشارة فورية عبر واتساب 01020347946.',
   keywords: [
     'اتصل بنا شركة تصميم مواقع',
@@ -16,14 +17,14 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: 'Amr Salem' }],
   alternates: {
-    canonical: 'https://yourwebsite.com/contact',
+    canonical: '/contact',
   },
   openGraph: {
     title: 'تواصل معنا | ابدأ مشروعك الرقمي اليوم مع م. عمرو سالم',
     description: 'احصل على استشارة تقنية وتسويقية مجانية وعرض سعر مفصل لموقعك أو متجرك الإلكتروني في مصر والخليج.',
-    url: 'https://yourwebsite.com/contact',
-    siteName: 'Amr Salem Digital Studio',
-    locale: 'ar_EG',
+    url: '/contact',
+    siteName: SITE_NAME,
+    locale: 'ar_SA',
     type: 'website',
   },
 };
@@ -36,7 +37,7 @@ export default function ContactPage() {
         "@type": "ContactPage",
         "name": "صفحة اتصل بنا - استوديو م. عمرو سالم الرقمي",
         "description": "تواصل معنا لطلب خدمات تصميم وبرمجة المواقع الإلكترونية والمتاجر الرقمية وتحسين محركات البحث SEO.",
-        "url": "https://yourwebsite.com/contact",
+        "url": `${SITE_URL}/contact`,
         "mainEntity": {
           "@type": "ProfessionalService",
           "name": "Amr Salem Digital Studio",

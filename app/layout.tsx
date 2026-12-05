@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { SITE_URL, SITE_NAME, SITE_LOCALE } from "@/lib/site";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import WebMCPProvider from "../components/WebMCPProvider";
@@ -16,13 +17,22 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.amrsalm.com"),
+  metadataBase: new URL(SITE_URL),
+  applicationName: SITE_NAME,
   title: {
-    default: "استوديو م. عمرو سالم الرقمي | تصميم مواقع وتصدر محركات البحث SEO",
-    template: "%s | م. عمرو سالم",
+    default: `${SITE_NAME} | تصميم مواقع وتصدر محركات البحث SEO`,
+    template: `%s | ${SITE_NAME}`,
   },
   description:
     "تطوير مواقع Next.js سريعة، مواقع ووردبريس، متاجر شوبيفاي، وتحسين محركات البحث (SEO & GEO) لتصدر نتائج جوجل والذكاء الاصطناعي.",
+  openGraph: {
+    siteName: SITE_NAME,
+    locale: SITE_LOCALE,
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+  },
 };
 
 export default function RootLayout({

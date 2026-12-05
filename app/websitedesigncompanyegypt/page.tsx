@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
+import { SITE_URL, SITE_NAME } from "@/lib/site";
 import EgyptDesignClient from './EgyptDesignClient';
 
 export const metadata: Metadata = {
-  title: 'شركة تصميم مواقع الكترونية في مصر | برمجة مواقع ومتاجر متصدرة | عمرو سالم',
+  title: 'شركة تصميم مواقع الكترونية في مصر | برمجة مواقع ومتاجر متصدرة',
   description: 'أفضل شركة تصميم مواقع الكترونية في مصر (القاهرة، الإسكندرية، التجمع الخامس، الشيخ زايد، 6 أكتوبر، المنصورة). نصمم مواقع شركات وعقارات وسياحة ومتاجر إلكترونية فائقة السرعة بـ Next.js وووردبريس مع ربط Paymob، فوري، فاليو، وبوسطة وتصدر جوجل SEO.',
   keywords: [
     'شركة تصميم مواقع الكترونية في مصر',
@@ -22,14 +23,14 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: 'Amr Salem' }],
   alternates: {
-    canonical: 'https://yourwebsite.com/websitedesigncompanyegypt',
+    canonical: '/websitedesigncompanyegypt',
   },
   openGraph: {
     title: 'شركة تصميم مواقع الكترونية في مصر | هندسة رقمية تضاعف مبيعاتك',
     description: 'نبتكر للشركات، المصانع، المطورين العقاريين، والبراندات في مصر منصات رقمية فائقة السرعة والأمان، متكاملة مع Paymob وفوري وفودافون كاش وبوسطة ومهيأة لتصدر نتائج جوجل SEO.',
-    url: 'https://yourwebsite.com/websitedesigncompanyegypt',
-    siteName: 'Amr Salem Digital Studio',
-    locale: 'ar_EG',
+    url: '/websitedesigncompanyegypt',
+    siteName: SITE_NAME,
+    locale: 'ar_SA',
     type: 'website',
   },
 };
@@ -42,8 +43,8 @@ export default function WebsiteDesignEgyptPage() {
         "@type": "ProfessionalService",
         "name": "شركة تصميم مواقع الكترونية في مصر - عمرو سالم",
         "description": "تصميم وبرمجة المواقع الإلكترونية والمتاجر الرقمية والمنصات العقارية والسياحية والتعليمية للشركات والمؤسسات في جمهورية مصر العربية بأحدث تقنيات الويب Next.js و WordPress مع تهيئة كاملة لمحركات البحث SEO.",
-        "telephone": "+2010120347946",
-        "url": "https://yourwebsite.com/websitedesigncompanyegypt",
+        "telephone": "+201020347946",
+        "url": `${SITE_URL}/websitedesigncompanyegypt`,
         "areaServed": [
           { "@type": "Country", "name": "Egypt" },
           { "@type": "City", "name": "Cairo" },

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { client } from "../../../../sanity/lib/client";
+import { SITE_URL } from "@/lib/site";
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
@@ -30,7 +31,7 @@ export async function GET(request: Request) {
         title: p.title,
         category: p.category || "عام",
         excerpt: p.excerpt || "",
-        url: `https://www.amrsalm.com/blog/${p.slug}`,
+        url: `${SITE_URL}/blog/${p.slug}`,
       })),
     });
   } catch (error) {

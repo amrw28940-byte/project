@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
+import { SITE_URL, SITE_NAME } from "@/lib/site";
 import ShopifyServiceClient from './ShopifyServiceClient';
 
 export const metadata: Metadata = {
-  title: 'تصميم متاجر شوبيفاي احترافية | برمجة قوالب Liquid و Headless Shopify | عمرو سالم',
+  title: 'تصميم متاجر شوبيفاي احترافية | برمجة قوالب Liquid و Headless Shopify',
   description: 'أفضل شركة تصميم وتطوير متاجر شوبيفاي (Shopify & Shopify Plus) في مصر، السعودية، الإمارات، والكويت. نبرمج قوالب Liquid مخصصة فائقة السرعة، متاجر Headless بـ Next.js، مع ربط بوابات الدفع (مدى، تابي، تمارا، Paymob، فاليو، KNET) وشركات الشحن وتأسيس السيو.',
   keywords: [
     'تصميم متاجر شوبيفاي',
@@ -21,14 +22,14 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: 'Amr Salem' }],
   alternates: {
-    canonical: 'https://yourwebsite.com/services/shopify',
+    canonical: '/services/shopify',
   },
   openGraph: {
     title: 'خدمة تصميم وبرمجة متاجر شوبيفاي (Shopify) | أطلق براندك العالمي اليوم',
     description: 'نبني لبراندك متجراً إلكترونياً على منصة شوبيفاي العالمية بتصميم فاخر، سرعة خارقة، وربط متكامل للدفع والتقسيط والشحن والـ SEO في مصر والخليج.',
-    url: 'https://yourwebsite.com/services/shopify',
-    siteName: 'Amr Salem Digital Studio',
-    locale: 'ar_EG',
+    url: '/services/shopify',
+    siteName: SITE_NAME,
+    locale: 'ar_SA',
     type: 'website',
   },
 };
@@ -45,7 +46,7 @@ export default function ShopifyServicePage() {
           "@type": "ProfessionalService",
           "name": "Amr Salem Digital Studio",
           "telephone": "+201020347946",
-          "url": "https://yourwebsite.com"
+          "url": `${SITE_URL}`
         },
         "areaServed": [
           { "@type": "Country", "name": "Egypt" },

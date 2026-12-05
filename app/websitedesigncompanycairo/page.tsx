@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
+import { SITE_URL, SITE_NAME } from "@/lib/site";
 import CairoDesignClient from './CairoDesignClient';
 
 export const metadata: Metadata = {
-  title: 'شركة تصميم مواقع الكترونية في القاهرة | برمجة مواقع ومتاجر متصدرة | عمرو سالم',
+  title: 'شركة تصميم مواقع الكترونية في القاهرة | برمجة مواقع ومتاجر متصدرة',
   description: 'أفضل شركة تصميم مواقع الكترونية في القاهرة (مدينة نصر، مصر الجديدة، التجمع الخامس، المعادي، وسط البلد، العاصمة الإدارية). نصمم مواقع شركات وعقارات ومتاجر إلكترونية فائقة السرعة بـ Next.js وووردبريس مع ربط Paymob، فوري، بوسطة، وتصدر جوجل SEO.',
   keywords: [
     'شركة تصميم مواقع الكترونية في القاهرة',
@@ -21,14 +22,14 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: 'Amr Salem' }],
   alternates: {
-    canonical: 'https://yourwebsite.com/websitedesigncompanycairo',
+    canonical: '/websitedesigncompanycairo',
   },
   openGraph: {
     title: 'شركة تصميم مواقع الكترونية في القاهرة | هندسة رقمية لعاصمة المال والأعمال',
     description: 'نبتكر للشركات، المتاجر، والمنشآت التجارية في القاهرة الكبرى منصات رقمية فائقة السرعة والأمان، متوافقة مع بوابات الدفع والشحن ومعايير تصدر جوجل SEO.',
-    url: 'https://yourwebsite.com/websitedesigncompanycairo',
-    siteName: 'Amr Salem Digital Studio',
-    locale: 'ar_EG',
+    url: '/websitedesigncompanycairo',
+    siteName: SITE_NAME,
+    locale: 'ar_SA',
     type: 'website',
   },
 };
@@ -41,8 +42,8 @@ export default function WebsiteDesignCairoPage() {
         "@type": "ProfessionalService",
         "name": "شركة تصميم مواقع الكترونية في القاهرة - عمرو سالم",
         "description": "تصميم وبرمجة المواقع الإلكترونية والمتاجر الرقمية للشركات والمؤسسات التجارية والعقارية والخدمية في القاهرة الكبرى بأحدث تقنيات الويب Next.js و WordPress مع تهيئة كاملة لمحركات البحث SEO.",
-        "telephone": "+2010120347946",
-        "url": "https://yourwebsite.com/websitedesigncompanycairo",
+        "telephone": "+201020347946",
+        "url": `${SITE_URL}/websitedesigncompanycairo`,
         "areaServed": [
           { "@type": "City", "name": "Cairo" },
           { "@type": "AdministrativeArea", "name": "Nasr City, Cairo" },

@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
+import { SITE_URL, SITE_NAME } from "@/lib/site";
 import AiVideoServiceClient from './AiVideoServiceClient';
 
 export const metadata: Metadata = {
-  title: 'تصميم فيديوهات الذكاء الاصطناعي AI | إنتاج إعلانات وريلز احترافية | عمرو سالم',
+  title: 'تصميم فيديوهات الذكاء الاصطناعي AI | إنتاج إعلانات وريلز احترافية',
   description: 'خدمة تصميم وإنتاج فيديوهات الذكاء الاصطناعي (AI Video Production) للشركات والمتاجر والعقارات. نبتكر إعلانات فيديو سينمائية، متحدثين افتراضيين (AI Avatars)، وفيديوهات ريلز وتيك توك وسناب شات تضاعف مبيعاتك بتكلفة أقل وسرعة قياسية.',
   keywords: [
     'تصميم فيديوهات بالذكاء الاصطناعي',
@@ -19,14 +20,14 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: 'Amr Salem' }],
   alternates: {
-    canonical: 'https://yourwebsite.com/services/vidioai',
+    canonical: '/services/vidioai',
   },
   openGraph: {
     title: 'خدمة تصميم وإنتاج فيديوهات الذكاء الاصطناعي AI | ثورة الإعلانات المرئية',
     description: 'نحول أفكارك ومنتجاتك إلى إعلانات فيديو سينمائية خرافية ومقاطع Reels & TikTok عالية التحويل باستخدام أحدث محركات الذكاء الاصطناعي العالمية.',
-    url: 'https://yourwebsite.com/services/vidioai',
-    siteName: 'Amr Salem Digital Studio',
-    locale: 'ar_EG',
+    url: '/services/vidioai',
+    siteName: SITE_NAME,
+    locale: 'ar_SA',
     type: 'website',
   },
 };
@@ -42,8 +43,8 @@ export default function AiVideoServicePage() {
         "provider": {
           "@type": "ProfessionalService",
           "name": "Amr Salem Digital Studio",
-          "telephone": "+2010120347946",
-          "url": "https://yourwebsite.com"
+          "telephone": "+201020347946",
+          "url": `${SITE_URL}`
         },
         "areaServed": [
           { "@type": "Country", "name": "Egypt" },

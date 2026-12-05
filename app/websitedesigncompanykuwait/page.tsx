@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
+import { SITE_URL, SITE_NAME } from "@/lib/site";
 import KuwaitDesignClient from './KuwaitDesignClient';
 
 export const metadata: Metadata = {
-  title: 'شركة تصميم مواقع الكترونية في الكويت | برمجة مواقع ومتاجر كي نت | عمرو سالم',
+  title: 'شركة تصميم مواقع الكترونية في الكويت | برمجة مواقع ومتاجر كي نت',
   description: 'أفضل شركة تصميم مواقع الكترونية في الكويت (العاصمة، حولي، السالمية، الفروانية، الجهراء، الأحمدي). نصمم مواقع شركات ومتاجر إلكترونية فائقة السرعة بـ Next.js وووردبريس مع ربط كي نت KNET، ماي فاتورة، وتصدر جوجل SEO.',
   keywords: [
     'شركة تصميم مواقع الكترونية في الكويت',
@@ -22,13 +23,13 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: 'Amr Salem' }],
   alternates: {
-    canonical: 'https://yourwebsite.com/websitedesigncompanykuwait',
+    canonical: '/websitedesigncompanykuwait',
   },
   openGraph: {
     title: 'شركة تصميم مواقع الكترونية في الكويت | حلول رقمية بمعايير عالمية',
     description: 'نبتكر للشركات، العيادات، والمتاجر في دولة الكويت منصات رقمية فائقة السرعة والأمان، متكاملة مع الدفع عبر KNET وماي فاتورة ومهيأة لتصدر نتائج جوجل.',
-    url: 'https://yourwebsite.com/websitedesigncompanykuwait',
-    siteName: 'Amr Salem Digital Studio',
+    url: '/websitedesigncompanykuwait',
+    siteName: SITE_NAME,
     locale: 'ar_KW',
     type: 'website',
   },
@@ -42,8 +43,8 @@ export default function WebsiteDesignKuwaitPage() {
         "@type": "ProfessionalService",
         "name": "شركة تصميم مواقع الكترونية في الكويت - عمرو سالم",
         "description": "تصميم وبرمجة المواقع الإلكترونية والمتاجر الرقمية للشركات والمؤسسات والعيادات في دولة الكويت بأحدث تقنيات الويب Next.js و WordPress مع ربط KNET وتهيئة كاملة لمحركات البحث SEO.",
-        "telephone": "+2010120347946",
-        "url": "https://yourwebsite.com/websitedesigncompanykuwait",
+        "telephone": "+201020347946",
+        "url": `${SITE_URL}/websitedesigncompanykuwait`,
         "areaServed": [
           { "@type": "Country", "name": "Kuwait" },
           { "@type": "City", "name": "Kuwait City" },

@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
+import { SITE_URL, SITE_NAME } from "@/lib/site";
 import LandingPagesServiceClient from './LandingPagesServiceClient';
 
 export const metadata: Metadata = {
-  title: 'تصميم صفحات الهبوط التسويقية | مضاعفة التحويلات وعائد الإعلانات ROAS | عمرو سالم',
+  title: 'تصميم صفحات الهبوط التسويقية | مضاعفة التحويلات وعائد الإعلانات ROAS',
   description: 'خدمة تصميم وبرمجة صفحات هبوط بيعية وتسويقية (Landing Pages) فائقة السرعة والإقناع. نضاعف مبيعات حملات جوجل، سناب شات، تيك توك، وميتا مع ربط الـ Pixels و Server-Side Tracking وأنظمة الدفع والـ CRM.',
   keywords: [
     'تصميم صفحات الهبوط',
@@ -19,14 +20,14 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: 'Amr Salem' }],
   alternates: {
-    canonical: 'https://yourwebsite.com/services/landing-pages',
+    canonical: '/services/landing-pages',
   },
   openGraph: {
     title: 'تصميم صفحات الهبوط التسويقية | حول نقرات إعلاناتك إلى مبيعات فورية',
     description: 'نصمم ونبرمج صفحات هبوط فائقة السرعة بـ Next.js وووردبريس مخصصة لمضاعفة عائد الحملات الإعلانية الممولة في مصر، السعودية، الإمارات، والكويت.',
-    url: 'https://yourwebsite.com/services/landing-pages',
-    siteName: 'Amr Salem Digital Studio',
-    locale: 'ar_EG',
+    url: '/services/landing-pages',
+    siteName: SITE_NAME,
+    locale: 'ar_SA',
     type: 'website',
   },
 };
@@ -42,8 +43,8 @@ export default function LandingPagesServicePage() {
         "provider": {
           "@type": "ProfessionalService",
           "name": "Amr Salem Digital Studio",
-          "telephone": "+2010120347946",
-          "url": "https://yourwebsite.com"
+          "telephone": "+201020347946",
+          "url": `${SITE_URL}`
         },
         "areaServed": [
           { "@type": "Country", "name": "Egypt" },

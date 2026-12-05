@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
+import { SITE_URL, SITE_NAME } from "@/lib/site";
 import SeoServiceClient from './SeoServiceClient';
 
 export const metadata: Metadata = {
-  title: 'شركة تحسين محركات البحث SEO | تصدر نتائج جوجل الأولى ومضاعفة المبيعات | عمرو سالم',
+  title: 'شركة تحسين محركات البحث SEO | تصدر نتائج جوجل الأولى ومضاعفة المبيعات',
   description: 'أفضل خدمة تحسين محركات البحث (SEO) ومضاعفة الزيارات المجانية في مصر، السعودية، الإمارات، والكويت. نقدم السيو التقني (Technical SEO)، السيو المحلي (Local SEO)، بناء الروابط (Backlinks)، وتهيئة متاجر سلة وزد وشوبيفاي وووردبريس ومواقع Next.js لتصدر الصفحة الأولى في جوجل.',
   keywords: [
     'تحسين محركات البحث',
@@ -22,14 +23,14 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: 'Amr Salem' }],
   alternates: {
-    canonical: 'https://yourwebsite.com/services/seo',
+    canonical: '/services/seo',
   },
   openGraph: {
     title: 'خدمة تحسين محركات البحث (SEO) | سيطر على الصفحة الأولى في جوجل',
     description: 'حول موقعك أو متجرك الإلكتروني إلى ماكينة مبيعات وزيارات مجانية مستدامة عبر استراتيجيات السيو التقني والتسويقي الحديثة والمتوافقة مع خوارزميات جوجل والذكاء الاصطناعي.',
-    url: 'https://yourwebsite.com/services/seo',
-    siteName: 'Amr Salem Digital Studio',
-    locale: 'ar_EG',
+    url: '/services/seo',
+    siteName: SITE_NAME,
+    locale: 'ar_SA',
     type: 'website',
   },
 };
@@ -46,7 +47,7 @@ export default function SeoServicePage() {
           "@type": "ProfessionalService",
           "name": "Amr Salem Digital Studio",
           "telephone": "+201020347946",
-          "url": "https://yourwebsite.com"
+          "url": `${SITE_URL}`
         },
         "areaServed": [
           { "@type": "Country", "name": "Egypt" },

@@ -70,7 +70,7 @@ export default function Contact({ id = "contact" }: { id?: string }) {
               sendEmail: t("sendEmail"),
               sendWhatsapp: t("sendWhatsapp"),
               note: t("note"),
-              subject: t("subject"),
+              subject: t.raw("subject") as string,
             }}
             packages={PACKAGES.map((k) => tp(`packages.${k}.name`))}
           />

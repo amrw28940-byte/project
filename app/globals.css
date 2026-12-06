@@ -58,7 +58,7 @@
 }
 
 html:lang(ru) {
-  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-plex-sans), var(--font-plex-arabic), ui-sans-serif, system-ui, sans-serif;
 }
 
 @keyframes marquee {

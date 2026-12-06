@@ -155,10 +155,15 @@ export const PATHNAMES = {
 export type AppPathname = keyof typeof PATHNAMES;
 export type StaticPathname = Exclude<AppPathname, `${string}[${string}`>;
 
+export const TRANSLATED: Partial<Record<AppPathname, readonly Locale[]>> = {
+  "/services/nextjs": ["ar", "en"],
+};
+
 export const AVAILABLE: Record<AppPathname, readonly Locale[]> = Object.fromEntries(
   Object.keys(PATHNAMES).map((p) => [
     p,
-    p === "/" || p === "/privacy" || p === "/legal" ? LOCALES : p === "/markets/[market]" ? ([] as const) : (["ar"] as const),
+    TRANSLATED[p as AppPathname] ??
+      (p === "/" || p === "/privacy" || p === "/legal" ? LOCALES : p === "/markets/[market]" ? ([] as const) : (["ar"] as const)),
   ])
 ) as unknown as Record<AppPathname, readonly Locale[]>;
 

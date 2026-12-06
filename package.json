@@ -9,12 +9,18 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "translate": "tsx --env-file-if-exists=.env.local scripts/translate-posts.ts",
+    "migrate:language": "tsx --env-file-if-exists=.env.local scripts/sanity-set-language.ts"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
     "@portabletext/react": "^8.0.1",
+    "@sanity/client": "^8.18.0",
+    "@sanity/document-internationalization": "^7.0.1",
     "@sanity/image-url": "^2.2.0",
-    "@sanity/vision": "^6.23.0",
+    "@sanity/language-filter": "^6.0.0",
+    "@sanity/vision": "^6.27.0",
     "framer-motion": "^12.42.0",
     "lucide-react": "^1.21.0",
     "mapbox-gl": "^3.25.0",
@@ -26,7 +32,8 @@
     "react-icons": "^5.6.0",
     "react-map-gl": "^8.1.1",
     "react-player": "^3.4.0",
-    "sanity": "^6.23.0",
+    "sanity": "^6.27.0",
+    "sanity-plugin-internationalized-array": "^6.0.1",
     "styled-components": "^6.4.3",
     "three": "^0.187.0"
   },
@@ -40,6 +47,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.2.9",
     "tailwindcss": "^4",
+    "tsx": "^4.23.15",
     "typescript": "^5"
   }
 }

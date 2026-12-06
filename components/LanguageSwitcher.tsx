@@ -12,10 +12,27 @@ export function rememberLocale(locale: Locale) {
   document.cookie = `${LOCALE_COOKIE}=${locale}; path=/; max-age=31536000; samesite=lax`;
 }
 
+function useHreflang() {
+  const pathname = usePathname();
+  const [map, setMap] = useState<Partial<Record<Locale, string>>>({});
+  useEffect(() => {
+    const next: Partial<Record<Locale, string>> = {};
+    document.querySelectorAll<HTMLLinkElement>('link[rel="alternate"][hreflang]').forEach((link) => {
+      const lang = link.getAttribute("hreflang") as Locale;
+      if ((LOCALES as readonly string[]).includes(lang)) next[lang] = new URL(link.href).pathname;
+    });
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setMap(next);
+  }, [pathname]);
+  return map;
+}
+
 export function useLocaleHref() {
   const pathname = usePathname() as AppPathname;
   const params = useParams();
+  const alternates = useHreflang();
   return (target: Locale) => {
+    if (alternates[target]) return alternates[target]!;
     if (!isAvailable(pathname, target)) return getPathname({ locale: target, href: "/" });
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const href = (pathname.includes("[") ? { pathname, params } : pathname) as any;
@@ -47,7 +64,7 @@ export default function LanguageSwitcher({ variant = "menu" }: { variant?: "menu
 
   const items = LOCALES.map((l) => {
     const sameLocale = l === locale;
-    const available = isAvailable(pathname, l);
+    const available = isAvailable(pathname, l) || hrefFor(l) !== getPathname({ locale: l, href: "/" });
     return (
       <li key={l}>
         <a

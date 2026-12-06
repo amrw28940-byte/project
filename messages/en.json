@@ -36,16 +36,43 @@
     "lead": "From the first line of code until your site ranks and sells — design, development, SEO and content.",
     "details": "Service details",
     "extrasLabel": "Supporting services:",
-    "extras": ["Ongoing website maintenance", "Speed & performance optimization", "Analytics & tracking setup", "Payment & shipping integrations", "Platform migrations", "Conversion rate optimization (CRO)", "Technical security audits", "EasyOrders stores"],
+    "extras": [
+      "Ongoing website maintenance",
+      "Speed & performance optimization",
+      "Analytics & tracking setup",
+      "Payment & shipping integrations",
+      "Platform migrations",
+      "Conversion rate optimization (CRO)",
+      "Technical security audits",
+      "EasyOrders stores"
+    ],
     "addToCart": "Add to cart",
     "orderNow": "Order now",
     "items": {
-      "nextjs": { "name": "Next.js Development", "description": "Lightning-fast websites and web apps built with Next.js and React, engineered to rank on Google from day one." },
-      "seo": { "name": "Search Engine Optimization (SEO)", "description": "Technical, local and semantic SEO that lifts your site to page one and brings visitors who actually buy." },
-      "shopify": { "name": "Shopify Store Design", "description": "Professional Shopify stores with payments and shipping connected, designed to raise your conversion rate." },
-      "wordpress": { "name": "WordPress Website Design", "description": "Custom, fast business websites and WooCommerce stores that are easy for you to manage." },
-      "landing": { "name": "Marketing Landing Pages", "description": "High-converting sales landing pages for your Google, Meta and TikTok ad campaigns." },
-      "ai": { "name": "AI Video Production", "description": "AI-generated ads and marketing videos for your brand and online store." }
+      "nextjs": {
+        "name": "Next.js Development",
+        "description": "Lightning-fast websites and web apps built with Next.js and React, engineered to rank on Google from day one."
+      },
+      "seo": {
+        "name": "Search Engine Optimization (SEO)",
+        "description": "Technical, local and semantic SEO that lifts your site to page one and brings visitors who actually buy."
+      },
+      "shopify": {
+        "name": "Shopify Store Design",
+        "description": "Professional Shopify stores with payments and shipping connected, designed to raise your conversion rate."
+      },
+      "wordpress": {
+        "name": "WordPress Website Design",
+        "description": "Custom, fast business websites and WooCommerce stores that are easy for you to manage."
+      },
+      "landing": {
+        "name": "Marketing Landing Pages",
+        "description": "High-converting sales landing pages for your Google, Meta and TikTok ad campaigns."
+      },
+      "ai": {
+        "name": "AI Video Production",
+        "description": "AI-generated ads and marketing videos for your brand and online store."
+      }
     }
   },
   "Hero": {
@@ -90,10 +117,22 @@
   "Stats": {
     "aria": "Studio in numbers",
     "items": [
-      { "label": "Years of web engineering experience", "note": "Since 2016" },
-      { "label": "Websites and online stores launched", "note": "From scratch to launch" },
-      { "label": "Specialized, integrated services", "note": "Design · Development · SEO" },
-      { "label": "Core markets", "note": "Egypt · Saudi Arabia · UAE · Kuwait" }
+      {
+        "label": "Years of web engineering experience",
+        "note": "Since 2016"
+      },
+      {
+        "label": "Websites and online stores launched",
+        "note": "From scratch to launch"
+      },
+      {
+        "label": "Specialized, integrated services",
+        "note": "Design · Development · SEO"
+      },
+      {
+        "label": "Core markets",
+        "note": "Egypt · Saudi Arabia · UAE · Kuwait"
+      }
     ]
   },
   "Process": {
@@ -102,11 +141,26 @@
     "titleHighlight": "to launch",
     "lead": "You work directly with the developer — no middlemen, full transparency at every stage.",
     "steps": [
-      { "title": "Discovery & consultation", "text": "We learn your business, customers and competitors, and set clear goals for the site before any design." },
-      { "title": "Strategy & keywords", "text": "Keyword research and a page structure that serve SEO and the customer journey from first visit to purchase." },
-      { "title": "Design & user experience", "text": "Modern, mobile-first interfaces built on your brand identity and designed to convert." },
-      { "title": "Development & launch", "text": "Clean, fast code; payments, shipping and tracking connected; performance and technical SEO tested before launch." },
-      { "title": "Support & growth", "text": "Training to manage your site, 100% ownership, direct technical support and continuous improvement." }
+      {
+        "title": "Discovery & consultation",
+        "text": "We learn your business, customers and competitors, and set clear goals for the site before any design."
+      },
+      {
+        "title": "Strategy & keywords",
+        "text": "Keyword research and a page structure that serve SEO and the customer journey from first visit to purchase."
+      },
+      {
+        "title": "Design & user experience",
+        "text": "Modern, mobile-first interfaces built on your brand identity and designed to convert."
+      },
+      {
+        "title": "Development & launch",
+        "text": "Clean, fast code; payments, shipping and tracking connected; performance and technical SEO tested before launch."
+      },
+      {
+        "title": "Support & growth",
+        "text": "Training to manage your site, 100% ownership, direct technical support and continuous improvement."
+      }
     ]
   },
   "About": {
@@ -114,7 +168,12 @@
     "title": "Software engineering meets",
     "titleHighlight": "marketing and SEO",
     "bio": "I'm Amr Salem, a developer specializing in website and web app design and development (Next.js and WordPress) and e-commerce solutions (Shopify and WooCommerce), along with technical and semantic SEO. Over ten years of experience turning technical challenges into fast, high-return digital platforms.",
-    "points": ["Work directly with the developer — no middlemen — for maximum precision and speed", "SEO and conversion rate optimization (CRO) built into every line of code", "100% ownership for the client, with full training and ongoing support", "Tailored solutions for the Egyptian and Gulf markets"],
+    "points": [
+      "Work directly with the developer — no middlemen — for maximum precision and speed",
+      "SEO and conversion rate optimization (CRO) built into every line of code",
+      "100% ownership for the client, with full training and ongoing support",
+      "Tailored solutions for the Egyptian and Gulf markets"
+    ],
     "stack": "Tech stack",
     "more": "More about me",
     "badge": "Full-Stack Developer & SEO Expert",
@@ -125,12 +184,36 @@
     "title": "What our",
     "titleHighlight": "clients say",
     "items": [
-      { "name": "Ahmed Ali", "role": "Online store owner", "text": "A great experience! A very professional team — the design was stunning and the results exceeded my expectations." },
-      { "name": "Sara Mahmoud", "role": "Marketing manager", "text": "Professional to work with, fast delivery, and tangible results in improving our site's SEO rankings." },
-      { "name": "Khaled Ibrahim", "role": "Startup founder", "text": "The best investment we made in our tech project — a team that never stops bringing innovative ideas." },
-      { "name": "Nour Youssef", "role": "Fashion designer", "text": "The store they designed for us noticeably increased our sales in record time." },
-      { "name": "Omar Kamal", "role": "Business consultant", "text": "Simple design and powerful performance. Next.js made my website really fast." },
-      { "name": "Laila Hassan", "role": "Blogger", "text": "Excellent after-sales service — always there to help with any question or improvement." }
+      {
+        "name": "Ahmed Ali",
+        "role": "Online store owner",
+        "text": "A great experience! A very professional team — the design was stunning and the results exceeded my expectations."
+      },
+      {
+        "name": "Sara Mahmoud",
+        "role": "Marketing manager",
+        "text": "Professional to work with, fast delivery, and tangible results in improving our site's SEO rankings."
+      },
+      {
+        "name": "Khaled Ibrahim",
+        "role": "Startup founder",
+        "text": "The best investment we made in our tech project — a team that never stops bringing innovative ideas."
+      },
+      {
+        "name": "Nour Youssef",
+        "role": "Fashion designer",
+        "text": "The store they designed for us noticeably increased our sales in record time."
+      },
+      {
+        "name": "Omar Kamal",
+        "role": "Business consultant",
+        "text": "Simple design and powerful performance. Next.js made my website really fast."
+      },
+      {
+        "name": "Laila Hassan",
+        "role": "Blogger",
+        "text": "Excellent after-sales service — always there to help with any question or improvement."
+      }
     ]
   },
   "Blog": {
@@ -153,15 +236,115 @@
     "studio": "Studio",
     "languages": "Languages",
     "rights": "Amr Salem Digital Studio. All rights reserved.",
-    "social": { "whatsapp": "WhatsApp", "facebook": "Facebook", "linkedin": "LinkedIn" }
+    "social": {
+      "whatsapp": "WhatsApp",
+      "facebook": "Facebook",
+      "linkedin": "LinkedIn"
+    }
   },
   "Locations": {
-    "saudi-arabia": "Saudi Arabia", "riyadh": "Riyadh", "jeddah": "Jeddah", "uae": "UAE", "dubai": "Dubai",
-    "sharjah": "Sharjah", "kuwait": "Kuwait", "egypt": "Egypt", "cairo": "Cairo", "alexandria": "Alexandria"
+    "saudi-arabia": "Saudi Arabia",
+    "riyadh": "Riyadh",
+    "jeddah": "Jeddah",
+    "uae": "UAE",
+    "dubai": "Dubai",
+    "sharjah": "Sharjah",
+    "kuwait": "Kuwait",
+    "egypt": "Egypt",
+    "cairo": "Cairo",
+    "alexandria": "Alexandria"
   },
   "NotFound": {
     "title": "Page not found",
     "text": "This link doesn't exist or has moved. Head back to the home page or browse our services.",
     "back": "Back to home"
+  },
+  "BlogPage": {
+    "metaTitle": "Web Development & SEO Blog",
+    "metaDescription": "Practical guides on building websites with Next.js and WordPress, Shopify stores, and ranking on the first page of Google (SEO), by developer Amr Salem.",
+    "ogDescription": "Practical guides on Next.js and WordPress development, Shopify stores and ranking on the first page of Google (SEO).",
+    "badge": "Tech & marketing blog — Amr Salem Studio",
+    "h1Start": "Latest articles on",
+    "h1Highlight": "web engineering & SEO",
+    "lead": "Hands-on guides on fast websites, online stores and reaching the first page of search engines.",
+    "emptyTitle": "No articles in this language yet",
+    "emptyText": "Articles will appear here as soon as they are published.",
+    "emptyCta": "Back to the home page",
+    "emptyCtaTitle": "Back to the home page",
+    "minutes": "{n} min read",
+    "readFull": "Read the full article",
+    "readTitle": "Read: {title}",
+    "ctaTitle": "Looking for a developer to build a website that ranks on Google?",
+    "ctaText": "Talk directly with Amr Salem to get a technical and marketing plan tailored to your project.",
+    "ctaButton": "Book your free consultation",
+    "ctaButtonTitle": "Chat on WhatsApp now",
+    "home": "Home",
+    "blog": "Blog"
+  },
+  "BlogPost": {
+    "notFound": "Article not found",
+    "back": "Back to the blog",
+    "backTitle": "Back to all articles",
+    "author": "By Amr Salem",
+    "readingTime": "Reading time: {n} min",
+    "tags": "Keywords & tags:",
+    "faqTitle": "Frequently asked questions",
+    "faqQ": "Q: {q}",
+    "related": "Related articles",
+    "readArticle": "Read article",
+    "latest5": "Latest 5 articles",
+    "isNew": "New",
+    "latestEmpty": "New articles will appear here once published.",
+    "recent": "Recent article",
+    "mostViewed": "Most read",
+    "mostViewedEmpty": "The most-read articles will appear here.",
+    "reads": "{n} reads",
+    "minShort": "{n} min",
+    "sideBadge": "Free consultation",
+    "sideTitle": "Want a website that ranks on Google?",
+    "sideText": "Talk directly with Amr Salem to start your project with modern web technology and SEO.",
+    "waMessage": "Hi Amr, I read your article ({title}) and I'd like a consultation for my project.",
+    "waTitle": "Chat on WhatsApp",
+    "waCta": "Chat with us on WhatsApp",
+    "latest10Aria": "Latest 10 blog articles",
+    "latest10Title": "Latest 10 articles",
+    "latest10Text": "Browse more technical and marketing guides",
+    "viewAll": "View all articles",
+    "viewAllTitle": "View all articles",
+    "bottomTitle": "Enjoyed the article and want to apply these strategies to your website?",
+    "bottomText": "Message Amr Salem on WhatsApp for a full review of your website or a new site built to rank on search engines.",
+    "bottomWaTitle": "Chat on WhatsApp now",
+    "bottomWaCta": "Chat with Amr Salem on WhatsApp",
+    "imageAlt": "Illustration in the article",
+    "imageTitle": "Illustration",
+    "inlineRelated": "Read more on this topic:",
+    "ogEyebrow": "Blog",
+    "ogFallback": "Amr Salem Studio blog"
+  },
+  "BlogCategories": {
+    "c0": {
+      "value": "تحسين محركات البحث (SEO)",
+      "label": "SEO"
+    },
+    "c1": {
+      "value": "تطوير مواقع Next.js",
+      "label": "Next.js development"
+    },
+    "c2": {
+      "value": "تطوير ووردبريس",
+      "label": "WordPress development"
+    },
+    "c3": {
+      "value": "متاجر شوبيفاي",
+      "label": "Shopify stores"
+    },
+    "c4": {
+      "value": "صفحات الهبوط CRO",
+      "label": "Landing pages & CRO"
+    },
+    "c5": {
+      "value": "الذكاء الاصطناعي",
+      "label": "AI"
+    }
   }
 }

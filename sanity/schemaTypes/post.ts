@@ -1,8 +1,6 @@
 import React from 'react'
 import { defineField, defineType, useFormValue } from 'sanity'
 import { projectId, dataset } from '../env'
-
-// مكون ذكي يولد رابط الصورة المباشر مع زر نسخ فوري لاستخدامه داخل كود الـ HTML
 function ImageUrlCopier(props: any) {
   const { renderDefault, path } = props
   const parentPath = path.slice(0, -1)
@@ -11,7 +9,6 @@ function ImageUrlCopier(props: any) {
 
   let directUrl = ''
   if (assetRef) {
-    // تحويل مرجع Sanity إلى رابط CDN مباشر
     const parts = assetRef.split('-')
     if (parts.length === 4) {
       directUrl = `https://cdn.sanity.io/images/${projectId}/${dataset}/${parts[1]}-${parts[2]}.${parts[3]}`
@@ -120,6 +117,12 @@ export const postType = defineType({
   type: 'document',
   fields: [
     defineField({
+      name: 'language',
+      type: 'string',
+      readOnly: true,
+      hidden: true,
+    }),
+    defineField({
       name: 'title',
       title: 'عنوان المقال الرئيسي (H1)',
       type: 'string',
@@ -192,9 +195,6 @@ export const postType = defineType({
       initialValue: () => new Date().toISOString(),
     }),
 
-    // =========================================================================
-    // 1. مخزن رفع الصور لاستخراج الروابط المباشرة واستخدامها في كود الـ HTML
-    // =========================================================================
     defineField({
       name: 'htmlImagesGallery',
       title: '🖼️ رافع الصور لاستخراج الروابط (للاستخدام داخل كود الـ HTML)',
@@ -218,9 +218,6 @@ export const postType = defineType({
       ],
     }),
 
-    // =========================================================================
-    // 2. خيار كتابة المقال بالكامل بكود HTML حر (اختياري)
-    // =========================================================================
     defineField({
       name: 'fullHtmlCode',
       title: '💻 كود HTML كامل للمقال (اختياري)',
@@ -229,9 +226,6 @@ export const postType = defineType({
       rows: 12,
     }),
 
-    // =========================================================================
-    // 3. محتوى المقال التفاعلي (يدعم الفقرات + إدراج HTML + إدراج مقالات بالبحث)
-    // =========================================================================
     defineField({
       name: 'body',
       title: 'محتوى المقال التفصيلي (يمكنك دمج النصوص مع أكواد HTML ومقالات سابقة)',
@@ -281,7 +275,6 @@ export const postType = defineType({
             },
           ],
         },
-        // بلوك إدراج كود HTML مخصص في أي مكان وسط المقال
         {
           type: 'object',
           name: 'customHtml',
@@ -306,7 +299,6 @@ export const postType = defineType({
             },
           },
         },
-        // بلوك إدراج مقالات قديمة بالبحث في أي مكان وسط المقال
         {
           type: 'object',
           name: 'inlineRelatedPosts',
@@ -347,9 +339,6 @@ export const postType = defineType({
       ],
     }),
 
-    // =========================================================================
-    // 4. سكشن مقالات مقترحة ثابت أسفل المقال بالبحث المباشر
-    // =========================================================================
     defineField({
       name: 'bottomRelatedPosts',
       title: '📚 مقالات ذات صلة تظهر أسفل المقال (ابحث باسم المقال واختره)',
@@ -363,9 +352,6 @@ export const postType = defineType({
       ],
     }),
 
-    // =========================================================================
-    // 5. إعدادات السيو المتقدمة (SEO & Schema Settings)
-    // =========================================================================
     defineField({
       name: 'seoTitle',
       title: 'عنوان السيو في جوجل (Meta Title)',
@@ -404,4 +390,10 @@ export const postType = defineType({
       ],
     }),
   ],
+  preview: {
+    select: { title: 'title', language: 'language', media: 'mainImage' },
+    prepare({ title, language, media }) {
+      return { title, subtitle: (language || 'ar').toUpperCase(), media }
+    },
+  },
 })

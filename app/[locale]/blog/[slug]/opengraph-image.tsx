@@ -1,34 +1,39 @@
 import { renderOgImage, OG_SIZE, OG_CONTENT_TYPE } from "@/lib/og";
 import { client, urlFor } from "@/sanity/lib/client";
 import { stripBrandSuffix } from "@/lib/site";
+import { LANG_FILTER, categoryLabel } from "@/lib/blog";
+import { dirOf, type Locale } from "@/i18n/routing";
 
-export const alt = "صورة المقال";
+export const alt = "Amr Salem Studio";
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 export const revalidate = 3600;
 
 type OgPost = { title?: string; seoTitle?: string; category?: string; mainImage?: unknown } | null;
 
-export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;
+export default async function Image({ params }: { params: Promise<{ locale: string; slug: string }> }) {
+  const { slug, locale: raw } = await params;
+  const locale = raw as Locale;
+  const messages = (await import(`../../../../messages/${locale}.json`)).default;
   let post: OgPost = null;
   try {
     post = await client.fetch<OgPost>(
-      `*[_type == "post" && slug.current == $slug][0]{ title, seoTitle, category, mainImage }`,
-      { slug: decodeURIComponent(slug) }
+      `*[_type == "post" && slug.current == $slug && ${LANG_FILTER}][0]{ title, seoTitle, category, mainImage }`,
+      { slug: decodeURIComponent(slug), lang: locale }
     );
   } catch (error) {
     console.error("og-image: failed to fetch post", error);
   }
 
-  const title = stripBrandSuffix(post?.title || post?.seoTitle || "مدونة Amr Salem Studio");
+  const title = stripBrandSuffix(post?.title || post?.seoTitle || messages.BlogPost.ogFallback);
   const backgroundUrl = post?.mainImage
     ? urlFor(post.mainImage).width(1200).height(630).format("jpg").quality(75).url()
     : null;
 
   return renderOgImage({
-    eyebrow: post?.category || "المدونة",
+    eyebrow: categoryLabel(post?.category, messages.BlogCategories) || messages.BlogPost.ogEyebrow,
     title,
     backgroundUrl,
+    dir: dirOf(locale),
   });
 }

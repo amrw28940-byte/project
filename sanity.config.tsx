@@ -4,10 +4,11 @@ import React from "react";
 import { visionTool } from "@sanity/vision";
 import { defineConfig } from "sanity";
 import { structureTool } from "sanity/structure";
+import { documentInternationalization } from "@sanity/document-internationalization";
+import { TranslateAction } from "./sanity/actions/TranslateAction";
 import { apiVersion, dataset, projectId } from "./sanity/env";
 import { schema } from "./sanity/schemaTypes";
 
-// تصميم لوجو مخصص يظهر أعلى لوحة التحكم
 function StudioLogo() {
   return (
     <div style={{ display: "flex", alignItems: "center", gap: "10px", padding: "4px 8px" }}>
@@ -30,7 +31,6 @@ function StudioLogo() {
   );
 }
 
-// شريط علوي مخصص للوحة التحكم فيه زر للرجوع للموقع وزر لفتح المدونة
 function CustomStudioNavbar(props: any) {
   return (
     <div>
@@ -67,7 +67,7 @@ function CustomStudioNavbar(props: any) {
 
         <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
           <a
-            href="/blog"
+            href="/ar/blog"
             target="_blank"
             style={{
               backgroundColor: "#10b981",
@@ -82,7 +82,7 @@ function CustomStudioNavbar(props: any) {
             معاينة صفحة المدونة ↗
           </a>
           <a
-            href="/"
+            href="/ar"
             style={{
               backgroundColor: "#1e293b",
               color: "#ffffff",
@@ -98,7 +98,6 @@ function CustomStudioNavbar(props: any) {
           </a>
         </div>
       </div>
-      {/* عرض شريط أدوات Sanity الأصلي أسفل الشريط المخصص */}
       {props.renderDefault(props)}
     </div>
   );
@@ -108,9 +107,13 @@ export default defineConfig({
   basePath: "/studio",
   name: "Amr_Salem_Digital_Studio_CMS",
   title: "لوحة تحكم مدونة م. عمرو سالم",
-  projectId: projectId || "ttlise72",
-  dataset: dataset || "production",
+  projectId,
+  dataset,
   schema,
+  auth: { loginMethod: "token" },
+  document: {
+    actions: (prev, context) => (context.schemaType === "post" ? [...prev, TranslateAction] : prev),
+  },
   studio: {
     components: {
       logo: StudioLogo,
@@ -126,7 +129,33 @@ export default defineConfig({
             S.listItem()
               .title("📝 مقالات المدونة (Blog Posts)")
               .child(S.documentTypeList("post").title("جميع المقالات")),
+            S.listItem()
+              .title("🇸🇦 المقالات العربية (الأصل)")
+              .child(
+                S.documentTypeList("post")
+                  .title("المقالات العربية")
+                  .filter('_type == "post" && (!defined(language) || language == "ar")')
+              ),
+            S.listItem()
+              .title("🌍 الترجمات")
+              .child(
+                S.documentTypeList("post")
+                  .title("كل الترجمات")
+                  .filter('_type == "post" && defined(language) && language != "ar"')
+              ),
           ]),
+    }),
+    documentInternationalization({
+      supportedLanguages: [
+        { id: "ar", title: "العربية" },
+        { id: "en", title: "English" },
+        { id: "fr", title: "Français" },
+        { id: "de", title: "Deutsch" },
+        { id: "es", title: "Español" },
+        { id: "it", title: "Italiano" },
+        { id: "ru", title: "Русский" },
+      ],
+      schemaTypes: ["post"],
     }),
     visionTool({ defaultApiVersion: apiVersion }),
   ],

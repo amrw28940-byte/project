@@ -3,6 +3,8 @@ import { client } from "@/sanity/lib/client";
 import { absoluteUrl } from "@/lib/site";
 import { AVAILABLE, LOCALES, type StaticPathname as AppPathname } from "@/i18n/routing";
 import { localizedPath } from "@/i18n/seo";
+import { PUBLISHED, blogLocales } from "@/lib/blog";
+import type { Locale } from "@/i18n/routing";
 
 export const revalidate = 3600;
 
@@ -34,13 +36,20 @@ const STATIC_ROUTES: { path: AppPathname; priority: number; changeFrequency: Fre
   { path: "/web-design-company-alexandria", priority: 0.8, changeFrequency: "monthly" },
 ];
 
-type PostEntry = { slug: string; updatedAt: string };
+type PostEntry = { slug: string; language: Locale; updatedAt: string; translations?: { language: Locale; slug: string }[] };
 
 async function getPosts(): Promise<PostEntry[]> {
   try {
     return await client.fetch<PostEntry[]>(
-      `*[_type == "post" && defined(slug.current) && !(_id in path("drafts.**"))]
-        | order(publishedAt desc) { "slug": slug.current, "updatedAt": _updatedAt }`
+      `*[_type == "post" && defined(slug.current) && ${PUBLISHED}] | order(publishedAt desc) {
+        "slug": slug.current,
+        "language": coalesce(language, "ar"),
+        "updatedAt": _updatedAt,
+        "translations": *[_type == "translation.metadata" && references(^._id)][0].translations[]{
+          "language": coalesce(value->language, language),
+          "slug": value->slug.current
+        }[defined(slug)]
+      }`
     );
   } catch (error) {
     console.error("sitemap: failed to fetch posts", error);
@@ -49,10 +58,10 @@ async function getPosts(): Promise<PostEntry[]> {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const posts = await getPosts();
+  const [posts, blogLangs] = await Promise.all([getPosts(), blogLocales()]);
 
   const staticEntries: MetadataRoute.Sitemap = STATIC_ROUTES.flatMap((r) => {
-    const locales = AVAILABLE[r.path];
+    const locales = r.path === "/blog" ? blogLangs : AVAILABLE[r.path];
     const languages =
       locales.length > 1
         ? {
@@ -80,12 +89,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   };
 
-  const postEntries: MetadataRoute.Sitemap = posts.map((p) => ({
-    url: absoluteUrl(`/ar/blog/${encodeURIComponent(p.slug)}`),
-    lastModified: p.updatedAt,
-    changeFrequency: "monthly",
-    priority: 0.6,
-  }));
+  const postUrl = (l: string, slug: string) => absoluteUrl(`/${l}/blog/${encodeURIComponent(slug)}`);
+  const postEntries: MetadataRoute.Sitemap = posts.map((p) => {
+    const versions = new Map<string, string>([[p.language, p.slug]]);
+    for (const t of p.translations ?? []) if (t.language && t.slug) versions.set(t.language, t.slug);
+    return {
+      url: postUrl(p.language, p.slug),
+      lastModified: p.updatedAt,
+      changeFrequency: "monthly",
+      priority: 0.6,
+      ...(versions.size > 1
+        ? { alternates: { languages: Object.fromEntries([...versions].map(([l, s]) => [l, postUrl(l, s)])) } }
+        : {}),
+    };
+  });
 
   return [rootEntry, ...staticEntries, ...postEntries];
 }

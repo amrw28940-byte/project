@@ -4,7 +4,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PortableText, type PortableTextComponents } from "@portabletext/react";
 import { client, urlFor } from "@/sanity/lib/client";
-import { SITE_NAME, SITE_LOCALE, absoluteUrl, stripBrandSuffix } from "@/lib/site";
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
+import { SITE_NAME, absoluteUrl, stripBrandSuffix } from "@/lib/site";
+import { LOCALES, OG_LOCALE, type Locale } from "@/i18n/routing";
+import { LANG_FILTER, TRANSLATIONS_PROJECTION, categoryLabel, formatDate, postAlternates, postPath, DATE_LOCALE, type PostTranslation } from "@/lib/blog";
 import { ORG_ID, PERSON_ID, organizationNode, personNode, breadcrumbNode } from "@/lib/schema";
 import JsonLd from "@/components/JsonLd";
 
@@ -42,11 +45,14 @@ const demoteH1 = (html?: string) => {
 
 export const revalidate = 60;
 
-async function getPostData(slug: string) {
+type T = Awaited<ReturnType<typeof getTranslations<"BlogPost">>>;
+
+async function getPostData(slug: string, lang: Locale) {
   const decodedSlug = decodeURIComponent(slug);
   const query = `{
-    "post": *[_type == "post" && slug.current == $slug][0] {
+    "post": *[_type == "post" && slug.current == $slug && ${LANG_FILTER}][0] {
       _id,
+      ${TRANSLATIONS_PROJECTION},
       title,
       "slug": slug.current,
       excerpt,
@@ -88,7 +94,7 @@ async function getPostData(slug: string) {
       seoKeywords,
       faqs
     },
-    "latestFive": *[_type == "post" && slug.current != $slug] | order(publishedAt desc)[0...5] {
+    "latestFive": *[_type == "post" && slug.current != $slug && ${LANG_FILTER}] | order(publishedAt desc)[0...5] {
       _id,
       title,
       "slug": slug.current,
@@ -97,7 +103,7 @@ async function getPostData(slug: string) {
       readingTime,
       publishedAt
     },
-    "mostViewedFive": *[_type == "post" && slug.current != $slug] | order(coalesce(views, readingTime, 0) desc, publishedAt desc)[0...5] {
+    "mostViewedFive": *[_type == "post" && slug.current != $slug && ${LANG_FILTER}] | order(coalesce(views, readingTime, 0) desc, publishedAt desc)[0...5] {
       _id,
       title,
       "slug": slug.current,
@@ -107,7 +113,7 @@ async function getPostData(slug: string) {
       views,
       publishedAt
     },
-    "latestTen": *[_type == "post" && slug.current != $slug] | order(publishedAt desc)[0...10] {
+    "latestTen": *[_type == "post" && slug.current != $slug && ${LANG_FILTER}] | order(publishedAt desc)[0...10] {
       _id,
       title,
       "slug": slug.current,
@@ -119,7 +125,7 @@ async function getPostData(slug: string) {
     }
   }`;
 
-  return await client.fetch(query, { slug: decodedSlug });
+  return await client.fetch(query, { slug: decodedSlug, lang });
 }
 
 export async function generateMetadata({
@@ -127,20 +133,22 @@ export async function generateMetadata({
 }: {
   params: Promise<{ locale: string; slug: string }>;
 }): Promise<Metadata> {
-  const { locale, slug } = await params;
-  if (locale !== "ar") notFound();
-  const data = await getPostData(slug);
+  const { locale: raw, slug } = await params;
+  if (!(LOCALES as readonly string[]).includes(raw)) notFound();
+  const locale = raw as Locale;
+  const t = await getTranslations({ locale, namespace: "BlogPost" });
+  const data = await getPostData(slug, locale);
   const post = data?.post;
 
   if (!post) {
     return {
-      title: "المقال غير موجود",
+      title: t("notFound"),
       robots: { index: false },
     };
   }
 
   const metaTitle = stripBrandSuffix(post.seoTitle || post.title);
-  const canonicalPath = `/ar/blog/${post.slug}`;
+  const { canonical: canonicalPath, languages, versions } = postAlternates(locale, post.slug, post.translations as PostTranslation[]);
   const metaDescription = post.seoDescription || post.excerpt || "";
 
   return {
@@ -149,20 +157,22 @@ export async function generateMetadata({
     keywords: post.seoKeywords || [],
     alternates: {
       canonical: canonicalPath,
+      ...(languages ? { languages } : {}),
     },
     openGraph: {
       title: metaTitle,
       description: metaDescription,
       url: canonicalPath,
       siteName: SITE_NAME,
-      locale: SITE_LOCALE,
+      locale: OG_LOCALE[locale],
+      alternateLocale: [...versions.keys()].filter((l) => l !== locale).map((l) => OG_LOCALE[l as Locale]),
       type: "article",
       publishedTime: post.publishedAt || post.createdAt,
     },
   };
 }
 
-const portableTextComponents: PortableTextComponents = {
+const makePortableText = (locale: Locale, t: T): PortableTextComponents => ({
   block: {
     normal: ({ children }) => (
       <p className="text-slate-800 font-bold text-base sm:text-lg leading-loose mb-6">
@@ -186,17 +196,17 @@ const portableTextComponents: PortableTextComponents = {
       </h4>
     ),
     blockquote: ({ children }) => (
-      <blockquote className="bg-emerald-50/90 border-r-8 border-emerald-600 p-6 rounded-2xl my-8 text-slate-900 font-black text-base sm:text-lg shadow-sm">
+      <blockquote className="bg-emerald-50/90 border-s-8 border-emerald-600 p-6 rounded-2xl my-8 text-slate-900 font-black text-base sm:text-lg shadow-sm">
         {children}
       </blockquote>
     ),
   },
   list: {
     bullet: ({ children }) => (
-      <ul className="space-y-3 my-6 pr-4 list-none">{children}</ul>
+      <ul className="space-y-3 my-6 ps-4 list-none">{children}</ul>
     ),
     number: ({ children }) => (
-      <ol className="space-y-3 my-6 pr-6 list-decimal font-black text-slate-900">
+      <ol className="space-y-3 my-6 ps-6 list-decimal font-black text-slate-900">
         {children}
       </ol>
     ),
@@ -244,8 +254,8 @@ const portableTextComponents: PortableTextComponents = {
           <div className="relative w-full h-[280px] sm:h-[460px]">
             <Image
               src={imgUrl}
-              alt={value.alt || "صورة توضيحية داخل المقال"}
-              title={value.caption || value.alt || "صورة توضيحية"}
+              alt={value.alt || t("imageAlt")}
+              title={value.caption || value.alt || t("imageTitle")}
               fill
               sizes="(max-width: 768px) 100vw, 900px"
               className="object-contain bg-white"
@@ -279,7 +289,7 @@ const portableTextComponents: PortableTextComponents = {
           <div className="flex items-center gap-2.5 mb-5 border-b-2 border-emerald-200 pb-3">
             <FaBookReader className="text-emerald-700 w-5 h-5 flex-shrink-0" />
             <h3 className="text-lg sm:text-xl font-black text-slate-900 m-0">
-              {value.sectionTitle || "اقرأ أيضاً في هذا الموضوع:"}
+              {value.sectionTitle || t("inlineRelated")}
             </h3>
           </div>
 
@@ -292,7 +302,7 @@ const portableTextComponents: PortableTextComponents = {
               return (
                 <Link
                   key={relPost._id}
-                  href={`/ar/blog/${relPost.slug}`}
+                  href={postPath(locale, relPost.slug)}
                   title={relPost.title}
                   className="group bg-white border-2 border-emerald-400 hover:border-emerald-600 rounded-2xl p-3.5 flex items-center gap-4 shadow-sm hover:shadow-md transition-all hover:-translate-y-0.5"
                 >
@@ -324,21 +334,27 @@ const portableTextComponents: PortableTextComponents = {
       );
     },
   },
-};
+});
 
 export default async function SinglePostPage({
   params,
 }: {
   params: Promise<{ locale: string; slug: string }>;
 }) {
-  const { locale, slug } = await params;
-  if (locale !== "ar") notFound();
-  const data = await getPostData(slug);
+  const { locale: raw, slug } = await params;
+  if (!(LOCALES as readonly string[]).includes(raw)) notFound();
+  const locale = raw as Locale;
+  setRequestLocale(locale);
+  const [t, tb, messages] = await Promise.all([getTranslations("BlogPost"), getTranslations("BlogPage"), getMessages()]);
+  const categories = messages.BlogCategories as unknown as Record<string, { value: string; label: string }>;
+  const data = await getPostData(slug, locale);
   const post = data?.post;
 
   if (!post) {
     notFound();
   }
+  const portableTextComponents = makePortableText(locale, t);
+  const waMessage = t("waMessage", { title: post.title });
 
   const latestFive = data?.latestFive || [];
   const mostViewedFive = data?.mostViewedFive || [];
@@ -350,7 +366,7 @@ export default async function SinglePostPage({
   const mainImageAlt = post.mainImage?.alt || post.title;
   const mainImageTitle = post.mainImage?.title || post.title;
 
-  const postUrl = absoluteUrl(`/ar/blog/${encodeURIComponent(post.slug)}`);
+  const postUrl = absoluteUrl(postPath(locale, encodeURIComponent(post.slug)));
   const headline = stripBrandSuffix(post.seoTitle || post.title);
 
   const articleSchema = {
@@ -366,7 +382,7 @@ export default async function SinglePostPage({
         image: [mainImageUrl.startsWith("http") ? mainImageUrl : absoluteUrl(mainImageUrl)],
         datePublished: post.publishedAt || post.createdAt,
         dateModified: post.updatedAt || post.publishedAt,
-        inLanguage: "ar",
+        inLanguage: locale,
         url: postUrl,
         mainEntityOfPage: { "@type": "WebPage", "@id": postUrl },
         author: { "@id": PERSON_ID },
@@ -375,9 +391,9 @@ export default async function SinglePostPage({
         ...(post.seoKeywords?.length ? { keywords: post.seoKeywords.join(", ") } : {}),
       },
       breadcrumbNode([
-        { name: "الرئيسية", path: "/ar" },
-        { name: "المدونة", path: "/ar/blog" },
-        { name: post.title, path: `/ar/blog/${encodeURIComponent(post.slug)}` },
+        { name: tb("home"), path: `/${locale}` },
+        { name: tb("blog"), path: `/${locale}/blog` },
+        { name: post.title, path: postPath(locale, encodeURIComponent(post.slug)) },
       ]),
     ],
   };
@@ -403,7 +419,6 @@ export default async function SinglePostPage({
   return (
     <article
       className="min-h-screen pt-36 pb-24 px-4 sm:px-6 lg:px-10 relative z-10 text-slate-900"
-      dir="rtl"
     >
       <JsonLd data={articleSchema} />
       {faqSchema && (
@@ -413,18 +428,18 @@ export default async function SinglePostPage({
       <div className="max-w-7xl mx-auto">
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
           <Link
-            href="/ar/blog"
-            title="العودة إلى جميع المقالات"
+            href={`/${locale}/blog`}
+            title={t("backTitle")}
             className="inline-flex items-center gap-2 bg-white hover:bg-emerald-800 text-slate-900 hover:text-white border-2 border-emerald-500 px-4 py-2 rounded-xl font-black text-xs sm:text-sm transition-colors shadow-sm"
           >
-            <FaArrowRight className="w-3.5 h-3.5" />
-            <span>العودة إلى المدونة</span>
+            <FaArrowRight className="w-3.5 h-3.5 ltr:-scale-x-100" />
+            <span>{t("back")}</span>
           </Link>
 
           {post.category && (
             <span className="bg-emerald-100 border-2 border-emerald-500 text-emerald-900 px-4 py-1.5 rounded-full text-xs sm:text-sm font-black flex items-center gap-1.5">
               <FaTag className="w-3.5 h-3.5 text-emerald-700" />
-              <span>{post.category}</span>
+              <span>{categoryLabel(post.category, categories)}</span>
             </span>
           )}
         </div>
@@ -446,18 +461,14 @@ export default async function SinglePostPage({
                 <div className="flex flex-wrap items-center gap-6 text-xs sm:text-sm font-black text-slate-700 pt-4 border-t border-emerald-200">
                   <div className="flex items-center gap-2">
                     <FaUserTie className="text-emerald-700 w-4 h-4" />
-                    <span>بقلم: م. عمرو سالم</span>
+                    <span>{t("author")}</span>
                   </div>
 
                   {post.publishedAt && (
                     <div className="flex items-center gap-2">
                       <FaCalendarAlt className="text-emerald-700 w-4 h-4" />
                       <span>
-                        {new Date(post.publishedAt).toLocaleDateString("ar-EG", {
-                          year: "numeric",
-                          month: "long",
-                          day: "numeric",
-                        })}
+                        {formatDate(post.publishedAt, locale)}
                       </span>
                     </div>
                   )}
@@ -465,7 +476,7 @@ export default async function SinglePostPage({
                   {post.readingTime && (
                     <div className="flex items-center gap-2">
                       <FaClock className="text-emerald-700 w-4 h-4" />
-                      <span>وقت القراءة: {post.readingTime} دقائق</span>
+                      <span>{t("readingTime", { n: post.readingTime })}</span>
                     </div>
                   )}
                 </div>
@@ -503,7 +514,7 @@ export default async function SinglePostPage({
                 {post.seoKeywords && post.seoKeywords.length > 0 && (
                   <div className="mt-12 pt-6 border-t-2 border-emerald-100">
                     <span className="block text-xs font-black text-slate-500 mb-3">
-                      الكلمات الدلالية والوسوم:
+                      {t("tags")}
                     </span>
                     <div className="flex flex-wrap gap-2">
                       {post.seoKeywords.map((kw: string, idx: number) => (
@@ -525,7 +536,7 @@ export default async function SinglePostPage({
                 <div className="flex items-center gap-3 mb-6">
                   <FaQuestionCircle className="text-emerald-700 w-7 h-7 flex-shrink-0" />
                   <h2 className="text-2xl sm:text-3xl font-black text-slate-900">
-                    الأسئلة الشائعة حول هذا الموضوع
+                    {t("faqTitle")}
                   </h2>
                 </div>
 
@@ -536,7 +547,7 @@ export default async function SinglePostPage({
                       className="bg-[#f3f7f4] border-2 border-emerald-300 rounded-2xl p-5"
                     >
                       <h3 className="text-base sm:text-lg font-black text-slate-900 mb-2">
-                        س: {faq.question}
+                        {t("faqQ", { q: faq.question })}
                       </h3>
                       <p className="text-slate-700 font-bold text-sm sm:text-base leading-relaxed">
                         {faq.answer}
@@ -552,7 +563,7 @@ export default async function SinglePostPage({
                 <div className="flex items-center justify-between border-b-2 border-emerald-100 pb-4 mb-6">
                   <h2 className="text-2xl font-black text-slate-900 flex items-center gap-2.5">
                     <FaBookReader className="text-emerald-700 w-6 h-6" />
-                    <span>مقالات مختارة ذات صلة</span>
+                    <span>{t("related")}</span>
                   </h2>
                 </div>
 
@@ -565,7 +576,7 @@ export default async function SinglePostPage({
                     return (
                       <Link
                         key={item._id}
-                        href={`/ar/blog/${item.slug}`}
+                        href={postPath(locale, item.slug)}
                         title={item.title}
                         className="group bg-[#f3f7f4] rounded-2xl border-2 border-emerald-400 hover:border-emerald-600 overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-lg transition-all hover:-translate-y-1"
                       >
@@ -590,8 +601,8 @@ export default async function SinglePostPage({
                           </div>
                         </div>
                         <div className="px-5 pb-4 text-emerald-800 font-black text-xs flex items-center gap-1.5">
-                          <span>اقرأ المقال</span>
-                          <FaArrowLeft className="w-3 h-3" />
+                          <span>{t("readArticle")}</span>
+                          <FaArrowLeft className="w-3 h-3 ltr:-scale-x-100" />
                         </div>
                       </Link>
                     );
@@ -609,18 +620,18 @@ export default async function SinglePostPage({
                     <FaBolt className="w-4 h-4" />
                   </span>
                   <h2 className="text-lg sm:text-xl font-black text-slate-900">
-                    أحدث 5 مقالات
+                    {t("latest5")}
                   </h2>
                 </div>
                 <span className="bg-emerald-800 text-white text-[11px] font-black px-2.5 py-0.5 rounded-full">
-                  جديد
+                  {t("isNew")}
                 </span>
               </div>
 
               <div className="space-y-3.5">
                 {latestFive.length === 0 ? (
                   <p className="text-slate-500 font-bold text-xs text-center py-4">
-                    ستظهر أحدث المقالات هنا فور نشرها.
+                    {t("latestEmpty")}
                   </p>
                 ) : (
                   latestFive.map((item: any) => {
@@ -631,7 +642,7 @@ export default async function SinglePostPage({
                     return (
                       <Link
                         key={item._id}
-                        href={`/ar/blog/${item.slug}`}
+                        href={postPath(locale, item.slug)}
                         title={item.title}
                         className="group bg-[#f4f8f5] hover:bg-emerald-50 border-2 border-emerald-300 hover:border-emerald-600 rounded-2xl p-2.5 flex items-center gap-3.5 transition-all shadow-sm hover:shadow-md hover:-translate-y-0.5"
                       >
@@ -654,11 +665,11 @@ export default async function SinglePostPage({
                             <FaCalendarAlt className="text-emerald-700 w-3 h-3 flex-shrink-0" />
                             <span className="truncate">
                               {item.publishedAt
-                                ? new Date(item.publishedAt).toLocaleDateString("ar-EG", {
+                                ? new Date(item.publishedAt).toLocaleDateString(DATE_LOCALE[locale], {
                                     month: "short",
                                     day: "numeric",
                                   })
-                                : "مقال حديث"}
+                                : t("recent")}
                             </span>
                           </div>
                         </div>
@@ -676,7 +687,7 @@ export default async function SinglePostPage({
                     <FaEye className="w-4 h-4" />
                   </span>
                   <h2 className="text-lg sm:text-xl font-black text-slate-900">
-                    الأكثر مشاهدة
+                    {t("mostViewed")}
                   </h2>
                 </div>
                 <span className="bg-slate-900 text-emerald-300 border border-emerald-500 text-[11px] font-black px-2.5 py-0.5 rounded-full">
@@ -687,7 +698,7 @@ export default async function SinglePostPage({
               <div className="space-y-3.5">
                 {mostViewedFive.length === 0 ? (
                   <p className="text-slate-500 font-bold text-xs text-center py-4">
-                    ستظهر المقالات الأكثر قراءة هنا.
+                    {t("mostViewedEmpty")}
                   </p>
                 ) : (
                   mostViewedFive.map((item: any, index: number) => {
@@ -698,7 +709,7 @@ export default async function SinglePostPage({
                     return (
                       <Link
                         key={item._id}
-                        href={`/ar/blog/${item.slug}`}
+                        href={postPath(locale, item.slug)}
                         title={item.title}
                         className="group relative bg-[#f4f8f5] hover:bg-emerald-50 border-2 border-emerald-300 hover:border-emerald-600 rounded-2xl p-2.5 flex items-center gap-3.5 transition-all shadow-sm hover:shadow-md hover:-translate-y-0.5"
                       >
@@ -711,7 +722,7 @@ export default async function SinglePostPage({
                             sizes="96px"
                             className="object-cover group-hover:scale-110 transition-transform duration-500"
                           />
-                          <span className="absolute top-1 right-1 bg-slate-950/90 text-emerald-400 border border-emerald-400 w-5 h-5 rounded-md text-[10px] font-black flex items-center justify-center shadow">
+                          <span className="absolute top-1 end-1 bg-slate-950/90 text-emerald-400 border border-emerald-400 w-5 h-5 rounded-md text-[10px] font-black flex items-center justify-center shadow">
                             {index + 1}
                           </span>
                         </div>
@@ -723,12 +734,12 @@ export default async function SinglePostPage({
                           <div className="flex items-center gap-3 text-[11px] font-bold text-emerald-800">
                             <span className="flex items-center gap-1">
                               <FaEye className="w-3 h-3" />
-                              <span>{item.views || (5 - index) * 320 + 450} قراءة</span>
+                              <span>{t("reads", { n: item.views || (5 - index) * 320 + 450 })}</span>
                             </span>
                             {item.readingTime && (
                               <span className="text-slate-500 flex items-center gap-1">
                                 <FaClock className="w-2.5 h-2.5" />
-                                <span>{item.readingTime} د</span>
+                                <span>{t("minShort", { n: item.readingTime })}</span>
                               </span>
                             )}
                           </div>
@@ -742,25 +753,23 @@ export default async function SinglePostPage({
 
             <div className="bg-slate-900 text-white rounded-3xl border-4 border-emerald-500 p-6 shadow-xl text-center">
               <span className="inline-block bg-emerald-500 text-slate-950 text-xs font-black px-3 py-1 rounded-full mb-3">
-                استشارة مجانية
+                {t("sideBadge")}
               </span>
               <h3 className="text-lg font-black text-white mb-2">
-                هل تريد تصميم موقع يتصدر جوجل؟
+                {t("sideTitle")}
               </h3>
               <p className="text-slate-300 font-bold text-xs leading-relaxed mb-4">
-                تواصل مباشرة مع م. عمرو سالم لبدء مشروعك بأحدث تقنيات الويب والـ SEO.
+                {t("sideText")}
               </p>
               <a
-                href={`https://wa.me/201020347946?text=${encodeURIComponent(
-                  `مرحباً م. عمرو، قرأت مقالك (${post.title}) وأرغب في استشارة لمشروعي.`
-                )}`}
+                href={`https://wa.me/201020347946?text=${encodeURIComponent(waMessage)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                title="تواصل عبر واتساب"
+                title={t("waTitle")}
                 className="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black py-3 px-4 rounded-xl flex items-center justify-center gap-2 text-xs sm:text-sm transition-all shadow-md"
               >
                 <FaWhatsapp className="w-5 h-5" />
-                <span>تحدث معنا عبر واتساب</span>
+                <span>{t("waCta")}</span>
               </a>
             </div>
           </aside>
@@ -768,7 +777,7 @@ export default async function SinglePostPage({
 
         {latestTen.length > 0 && (
           <section
-            aria-label="آخر 10 مقالات في المدونة"
+            aria-label={t("latest10Aria")}
             className="mt-16 bg-white rounded-3xl border-4 border-emerald-500 p-6 sm:p-10 shadow-[0_25px_55px_-15px_rgba(0,0,0,0.12)]"
           >
             <div className="flex flex-wrap items-center justify-between gap-4 border-b-2 border-emerald-100 pb-5 mb-8">
@@ -778,21 +787,21 @@ export default async function SinglePostPage({
                 </div>
                 <div>
                   <h2 className="text-2xl sm:text-3xl font-black text-slate-900">
-                    أحدث 10 مقالات في المدونة
+                    {t("latest10Title")}
                   </h2>
                   <p className="text-slate-600 font-bold text-xs sm:text-sm mt-0.5">
-                    تصفح المزيد من الدلائل والشروحات التقنية والتسويقية
+                    {t("latest10Text")}
                   </p>
                 </div>
               </div>
 
               <Link
-                href="/ar/blog"
-                title="عرض كافة المقالات"
+                href={`/${locale}/blog`}
+                title={t("viewAllTitle")}
                 className="bg-[#f3f7f4] hover:bg-emerald-800 text-slate-900 hover:text-white border-2 border-emerald-500 font-black text-xs sm:text-sm px-5 py-2.5 rounded-xl flex items-center gap-2 transition-colors"
               >
-                <span>عرض كل المقالات</span>
-                <FaArrowLeft className="w-3.5 h-3.5" />
+                <span>{t("viewAll")}</span>
+                <FaArrowLeft className="w-3.5 h-3.5 ltr:-scale-x-100" />
               </Link>
             </div>
 
@@ -805,7 +814,7 @@ export default async function SinglePostPage({
                 return (
                   <Link
                     key={item._id}
-                    href={`/ar/blog/${item.slug}`}
+                    href={postPath(locale, item.slug)}
                     title={item.title}
                     className="group bg-[#f4f8f5] rounded-2xl border-2 border-emerald-400 hover:border-emerald-600 overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5"
                   >
@@ -820,8 +829,8 @@ export default async function SinglePostPage({
                           className="object-cover group-hover:scale-105 transition-transform duration-500"
                         />
                         {item.category && (
-                          <span className="absolute top-2 right-2 bg-slate-950/90 text-emerald-300 border border-emerald-400 px-2 py-0.5 rounded-lg text-[10px] font-black truncate max-w-[90%]">
-                            {item.category}
+                          <span className="absolute top-2 end-2 bg-slate-950/90 text-emerald-300 border border-emerald-400 px-2 py-0.5 rounded-lg text-[10px] font-black truncate max-w-[90%]">
+                            {categoryLabel(item.category, categories)}
                           </span>
                         )}
                       </div>
@@ -839,8 +848,8 @@ export default async function SinglePostPage({
                     </div>
 
                     <div className="px-4 pb-3.5 pt-2 border-t border-emerald-200/60 flex items-center justify-between text-[11px] font-black text-emerald-800">
-                      <span>اقرأ المقال</span>
-                      <FaArrowLeft className="w-3 h-3 group-hover:-translate-x-1 transition-transform" />
+                      <span>{t("readArticle")}</span>
+                      <FaArrowLeft className="w-3 h-3 ltr:-scale-x-100 rtl:group-hover:-translate-x-1 ltr:group-hover:translate-x-1 transition-transform" />
                     </div>
                   </Link>
                 );
@@ -851,22 +860,20 @@ export default async function SinglePostPage({
 
         <div className="mt-12 bg-slate-900 text-white rounded-3xl border-4 border-emerald-500 p-7 sm:p-10 shadow-xl text-center">
           <h2 className="text-2xl sm:text-3xl font-black text-white mb-3">
-            هل أعجبك المقال وتريد تطبيق هذه الاستراتيجيات في موقعك؟
+            {t("bottomTitle")}
           </h2>
           <p className="text-slate-300 font-bold text-sm sm:text-base max-w-2xl mx-auto mb-6">
-            تواصل الآن مباشرة عبر الواتساب مع م. عمرو سالم للحصول على فحص شامل لموقعك أو بناء موقع جديد متصدر لمحركات البحث.
+            {t("bottomText")}
           </p>
           <a
-            href={`https://wa.me/201020347946?text=${encodeURIComponent(
-              `مرحباً م. عمرو، قرأت مقالك (${post.title}) وأرغب في استشارة لمشروعي.`
-            )}`}
+            href={`https://wa.me/201020347946?text=${encodeURIComponent(waMessage)}`}
             target="_blank"
             rel="noopener noreferrer"
-            title="تواصل عبر واتساب الآن"
+            title={t("bottomWaTitle")}
             className="inline-flex items-center justify-center gap-3 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black px-8 py-4 rounded-2xl shadow-lg transition-transform hover:-translate-y-0.5 text-sm sm:text-base"
           >
             <FaWhatsapp className="w-6 h-6" />
-            <span>تحدث مع م. عمرو سالم عبر واتساب</span>
+            <span>{t("bottomWaCta")}</span>
           </a>
         </div>
       </div>

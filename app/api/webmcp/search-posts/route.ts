@@ -8,14 +8,14 @@ export async function GET(request: Request) {
 
   try {
     const query = q
-      ? `*[_type == "post" && (title match $q || excerpt match $q || category match $q)] | order(publishedAt desc)[0...6] {
+      ? `*[_type == "post" && (!defined(language) || language == "ar") && (title match $q || excerpt match $q || category match $q)] | order(publishedAt desc)[0...6] {
           title,
           "slug": slug.current,
           excerpt,
           category,
           publishedAt
         }`
-      : `*[_type == "post"] | order(publishedAt desc)[0...6] {
+      : `*[_type == "post" && (!defined(language) || language == "ar")] | order(publishedAt desc)[0...6] {
           title,
           "slug": slug.current,
           excerpt,

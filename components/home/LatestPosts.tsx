@@ -17,7 +17,7 @@ type Post = {
 async function getPosts(): Promise<Post[]> {
   try {
     return await client.fetch<Post[]>(
-      `*[_type == "post" && defined(slug.current) && !(_id in path("drafts.**"))]
+      `*[_type == "post" && defined(slug.current) && !(_id in path("drafts.**")) && (!defined(language) || language == "ar")]
         | order(publishedAt desc)[0...3] {
           _id, title, "slug": slug.current, excerpt, category, publishedAt, mainImage
         }`,

@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { client, urlFor } from "@/sanity/lib/client";
-import { SITE_NAME, SITE_LOCALE, SITE_URL, absoluteUrl } from "@/lib/site";
+import { notFound } from "next/navigation";
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
+import { SITE_NAME, SITE_URL, absoluteUrl } from "@/lib/site";
+import { LOCALES, OG_LOCALE, type Locale } from "@/i18n/routing";
+import { LANG_FILTER, blogLocales, categoryLabel, formatDate, postPath } from "@/lib/blog";
 import { ORG_ID, WEBSITE_ID, breadcrumbNode } from "@/lib/schema";
 import JsonLd from "@/components/JsonLd";
 import {
@@ -16,27 +20,34 @@ import {
 
 export const revalidate = 60;
 
-export const metadata: Metadata = {
-  title: "المدونة التقنية ودليل الـ SEO",
-  description:
-    "مقالات وشروحات متخصصة في تطوير المواقع بـ Next.js وووردبريس ومتاجر شوبيفاي وأسرار تصدر نتائج البحث الأولى في جوجل (SEO) بقلم م. عمرو محمد السيد.",
-  alternates: {
-    canonical: "/ar/blog",
-  },
-  openGraph: {
-    title: "المدونة التقنية ودليل الـ SEO",
-    description:
-      "مقالات وشروحات متخصصة في تطوير المواقع بـ Next.js وووردبريس ومتاجر شوبيفاي وأسرار تصدر نتائج البحث الأولى في جوجل (SEO).",
-    url: "/ar/blog",
-    siteName: SITE_NAME,
-    locale: SITE_LOCALE,
-    type: "website",
-  },
-};
+export async function generateMetadata({ params }: PageProps<"/[locale]/blog">): Promise<Metadata> {
+  const locale = (await params).locale as Locale;
+  const t = await getTranslations({ locale, namespace: "BlogPage" });
+  const available = await blogLocales();
+  const languages =
+    available.length > 1 ? Object.fromEntries(available.map((l) => [l, `/${l}/blog`])) : undefined;
+  return {
+    title: t("metaTitle"),
+    description: t("metaDescription"),
+    alternates: {
+      canonical: `/${locale}/blog`,
+      ...(languages ? { languages } : {}),
+    },
+    openGraph: {
+      title: t("metaTitle"),
+      description: t("ogDescription"),
+      url: `/${locale}/blog`,
+      siteName: SITE_NAME,
+      locale: OG_LOCALE[locale],
+      alternateLocale: available.filter((l) => l !== locale).map((l) => OG_LOCALE[l]),
+      type: "website",
+    },
+  };
+}
 
-async function getPosts() {
+async function getPosts(lang: Locale) {
   try {
-    const query = `*[_type == "post"] | order(publishedAt desc) {
+    const query = `*[_type == "post" && defined(slug.current) && ${LANG_FILTER}] | order(publishedAt desc) {
       _id,
       title,
       "slug": slug.current,
@@ -46,25 +57,29 @@ async function getPosts() {
       readingTime,
       publishedAt
     }`;
-    return await client.fetch(query);
+    return await client.fetch(query, { lang });
   } catch (error) {
     console.error("Error fetching posts:", error);
     return [];
   }
 }
 
-export default async function BlogPage() {
-  const posts = await getPosts();
+export default async function BlogPage({ params }: PageProps<"/[locale]/blog">) {
+  const locale = (await params).locale as Locale;
+  setRequestLocale(locale);
+  const [posts, t, messages] = await Promise.all([getPosts(locale), getTranslations("BlogPage"), getMessages()]);
+  if (locale !== "ar" && posts.length === 0) notFound();
+  const categories = messages.BlogCategories as unknown as Record<string, { value: string; label: string }>;
 
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "CollectionPage",
-        "@id": `${SITE_URL}/ar/blog#webpage`,
-        url: absoluteUrl("/ar/blog"),
-        name: "المدونة التقنية ودليل الـ SEO",
-        inLanguage: "ar",
+        "@id": `${SITE_URL}/${locale}/blog#webpage`,
+        url: absoluteUrl(`/${locale}/blog`),
+        name: t("metaTitle"),
+        inLanguage: locale,
         isPartOf: { "@id": WEBSITE_ID },
         publisher: { "@id": ORG_ID },
         mainEntity: {
@@ -74,14 +89,14 @@ export default async function BlogPage() {
             .map((p, i) => ({
               "@type": "ListItem",
               position: i + 1,
-              url: absoluteUrl(`/ar/blog/${p.slug}`),
+              url: absoluteUrl(postPath(locale, p.slug!)),
               name: p.title,
             })),
         },
       },
       breadcrumbNode([
-        { name: "الرئيسية", path: "/ar" },
-        { name: "المدونة", path: "/ar/blog" },
+        { name: t("home"), path: `/${locale}` },
+        { name: t("blog"), path: `/${locale}/blog` },
       ]),
     ],
   };
@@ -89,43 +104,42 @@ export default async function BlogPage() {
   return (
     <section
       className="min-h-screen pt-36 pb-24 px-4 sm:px-8 md:px-16 relative z-10 text-slate-900"
-      dir="rtl"
     >
       <JsonLd data={jsonLd} />
       <div className="max-w-7xl mx-auto">
         <div className="text-center max-w-3xl mx-auto mb-16">
           <div className="inline-flex items-center gap-2 bg-emerald-100 border-2 border-emerald-500 text-emerald-900 px-4 py-1.5 rounded-full font-black text-xs sm:text-sm mb-4 shadow-sm">
             <FaBookOpen className="text-emerald-700 w-4 h-4" />
-            <span>المدونة التقنية والتسويقية — استوديو م. عمرو سالم</span>
+            <span>{t("badge")}</span>
           </div>
 
           <h1 className="text-3xl sm:text-5xl font-black text-slate-900 mb-5 leading-tight">
-            أحدث المقالات في{" "}
+            {t("h1Start")}{" "}
             <span className="text-emerald-700 underline decoration-emerald-400 decoration-4 underline-offset-8">
-              هندسة الويب والـ SEO
+              {t("h1Highlight")}
             </span>
           </h1>
 
           <p className="text-slate-700 font-bold text-base sm:text-lg leading-relaxed">
-            شروحات عملية ودراسات حالة حقيقية في تطوير المواقع السريعة، المتاجر الإلكترونية، وتصدر الصفحة الأولى في محركات البحث.
+            {t("lead")}
           </p>
         </div>
 
         {posts.length === 0 ? (
           <div className="bg-white border-4 border-emerald-500 rounded-3xl p-10 sm:p-14 text-center max-w-2xl mx-auto shadow-xl">
             <h2 className="text-2xl sm:text-3xl font-black text-slate-900 mb-3">
-              لوحة تحكم المدونة جاهزة لنشر مقالاتك! 🚀
+              {t("emptyTitle")}
             </h2>
             <p className="text-slate-700 font-bold mb-8 leading-relaxed">
-              لم تقم بنشر أي مقالات حتى الآن. ادخل إلى لوحة تحكم Sanity Studio وأضف أول مقال ليظهر هنا تلقائياً:
+              {t("emptyText")}
             </p>
             <Link
-              href="/studio"
-              title="الدخول إلى لوحة تحكم المدونة"
+              href={locale === "ar" ? "/studio" : `/${locale}`}
+              title={t("emptyCtaTitle")}
               className="inline-flex items-center gap-3 bg-emerald-800 hover:bg-emerald-900 text-white font-black px-8 py-4 rounded-2xl border-2 border-emerald-500 transition-all shadow-md"
             >
-              <span>افتح لوحة تحكم Sanity Studio</span>
-              <FaArrowLeft className="w-4 h-4 text-emerald-300" />
+              <span>{t("emptyCta")}</span>
+              <FaArrowLeft className="w-4 h-4 text-emerald-300 ltr:-scale-x-100" />
             </Link>
           </div>
         ) : (
@@ -144,7 +158,7 @@ export default async function BlogPage() {
                 >
                   <div>
                     <Link
-                      href={`/ar/blog/${post.slug}`}
+                      href={postPath(locale, post.slug)}
                       title={post.title}
                       className="block relative h-60 w-full bg-slate-100 border-b-4 border-emerald-500 overflow-hidden"
                     >
@@ -157,9 +171,9 @@ export default async function BlogPage() {
                         className="object-cover group-hover:scale-105 transition-transform duration-500"
                       />
                       {post.category && (
-                        <span className="absolute top-3 right-3 bg-slate-900/95 text-emerald-300 border border-emerald-400 px-3 py-1 rounded-xl text-xs font-black flex items-center gap-1.5 shadow-md">
+                        <span className="absolute top-3 end-3 bg-slate-900/95 text-emerald-300 border border-emerald-400 px-3 py-1 rounded-xl text-xs font-black flex items-center gap-1.5 shadow-md">
                           <FaTag className="w-3 h-3" />
-                          <span>{post.category}</span>
+                          <span>{categoryLabel(post.category, categories)}</span>
                         </span>
                       )}
                     </Link>
@@ -169,22 +183,18 @@ export default async function BlogPage() {
                         {post.publishedAt && (
                           <span className="flex items-center gap-1.5">
                             <FaCalendarAlt className="text-emerald-700" />
-                            {new Date(post.publishedAt).toLocaleDateString("ar-EG", {
-                              year: "numeric",
-                              month: "long",
-                              day: "numeric",
-                            })}
+                            {formatDate(post.publishedAt, locale)}
                           </span>
                         )}
                         {post.readingTime && (
                           <span className="flex items-center gap-1.5">
                             <FaClock className="text-emerald-700" />
-                            <span>{post.readingTime} دقائق للقراءة</span>
+                            <span>{t("minutes", { n: post.readingTime })}</span>
                           </span>
                         )}
                       </div>
 
-                      <Link href={`/ar/blog/${post.slug}`} title={post.title}>
+                      <Link href={postPath(locale, post.slug)} title={post.title}>
                         <h2 className="text-xl font-black text-slate-900 group-hover:text-emerald-700 transition-colors mb-3 leading-snug">
                           {post.title}
                         </h2>
@@ -198,12 +208,12 @@ export default async function BlogPage() {
 
                   <div className="px-6 pb-6 pt-3 border-t border-emerald-100">
                     <Link
-                      href={`/ar/blog/${post.slug}`}
-                      title={`اقرأ مقال: ${post.title}`}
+                      href={postPath(locale, post.slug)}
+                      title={t("readTitle", { title: post.title })}
                       className="w-full bg-slate-900 hover:bg-emerald-800 text-white font-black text-xs sm:text-sm py-3.5 px-5 rounded-xl flex items-center justify-center gap-2 transition-colors shadow-sm"
                     >
-                      <span>اقرأ المقال كاملاً</span>
-                      <FaArrowLeft className="w-3.5 h-3.5 text-emerald-400" />
+                      <span>{t("readFull")}</span>
+                      <FaArrowLeft className="w-3.5 h-3.5 text-emerald-400 ltr:-scale-x-100" />
                     </Link>
                   </div>
                 </article>
@@ -215,21 +225,21 @@ export default async function BlogPage() {
         <div className="mt-20 bg-slate-900 text-white border-4 border-emerald-500 rounded-3xl p-8 sm:p-10 shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
           <div>
             <h2 className="text-2xl sm:text-3xl font-black text-white mb-2">
-              هل تبحث عن فريق تقني ينفذ لك موقعاً يتصدر نتائج جوجل؟
+              {t("ctaTitle")}
             </h2>
             <p className="text-slate-300 font-bold text-sm sm:text-base">
-              تحدث مباشرة مع م. عمرو سالم للحصول على خطة تقنية وتسويقية مخصصة لمشروعك.
+              {t("ctaText")}
             </p>
           </div>
           <a
             href="https://wa.me/201020347946"
             target="_blank"
             rel="noopener noreferrer"
-            title="تواصل عبر واتساب الآن"
+            title={t("ctaButtonTitle")}
             className="w-full md:w-auto bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black px-8 py-4 rounded-2xl flex items-center justify-center gap-2.5 whitespace-nowrap transition-transform hover:-translate-y-0.5 shadow-lg"
           >
             <FaWhatsapp className="w-6 h-6" />
-            <span>اطلب استشارتك المجانية الآن</span>
+            <span>{t("ctaButton")}</span>
           </a>
         </div>
       </div>
@@ -238,5 +248,5 @@ export default async function BlogPage() {
 }
 export const dynamicParams = false;
 export function generateStaticParams() {
-  return [{ locale: "ar" }];
+  return LOCALES.map((locale) => ({ locale }));
 }

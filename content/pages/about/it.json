@@ -2,7 +2,17 @@
   "meta": {
     "title": "Chi sono | Amr Mohamed El-Sayed (Amr Salem) | 11 anni di ingegneria web e SEO",
     "description": "Scopri Amr Mohamed El-Sayed (Amr Salem), sviluppatore full-stack, ricercatore tecnico ed esperto SEO con oltre 11 anni di esperienza (dal 2015). Fondatore di Amr Salem Digital Studio: siti Next.js e WordPress, negozi Shopify e soluzioni e-commerce in Egitto, Arabia Saudita, Emirati e Kuwait.",
-    "keywords": ["Amr Mohamed El-Sayed", "Amr Salem", "Amr Salem sviluppatore web", "Amr Salem esperto SEO", "chi siamo studio web design", "sviluppatore next.js", "specialista seo", "sviluppatore e-commerce", "Amr Salem Digital Studio"],
+    "keywords": [
+      "Amr Mohamed El-Sayed",
+      "Amr Salem",
+      "Amr Salem sviluppatore web",
+      "Amr Salem esperto SEO",
+      "chi siamo studio web design",
+      "sviluppatore next.js",
+      "specialista seo",
+      "sviluppatore e-commerce",
+      "Amr Salem Digital Studio"
+    ],
     "ogTitle": "Chi sono | Amr Mohamed El-Sayed — 11 anni da protagonista nell'ingegneria web e SEO",
     "ogDescription": "11 anni di esperienza tecnica e oltre 180 progetti digitali ai vertici di Google in Egitto, Arabia Saudita, Emirati e Kuwait con Next.js, WordPress e Shopify.",
     "schemaName": "Chi sono – Amr Mohamed El-Sayed (Amr Salem) | Studio di ingegneria web e SEO",
@@ -11,18 +21,54 @@
     "breadcrumb": "Chi sono"
   },
   "faq": [
-    { "q": "Chi è Amr Mohamed El-Sayed (Amr Salem) e qual è il suo percorso nello sviluppo web?", "a": "Sono Amr Mohamed El-Sayed (noto nel mondo tech come Amr Salem), sviluppatore web full-stack, ricercatore tecnico, ingegnere e-commerce ed esperto di ottimizzazione per i motori di ricerca (SEO). Ho iniziato la mia carriera nel 2015 (oltre 11 anni di lavoro continuo) e da allora ho progettato, sviluppato e posizionato più di 180 siti e piattaforme digitali per aziende, fabbriche, cliniche e brand in Egitto, Arabia Saudita, Emirati e Kuwait." },
-    { "q": "Perché lo studio usa entrambi i nomi, Amr Mohamed El-Sayed e Amr Salem?", "a": "Il mio nome completo è Amr Mohamed El-Sayed e, a livello professionale, sui social e sulle piattaforme per sviluppatori, sono conosciuto con il mio nome di famiglia e di lavoro, Amr Salem. Entrambi i nomi rappresentano la stessa realtà tecnica e la stessa esperienza di oltre 11 anni nel web design di alto livello e nella SEO." },
-    { "q": "Quali sono i principali servizi dello studio digitale di Amr Mohamed El-Sayed?", "a": "Offriamo un sistema digitale completo: 1) siti e piattaforme velocissimi con Next.js 15 e React; 2) siti WordPress su misura e negozi WooCommerce; 3) progettazione e sviluppo di negozi Shopify (Shopify Liquid e Headless); 4) ottimizzazione per i motori di ricerca (SEO tecnica, locale e semantica); 5) landing page ad alta conversione (CRO); 6) produzione di video pubblicitari cinematografici con l'AI." },
-    { "q": "Quando ordino un progetto tratto con te personalmente o con dei commerciali?", "a": "Tratti con me personalmente e direttamente. È uno dei punti di forza che i miei clienti apprezzano di più: nessun intermediario o commerciale che riporti i messaggi in modo sbagliato. Ascolto la tua idea, definisco la strategia tecnica e di marketing e seguo ogni riga di codice fino alla consegna e al lancio del progetto." },
-    { "q": "In che modo 11 anni di esperienza ti hanno aiutato a superare altre agenzie di sviluppo e marketing?", "a": "Lavorare dal 2015 significa aver vissuto ogni evoluzione del web e ogni aggiornamento degli algoritmi di Google. La maggior parte degli sviluppatori scrive codice che ignora SEO e marketing, e la maggior parte dei marketer non capisce il codice. La mia doppia esperienza di 11 anni come sviluppatore ed esperto SEO ti offre un sito che unisce la massima velocità a una forte capacità di posizionarsi su Google e generare vendite." },
-    { "q": "Lavori con clienti fuori dall'Egitto (in Arabia Saudita, negli Emirati e in Kuwait)?", "a": "Sì, assolutamente. Una buona parte dei nostri progetti negli anni è stata per aziende e negozi in Arabia Saudita (Riad, Gedda, Dammam), negli Emirati (Dubai, Abu Dhabi, Sharjah) e in Kuwait. Abbiamo piena esperienza nell'integrazione dei gateway di pagamento del Golfo (Mada, Tabby, Tamara, Stripe, KNET) e dei corrieri e delle società logistiche di ogni paese." },
-    { "q": "Quale tecnologia consigli per il mio progetto: Next.js, WordPress o Shopify?", "a": "Nessuna tecnologia va bene per tutti; scegliamo in base al tuo obiettivo. Se vuoi la massima velocità (99,9%), una sicurezza solida e posizioni dominanti su Google, Next.js 15 è la prima scelta. Se vuoi un sito aziendale, di contenuti o un negozio con proprietà totale e gestione semplice, un WordPress ben progettato è eccellente. Se lanci un brand e-commerce e vuoi stabilità cloud e un checkout rapido, Shopify è il migliore." },
-    { "q": "Ricevo un contratto ufficiale, una garanzia e la piena proprietà del mio sito?", "a": "Sì, al 100%. Ci imponiamo i più alti standard di integrità professionale: ricevi un accordo chiaro con fasi definite e dominio, hosting, negozio e codice vengono registrati interamente a tuo nome, con un periodo di garanzia e assistenza tecnica gratuita dopo il lancio." },
-    { "q": "Come ti assicuri che il sito generi vendite e un ritorno sull'investimento (ROI)?", "a": "Costruiamo ogni sito con un approccio di ottimizzazione del tasso di conversione (CRO): studiamo il comportamento del tuo cliente target, scriviamo testi di marketing persuasivi, progettiamo un'interfaccia veloce che si apre in una frazione di secondo su mobile, posizioniamo in modo intelligente i pulsanti WhatsApp e i moduli d'ordine e configuriamo con precisione i pixel pubblicitari (CAPI lato server) e gli strumenti SEO." },
-    { "q": "Offri formazione per gestire il sito o il negozio dopo la consegna?", "a": "Certamente. Terminati sviluppo e test, ti offriamo una spiegazione pratica completa (dal vivo e registrata in video per il tuo sito) che mostra a te o al tuo team come modificare i testi, aggiungere prodotti o articoli e seguire facilmente gli ordini dei clienti." },
-    { "q": "Puoi prendere in carico un sito vecchio o malfunzionante e ricostruirlo?", "a": "Sì. Abbiamo grande esperienza nel recupero e nel refactoring dei siti. Che il tuo sito sia molto lento, abbia problemi di server o sia sceso nel ranking di Google, lo ristrutturiamo o lo migriamo a Next.js / WordPress moderni preservando l'indicizzazione con i redirect 301." },
-    { "q": "Come contatto Amr Mohamed El-Sayed per avviare subito il mio progetto?", "a": "Puoi contattarmi subito toccando qualsiasi pulsante WhatsApp di questa pagina (01020347946) o compilando il modulo di collaborazione qui sotto: ti risponderò personalmente per parlare del tuo progetto, con una consulenza gratuita e un preventivo dettagliato." }
+    {
+      "q": "Chi è Amr Mohamed El-Sayed (Amr Salem) e qual è il suo percorso nello sviluppo web?",
+      "a": "Sono Amr Mohamed El-Sayed (noto nel mondo tech come Amr Salem), sviluppatore web full-stack, ricercatore tecnico, ingegnere e-commerce ed esperto di ottimizzazione per i motori di ricerca (SEO). Ho iniziato la mia carriera nel 2015 (oltre 11 anni di lavoro continuo) e da allora ho progettato, sviluppato e posizionato più di 180 siti e piattaforme digitali per aziende, fabbriche, cliniche e brand in Egitto, Arabia Saudita, Emirati e Kuwait."
+    },
+    {
+      "q": "Perché lo studio usa entrambi i nomi, Amr Mohamed El-Sayed e Amr Salem?",
+      "a": "Il mio nome completo è Amr Mohamed El-Sayed e, a livello professionale, sui social e sulle piattaforme per sviluppatori, sono conosciuto con il mio nome di famiglia e di lavoro, Amr Salem. Entrambi i nomi rappresentano la stessa realtà tecnica e la stessa esperienza di oltre 11 anni nel web design di alto livello e nella SEO."
+    },
+    {
+      "q": "Quali sono i principali servizi dello studio digitale di Amr Mohamed El-Sayed?",
+      "a": "Offriamo un sistema digitale completo: 1) siti e piattaforme velocissimi con Next.js 15 e React; 2) siti WordPress su misura e negozi WooCommerce; 3) progettazione e sviluppo di negozi Shopify (Shopify Liquid e Headless); 4) ottimizzazione per i motori di ricerca (SEO tecnica, locale e semantica); 5) landing page ad alta conversione (CRO); 6) produzione di video pubblicitari cinematografici con l'AI."
+    },
+    {
+      "q": "Quando ordino un progetto tratto con te personalmente o con dei commerciali?",
+      "a": "Tratti con me personalmente e direttamente. È uno dei punti di forza che i miei clienti apprezzano di più: nessun intermediario o commerciale che riporti i messaggi in modo sbagliato. Ascolto la tua idea, definisco la strategia tecnica e di marketing e seguo ogni riga di codice fino alla consegna e al lancio del progetto."
+    },
+    {
+      "q": "In che modo 11 anni di esperienza ti hanno aiutato a superare altre agenzie di sviluppo e marketing?",
+      "a": "Lavorare dal 2015 significa aver vissuto ogni evoluzione del web e ogni aggiornamento degli algoritmi di Google. La maggior parte degli sviluppatori scrive codice che ignora SEO e marketing, e la maggior parte dei marketer non capisce il codice. La mia doppia esperienza di 11 anni come sviluppatore ed esperto SEO ti offre un sito che unisce la massima velocità a una forte capacità di posizionarsi su Google e generare vendite."
+    },
+    {
+      "q": "Lavori con clienti fuori dall'Egitto (in Arabia Saudita, negli Emirati e in Kuwait)?",
+      "a": "Sì, assolutamente. Una buona parte dei nostri progetti negli anni è stata per aziende e negozi in Arabia Saudita (Riad, Gedda, Dammam), negli Emirati (Dubai, Abu Dhabi, Sharjah) e in Kuwait. Abbiamo piena esperienza nell'integrazione dei gateway di pagamento del Golfo (Mada, Tabby, Tamara, Stripe, KNET) e dei corrieri e delle società logistiche di ogni paese."
+    },
+    {
+      "q": "Quale tecnologia consigli per il mio progetto: Next.js, WordPress o Shopify?",
+      "a": "Nessuna tecnologia va bene per tutti; scegliamo in base al tuo obiettivo. Se vuoi la massima velocità (99,9%), una sicurezza solida e posizioni dominanti su Google, Next.js 15 è la prima scelta. Se vuoi un sito aziendale, di contenuti o un negozio con proprietà totale e gestione semplice, un WordPress ben progettato è eccellente. Se lanci un brand e-commerce e vuoi stabilità cloud e un checkout rapido, Shopify è il migliore."
+    },
+    {
+      "q": "Ricevo un contratto ufficiale, una garanzia e la piena proprietà del mio sito?",
+      "a": "Sì, al 100%. Ci imponiamo i più alti standard di integrità professionale: ricevi un accordo chiaro con fasi definite e dominio, hosting, negozio e codice vengono registrati interamente a tuo nome, con un periodo di garanzia e assistenza tecnica gratuita dopo il lancio."
+    },
+    {
+      "q": "Come ti assicuri che il sito generi vendite e un ritorno sull'investimento (ROI)?",
+      "a": "Costruiamo ogni sito con un approccio di ottimizzazione del tasso di conversione (CRO): studiamo il comportamento del tuo cliente target, scriviamo testi di marketing persuasivi, progettiamo un'interfaccia veloce che si apre in una frazione di secondo su mobile, posizioniamo in modo intelligente i pulsanti WhatsApp e i moduli d'ordine e configuriamo con precisione i pixel pubblicitari (CAPI lato server) e gli strumenti SEO."
+    },
+    {
+      "q": "Offri formazione per gestire il sito o il negozio dopo la consegna?",
+      "a": "Certamente. Terminati sviluppo e test, ti offriamo una spiegazione pratica completa (dal vivo e registrata in video per il tuo sito) che mostra a te o al tuo team come modificare i testi, aggiungere prodotti o articoli e seguire facilmente gli ordini dei clienti."
+    },
+    {
+      "q": "Puoi prendere in carico un sito vecchio o malfunzionante e ricostruirlo?",
+      "a": "Sì. Abbiamo grande esperienza nel recupero e nel refactoring dei siti. Che il tuo sito sia molto lento, abbia problemi di server o sia sceso nel ranking di Google, lo ristrutturiamo o lo migriamo a Next.js / WordPress moderni preservando l'indicizzazione con i redirect 301."
+    },
+    {
+      "q": "Come contatto Amr Mohamed El-Sayed per avviare subito il mio progetto?",
+      "a": "Puoi contattarmi subito toccando qualsiasi pulsante WhatsApp di questa pagina (01020347946) o compilando il modulo di collaborazione qui sotto: ti risponderò personalmente per parlare del tuo progetto, con una consulenza gratuita e un preventivo dettagliato."
+    }
   ],
   "t": {
     "t001": "Progettazione e sviluppo di siti Next.js velocissimi",
@@ -180,7 +226,7 @@
     "t153": "Account disorganizzati che possono far perdere al cliente l'accesso al proprio dominio in futuro",
     "t154": "Chi sono — 11 anni da protagonista nell'ingegneria web e nella SEO (2015 - 2026)",
     "t155": "Sono",
-    "t156": "Amr Mohamed El-Sayed",
+    "t156": "Amr Mohamed El‑Sayed",
     "t157": " e trasformo la visione della tua attività in una piattaforma digitale che guida il mercato e si posiziona su Google",
     "t158": "Benvenuto nello",
     "t159": "studio digitale di Amr Mohamed El-Sayed (Amr Salem)",

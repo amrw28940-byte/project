@@ -69,7 +69,11 @@ export default function Hero() {
         </div>
 
         <div className="relative h-[340px] sm:h-[420px] lg:-me-24 lg:h-[680px] lg:w-[calc(100%+6rem)]">
-          <HeroVisual textures={TEXTURES} stills={stills} />
+          <HeroVisual
+            textures={TEXTURES}
+            stills={stills}
+            portrait={{ src: "/amr/amr-hologram.webp", alt: t("portraitAlt"), width: 921, height: 1000 }}
+          />
         </div>
       </Container>
 

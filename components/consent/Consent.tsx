@@ -5,29 +5,7 @@ import Script from "next/script";
 import { useLocale, useTranslations } from "next-intl";
 import { getPathname } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
-
-const GA_ID = process.env.NEXT_PUBLIC_GA_ID || "";
-const YM_ID = process.env.NEXT_PUBLIC_YANDEX_METRIKA_ID || "";
-
-export const HAS_OPTIONAL_SERVICES = Boolean(GA_ID || YM_ID);
-export const CONSENT_COOKIE = "cookie_consent";
-const OPEN_EVENT = "open-cookie-settings";
-
-type Choice = "all" | "necessary";
-
-export function readConsent(): Choice | null {
-  if (typeof document === "undefined") return null;
-  const value = document.cookie.split("; ").find((c) => c.startsWith(`${CONSENT_COOKIE}=`))?.split("=")[1];
-  return value === "all" || value === "necessary" ? value : null;
-}
-
-export function consentPending() {
-  return HAS_OPTIONAL_SERVICES && readConsent() === null;
-}
-
-export function openCookieSettings() {
-  window.dispatchEvent(new Event(OPEN_EVENT));
-}
+import { CONSENT_COOKIE, GA_ID, HAS_OPTIONAL_SERVICES, OPEN_EVENT, YM_ID, openCookieSettings, readConsent, type Choice } from "./state";
 
 function saveConsent(choice: Choice) {
   document.cookie = `${CONSENT_COOKIE}=${choice}; path=/; max-age=31536000; samesite=lax`;

@@ -182,7 +182,9 @@ export default function Footer() {
             <Link href={localizedPath(locale, "/privacy")} className="transition hover:text-brand-300">
               {tPrivacy("title")}
             </Link>
-            <CookieSettingsButton label={tfl("cookies")} className="transition hover:text-brand-300" />
+            {process.env.NEXT_PUBLIC_GA_ID || process.env.NEXT_PUBLIC_YANDEX_METRIKA_ID ? (
+              <CookieSettingsButton label={tfl("cookies")} className="transition hover:text-brand-300" />
+            ) : null}
           </nav>
           <p className="font-mono" dir="ltr">
             Built with Next.js

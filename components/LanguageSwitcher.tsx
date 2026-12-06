@@ -104,11 +104,11 @@ export default function LanguageSwitcher({ variant = "menu" }: { variant?: "menu
         type="button"
         aria-expanded={open}
         aria-controls="language-menu"
-        aria-label={`${t("language")}: ${LOCALE_NAMES[locale]}`}
         onClick={() => setOpen((v) => !v)}
         className="flex h-10 items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 text-sm font-medium text-white/80 transition hover:text-white"
       >
         <Globe aria-hidden className="size-4" />
+        <span className="sr-only">{`${t("language")}: ${LOCALE_NAMES[locale]}`}</span>
         <span className="font-mono text-xs uppercase">{locale}</span>
         <ChevronDown aria-hidden className={`size-3.5 transition-transform duration-300 ${open ? "rotate-180" : ""}`} />
       </button>

@@ -85,7 +85,8 @@
     "years": "Jahre Erfahrung",
     "sites": "Websites & Shops",
     "markets": "Märkte: Ägypten & Golfregion",
-    "projectAlt": "Projekt {name} – {tag}"
+    "projectAlt": "Projekt {name} – {tag}",
+    "portraitAlt": "Amr Salem programmiert Next.js auf einer holografischen Oberfläche"
   },
   "Clients": {
     "label": "Marken aus Ägypten und der Golfregion, die dem Studio vertrauen",
@@ -177,7 +178,7 @@
     "stack": "Technologien",
     "more": "Mehr über mich",
     "badge": "Full-Stack-Entwickler & SEO-Experte",
-    "imageAlt": "Amr Salem – Full-Stack-Entwickler und SEO-Experte"
+    "imageAlt": "Amr Salem am Schreibtisch mit Laptop"
   },
   "Testimonials": {
     "eyebrow": "Kundenstimmen",
@@ -226,7 +227,8 @@
     "title": "Sie haben ein Projekt?",
     "titleHighlight": "Lassen Sie es uns von Anfang an richtig bauen.",
     "lead": "Erzählen Sie uns von Ihrer Idee – wir melden uns mit einer kostenlosen Beratung und einem klaren Plan, passend zu Ihren Zielen und Ihrem Budget.",
-    "secondary": "Kontaktseite"
+    "secondary": "Kontaktseite",
+    "imageAlt": "Amr Salem denkt über Ihr Projekt nach"
   },
   "Footer": {
     "tagline": "Studio für Design und Entwicklung von Websites und Onlineshops mit Next.js, WordPress und Shopify – mit professionellem SEO, das Ihre Website an die Spitze der Suchergebnisse bringt. Seit 2016.",
@@ -483,7 +485,8 @@
     "title": "Märkte",
     "whyTitle": "So arbeiten wir mit Ihnen",
     "pricingTitle": "Pakete und Preise",
-    "faqTitle": "Häufige Fragen"
+    "faqTitle": "Häufige Fragen",
+    "imageAlt": "Amr Salem, Webentwickler"
   },
   "FooterLegal": {
     "title": "Rechtliches",

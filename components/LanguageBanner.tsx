@@ -7,7 +7,7 @@ import { COUNTRY_COOKIE, LOCALE_COOKIE, localeForCountry } from "@/i18n/geo";
 import { dirOf, type Locale } from "@/i18n/routing";
 import { getPathname } from "@/i18n/navigation";
 import { rememberLocale, useLocaleHref } from "./LanguageSwitcher";
-import { consentPending } from "./consent/Consent";
+import { consentPending } from "./consent/state";
 
 const COPY: Record<Locale, { q: string; yes: string; no: string }> = {
   ar: { q: "يبدو أنك في {country}. هل تريد عرض الموقع بالعربية؟", yes: "نعم، بالعربية", no: "لا، شكراً" },

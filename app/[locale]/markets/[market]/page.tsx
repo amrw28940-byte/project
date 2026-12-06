@@ -10,7 +10,9 @@ import { absoluteUrl } from "@/lib/site";
 import { ORG_ID, WEBSITE_ID, breadcrumbNode, offerCatalogNode, organizationNode } from "@/lib/schema";
 import { whatsappLink } from "@/lib/nav";
 import { ButtonLink, Container, Eyebrow, ForwardArrow, SectionHeading } from "@/components/ui";
+import Image from "next/image";
 import JsonLd from "@/components/JsonLd";
+import Tilt3D from "@/components/Tilt3D";
 import Pricing from "@/components/home/Pricing";
 import Process from "@/components/home/Process";
 import Contact from "@/components/Contact";
@@ -96,7 +98,8 @@ export default async function MarketPage({ params }: PageProps<"/[locale]/market
       <section className="grain relative isolate overflow-hidden pb-20 pt-[68px]">
         <div aria-hidden className="bg-grid absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_30%,#000_30%,transparent_75%)]" />
         <div aria-hidden className="absolute -top-48 start-1/4 -z-10 size-[42rem] bg-[radial-gradient(closest-side,rgb(16_185_129/0.16),transparent)]" />
-        <Container className="flex max-w-4xl flex-col items-start gap-7 pt-16 sm:pt-24">
+        <Container className="grid items-end gap-10 pt-16 sm:pt-24 lg:grid-cols-[1.35fr_0.65fr]">
+          <div className="flex flex-col items-start gap-7">
           <Eyebrow>{m.eyebrow}</Eyebrow>
           <h1 className="text-[2.3rem] font-bold leading-[1.15] tracking-tight text-balance sm:text-6xl">
             {m.h1} <span className="text-gradient">{m.h1Highlight}</span>
@@ -112,6 +115,18 @@ export default async function MarketPage({ params }: PageProps<"/[locale]/market
               <ForwardArrow />
             </ButtonLink>
           </div>
+          </div>
+          <Tilt3D className="relative mx-auto hidden h-[560px] w-[205px] sm:block lg:h-[600px] lg:w-[220px]" max={8}>
+            <div aria-hidden className="absolute -inset-x-24 bottom-0 top-1/4 rounded-full bg-[radial-gradient(closest-side,rgb(52_211_153/0.28),transparent)] [transform:translateZ(-60px)]" />
+            <div aria-hidden className="absolute -inset-x-16 bottom-6 h-10 rounded-[100%] border border-brand-400/30 [transform:rotateX(70deg)_translateZ(-10px)]" />
+            <Image
+              src="/amr/amr-standing.webp"
+              alt={t("imageAlt")}
+              fill
+              sizes="230px"
+              className="object-contain object-bottom drop-shadow-[0_25px_35px_rgb(0_0_0/0.55)] [transform:translateZ(40px)]"
+            />
+          </Tilt3D>
         </Container>
       </section>
 

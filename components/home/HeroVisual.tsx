@@ -6,6 +6,7 @@ import Image from "next/image";
 type Props = {
   textures: string[];
   stills: { src: string; alt: string }[];
+  portrait: { src: string; alt: string; width: number; height: number };
 };
 
 function canRun3D() {
@@ -22,7 +23,7 @@ function canRun3D() {
   }
 }
 
-export default function HeroVisual({ textures, stills }: Props) {
+export default function HeroVisual({ textures, stills, portrait }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [ready, setReady] = useState(false);
 
@@ -42,6 +43,7 @@ export default function HeroVisual({ textures, stills }: Props) {
           dispose = createHeroScene({
             canvas: canvasRef.current,
             textures,
+            portrait: { src: portrait.src, aspect: portrait.width / portrait.height },
             onReady: () => !cancelled && setReady(true),
           });
         });
@@ -54,7 +56,7 @@ export default function HeroVisual({ textures, stills }: Props) {
       cancelIdle(handle);
       dispose?.();
     };
-  }, [textures]);
+  }, [textures, portrait.src, portrait.width, portrait.height]);
 
   return (
     <div className="relative h-full w-full">
@@ -67,7 +69,7 @@ export default function HeroVisual({ textures, stills }: Props) {
         <div aria-hidden className="absolute size-[70%] bg-[radial-gradient(closest-side,rgb(52_211_153/0.2),transparent)]" />
         <div aria-hidden className="absolute aspect-square w-[78%] rounded-full border border-brand-400/20" />
         <div aria-hidden className="absolute aspect-square w-[58%] rounded-full border border-white/[0.06]" />
-        <div className="relative grid place-items-center [transform-style:preserve-3d]">
+        <div className="relative grid place-items-center opacity-70 [transform-style:preserve-3d] [transform:translateZ(-120px)_translateY(-6%)]">
           {stills.map((s, i) => {
             const pos = [
               "translate-x-[62%] rotate-y-[-28deg] scale-[0.86] opacity-80",
@@ -85,12 +87,22 @@ export default function HeroVisual({ textures, stills }: Props) {
                   width={640}
                   height={857}
                   sizes="(min-width: 1024px) 220px, 190px"
-                  loading={i === 1 ? "eager" : "lazy"}
+                  loading="lazy"
                   className="h-auto w-full"
                 />
               </div>
             );
           })}
+        </div>
+        <div className="absolute inset-x-0 bottom-0 top-[4%] flex justify-center [transform:translateZ(60px)]">
+          <Image
+            src={portrait.src}
+            alt={portrait.alt}
+            width={portrait.width}
+            height={portrait.height}
+            sizes="(min-width: 1024px) 520px, 80vw"
+            className="h-full w-auto object-contain object-bottom drop-shadow-[0_0_28px_rgb(52_211_153/0.35)] [mask-image:linear-gradient(to_top,transparent,#000_14%)]"
+          />
         </div>
       </div>
 

@@ -85,7 +85,8 @@
     "years": "Années d'expérience",
     "sites": "Sites et boutiques",
     "markets": "Marchés : Égypte et Golfe",
-    "projectAlt": "Projet {name} — {tag}"
+    "projectAlt": "Projet {name} — {tag}",
+    "portraitAlt": "Amr Salem code en Next.js sur une interface holographique"
   },
   "Clients": {
     "label": "Des marques d'Égypte et du Golfe qui font confiance au studio",
@@ -177,7 +178,7 @@
     "stack": "Technologies",
     "more": "En savoir plus",
     "badge": "Développeur Full-Stack & expert SEO",
-    "imageAlt": "Amr Salem — développeur Full-Stack et expert SEO"
+    "imageAlt": "Amr Salem à son bureau devant son ordinateur portable"
   },
   "Testimonials": {
     "eyebrow": "Avis clients",
@@ -226,7 +227,8 @@
     "title": "Un projet en tête ?",
     "titleHighlight": "Construisons-le bien dès le départ.",
     "lead": "Parlez-nous de votre idée : nous revenons vers vous avec une consultation gratuite et un plan clair adapté à vos objectifs et à votre budget.",
-    "secondary": "Page contact"
+    "secondary": "Page contact",
+    "imageAlt": "Amr Salem réfléchit à votre projet"
   },
   "Footer": {
     "tagline": "Studio de conception et de développement de sites et boutiques en ligne avec Next.js, WordPress et Shopify, avec un SEO professionnel qui place votre site en tête des résultats — depuis 2016.",
@@ -479,7 +481,8 @@
     "title": "Marchés",
     "whyTitle": "Notre façon de travailler",
     "pricingTitle": "Offres et tarifs",
-    "faqTitle": "Questions fréquentes"
+    "faqTitle": "Questions fréquentes",
+    "imageAlt": "Amr Salem, développeur web"
   },
   "FooterLegal": {
     "title": "Informations légales",

@@ -29,6 +29,7 @@ import {
 export type SceneOptions = {
   canvas: HTMLCanvasElement;
   textures: string[];
+  portrait?: { src: string; aspect: number };
   onReady?: () => void;
 };
 
@@ -85,7 +86,38 @@ const CARD_FRAG = `
   }
 `;
 
-export function createHeroScene({ canvas, textures, onReady }: SceneOptions) {
+const PORTRAIT_FRAG = `
+  uniform sampler2D uMap;
+  uniform float uOpacity;
+  uniform float uTime;
+  uniform vec2 uTexel;
+  varying vec2 vUv;
+
+  void main() {
+    vec4 tex = texture2D(uMap, vUv);
+    float a = tex.a;
+    float around = 0.0;
+    for (int i = 0; i < 8; i++) {
+      float ang = float(i) * 0.785398;
+      around += texture2D(uMap, vUv + vec2(cos(ang), sin(ang)) * uTexel * 6.0).a;
+    }
+    around /= 8.0;
+    float rim = clamp(a - around, 0.0, 1.0) + clamp(around - a, 0.0, 1.0) * 0.6;
+    vec3 emerald = vec3(0.204, 0.827, 0.6);
+    float scan = 0.5 + 0.5 * sin(vUv.y * 420.0 - uTime * 3.0);
+    vec3 color = tex.rgb + emerald * rim * (1.6 + scan * 0.4);
+    float glow = clamp(around - a, 0.0, 1.0) * 0.55;
+    float fade = smoothstep(0.0, 0.16, vUv.y);
+    float alpha = max(a, glow) * fade * uOpacity;
+    if (alpha < 0.02) discard;
+    gl_FragColor = vec4(mix(emerald * 1.2, color, a), alpha);
+
+    #include <tonemapping_fragment>
+    #include <colorspace_fragment>
+  }
+`;
+
+export function createHeroScene({ canvas, textures, portrait, onReady }: SceneOptions) {
   const renderer = new WebGLRenderer({
     canvas,
     antialias: true,
@@ -102,20 +134,21 @@ export function createHeroScene({ canvas, textures, onReady }: SceneOptions) {
   const camera = new PerspectiveCamera(34, 1, 0.1, 100);
   camera.position.set(0, 0.5, 11);
 
-  const CARD_W = 1.85;
+  const CARD_W = portrait ? 1.45 : 1.85;
   const CARD_H = CARD_W * (857 / 640);
-  const RADIUS = 3.9;
+  const RADIUS = portrait ? 4.1 : 3.9;
   const count = textures.length;
 
   const carousel = new Group();
   carousel.rotation.set(-0.08, 0, 0.06);
+  if (portrait) carousel.position.y = -1.35;
   scene.add(carousel);
 
   const cardGeo = new PlaneGeometry(CARD_W, CARD_H, 1, 1);
   const cards: { mesh: Mesh; mat: ShaderMaterial; phase: number; hover: number }[] = [];
   const loader = new TextureLoader();
   const loadedTextures: Texture[] = [];
-  let pending = count;
+  let pending = count + (portrait ? 1 : 0);
 
   textures.forEach((url, i) => {
     const mat = new ShaderMaterial({
@@ -158,7 +191,45 @@ export function createHeroScene({ canvas, textures, onReady }: SceneOptions) {
       }
     );
   });
-  if (count === 0) onReady?.();
+  if (pending === 0) onReady?.();
+
+  const PORTRAIT_H = 6.4;
+  const portraitW = portrait ? PORTRAIT_H * portrait.aspect : 0;
+  const portraitMat = new ShaderMaterial({
+    vertexShader: CARD_VERT,
+    fragmentShader: PORTRAIT_FRAG,
+    transparent: true,
+    depthWrite: false,
+    uniforms: {
+      uMap: { value: null },
+      uOpacity: { value: 0 },
+      uTime: { value: 0 },
+      uTexel: { value: new Vector2(1 / 900, 1 / 1000) },
+    },
+  });
+  const portraitMesh = new Mesh(new PlaneGeometry(portraitW || 1, PORTRAIT_H), portraitMat);
+  portraitMesh.position.set(0, 0.45, 0.5);
+  portraitMesh.visible = false;
+  scene.add(portraitMesh);
+  if (portrait) {
+    loader.load(
+      portrait.src,
+      (tex) => {
+        tex.colorSpace = SRGBColorSpace;
+        tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+        const img = tex.image as { width?: number; height?: number } | undefined;
+        if (img?.width && img?.height) portraitMat.uniforms.uTexel.value.set(1 / img.width, 1 / img.height);
+        portraitMat.uniforms.uMap.value = tex;
+        portraitMesh.visible = true;
+        loadedTextures.push(tex);
+        if (--pending === 0) onReady?.();
+      },
+      undefined,
+      () => {
+        if (--pending === 0) onReady?.();
+      }
+    );
+  }
 
   const core = new Group();
   scene.add(core);
@@ -167,13 +238,13 @@ export function createHeroScene({ canvas, textures, onReady }: SceneOptions) {
     new WireframeGeometry(new IcosahedronGeometry(1.25, 1)),
     new LineBasicMaterial({ color: EMERALD, transparent: true, opacity: 0.55, blending: AdditiveBlending, depthWrite: false })
   );
-  core.add(icoWire);
+  if (!portrait) core.add(icoWire);
 
   const icoInner = new LineSegments(
     new WireframeGeometry(new IcosahedronGeometry(0.72, 0)),
     new LineBasicMaterial({ color: TEAL, transparent: true, opacity: 0.8, blending: AdditiveBlending, depthWrite: false })
   );
-  core.add(icoInner);
+  if (!portrait) core.add(icoInner);
 
   const haloMat = new ShaderMaterial({
     transparent: true,
@@ -190,7 +261,8 @@ export function createHeroScene({ canvas, textures, onReady }: SceneOptions) {
       }
     `,
   });
-  const halo = new Mesh(new PlaneGeometry(7, 7), haloMat);
+  const halo = new Mesh(new PlaneGeometry(portrait ? 9 : 7, portrait ? 9 : 7), haloMat);
+  if (portrait) halo.position.set(0, 1.2, -1.5);
   core.add(halo);
 
   const orbit = new Mesh(
@@ -324,7 +396,7 @@ export function createHeroScene({ canvas, textures, onReady }: SceneOptions) {
       c.mesh.scale.set(s, s, s);
     });
 
-    core.rotation.y = t * 0.25;
+    if (!portrait) core.rotation.y = t * 0.25;
     icoWire.rotation.x = t * 0.15;
     icoInner.rotation.y = -t * 0.5;
     icoInner.rotation.z = t * 0.3;
@@ -332,6 +404,14 @@ export function createHeroScene({ canvas, textures, onReady }: SceneOptions) {
     halo.quaternion.copy(camera.quaternion);
 
     particles.rotation.y = t * 0.02;
+
+    if (portrait) {
+      portraitMat.uniforms.uOpacity.value = fadeIn;
+      portraitMat.uniforms.uTime.value = t;
+      portraitMesh.position.y = 0.45 + Math.sin(t * 0.9) * 0.06;
+      portraitMesh.rotation.y = pointer.x * 0.22;
+      portraitMesh.rotation.x = -pointer.y * 0.08;
+    }
 
     camera.position.x = pointer.x * 1.1;
     camera.position.y = 0.5 + pointer.y * 0.6;

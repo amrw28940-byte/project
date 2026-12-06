@@ -72,7 +72,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
           </main>
           <Footer />
           <LanguageBanner />
-          <Consent />
+          {process.env.NEXT_PUBLIC_GA_ID || process.env.NEXT_PUBLIC_YANDEX_METRIKA_ID ? <Consent /> : null}
         </NextIntlClientProvider>
       </body>
     </html>

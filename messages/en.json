@@ -85,7 +85,8 @@
     "years": "Years of experience",
     "sites": "Websites & stores",
     "markets": "Markets: Egypt & the Gulf",
-    "projectAlt": "{name} project — {tag}"
+    "projectAlt": "{name} project — {tag}",
+    "portraitAlt": "Amr Salem coding Next.js on a holographic interface"
   },
   "Clients": {
     "label": "Brands across Egypt and the Gulf that trust the studio",
@@ -177,7 +178,7 @@
     "stack": "Tech stack",
     "more": "More about me",
     "badge": "Full-Stack Developer & SEO Expert",
-    "imageAlt": "Amr Salem — Full-Stack Developer and SEO Expert"
+    "imageAlt": "Amr Salem at his desk with a laptop"
   },
   "Testimonials": {
     "eyebrow": "Testimonials",
@@ -226,7 +227,8 @@
     "title": "Have a project?",
     "titleHighlight": "Let's build it right the first time.",
     "lead": "Tell us about your idea and we'll get back to you with a free consultation and a clear plan that fits your goals and budget.",
-    "secondary": "Contact page"
+    "secondary": "Contact page",
+    "imageAlt": "Amr Salem thinking about your project"
   },
   "Footer": {
     "tagline": "A studio designing and developing websites and online stores with Next.js, WordPress and Shopify, with professional SEO that puts your site at the top of search results — since 2016.",
@@ -474,7 +476,8 @@
     "title": "Markets",
     "whyTitle": "How we work with you",
     "pricingTitle": "Packages and prices",
-    "faqTitle": "Frequently asked questions"
+    "faqTitle": "Frequently asked questions",
+    "imageAlt": "Amr Salem, web developer"
   },
   "FooterLegal": {
     "title": "Legal",

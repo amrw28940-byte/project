@@ -12,7 +12,7 @@ import es from "@/messages/es.json";
 import it from "@/messages/it.json";
 import ru from "@/messages/ru.json";
 
-const MESSAGES: Record<Locale, typeof en> = { ar, en, fr, de, es, it, ru };
+const MESSAGES: Record<Locale, { Meta: { ogTitle: string } }> = { ar, en, fr, de, es, it, ru };
 
 const TITLE = `${SITE_NAME} — Web Design & SEO | تصميم مواقع وتحسين محركات البحث`;
 const DESCRIPTION =

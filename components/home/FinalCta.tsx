@@ -11,7 +11,7 @@ export default function FinalCta() {
   const locale = useLocale() as Locale;
   const hasContactPage = isAvailable("/contact", locale);
   return (
-    <section id="contact" aria-labelledby="cta-title" className="relative bg-night-950 pb-24 pt-8 text-white sm:pb-32">
+    <section aria-labelledby="cta-title" className="relative bg-night-950 pb-24 pt-8 text-white sm:pb-32">
       <Container>
         <div className="reveal grain relative overflow-hidden rounded-[2rem] border border-brand-400/20 bg-gradient-to-br from-night-800 via-night-900 to-night-950 px-6 py-16 text-center sm:px-12 sm:py-24">
           <div aria-hidden className="bg-grid absolute inset-0 opacity-70 [mask-image:radial-gradient(ellipse_at_center,#000,transparent_70%)]" />

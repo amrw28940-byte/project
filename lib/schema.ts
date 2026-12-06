@@ -1,4 +1,7 @@
 import { SITE_NAME, SITE_URL, absoluteUrl } from "./site";
+import { CONTACT_EMAIL, OWNER_CITY, OWNER_COUNTRY_CODE } from "./nav";
+import { PACKAGES, PRICES, type PackageKey } from "./pricing";
+import type { Locale } from "@/i18n/routing";
 
 export const ORG_ID = `${SITE_URL}/#organization`;
 export const PERSON_ID = `${SITE_URL}/#person`;
@@ -40,6 +43,8 @@ export function organizationNode() {
     foundingDate: "2015",
     founder: { "@id": PERSON_ID },
     telephone: CONTACT.telephone,
+    email: CONTACT_EMAIL,
+    address: { "@type": "PostalAddress", addressLocality: OWNER_CITY, addressCountry: OWNER_COUNTRY_CODE },
     areaServed: AREA_SERVED,
     contactPoint: [
       {
@@ -88,5 +93,30 @@ export function breadcrumbNode(items: { name: string; path: string }[]) {
       name: item.name,
       item: absoluteUrl(item.path),
     })),
+  };
+}
+
+export function offerCatalogNode(
+  locale: Locale,
+  id: string,
+  name: string,
+  describe: (key: PackageKey) => { name: string; description: string }
+) {
+  const prices = PRICES[locale];
+  return {
+    "@type": "OfferCatalog",
+    "@id": id,
+    name,
+    itemListElement: PACKAGES.map((key) => {
+      const d = describe(key);
+      return {
+        "@type": "Offer",
+        name: d.name,
+        description: d.description,
+        price: prices[key],
+        priceCurrency: prices.currency,
+        seller: { "@id": ORG_ID },
+      };
+    }),
   };
 }

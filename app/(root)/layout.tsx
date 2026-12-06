@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "../globals.css";
-import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { SITE_NAME, SITE_URL, VERIFICATION } from "@/lib/site";
 import { fontVariables } from "@/lib/fonts";
 
 export const viewport: Viewport = {
@@ -10,6 +10,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   applicationName: SITE_NAME,
+  verification: VERIFICATION,
 };
 
 export default function RootSelectorLayout({ children }: { children: React.ReactNode }) {

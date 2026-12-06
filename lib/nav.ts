@@ -2,6 +2,14 @@ import type { StaticPathname as AppPathname } from "@/i18n/routing";
 
 export const WHATSAPP_NUMBER = "201020347946";
 export const DISPLAY_PHONE = "01020347946";
+export const INTL_PHONE = "+20 102 034 7946";
+export const CONTACT_EMAIL = "amrw28940@gmail.com";
+export const OWNER_NAME = "Amr Salem";
+export const OWNER_CITY = "Alexandria";
+export const OWNER_COUNTRY_CODE = "EG";
+
+export const TELEGRAM_URL = process.env.NEXT_PUBLIC_TELEGRAM_URL || "";
+export const CALENDLY_URL = process.env.NEXT_PUBLIC_CALENDLY_URL || "";
 
 export function whatsappLink(message?: string) {
   const base = `https://wa.me/${WHATSAPP_NUMBER}`;

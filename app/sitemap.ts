@@ -5,6 +5,8 @@ import { AVAILABLE, LOCALES, type StaticPathname as AppPathname } from "@/i18n/r
 import { localizedPath } from "@/i18n/seo";
 import { PUBLISHED, blogLocales } from "@/lib/blog";
 import type { Locale } from "@/i18n/routing";
+import { getPathname } from "@/i18n/navigation";
+import { MARKETS, type Market } from "@/content/markets";
 
 export const revalidate = 3600;
 
@@ -34,6 +36,9 @@ const STATIC_ROUTES: { path: AppPathname; priority: number; changeFrequency: Fre
   { path: "/web-design-company-egypt", priority: 0.9, changeFrequency: "monthly" },
   { path: "/web-design-company-cairo", priority: 0.8, changeFrequency: "monthly" },
   { path: "/web-design-company-alexandria", priority: 0.8, changeFrequency: "monthly" },
+
+  { path: "/privacy", priority: 0.2, changeFrequency: "yearly" },
+  { path: "/legal", priority: 0.2, changeFrequency: "yearly" },
 ];
 
 type PostEntry = { slug: string; language: Locale; updatedAt: string; translations?: { language: Locale; slug: string }[] };
@@ -104,5 +109,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     };
   });
 
-  return [rootEntry, ...staticEntries, ...postEntries];
+  const marketUrl = (m: Market) =>
+    absoluteUrl(getPathname({ locale: m.locale, href: { pathname: "/markets/[market]", params: { market: m.slug } } }));
+  const marketEntries: MetadataRoute.Sitemap = MARKETS.map((m) => {
+    const siblings = MARKETS.filter((x) => x.locale === m.locale);
+    return {
+      url: marketUrl(m),
+      changeFrequency: "monthly",
+      priority: 0.9,
+      ...(siblings.length > 1
+        ? { alternates: { languages: Object.fromEntries(siblings.map((x) => [x.hreflang, marketUrl(x)])) } }
+        : {}),
+    };
+  });
+
+  return [rootEntry, ...staticEntries, ...marketEntries, ...postEntries];
 }

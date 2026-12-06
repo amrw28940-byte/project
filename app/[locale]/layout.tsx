@@ -10,6 +10,8 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WebMCPProvider from "@/components/WebMCPProvider";
 import LanguageBanner from "@/components/LanguageBanner";
+import Consent from "@/components/consent/Consent";
+import { VERIFICATION } from "@/lib/site";
 
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
@@ -39,10 +41,11 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
     twitter: {
       card: "summary_large_image",
     },
+    verification: VERIFICATION,
   };
 }
 
-const CLIENT_NAMESPACES = ["Common", "Nav", "Services", "Locations"] as const;
+const CLIENT_NAMESPACES = ["Common", "Nav", "Services", "Locations", "Consent"] as const;
 
 export default async function LocaleLayout({ children, params }: LayoutProps<"/[locale]">) {
   const { locale } = await params;
@@ -69,6 +72,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
           </main>
           <Footer />
           <LanguageBanner />
+          <Consent />
         </NextIntlClientProvider>
       </body>
     </html>

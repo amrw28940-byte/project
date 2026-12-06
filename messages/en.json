@@ -346,5 +346,138 @@
       "value": "الذكاء الاصطناعي",
       "label": "AI"
     }
+  },
+  "Pricing": {
+    "eyebrow": "Pricing",
+    "title": "Clear packages,",
+    "titleHighlight": "transparent prices",
+    "lead": "Choose the package that fits your project. Every price is a fixed price per package.",
+    "cta": "Choose this package",
+    "waMessage": "Hi Amr, I'm interested in the {pkg} package ({price}).",
+    "packages": {
+      "basic": {
+        "name": "Basic",
+        "delivery": "Delivery in 3–5 days",
+        "features": [
+          "Business website or landing page, up to 3 pages",
+          "Mobile-responsive design",
+          "WhatsApp and contact form integration",
+          "SSL and basic speed optimization"
+        ]
+      },
+      "business": {
+        "name": "Business",
+        "delivery": "Delivery in 7–10 days",
+        "features": [
+          "Complete website, up to 7 pages, with a control panel",
+          "Basic SEO setup",
+          "Blog or two-language support",
+          "Performance and user-experience optimization",
+          "30 days of technical support"
+        ]
+      },
+      "advanced": {
+        "name": "Advanced / E-commerce",
+        "delivery": "Delivery in 12–18 days",
+        "features": [
+          "Online store or complete platform",
+          "Payment gateway and shipping integration",
+          "Advanced SEO, pixel and analytics setup",
+          "Legal policy pages",
+          "60 days of technical support and training"
+        ]
+      }
+    }
+  },
+  "Contact": {
+    "eyebrow": "Contact",
+    "title": "Tell us about",
+    "titleHighlight": "your project",
+    "lead": "Send your message by email or WhatsApp and get a personal reply from Amr.",
+    "name": "Your name",
+    "email": "Your email",
+    "pkg": "Package",
+    "pkgNone": "Not sure yet",
+    "message": "Your message",
+    "sendEmail": "Send by email",
+    "sendWhatsapp": "Send via WhatsApp",
+    "note": "The form opens your email app or WhatsApp with your message ready. Nothing is stored on our server.",
+    "subject": "Website project – {name}",
+    "direct": "Contact us directly",
+    "emailLabel": "Email",
+    "whatsappLabel": "WhatsApp",
+    "phoneLabel": "Phone",
+    "telegramLabel": "Telegram",
+    "calendly": "Book a call",
+    "based": "Based in Alexandria, Egypt. We work remotely."
+  },
+  "Consent": {
+    "title": "Cookie settings",
+    "text": "We use necessary storage for language and settings. With your consent we also use analytics to improve the website.",
+    "accept": "Accept all",
+    "reject": "Only necessary",
+    "privacy": "Privacy policy"
+  },
+  "Legal": {
+    "title": "Imprint",
+    "metaDescription": "Legal information and contact details for Amr Salem Studio.",
+    "provider": "Website owner",
+    "contact": "Contact",
+    "phone": "Phone / WhatsApp",
+    "email": "Email",
+    "country": "Egypt",
+    "hosting": "Hosting",
+    "hostingText": "Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA",
+    "extra": []
+  },
+  "Privacy": {
+    "title": "Privacy Policy",
+    "metaDescription": "How Amr Salem Studio processes personal data on this website.",
+    "intro": "This policy explains which personal data is processed when you visit this website or contact us, and which rights you have.",
+    "controllerTitle": "Controller",
+    "controllerText": "Responsible for data processing on this website:",
+    "sections": [
+      {
+        "title": "Hosting and server logs",
+        "body": "This website is hosted by Vercel Inc. (USA). When you open a page, the server automatically processes technical data such as your IP address, browser type, the page requested and the time of the request. This is necessary to deliver the website securely and is based on our legitimate interest (Art. 6(1)(f) GDPR). Data may be processed in the USA; Vercel uses appropriate safeguards for such transfers, such as EU Standard Contractual Clauses."
+      },
+      {
+        "title": "Cookies and local storage",
+        "body": "We only use storage that is strictly necessary for functions you request. It does not require consent:",
+        "list": [
+          "NEXT_LOCALE: remembers the language you chose (1 year).",
+          "geo_country: your country code as provided by our hosting provider, used to suggest a language (1 day).",
+          "cookie_consent: stores your cookie choice, only when optional services are active (1 year).",
+          "lang-banner-dismissed (local storage): remembers that you closed the language suggestion."
+        ]
+      },
+      {
+        "title": "Contacting us",
+        "body": "If you contact us by email, WhatsApp or phone, we process the data you send (such as your name, contact details and message) to answer your request and, where applicable, to prepare a contract (Art. 6(1)(b) GDPR). The contact form on this website does not store any data on our server; it only prepares a message in your email app or in WhatsApp. WhatsApp is a service of WhatsApp Ireland Ltd. (Meta); its own privacy policy applies when you use it."
+      },
+      {
+        "title": "Blog images and fonts",
+        "body": "Blog content is managed with Sanity (Sanity Inc., USA). Some images inside articles are loaded directly from cdn.sanity.io, so your IP address is transmitted to Sanity when they load. Fonts are hosted on our own server; no connection to Google Fonts is made."
+      }
+    ],
+    "analyticsTitle": "Analytics",
+    "analyticsNone": "We currently do not use analytics or advertising cookies. If we add such services, they will only run after you consent in the cookie banner, and this policy will be updated.",
+    "analyticsGa": "With your consent we use Google Analytics 4 (Google Ireland Limited) to understand how the website is used. Google may process data in the USA. Legal basis: Art. 6(1)(a) GDPR. You can withdraw your consent at any time via “Cookie settings” in the footer.",
+    "analyticsYm": "With your consent we use Yandex Metrica (YANDEX LLC, Russia) to measure visits. Legal basis: Art. 6(1)(a) GDPR. You can withdraw your consent at any time via “Cookie settings” in the footer.",
+    "rightsTitle": "Your rights",
+    "rights": "You have the right to access, rectify and erase your data, to restrict processing, to data portability, and to object to processing based on legitimate interest. To exercise these rights, write to {email}. You also have the right to lodge a complaint with a data protection supervisory authority, in particular in the country where you live.",
+    "retentionTitle": "Storage period",
+    "retention": "We delete personal data as soon as it is no longer needed for the purpose it was collected for, unless legal retention obligations apply.",
+    "updated": "Last updated: December 2026"
+  },
+  "Markets": {
+    "title": "Markets",
+    "whyTitle": "How we work with you",
+    "pricingTitle": "Packages and prices",
+    "faqTitle": "Frequently asked questions"
+  },
+  "FooterLegal": {
+    "title": "Legal",
+    "cookies": "Cookie settings"
   }
 }

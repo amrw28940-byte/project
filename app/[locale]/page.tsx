@@ -16,6 +16,9 @@ import About from "@/components/home/About";
 import Testimonials from "@/components/home/Testimonials";
 import LatestPosts from "@/components/home/LatestPosts";
 import FinalCta from "@/components/home/FinalCta";
+import Pricing from "@/components/home/Pricing";
+import Contact from "@/components/Contact";
+import { offerCatalogNode } from "@/lib/schema";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]">): Promise<Metadata> {
   const locale = (await params).locale as Locale;
@@ -37,7 +40,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]">): Prom
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const locale = (await params).locale as Locale;
   setRequestLocale(locale);
-  const t = await getTranslations("Meta");
+  const [t, tp] = await Promise.all([getTranslations("Meta"), getTranslations("Pricing")]);
   const url = `${SITE_URL}/${locale}`;
 
   const homeJsonLd = {
@@ -56,6 +59,10 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         isPartOf: { "@id": WEBSITE_ID },
         about: { "@id": ORG_ID },
       },
+      offerCatalogNode(locale, `${url}#pricing`, tp("eyebrow"), (k) => ({
+        name: tp(`packages.${k}.name`),
+        description: (tp.raw(`packages.${k}.features`) as string[]).join(", "),
+      })),
     ],
   };
 
@@ -67,11 +74,13 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       <Services />
       <Work />
       <Stats />
+      <Pricing />
       <Process />
       <About />
       <Testimonials />
       {locale === "ar" ? <LatestPosts /> : null}
       <FinalCta />
+      <Contact />
       <FloatingSocials />
     </div>
   );

@@ -346,5 +346,138 @@
       "value": "الذكاء الاصطناعي",
       "label": "Intelligenza artificiale"
     }
+  },
+  "Pricing": {
+    "eyebrow": "Prezzi",
+    "title": "Pacchetti chiari,",
+    "titleHighlight": "prezzi trasparenti",
+    "lead": "Scegli il pacchetto adatto al tuo progetto. Ogni pacchetto ha un prezzo fisso.",
+    "cta": "Scegli questo pacchetto",
+    "waMessage": "Ciao Amr, mi interessa il pacchetto {pkg} ({price}).",
+    "packages": {
+      "basic": {
+        "name": "Base",
+        "delivery": "Consegna in 3–5 giorni",
+        "features": [
+          "Sito vetrina o landing page fino a 3 pagine",
+          "Ottimizzato per dispositivi mobili",
+          "Integrazione WhatsApp e moduli di contatto",
+          "SSL e ottimizzazione di base della velocità"
+        ]
+      },
+      "business": {
+        "name": "Business",
+        "delivery": "Consegna in 7–10 giorni",
+        "features": [
+          "Sito completo fino a 7 pagine con pannello di gestione",
+          "Configurazione SEO di base",
+          "Blog o sito in due lingue",
+          "Ottimizzazione delle prestazioni e dell'esperienza utente",
+          "Assistenza tecnica per 30 giorni"
+        ]
+      },
+      "advanced": {
+        "name": "Avanzato / E-commerce",
+        "delivery": "Consegna in 12–18 giorni",
+        "features": [
+          "Negozio online o piattaforma completa",
+          "Integrazione di gateway di pagamento e spedizioni",
+          "SEO avanzata, pixel e strumenti di analisi",
+          "Pagine delle policy legali",
+          "Assistenza tecnica e formazione per 60 giorni"
+        ]
+      }
+    }
+  },
+  "Contact": {
+    "eyebrow": "Contatti",
+    "title": "Raccontaci",
+    "titleHighlight": "il tuo progetto",
+    "lead": "Invia il tuo messaggio via email o WhatsApp: Amr ti risponderà personalmente.",
+    "name": "Il tuo nome",
+    "email": "La tua email",
+    "pkg": "Pacchetto",
+    "pkgNone": "Non lo so ancora",
+    "message": "Il tuo messaggio",
+    "sendEmail": "Invia via email",
+    "sendWhatsapp": "Invia via WhatsApp",
+    "note": "Il modulo apre la tua app di posta o WhatsApp con il messaggio già pronto. Sul nostro server non viene salvato nulla.",
+    "subject": "Progetto sito web – {name}",
+    "direct": "Contatto diretto",
+    "emailLabel": "Email",
+    "whatsappLabel": "WhatsApp",
+    "phoneLabel": "Telefono",
+    "telegramLabel": "Telegram",
+    "calendly": "Prenota una chiamata",
+    "based": "Con sede ad Alessandria d'Egitto. Lavoriamo da remoto."
+  },
+  "Consent": {
+    "title": "Impostazioni cookie",
+    "text": "Usiamo memorizzazioni necessarie per lingua e impostazioni. Con il tuo consenso usiamo anche strumenti di analisi per migliorare il sito.",
+    "accept": "Accetta tutto",
+    "reject": "Solo necessari",
+    "privacy": "Privacy policy"
+  },
+  "Legal": {
+    "title": "Note legali",
+    "metaDescription": "Note legali e contatti di Amr Salem Studio.",
+    "provider": "Titolare del sito",
+    "contact": "Contatti",
+    "phone": "Telefono / WhatsApp",
+    "email": "Email",
+    "country": "Egitto",
+    "hosting": "Hosting",
+    "hostingText": "Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA",
+    "extra": []
+  },
+  "Privacy": {
+    "title": "Privacy policy",
+    "metaDescription": "Come Amr Salem Studio tratta i dati personali su questo sito.",
+    "intro": "Questa informativa spiega quali dati personali vengono trattati quando visiti questo sito o ci contatti, e quali diritti hai.",
+    "controllerTitle": "Titolare del trattamento",
+    "controllerText": "Titolare del trattamento dei dati su questo sito:",
+    "sections": [
+      {
+        "title": "Hosting e log del server",
+        "body": "Questo sito è ospitato da Vercel Inc. (USA). Quando apri una pagina, il server tratta automaticamente dati tecnici come indirizzo IP, tipo di browser, pagina richiesta e orario della richiesta. Il trattamento è necessario per fornire il sito in modo sicuro e si basa sul nostro legittimo interesse (art. 6, par. 1, lett. f GDPR). I dati possono essere trattati negli USA; Vercel adotta garanzie adeguate per questi trasferimenti, come le clausole contrattuali tipo dell'UE."
+      },
+      {
+        "title": "Cookie e memorizzazione locale",
+        "body": "Usiamo solo memorizzazioni strettamente necessarie per le funzioni che richiedi; non serve il consenso:",
+        "list": [
+          "NEXT_LOCALE: ricorda la lingua che hai scelto (1 anno).",
+          "geo_country: codice del tuo paese fornito dal nostro hosting, per suggerirti una lingua (1 giorno).",
+          "cookie_consent: salva la tua scelta sui cookie, solo se sono attivi servizi opzionali (1 anno).",
+          "lang-banner-dismissed (memoria locale): ricorda che hai chiuso il suggerimento della lingua."
+        ]
+      },
+      {
+        "title": "Contatti",
+        "body": "Se ci contatti via email, WhatsApp o telefono, trattiamo i dati che invii (nome, recapiti e messaggio) per rispondere alla tua richiesta ed eventualmente preparare un contratto (art. 6, par. 1, lett. b GDPR). Il modulo di contatto di questo sito non salva dati sul nostro server: prepara solo un messaggio nella tua app di posta o in WhatsApp. WhatsApp è un servizio di WhatsApp Ireland Ltd. (Meta), soggetto alla propria informativa privacy."
+      },
+      {
+        "title": "Immagini del blog e font",
+        "body": "I contenuti del blog sono gestiti con Sanity (Sanity Inc., USA). Alcune immagini degli articoli vengono caricate direttamente da cdn.sanity.io, quindi il tuo indirizzo IP viene trasmesso a Sanity. I font sono ospitati sul nostro server; non avviene alcuna connessione a Google Fonts."
+      }
+    ],
+    "analyticsTitle": "Statistiche",
+    "analyticsNone": "Al momento non usiamo cookie di analisi o pubblicitari. Se aggiungeremo tali servizi, funzioneranno solo dopo il tuo consenso nel banner dei cookie e questa informativa verrà aggiornata.",
+    "analyticsGa": "Con il tuo consenso usiamo Google Analytics 4 (Google Ireland Limited) per capire come viene usato il sito. Google può trattare dati negli USA. Base giuridica: art. 6, par. 1, lett. a GDPR. Puoi revocare il consenso in qualsiasi momento da «Impostazioni cookie» nel footer.",
+    "analyticsYm": "Con il tuo consenso usiamo Yandex Metrica (YANDEX LLC, Russia) per misurare le visite. Base giuridica: art. 6, par. 1, lett. a GDPR. Puoi revocare il consenso in qualsiasi momento da «Impostazioni cookie» nel footer.",
+    "rightsTitle": "I tuoi diritti",
+    "rights": "Hai il diritto di accesso, rettifica, cancellazione, limitazione del trattamento, portabilità dei dati e opposizione ai trattamenti basati sul legittimo interesse. Per esercitarli scrivi a {email}. Hai inoltre il diritto di proporre reclamo a un'autorità di controllo, come il Garante per la protezione dei dati personali se risiedi in Italia.",
+    "retentionTitle": "Periodo di conservazione",
+    "retention": "Cancelliamo i dati personali non appena non sono più necessari per lo scopo per cui sono stati raccolti, salvo obblighi di legge di conservazione.",
+    "updated": "Ultimo aggiornamento: dicembre 2026"
+  },
+  "Markets": {
+    "title": "Mercati",
+    "whyTitle": "Come lavoriamo con te",
+    "pricingTitle": "Pacchetti e prezzi",
+    "faqTitle": "Domande frequenti"
+  },
+  "FooterLegal": {
+    "title": "Note legali",
+    "cookies": "Impostazioni cookie"
   }
 }

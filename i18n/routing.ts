@@ -123,13 +123,43 @@ export const PATHNAMES = {
   "/web-design-company-egypt": "/web-design-company-egypt",
   "/web-design-company-cairo": "/web-design-company-cairo",
   "/web-design-company-alexandria": "/web-design-company-alexandria",
+  "/markets/[market]": {
+    ar: "/markets/[market]",
+    en: "/web-design/[market]",
+    fr: "/creation-site-web/[market]",
+    de: "/webdesign/[market]",
+    es: "/diseno-web/[market]",
+    it: "/realizzazione-siti-web/[market]",
+    ru: "/razrabotka-sajtov/[market]",
+  },
+  "/privacy": {
+    ar: "/privacy",
+    en: "/privacy-policy",
+    fr: "/politique-de-confidentialite",
+    de: "/datenschutz",
+    es: "/politica-de-privacidad",
+    it: "/privacy-policy",
+    ru: "/politika-konfidencialnosti",
+  },
+  "/legal": {
+    ar: "/legal",
+    en: "/imprint",
+    fr: "/mentions-legales",
+    de: "/impressum",
+    es: "/aviso-legal",
+    it: "/note-legali",
+    ru: "/pravovaya-informaciya",
+  },
 } as const;
 
 export type AppPathname = keyof typeof PATHNAMES;
 export type StaticPathname = Exclude<AppPathname, `${string}[${string}`>;
 
 export const AVAILABLE: Record<AppPathname, readonly Locale[]> = Object.fromEntries(
-  Object.keys(PATHNAMES).map((p) => [p, p === "/" ? LOCALES : (["ar"] as const)])
+  Object.keys(PATHNAMES).map((p) => [
+    p,
+    p === "/" || p === "/privacy" || p === "/legal" ? LOCALES : p === "/markets/[market]" ? ([] as const) : (["ar"] as const),
+  ])
 ) as unknown as Record<AppPathname, readonly Locale[]>;
 
 export const isAvailable = (href: AppPathname, locale: Locale) => AVAILABLE[href]?.includes(locale) ?? false;

@@ -346,5 +346,147 @@
       "value": "الذكاء الاصطناعي",
       "label": "Künstliche Intelligenz"
     }
+  },
+  "Pricing": {
+    "eyebrow": "Preise",
+    "title": "Klare Pakete,",
+    "titleHighlight": "transparente Preise",
+    "lead": "Wählen Sie das passende Paket für Ihr Projekt. Jedes Paket hat einen festen Preis.",
+    "cta": "Paket anfragen",
+    "waMessage": "Hallo Amr, ich interessiere mich für das Paket {pkg} ({price}).",
+    "packages": {
+      "basic": {
+        "name": "Basis",
+        "delivery": "Lieferung in 3–5 Tagen",
+        "features": [
+          "Unternehmenswebsite oder Landingpage mit bis zu 3 Seiten",
+          "Für Mobilgeräte optimiert",
+          "WhatsApp-Anbindung und Kontaktformulare",
+          "SSL und grundlegende Ladezeit-Optimierung"
+        ]
+      },
+      "business": {
+        "name": "Business",
+        "delivery": "Lieferung in 7–10 Tagen",
+        "features": [
+          "Komplette Website mit bis zu 7 Seiten und Verwaltungsbereich",
+          "Grundlegende SEO-Einrichtung",
+          "Blog oder Unterstützung für zwei Sprachen",
+          "Optimierung von Performance und Nutzererlebnis",
+          "30 Tage technischer Support"
+        ]
+      },
+      "advanced": {
+        "name": "Advanced / Onlineshop",
+        "delivery": "Lieferung in 12–18 Tagen",
+        "features": [
+          "Onlineshop oder komplette Plattform",
+          "Anbindung von Zahlungsanbietern und Versand",
+          "Fortgeschrittenes SEO, Pixel- und Analytics-Einrichtung",
+          "Seiten für rechtliche Richtlinien",
+          "60 Tage technischer Support und Schulung"
+        ]
+      }
+    }
+  },
+  "Contact": {
+    "eyebrow": "Kontakt",
+    "title": "Erzählen Sie uns von",
+    "titleHighlight": "Ihrem Projekt",
+    "lead": "Schicken Sie Ihre Nachricht per E-Mail oder WhatsApp – Amr antwortet Ihnen persönlich.",
+    "name": "Ihr Name",
+    "email": "Ihre E-Mail-Adresse",
+    "pkg": "Paket",
+    "pkgNone": "Noch unsicher",
+    "message": "Ihre Nachricht",
+    "sendEmail": "Per E-Mail senden",
+    "sendWhatsapp": "Per WhatsApp senden",
+    "note": "Das Formular öffnet Ihr E-Mail-Programm oder WhatsApp mit Ihrer fertigen Nachricht. Auf unserem Server wird nichts gespeichert.",
+    "subject": "Website-Projekt – {name}",
+    "direct": "Direkter Kontakt",
+    "emailLabel": "E-Mail",
+    "whatsappLabel": "WhatsApp",
+    "phoneLabel": "Telefon",
+    "telegramLabel": "Telegram",
+    "calendly": "Termin buchen",
+    "based": "Sitz in Alexandria, Ägypten. Wir arbeiten remote."
+  },
+  "Consent": {
+    "title": "Cookie-Einstellungen",
+    "text": "Wir nutzen notwendige Speicherung für Sprache und Einstellungen. Mit Ihrer Einwilligung nutzen wir außerdem Analyse-Tools, um die Website zu verbessern.",
+    "accept": "Alle akzeptieren",
+    "reject": "Nur notwendige",
+    "privacy": "Datenschutzerklärung"
+  },
+  "Legal": {
+    "title": "Impressum",
+    "metaDescription": "Impressum und Kontaktangaben von Amr Salem Studio.",
+    "provider": "Angaben gemäß § 5 DDG",
+    "contact": "Kontakt",
+    "phone": "Telefon / WhatsApp",
+    "email": "E-Mail",
+    "country": "Ägypten",
+    "hosting": "Hosting",
+    "hostingText": "Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA",
+    "extra": [
+      {
+        "title": "Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV",
+        "body": "Amr Salem, Alexandria, Ägypten"
+      },
+      {
+        "title": "Verbraucherstreitbeilegung",
+        "body": "Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen."
+      }
+    ]
+  },
+  "Privacy": {
+    "title": "Datenschutzerklärung",
+    "metaDescription": "Wie Amr Salem Studio personenbezogene Daten auf dieser Website verarbeitet.",
+    "intro": "Diese Erklärung informiert Sie darüber, welche personenbezogenen Daten beim Besuch dieser Website und bei einer Kontaktaufnahme verarbeitet werden und welche Rechte Sie haben.",
+    "controllerTitle": "Verantwortlicher",
+    "controllerText": "Verantwortlich für die Datenverarbeitung auf dieser Website:",
+    "sections": [
+      {
+        "title": "Hosting und Server-Logfiles",
+        "body": "Diese Website wird von Vercel Inc. (USA) gehostet. Beim Aufruf einer Seite verarbeitet der Server automatisch technische Daten wie Ihre IP-Adresse, den Browsertyp, die aufgerufene Seite und den Zeitpunkt des Abrufs. Dies ist für die sichere Bereitstellung der Website erforderlich und beruht auf unserem berechtigten Interesse (Art. 6 Abs. 1 lit. f DSGVO). Daten können in den USA verarbeitet werden; Vercel nutzt dafür geeignete Garantien wie die EU-Standardvertragsklauseln."
+      },
+      {
+        "title": "Cookies und lokale Speicherung",
+        "body": "Wir verwenden ausschließlich Speicherungen, die für von Ihnen angeforderte Funktionen unbedingt erforderlich sind (§ 25 Abs. 2 TDDDG). Eine Einwilligung ist dafür nicht nötig:",
+        "list": [
+          "NEXT_LOCALE: speichert die von Ihnen gewählte Sprache (1 Jahr).",
+          "geo_country: Ihr Ländercode, wie ihn unser Hosting-Anbieter übermittelt, um eine Sprache vorzuschlagen (1 Tag).",
+          "cookie_consent: speichert Ihre Cookie-Auswahl, nur wenn optionale Dienste aktiv sind (1 Jahr).",
+          "lang-banner-dismissed (lokaler Speicher): merkt sich, dass Sie den Sprachhinweis geschlossen haben."
+        ]
+      },
+      {
+        "title": "Kontaktaufnahme",
+        "body": "Wenn Sie uns per E-Mail, WhatsApp oder Telefon kontaktieren, verarbeiten wir die übermittelten Daten (z. B. Name, Kontaktdaten und Nachricht), um Ihre Anfrage zu beantworten und gegebenenfalls einen Vertrag vorzubereiten (Art. 6 Abs. 1 lit. b DSGVO). Das Kontaktformular dieser Website speichert keine Daten auf unserem Server; es bereitet lediglich eine Nachricht in Ihrem E-Mail-Programm oder in WhatsApp vor. WhatsApp ist ein Dienst der WhatsApp Ireland Ltd. (Meta); bei der Nutzung gilt deren Datenschutzerklärung."
+      },
+      {
+        "title": "Blog-Bilder und Schriftarten",
+        "body": "Die Blog-Inhalte werden mit Sanity (Sanity Inc., USA) verwaltet. Einige Bilder in Artikeln werden direkt von cdn.sanity.io geladen; dabei wird Ihre IP-Adresse an Sanity übertragen. Schriftarten werden auf unserem eigenen Server bereitgestellt; es findet keine Verbindung zu Google Fonts statt."
+      }
+    ],
+    "analyticsTitle": "Webanalyse",
+    "analyticsNone": "Wir setzen derzeit keine Analyse- oder Werbe-Cookies ein. Sollten wir solche Dienste ergänzen, werden sie erst nach Ihrer Einwilligung im Cookie-Banner aktiv, und diese Erklärung wird aktualisiert.",
+    "analyticsGa": "Mit Ihrer Einwilligung nutzen wir Google Analytics 4 (Google Ireland Limited), um die Nutzung der Website zu verstehen. Google kann Daten in den USA verarbeiten. Rechtsgrundlage: Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG. Sie können Ihre Einwilligung jederzeit über „Cookie-Einstellungen“ im Footer widerrufen.",
+    "analyticsYm": "Mit Ihrer Einwilligung nutzen wir Yandex Metrica (YANDEX LLC, Russland) zur Reichweitenmessung. Rechtsgrundlage: Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG. Sie können Ihre Einwilligung jederzeit über „Cookie-Einstellungen“ im Footer widerrufen.",
+    "rightsTitle": "Ihre Rechte",
+    "rights": "Sie haben das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung Ihrer Daten, auf Datenübertragbarkeit sowie auf Widerspruch gegen Verarbeitungen auf Grundlage berechtigter Interessen. Schreiben Sie uns dazu an {email}. Außerdem haben Sie das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren, insbesondere in dem Land, in dem Sie wohnen.",
+    "retentionTitle": "Speicherdauer",
+    "retention": "Wir löschen personenbezogene Daten, sobald sie für den Zweck ihrer Erhebung nicht mehr erforderlich sind, sofern keine gesetzlichen Aufbewahrungspflichten bestehen.",
+    "updated": "Stand: Dezember 2026"
+  },
+  "Markets": {
+    "title": "Märkte",
+    "whyTitle": "So arbeiten wir mit Ihnen",
+    "pricingTitle": "Pakete und Preise",
+    "faqTitle": "Häufige Fragen"
+  },
+  "FooterLegal": {
+    "title": "Rechtliches",
+    "cookies": "Cookie-Einstellungen"
   }
 }

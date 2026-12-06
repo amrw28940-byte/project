@@ -1,0 +1,185 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { ChevronDown } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { MARKETS, findMarket, type Market } from "@/content/markets";
+import { OG_LOCALE, type Locale } from "@/i18n/routing";
+import { getPathname } from "@/i18n/navigation";
+import { absoluteUrl } from "@/lib/site";
+import { ORG_ID, WEBSITE_ID, breadcrumbNode, offerCatalogNode, organizationNode } from "@/lib/schema";
+import { whatsappLink } from "@/lib/nav";
+import { ButtonLink, Container, Eyebrow, ForwardArrow, SectionHeading } from "@/components/ui";
+import JsonLd from "@/components/JsonLd";
+import Pricing from "@/components/home/Pricing";
+import Process from "@/components/home/Process";
+import Contact from "@/components/Contact";
+import FloatingSocials from "@/components/FloatingSocials";
+
+export const dynamicParams = false;
+export function generateStaticParams() {
+  return MARKETS.map((m) => ({ locale: m.locale, market: m.slug }));
+}
+
+const marketPath = (m: Market) => getPathname({ locale: m.locale, href: { pathname: "/markets/[market]", params: { market: m.slug } } });
+
+export async function generateMetadata({ params }: PageProps<"/[locale]/markets/[market]">): Promise<Metadata> {
+  const { locale, market: slug } = await params;
+  const m = findMarket(locale, slug);
+  if (!m) return {};
+  const siblings = MARKETS.filter((x) => x.locale === m.locale);
+  const languages = siblings.length > 1 ? Object.fromEntries(siblings.map((x) => [x.hreflang, marketPath(x)])) : undefined;
+  const path = marketPath(m);
+  return {
+    title: m.metaTitle,
+    description: m.metaDescription,
+    alternates: { canonical: path, ...(languages ? { languages } : {}) },
+    openGraph: { title: m.metaTitle, description: m.metaDescription, url: path, locale: OG_LOCALE[m.locale], type: "website" },
+  };
+}
+
+export default async function MarketPage({ params }: PageProps<"/[locale]/markets/[market]">) {
+  const { locale, market: slug } = await params;
+  const m = findMarket(locale, slug);
+  if (!m) notFound();
+  setRequestLocale(locale);
+  const [t, tc, tp, tn] = await Promise.all([
+    getTranslations("Markets"),
+    getTranslations("Common"),
+    getTranslations("Pricing"),
+    getTranslations("Nav"),
+  ]);
+  const url = absoluteUrl(marketPath(m));
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      organizationNode(),
+      {
+        "@type": "WebPage",
+        "@id": `${url}#webpage`,
+        url,
+        name: m.metaTitle,
+        description: m.metaDescription,
+        inLanguage: m.hreflang,
+        isPartOf: { "@id": WEBSITE_ID },
+        about: { "@id": `${url}#service` },
+      },
+      {
+        "@type": "Service",
+        "@id": `${url}#service`,
+        name: `${m.h1} ${m.h1Highlight}`,
+        serviceType: "Web design and development",
+        provider: { "@id": ORG_ID },
+        areaServed: { "@type": "Country", name: m.countryName },
+        hasOfferCatalog: offerCatalogNode(locale as Locale, `${url}#pricing`, t("pricingTitle"), (k) => ({
+          name: tp(`packages.${k}.name`),
+          description: (tp.raw(`packages.${k}.features`) as string[]).join(", "),
+        })),
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${url}#faq`,
+        mainEntity: m.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+      },
+      breadcrumbNode([
+        { name: tn("home"), path: `/${locale}` },
+        { name: m.navLabel, path: marketPath(m) },
+      ]),
+    ],
+  };
+
+  return (
+    <div className="bg-night-950 text-white">
+      <JsonLd data={jsonLd} />
+
+      <section className="grain relative isolate overflow-hidden pb-20 pt-[68px]">
+        <div aria-hidden className="bg-grid absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_30%,#000_30%,transparent_75%)]" />
+        <div aria-hidden className="absolute -top-48 start-1/4 -z-10 size-[42rem] bg-[radial-gradient(closest-side,rgb(16_185_129/0.16),transparent)]" />
+        <Container className="flex max-w-4xl flex-col items-start gap-7 pt-16 sm:pt-24">
+          <Eyebrow>{m.eyebrow}</Eyebrow>
+          <h1 className="text-[2.3rem] font-bold leading-[1.15] tracking-tight text-balance sm:text-6xl">
+            {m.h1} <span className="text-gradient">{m.h1Highlight}</span>
+          </h1>
+          <p className="max-w-2xl text-base leading-8 text-muted sm:text-lg sm:leading-9">{m.lead}</p>
+          <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+            <ButtonLink href={whatsappLink(tc("consultMessage"))} external size="lg">
+              <FaWhatsapp aria-hidden className="size-5" />
+              {tc("bookConsult")}
+            </ButtonLink>
+            <ButtonLink href="#pricing" variant="ghost" size="lg">
+              {t("pricingTitle")}
+              <ForwardArrow />
+            </ButtonLink>
+          </div>
+        </Container>
+      </section>
+
+      <section className="py-16 sm:py-20">
+        <Container className="grid max-w-5xl gap-6 text-base leading-8 text-white/80 sm:text-lg sm:leading-9 lg:grid-cols-2">
+          {m.intro.map((p) => (
+            <p key={p} className="reveal">
+              {p}
+            </p>
+          ))}
+        </Container>
+      </section>
+
+      <section aria-labelledby="why-title" className="py-16 sm:py-20">
+        <Container>
+          <SectionHeading id="why-title" title={t("whyTitle")} />
+          <ul className="mt-10 grid gap-4 md:grid-cols-3">
+            {m.why.map((w) => (
+              <li key={w.title} className="reveal rounded-card border border-white/[0.08] bg-white/[0.02] p-7">
+                <h3 className="mb-3 text-lg font-semibold">{w.title}</h3>
+                <p className="text-sm leading-7 text-muted">{w.text}</p>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
+
+      <section aria-labelledby="specifics-title" className="bg-night-900 py-20 sm:py-28">
+        <Container>
+          <SectionHeading id="specifics-title" title={m.specificsTitle} />
+          <ul className="mt-10 grid gap-4 md:grid-cols-2">
+            {m.specifics.map((s, i) => (
+              <li key={s.title} className="reveal flex gap-5 rounded-card border border-white/[0.08] bg-night-950/60 p-7">
+                <span className="font-mono text-sm text-brand-300/80" dir="ltr">
+                  0{i + 1}
+                </span>
+                <div>
+                  <h3 className="mb-2 text-lg font-semibold">{s.title}</h3>
+                  <p className="text-sm leading-7 text-muted">{s.text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
+
+      <Pricing heading={t("pricingTitle")} />
+      <Process />
+
+      <section aria-labelledby="faq-title" className="py-20 sm:py-28">
+        <Container className="max-w-3xl">
+          <SectionHeading id="faq-title" align="center" title={t("faqTitle")} />
+          <div className="mt-10 flex flex-col gap-3">
+            {m.faq.map((f) => (
+              <details key={f.q} className="group rounded-2xl border border-white/[0.08] bg-white/[0.02] p-5 open:border-brand-400/30">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">
+                  {f.q}
+                  <ChevronDown aria-hidden className="size-5 shrink-0 text-brand-300 transition-transform group-open:rotate-180" />
+                </summary>
+                <p className="mt-3 text-sm leading-7 text-muted">{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      <Contact />
+      <FloatingSocials />
+    </div>
+  );
+}

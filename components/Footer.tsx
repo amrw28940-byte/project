@@ -2,7 +2,10 @@ import Link from "next/link";
 import Image from "next/image";
 import { FaFacebookF, FaLinkedinIn, FaWhatsapp } from "react-icons/fa";
 import { useLocale, useTranslations } from "next-intl";
-import { DISPLAY_PHONE, LOCATIONS, MAIN_NAV, SERVICES, SOCIALS, locationHref, whatsappLink } from "@/lib/nav";
+import { CookieSettingsButton } from "./consent/Consent";
+import { marketsFor } from "@/content/markets";
+import { getPathname } from "@/i18n/navigation";
+import { CONTACT_EMAIL, DISPLAY_PHONE, LOCATIONS, MAIN_NAV, SERVICES, SOCIALS, locationHref, whatsappLink } from "@/lib/nav";
 import { LOCALES, LOCALE_NAMES, isAvailable, type StaticPathname as AppPathname, type Locale } from "@/i18n/routing";
 import { localizedPath } from "@/i18n/seo";
 
@@ -16,6 +19,11 @@ export default function Footer() {
   const tc = useTranslations("Common");
   const ts = useTranslations("Services.items");
   const tl = useTranslations("Locations");
+  const tm = useTranslations("Markets");
+  const tfl = useTranslations("FooterLegal");
+  const tLegal = useTranslations("Legal");
+  const tPrivacy = useTranslations("Privacy");
+  const markets = marketsFor(locale);
   const home = localizedPath(locale, "/");
   const link = (href: AppPathname, anchor: string) =>
     isAvailable(href, locale) ? localizedPath(locale, href) : anchor ? `${home}${anchor}` : null;
@@ -101,6 +109,23 @@ export default function Footer() {
           </nav>
           ) : (
           <nav aria-labelledby="footer-languages" className="lg:col-span-3">
+            {markets.length ? (
+              <>
+                <h2 className="mb-5 text-sm font-semibold text-white">{tm("title")}</h2>
+                <ul className="mb-8 flex flex-col gap-3">
+                  {markets.map((m) => (
+                    <li key={m.slug}>
+                      <Link
+                        href={getPathname({ locale, href: { pathname: "/markets/[market]", params: { market: m.slug } } })}
+                        className="text-sm text-muted transition hover:text-brand-300"
+                      >
+                        {m.navLabel}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ) : null}
             <h2 id="footer-languages" className="mb-5 text-sm font-semibold text-white">
               {t("languages")}
             </h2>
@@ -139,12 +164,26 @@ export default function Footer() {
                   {DISPLAY_PHONE}
                 </a>
               </li>
+              <li>
+                <a href={`mailto:${CONTACT_EMAIL}`} className="text-sm text-muted transition hover:text-brand-300" dir="ltr">
+                  {CONTACT_EMAIL}
+                </a>
+              </li>
             </ul>
           </nav>
         </div>
 
         <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-white/[0.06] pt-8 text-xs text-subtle sm:flex-row">
           <p>© {year} {t("rights")}</p>
+          <nav aria-label={tfl("title")} className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+            <Link href={localizedPath(locale, "/legal")} className="transition hover:text-brand-300">
+              {tLegal("title")}
+            </Link>
+            <Link href={localizedPath(locale, "/privacy")} className="transition hover:text-brand-300">
+              {tPrivacy("title")}
+            </Link>
+            <CookieSettingsButton label={tfl("cookies")} className="transition hover:text-brand-300" />
+          </nav>
           <p className="font-mono" dir="ltr">
             Built with Next.js
           </p>

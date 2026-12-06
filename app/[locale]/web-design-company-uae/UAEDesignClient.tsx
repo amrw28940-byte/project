@@ -58,8 +58,8 @@ export default function UAEDesignClient() {
   const [calcLanguage, setCalcLanguage] = useState<number>(1);
   const [calcSeoLevel, setCalcSeoLevel] = useState<number>(1);
 
-  const whatsappNumber = "2010120347946";
-  const displayPhone = "010120347946";
+  const whatsappNumber = "201020347946";
+  const displayPhone = "01020347946";
 
   const getWhatsappLink = (customMessage: string) => {
     return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(customMessage)}`;

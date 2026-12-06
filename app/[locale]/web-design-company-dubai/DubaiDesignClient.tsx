@@ -63,8 +63,8 @@ export default function DubaiDesignClient() {
   const [calcLanguage, setCalcLanguage] = useState<number>(1);
   const [calcIntegration, setCalcIntegration] = useState<number>(1);
   const [calcUrgency, setCalcUrgency] = useState<number>(0);
-  const whatsappNumber = "2010120347946";
-  const displayPhone = "010120347946";
+  const whatsappNumber = "201020347946";
+  const displayPhone = "01020347946";
 
   const getWhatsappLink = (customMessage: string) => {
     return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(customMessage)}`;

@@ -186,33 +186,33 @@
     "titleHighlight": "unsere Kunden",
     "items": [
       {
-        "name": "Ahmed Ali",
-        "role": "Onlineshop-Inhaber",
+        "name": "Markus Schneider",
+        "role": "Onlineshop-Inhaber, München",
         "text": "Eine tolle Erfahrung! Ein sehr professionelles Team, ein beeindruckendes Design und Ergebnisse über meinen Erwartungen."
       },
       {
-        "name": "Sara Mahmoud",
-        "role": "Marketingleiterin",
+        "name": "Julia Wagner",
+        "role": "Marketingleiterin, Hamburg",
         "text": "Professionelle Zusammenarbeit, schnelle Umsetzung und spürbare Ergebnisse bei den SEO-Rankings unserer Website."
       },
       {
-        "name": "Khaled Ibrahim",
-        "role": "Startup-Gründer",
+        "name": "Felix Hoffmann",
+        "role": "Startup-Gründer, Berlin",
         "text": "Die beste Investition in unser Tech-Projekt – ein Team, das ständig innovative Ideen liefert."
       },
       {
-        "name": "Nour Youssef",
-        "role": "Modedesignerin",
+        "name": "Lena Fischer",
+        "role": "Modedesignerin, Wien",
         "text": "Der Shop, den sie für uns gestaltet haben, hat unseren Umsatz in Rekordzeit deutlich gesteigert."
       },
       {
-        "name": "Omar Kamal",
-        "role": "Unternehmensberater",
+        "name": "Stefan Becker",
+        "role": "Unternehmensberater, Zürich",
         "text": "Schlichtes Design, starke Performance. Mit Next.js ist meine Website sehr schnell geworden."
       },
       {
-        "name": "Laila Hassan",
-        "role": "Bloggerin",
+        "name": "Anna Weber",
+        "role": "Bloggerin, Köln",
         "text": "Hervorragender Service nach dem Launch – immer erreichbar bei Fragen oder Weiterentwicklungen."
       }
     ]

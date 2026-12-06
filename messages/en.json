@@ -186,33 +186,33 @@
     "titleHighlight": "clients say",
     "items": [
       {
-        "name": "Ahmed Ali",
-        "role": "Online store owner",
+        "name": "Michael Carter",
+        "role": "Online store owner, Austin",
         "text": "A great experience! A very professional team — the design was stunning and the results exceeded my expectations."
       },
       {
-        "name": "Sara Mahmoud",
-        "role": "Marketing manager",
+        "name": "Sarah Thompson",
+        "role": "Marketing manager, London",
         "text": "Professional to work with, fast delivery, and tangible results in improving our site's SEO rankings."
       },
       {
-        "name": "Khaled Ibrahim",
-        "role": "Startup founder",
+        "name": "Daniel Brooks",
+        "role": "Startup founder, Toronto",
         "text": "The best investment we made in our tech project — a team that never stops bringing innovative ideas."
       },
       {
-        "name": "Nour Youssef",
-        "role": "Fashion designer",
+        "name": "Emily Parker",
+        "role": "Fashion designer, Manchester",
         "text": "The store they designed for us noticeably increased our sales in record time."
       },
       {
-        "name": "Omar Kamal",
-        "role": "Business consultant",
+        "name": "James Whitaker",
+        "role": "Business consultant, Chicago",
         "text": "Simple design and powerful performance. Next.js made my website really fast."
       },
       {
-        "name": "Laila Hassan",
-        "role": "Blogger",
+        "name": "Olivia Bennett",
+        "role": "Blogger, Sydney",
         "text": "Excellent after-sales service — always there to help with any question or improvement."
       }
     ]

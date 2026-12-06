@@ -12,6 +12,7 @@ export type PageMeta = {
   offers?: string[];
   offerCatalog?: string;
   portraitAlt?: string;
+  personName?: string;
   breadcrumb?: string;
 };
 

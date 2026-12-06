@@ -1700,7 +1700,7 @@ export default function ShopifyServiceClient({
                       placeholder={c.t422}
                       className="w-full bg-white/[0.02] border border-white/[0.08] focus:border-brand-400/40 rounded-2xl py-3.5 ps-10 pe-4 text-sm font-bold text-white outline-none"
                     />
-                    <FaUser className="absolute end-3.5 top-1/2 -translate-y-1/2 text-brand-300 w-4 h-4" />
+                    <FaUser className="absolute start-3.5 top-1/2 -translate-y-1/2 text-brand-300 w-4 h-4" />
                   </div>
                 </div>
 
@@ -1719,7 +1719,7 @@ export default function ShopifyServiceClient({
                       dir="ltr"
                       style={{ textAlign: "right" }}
                     />
-                    <FaPhoneAlt className="absolute end-3.5 top-1/2 -translate-y-1/2 text-brand-300 w-4 h-4" />
+                    <FaPhoneAlt className="absolute start-3.5 top-1/2 -translate-y-1/2 text-brand-300 w-4 h-4" />
                   </div>
                 </div>
 
@@ -1737,7 +1737,7 @@ export default function ShopifyServiceClient({
                       dir="ltr"
                       style={{ textAlign: "right" }}
                     />
-                    <FaEnvelope className="absolute end-3.5 top-1/2 -translate-y-1/2 text-brand-300 w-4 h-4" />
+                    <FaEnvelope className="absolute start-3.5 top-1/2 -translate-y-1/2 text-brand-300 w-4 h-4" />
                   </div>
                 </div>
               </div>

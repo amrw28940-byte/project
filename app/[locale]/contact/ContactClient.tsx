@@ -1,10 +1,12 @@
 "use client";
 
+import { fmt } from "@/lib/fmt";
+import { DISPLAY_PHONE, WHATSAPP_NUMBER } from "@/lib/nav";
+import PagePortrait from "@/components/PagePortrait";
+
 import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import FloatingSocials from "@/components/FloatingSocials";
-import { FAQS } from "./faqs";
 import {
   FaWhatsapp,
   FaUser,
@@ -35,81 +37,80 @@ import {
   FaLock
 } from "react-icons/fa";
 
-export default function ContactClient() {
+export default function ContactClient({
+  c,
+  faq,
+  contactHref,
+  portraitAlt,
+}: {
+  c: Record<string, string>;
+  faq: { q: string; a: string }[];
+  contactHref: string;
+  portraitAlt: string;
+}) {
   const [fullName, setFullName] = useState<string>("");
   const [phone, setPhone] = useState<string>("");
   const [email, setEmail] = useState<string>("");
-  const [country, setCountry] = useState<string>("مصر");
-  const [selectedService, setSelectedService] = useState<string>("تصميم وتطوير موقع Next.js");
-  const [budgetRange, setBudgetRange] = useState<string>("أرغب في معرفة أفضل عرض سعر مناسب");
-  const [startTimeline, setStartTimeline] = useState<string>("جاهز للبدء فوراً");
+  const [country, setCountry] = useState<string>(c.t001);
+  const [selectedService, setSelectedService] = useState<string>(c.t002);
+  const [budgetRange, setBudgetRange] = useState<string>(c.t003);
+  const [startTimeline, setStartTimeline] = useState<string>(c.t004);
   const [projectNotes, setProjectNotes] = useState<string>("");
   const [formError, setFormError] = useState<string>("");
   const [activeRegionTab, setActiveRegionTab] = useState<number>(0);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
-  const whatsappNumber = "201020347946";
-  const displayPhone = "01020347946";
+  const whatsappNumber = WHATSAPP_NUMBER;
+  const displayPhone = DISPLAY_PHONE;
   const getDirectWhatsappLink = (customMessage: string) => {
     return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(customMessage)}`;
   };
 
   const servicesList = [
-    "تصميم وتطوير موقع Next.js",
-    "تصميم موقع شركة تعريفي (Corporate)",
-    "تصميم متجر إلكتروني متكامل (E-Commerce)",
-    "تصميم صفحة هبوط إعلانية (Landing Page)",
-    "تصميم وإنتاج فيديو بالذكاء الاصطناعي (AI Video)",
-    "تصميم وتطوير متجر شوبيفاي (Shopify)",
-    "تصميم وتطوير موقع ووردبريس (WordPress)",
-    "تحسين محركات البحث وتصدر جوجل (SEO)",
-    "استشارة تقنية أو مشروع برمجة خاصة"
+    c.t002,
+    c.t005,
+    c.t006,
+    c.t007,
+    c.t008,
+    c.t009,
+    c.t010,
+    c.t011,
+    c.t012
   ];
 
   const countriesList = [
-    "مصر",
-    "المملكة العربية السعودية",
-    "الإمارات العربية المتحدة",
-    "دولة الكويت",
-    "قطر / البحرين / عمان",
-    "دولة أخرى"
+    c.t001,
+    c.t013,
+    c.t014,
+    c.t015,
+    c.t016,
+    c.t017
   ];
 
   const timelineOptions = [
-    "جاهز للبدء فوراً",
-    "خلال أسبوع",
-    "خلال شهر",
-    "أجمع عروض أسعار حالياً"
+    c.t004,
+    c.t018,
+    c.t019,
+    c.t020
   ];
 
   const budgetOptions = [
-    "أرغب في معرفة أفضل عرض سعر مناسب",
-    "باقة اقتصادية لمشروع ناشئ",
-    "باقة متقدمة لشركة أو متجر متكامل",
-    "مشروع برمجة خاصة (Enterprise)"
+    c.t003,
+    c.t021,
+    c.t022,
+    c.t023
   ];
 
   const handleWhatsappSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
     if (!fullName.trim() || !phone.trim() || !email.trim()) {
-      setFormError("يرجى إدخال الاسم، رقم الهاتف، والبريد الإلكتروني لإتمام إرسال الطلب.");
+      setFormError(c.t024);
       return;
     }
 
     setFormError("");
 
-    const formattedMessage = `مرحباً م. عمرو، لدي طلب مشروع جديد عبر صفحة تواصل معنا:
-----------------------------------
-👤 *الاسم الكامل:* ${fullName}
-📱 *رقم الهاتف:* ${phone}
-📧 *البريد الإلكتروني:* ${email}
-🌍 *الدولة / السوق:* ${country}
-🚀 *الخدمة المطلوبة:* ${selectedService}
-⏱ *موعد البدء:* ${startTimeline}
-💼 *الفئة المطلوبة:* ${budgetRange}
-📝 *تفاصيل إضافية:* ${projectNotes.trim() ? projectNotes : "لا توجد ملاحظات إضافية"}
-----------------------------------
-أرجو التواصل معي لمناقشة خطة العمل وعرض السعر.`;
+    const formattedMessage = fmt(c.t025, fullName, phone, email, country, selectedService, startTimeline, budgetRange, projectNotes.trim() ? projectNotes : "لا توجد ملاحظات إضافية");
 
     const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
       formattedMessage
@@ -120,108 +121,108 @@ export default function ContactClient() {
 
   const contactDepartments = [
     {
-      icon: <FaRocket className="w-8 h-8 text-emerald-600" />,
-      badge: "رد فوري خلال دقائق",
-      title: "قسم المبيعات والمشاريع الجديدة",
-      desc: "لطلب عروض الأسعار، مناقشة أفكار المواقع والمتاجر الجديدة، واختيار الباقة والتقنية الأنسب لميزانيتك وأهدافك.",
-      actionText: "تحدث مع المبيعات عبر واتساب",
-      waMessage: "مرحباً م. عمرو، أرغب في الاستفسار عن مشروع جديد وطلب عرض سعر"
+      icon: <FaRocket className="w-8 h-8 text-brand-300" />,
+      badge: c.t026,
+      title: c.t027,
+      desc: c.t028,
+      actionText: c.t029,
+      waMessage: c.t030
     },
     {
-      icon: <FaSearchDollar className="w-8 h-8 text-emerald-600" />,
-      badge: "فحص مجاني لموقعك",
-      title: "قسم استشارات الـ SEO والنمو الرقمي",
-      desc: "لطلب فحص شامل لموقعك الحالي، دراسة الكلمات المفتاحية لمنافسيك، ووضع خطة تصدر نتائج بحث جوجل في دولتك.",
-      actionText: "اطلب استشارة سيو الآن",
-      waMessage: "مرحباً م. عمرو، أرغب في استشارة حول تحسين محركات البحث SEO لموقعي"
+      icon: <FaSearchDollar className="w-8 h-8 text-brand-300" />,
+      badge: c.t031,
+      title: c.t032,
+      desc: c.t033,
+      actionText: c.t034,
+      waMessage: c.t035
     },
     {
-      icon: <FaHeadset className="w-8 h-8 text-emerald-600" />,
-      badge: "دعم تقني متواصل",
-      title: "قسم الدعم الفني وتطوير المواقع القائمة",
-      desc: "لعملائنا الحاليين أو الشركات الراغبة في تطوير وتسريع مواقعها الحالية، ربط بوابات الدفع والشحن، أو حل المشاكل التقنية.",
-      actionText: "تواصل مع الدعم الفني",
-      waMessage: "مرحباً م. عمرو، أحتاج إلى دعم تقني / تطوير لموقعي الإلكتروني الحالي"
+      icon: <FaHeadset className="w-8 h-8 text-brand-300" />,
+      badge: c.t036,
+      title: c.t037,
+      desc: c.t038,
+      actionText: c.t039,
+      waMessage: c.t040
     },
     {
-      icon: <FaHandshake className="w-8 h-8 text-emerald-600" />,
-      badge: "تعاون طويل الأمد",
-      title: "قسم الشراكات وعقود الشركات والوكالات",
-      desc: "للتعاقدات السنوية، شراكات الوكالات التسويقية (White-Label Development)، وإدارة المنصات الرقمية للشركات الكبرى.",
-      actionText: "ناقش فرص الشراكة معنا",
-      waMessage: "مرحباً م. عمرو، أرغب في مناقشة شراكة عمل / عقد تطوير طويل الأمد"
+      icon: <FaHandshake className="w-8 h-8 text-brand-300" />,
+      badge: c.t041,
+      title: c.t042,
+      desc: c.t043,
+      actionText: c.t044,
+      waMessage: c.t045
     }
   ];
 
   const regionalHubs = [
     {
-      countryName: "جمهورية مصر العربية (القاهرة، الإسكندرية، وكافة المحافظات)",
+      countryName: c.t046,
       flag: "🇪🇬",
-      badge: "المركز الرئيسي والتطوير الهندسي",
-      title: "حلول رقمية متكاملة للشركات، المصانع، والبراندات في السوق المصري",
-      desc: "نقدم للشركات المصرية في القاهرة الكبرى، الإسكندرية، الدلتا، والمدن الصناعية والسياحية مواقع ومنصات رقمية فائقة السرعة، مع تكامل برمجي شامل مع منظومة الدفع والشحن المصرية.",
+      badge: c.t047,
+      title: c.t048,
+      desc: c.t049,
       localIntegrations: [
-        "ربط بوابات Paymob, Fawry, Kashier, فودافون كاش، وانستا باي",
-        "تفعيل التقسيط عبر فاليو (ValU)، سهولة، وسيمبل",
-        "ربط أوتوماتيكي مع شركات الشحن (Bosta بوسطة، Mylerz مايلرز)",
-        "تأسيس سيو محلي ودولي للمصانع وشركات السياحة والعقارات"
+        c.t050,
+        c.t051,
+        c.t052,
+        c.t053
       ],
       quickLinks: [
-        { label: "تصميم مواقع في مصر", href: "/ar/web-design-company-egypt" },
-        { label: "تصميم مواقع في القاهرة", href: "/ar/web-design-company-cairo" },
-        { label: "تصميم مواقع في الإسكندرية", href: "/ar/web-design-company-alexandria" }
+        { label: c.t054, href: "/ar/web-design-company-egypt" },
+        { label: c.t055, href: "/ar/web-design-company-cairo" },
+        { label: c.t056, href: "/ar/web-design-company-alexandria" }
       ]
     },
     {
-      countryName: "المملكة العربية السعودية (الرياض، جدة، الدمام، وكافة المدن)",
+      countryName: c.t057,
       flag: "🇸🇦",
-      badge: "تغطية شاملة للسوق السعودي",
-      title: "منصات ومواقع ومتاجر معتمدة تواكب رؤية المملكة 2030",
-      desc: "نخدم الشركات، المؤسسات، والبراندات في الرياض وجدة وكافة مناطق المملكة بمواقع إلكترونية فائقة الفخامة والأمان، متوافقة مع الفوترة الإلكترونية وبوابات الدفع والشحن السعودية.",
+      badge: c.t058,
+      title: c.t059,
+      desc: c.t060,
       localIntegrations: [
-        "ربط رسمي مع مدى (Mada)، Apple Pay، و STC Pay",
-        "تفعيل خدمات التقسيط الذكية تابي (Tabby) وتمارا (Tamara)",
-        "ربط شركات الشحن السعودية (سمسا SMSA، أرامكس، سبل، برق)",
-        "تهيئة سيو محلي قوي لتصدر البحث في الرياض وجدة والمنطقة الشرقية"
+        c.t061,
+        c.t062,
+        c.t063,
+        c.t064
       ],
       quickLinks: [
-        { label: "تصميم مواقع في السعودية", href: "/ar/web-design-company-saudi-arabia" },
-        { label: "تصميم مواقع في الرياض", href: "/ar/web-design-company-riyadh" },
-        { label: "تصميم مواقع في جدة", href: "/ar/web-design-company-jeddah" }
+        { label: c.t065, href: "/ar/web-design-company-saudi-arabia" },
+        { label: c.t066, href: "/ar/web-design-company-riyadh" },
+        { label: c.t067, href: "/ar/web-design-company-jeddah" }
       ]
     },
     {
-      countryName: "دولة الإمارات العربية المتحدة (دبي، أبوظبي، الشارقة، وكافة الإمارات)",
+      countryName: c.t068,
       flag: "🇦🇪",
-      badge: "معايير عالمية متعددة اللغات",
-      title: "هندسة برمجية لشركات البر الرئيسي والمناطق الحرة في الإمارات",
-      desc: "نصمم للشركات العقارية، السياحية، التجارية، والصناعية في دبي وأبوظبي والشارقة منصات رقمية ثنائية ومتعددة اللغات (عربي / إنجليزي / روسي) مربوطة بأحدث أنظمة الدفع والـ CRM.",
+      badge: c.t069,
+      title: c.t070,
+      desc: c.t071,
       localIntegrations: [
-        "ربط مباشر مع Stripe UAE, Network International, PayTabs, Telr",
-        "تفعيل Apple Pay وتقسيط المشتريات عبر تابي وتمارا بالدرهم (AED)",
-        "ربط أنظمة إدارة العملاء العقارية والخدمية (Bitrix24 & HubSpot)",
-        "ضبط ضريبة القيمة المضافة الإماراتية (5% VAT) وشركات التوصيل"
+        c.t072,
+        c.t073,
+        c.t074,
+        c.t075
       ],
       quickLinks: [
-        { label: "تصميم مواقع في الإمارات", href: "/ar/web-design-company-uae" },
-        { label: "تصميم مواقع في دبي", href: "/ar/web-design-company-dubai" },
-        { label: "تصميم مواقع في الشارقة", href: "/ar/web-design-company-sharjah" }
+        { label: c.t076, href: "/ar/web-design-company-uae" },
+        { label: c.t077, href: "/ar/web-design-company-dubai" },
+        { label: c.t078, href: "/ar/web-design-company-sharjah" }
       ]
     },
     {
-      countryName: "دولة الكويت (العاصمة، حولي، السالمية، الفروانية، وكافة المحافظات)",
+      countryName: c.t079,
       flag: "🇰🇼",
-      badge: "تكامل كامل مع كي نت KNET",
-      title: "مواقع ومتاجر إلكترونية مصممة لذوق وتطلعات السوق الكويتي",
-      desc: "نساعد الشركات، العيادات الطبية، المطاعم، والمبادرين في دولة الكويت على إطلاق مواقع ومتاجر إلكترونية فائقة السرعة تعمل بالدينار الكويتي وتدعم الدفع الفوري عبر كي نت.",
+      badge: c.t080,
+      title: c.t081,
+      desc: c.t082,
       localIntegrations: [
-        "ربط رسمي مع كي نت (KNET) و Apple Pay عبر ماي فاتورة وتاب و Upayments",
-        "تقسيم آلي لمحافظات ومناطق الكويت الستة لحساب التوصيل تلقائياً",
-        "ربط شركات التوصيل في الكويت (مشكور، أرمادا، بوستا بلس)",
-        "تأسيس سيو محلي (Kuwait SEO) لتصدر نتائج بحث جوجل الكويت"
+        c.t083,
+        c.t084,
+        c.t085,
+        c.t086
       ],
       quickLinks: [
-        { label: "تصميم مواقع في الكويت", href: "/ar/web-design-company-kuwait" }
+        { label: c.t087, href: "/ar/web-design-company-kuwait" }
       ]
     }
   ];
@@ -229,36 +230,36 @@ export default function ContactClient() {
   const onboardingSteps = [
     {
       stepNum: "01",
-      timeTag: "خلال 15 دقيقة",
-      title: "استلام طلبك والرد الاستشاري الفوري",
-      desc: "بمجرد إرسالك لرسالة الواتساب، يتواصل معك م. عمرو سالم شخصياً لفهم فكرة مشروعك، الإجابة على استفساراتك، وتحديد المتطلبات الأساسية."
+      timeTag: c.t088,
+      title: c.t089,
+      desc: c.t090
     },
     {
       stepNum: "02",
-      timeTag: "خلال نفس اليوم",
-      title: "تقديم خطة العمل وعرض السعر المفصل",
-      desc: "نرسل لك تصوراً فنياً واضحاً يشمل التقنية المرشحة (Next.js / WordPress / Shopify)، قائمة المميزات، الجدول الزمني للتسليم، والتكلفة الدقيقة بدون أي رسوم خفية."
+      timeTag: c.t091,
+      title: c.t092,
+      desc: c.t093
     },
     {
       stepNum: "03",
-      timeTag: "بدء التنفيذ",
-      title: "تصميم الواجهة البصرية والبرمجة المتقدمة",
-      desc: "نبدأ فوراً في تصميم واجهة المستخدم (UI/UX) بهوية شركتك، وبناء الكود البرمجي فائق السرعة، مع إطلاعك على رابط معاينة حي لمتابعة تقدم العمل خطوة بخطوة."
+      timeTag: c.t094,
+      title: c.t095,
+      desc: c.t096
     },
     {
       stepNum: "04",
-      timeTag: "الإطلاق والنجاح",
-      title: "الفحص الشامل، التسليم، والتدريب والدعم",
-      desc: "نربط الدومين، بوابات الدفع، والـ SEO، ونطلق موقعك رسمياً مع تسليمك كافة الصلاحيات وتدريبك الكامل على لوحة التحكم وتقديم دعم فني مجاني متواصل."
+      timeTag: c.t097,
+      title: c.t098,
+      desc: c.t099
     }
   ];
 
-  const contactFaqs = FAQS;
+  const contactFaqs = faq;
 
   return (
-    <div className="min-h-screen bg-[#f5f7f5] text-slate-900 overflow-x-hidden" dir="rtl">
+    <div className="min-h-screen bg-night-900 text-white overflow-x-hidden" >
       <FloatingSocials />
-      <section className="relative w-full pt-32 pb-16 md:pt-40 md:pb-24 px-4 md:px-10 overflow-hidden bg-[#f5f7f5] border-b-4 border-emerald-500">
+      <section className="relative w-full pt-32 pb-16 md:pt-40 md:pb-24 px-4 md:px-10 overflow-hidden bg-night-900 border-b border-white/10">
         <div
           className="absolute inset-0 z-0 pointer-events-none"
           style={{
@@ -278,61 +279,58 @@ export default function ContactClient() {
         />
 
         <div className="max-w-7xl mx-auto relative z-10 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="max-w-4xl mx-auto"
+          <div className="max-w-4xl mx-auto"
           >
-            <div className="inline-flex items-center gap-2 bg-emerald-100 border-2 border-emerald-500 text-emerald-900 px-4 py-1.5 rounded-full font-black text-xs md:text-sm mb-6 shadow-sm">
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-600 animate-ping inline-block" />
-              <span>متاحون الآن للرد الفوري على استفساراتكم ومشاريعكم</span>
+            <PagePortrait portrait="thinking" alt={portraitAlt} priority className="mb-6 max-w-[170px]" />
+            <div className="inline-flex items-center gap-2 bg-brand-400/10 border border-white/10 text-brand-300 px-4 py-1.5 rounded-full font-bold text-xs md:text-sm mb-6 shadow-sm">
+              <span className="w-2.5 h-2.5 rounded-full bg-brand-400 animate-ping inline-block" />
+              <span>{c.t100}</span>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl md:text-6xl font-black text-slate-900 leading-[1.2] mb-6">
-              تواصل معنا وابدأ بناء <span className="text-emerald-600 underline decoration-emerald-400 decoration-4 underline-offset-8">مشروعك الرقمي المتصدر</span> اليوم
+            <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold text-white leading-[1.2] mb-6">
+              {c.t101}{" "}<span className="text-brand-300 underline decoration-brand-400 decoration-4 underline-offset-8">{c.t102}</span>{" "}{c.t103}
             </h1>
 
-            <p className="text-base md:text-xl text-slate-700 font-bold leading-relaxed mb-10 max-w-3xl mx-auto">
-              سواء كنت تخطط لإطلاق موقع إلكتروني خارق السرعة بـ <strong className="text-emerald-700">Next.js أو WordPress</strong>، أو بناء متجر إلكتروني متكامل، أو صفحة هبوط، أو فيديو إعلاني بالـ <strong className="text-emerald-700">AI</strong>؛ املأ النموذج بالأسفل أو تواصل معنا مباشرة عبر الواتساب للحصول على <strong className="text-slate-900">استشارة مجانية وعرض سعر مفصل خلال دقائق</strong>.
+            <p className="text-base md:text-xl text-white/75 font-bold leading-relaxed mb-10 max-w-3xl mx-auto">
+              {c.t104}{" "}<strong className="text-brand-300">{c.t105}</strong>{c.t106}{" "}<strong className="text-brand-300">AI</strong>{c.t107}{" "}<strong className="text-white">{c.t108}</strong>.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl mx-auto">
               <a
-                href={getDirectWhatsappLink("مرحباً م. عمرو، أريد الاستفسار عن تصميم وتطوير مشروع رقمي")}
+                href={getDirectWhatsappLink(c.t109)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-emerald-600 hover:bg-emerald-700 text-white border-2 border-emerald-800 rounded-2xl p-4 flex items-center justify-center gap-3 shadow-lg transition-transform hover:-translate-y-1"
+                className="bg-brand-400 hover:bg-brand-300 text-night-950 border border-brand-400/40 rounded-2xl p-4 flex items-center justify-center gap-3 shadow-lg transition-transform hover:-translate-y-1"
               >
                 <FaWhatsapp className="w-8 h-8 flex-shrink-0" />
-                <div className="text-right">
-                  <span className="text-xs text-emerald-100 font-bold block">واتساب مباشر (رد فوري)</span>
-                  <span className="text-lg font-black tracking-wide" dir="ltr">{displayPhone}</span>
+                <div className="text-start">
+                  <span className="text-xs text-brand-200 font-bold block">{c.t110}</span>
+                  <span className="text-lg font-bold tracking-wide" dir="ltr">{displayPhone}</span>
                 </div>
               </a>
 
               <a
                 href={`tel:+${whatsappNumber}`}
-                className="bg-slate-900 hover:bg-slate-800 text-white border-2 border-emerald-500 rounded-2xl p-4 flex items-center justify-center gap-3 shadow-lg transition-transform hover:-translate-y-1"
+                className="bg-night-900 hover:bg-night-800 text-white border border-white/10 rounded-2xl p-4 flex items-center justify-center gap-3 shadow-lg transition-transform hover:-translate-y-1"
               >
-                <FaPhoneAlt className="w-6 h-6 text-emerald-400 flex-shrink-0" />
-                <div className="text-right">
-                  <span className="text-xs text-slate-300 font-bold block">اتصال هاتفي مباشر</span>
-                  <span className="text-lg font-black tracking-wide" dir="ltr">{displayPhone}</span>
+                <FaPhoneAlt className="w-6 h-6 text-brand-300 flex-shrink-0" />
+                <div className="text-start">
+                  <span className="text-xs text-white/70 font-bold block">{c.t111}</span>
+                  <span className="text-lg font-bold tracking-wide" dir="ltr">{displayPhone}</span>
                 </div>
               </a>
 
-              <div className="bg-white border-2 border-emerald-500 rounded-2xl p-4 flex items-center justify-center gap-3 shadow-sm">
-                <FaGlobe className="w-7 h-7 text-emerald-600 flex-shrink-0" />
-                <div className="text-right">
-                  <span className="text-xs text-slate-500 font-bold block">نطاق خدماتنا الإقليمي</span>
-                  <span className="text-sm md:text-base font-black text-slate-900">مصر • السعودية • الإمارات • الكويت</span>
+              <div className="bg-white/[0.03] border border-white/10 rounded-2xl p-4 flex items-center justify-center gap-3 shadow-sm">
+                <FaGlobe className="w-7 h-7 text-brand-300 flex-shrink-0" />
+                <div className="text-start">
+                  <span className="text-xs text-subtle font-bold block">{c.t112}</span>
+                  <span className="text-sm md:text-base font-bold text-white">{c.t113}</span>
                 </div>
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
-      <section className="py-20 px-4 md:px-10 bg-slate-900 text-white border-b-4 border-emerald-500 relative overflow-hidden">
+      <section className="py-20 px-4 md:px-10 bg-night-900 text-white border-b border-white/10 relative overflow-hidden">
         <div
           className="absolute inset-0 z-0 pointer-events-none"
           style={{
@@ -346,25 +344,21 @@ export default function ContactClient() {
 
         <div className="max-w-7xl mx-auto relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-                        <motion.div
-              initial={{ opacity: 0, x: 25 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className="lg:col-span-8 bg-white text-slate-900 rounded-3xl border-4 border-emerald-500 p-6 sm:p-8 md:p-10 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.45)]"
+                        <div className="lg:col-span-8 bg-white/[0.03] text-white rounded-card border border-white/10 p-6 sm:p-8 md:p-10 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.45)]"
             >
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b-2 border-emerald-100 pb-6 mb-8">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/[0.06] pb-6 mb-8">
                 <div>
-                  <span className="bg-emerald-100 text-emerald-800 border border-emerald-400 px-3 py-1 rounded-full text-xs font-black inline-block mb-2">
-                    تحويل ذكي وتلقائي إلى الواتساب
+                  <span className="bg-brand-400/10 text-brand-300 border border-white/10 px-3 py-1 rounded-full text-xs font-bold inline-block mb-2">
+                    {c.t114}
                   </span>
-                  <h2 className="text-2xl md:text-3xl font-black text-slate-900">
-                    سجل بياناتك واختر خدمتك الآن
+                  <h2 className="text-2xl md:text-3xl font-bold text-white">
+                    {c.t115}
                   </h2>
-                  <p className="text-xs md:text-sm text-slate-600 font-bold mt-1">
-                    بمجرد الضغط على زر الإرسال، ستنتقل كافة اختياراتك تلقائياً إلى محادثة الواتساب المباشرة معنا.
+                  <p className="text-xs md:text-sm text-muted font-bold mt-1">
+                    {c.t116}
                   </p>
                 </div>
-                <div className="bg-emerald-600 text-white p-4 rounded-2xl shadow-md self-start sm:self-center">
+                <div className="bg-brand-400 text-night-950 p-4 rounded-2xl shadow-md self-start sm:self-center">
                   <FaWhatsapp className="w-8 h-8" />
                 </div>
               </div>
@@ -372,8 +366,8 @@ export default function ContactClient() {
               <form onSubmit={handleWhatsappSubmit} className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
-                    <label className="block font-black text-slate-900 text-sm mb-2">
-                      1. الاسم الكامل أو اسم الشركة <span className="text-emerald-600">*</span>
+                    <label className="block font-bold text-white text-sm mb-2">
+                      {c.t117}{" "}<span className="text-brand-300">*</span>
                     </label>
                     <div className="relative">
                       <input
@@ -381,16 +375,16 @@ export default function ContactClient() {
                         required
                         value={fullName}
                         onChange={(e) => setFullName(e.target.value)}
-                        placeholder="اكتب اسمك أو اسم شركتك..."
-                        className="w-full bg-[#f5f7f5] border-2 border-emerald-300 focus:border-emerald-600 focus:bg-white rounded-2xl py-3.5 pr-11 pl-4 text-sm font-black text-slate-900 outline-none transition-all"
+                        placeholder={c.t118}
+                        className="w-full bg-white/[0.02] border border-white/[0.08] focus:border-brand-400/40 focus:bg-white/[0.03] rounded-2xl py-3.5 ps-11 pe-4 text-sm font-bold text-white outline-none transition-all"
                       />
-                      <FaUser className="absolute right-4 top-1/2 -translate-y-1/2 text-emerald-600 w-4 h-4" />
+                      <FaUser className="absolute start-4 top-1/2 -translate-y-1/2 text-brand-300 w-4 h-4" />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block font-black text-slate-900 text-sm mb-2">
-                      2. رقم الهاتف / الجوال <span className="text-emerald-600">*</span>
+                    <label className="block font-bold text-white text-sm mb-2">
+                      {c.t119}{" "}<span className="text-brand-300">*</span>
                     </label>
                     <div className="relative">
                       <input
@@ -398,19 +392,19 @@ export default function ContactClient() {
                         required
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
-                        placeholder="مثال: 010xxxxxxx أو +9665xxxxxxx"
-                        className="w-full bg-[#f5f7f5] border-2 border-emerald-300 focus:border-emerald-600 focus:bg-white rounded-2xl py-3.5 pr-11 pl-4 text-sm font-black text-slate-900 outline-none transition-all"
+                        placeholder={c.t120}
+                        className="w-full bg-white/[0.02] border border-white/[0.08] focus:border-brand-400/40 focus:bg-white/[0.03] rounded-2xl py-3.5 pr-11 pl-4 text-sm font-bold text-white outline-none transition-all"
                         dir="ltr"
                         style={{ textAlign: "right" }}
                       />
-                      <FaPhoneAlt className="absolute right-4 top-1/2 -translate-y-1/2 text-emerald-600 w-4 h-4" />
+                      <FaPhoneAlt className="absolute start-4 top-1/2 -translate-y-1/2 text-brand-300 w-4 h-4" />
                     </div>
                   </div>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
-                    <label className="block font-black text-slate-900 text-sm mb-2">
-                      3. البريد الإلكتروني (Email) <span className="text-emerald-600">*</span>
+                    <label className="block font-bold text-white text-sm mb-2">
+                      {c.t121}{" "}<span className="text-brand-300">*</span>
                     </label>
                     <div className="relative">
                       <input
@@ -419,52 +413,52 @@ export default function ContactClient() {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="name@example.com"
-                        className="w-full bg-[#f5f7f5] border-2 border-emerald-300 focus:border-emerald-600 focus:bg-white rounded-2xl py-3.5 pr-11 pl-4 text-sm font-black text-slate-900 outline-none transition-all"
+                        className="w-full bg-white/[0.02] border border-white/[0.08] focus:border-brand-400/40 focus:bg-white/[0.03] rounded-2xl py-3.5 pr-11 pl-4 text-sm font-bold text-white outline-none transition-all"
                         dir="ltr"
                         style={{ textAlign: "right" }}
                       />
-                      <FaEnvelope className="absolute right-4 top-1/2 -translate-y-1/2 text-emerald-600 w-4 h-4" />
+                      <FaEnvelope className="absolute start-4 top-1/2 -translate-y-1/2 text-brand-300 w-4 h-4" />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block font-black text-slate-900 text-sm mb-2">
-                      4. الدولة / السوق المستهدف
+                    <label className="block font-bold text-white text-sm mb-2">
+                      {c.t122}
                     </label>
                     <div className="relative">
                       <select
                         value={country}
                         onChange={(e) => setCountry(e.target.value)}
-                        className="w-full bg-[#f5f7f5] border-2 border-emerald-300 focus:border-emerald-600 focus:bg-white rounded-2xl py-3.5 pr-11 pl-4 text-sm font-black text-slate-900 outline-none transition-all cursor-pointer"
+                        className="w-full bg-white/[0.02] border border-white/[0.08] focus:border-brand-400/40 focus:bg-white/[0.03] rounded-2xl py-3.5 ps-11 pe-4 text-sm font-bold text-white outline-none transition-all cursor-pointer"
                       >
                         {countriesList.map((cnt, idx) => (
-                          <option key={idx} value={cnt} className="font-bold text-slate-900">
+                          <option key={idx} value={cnt} className="font-bold text-white">
                             {cnt}
                           </option>
                         ))}
                       </select>
-                      <FaMapMarkerAlt className="absolute right-4 top-1/2 -translate-y-1/2 text-emerald-600 w-4 h-4 pointer-events-none" />
+                      <FaMapMarkerAlt className="absolute start-4 top-1/2 -translate-y-1/2 text-brand-300 w-4 h-4 pointer-events-none" />
                     </div>
                   </div>
                 </div>
-                <div className="bg-[#f5f7f5] p-5 rounded-2xl border-2 border-emerald-200">
-                  <label className="block font-black text-slate-900 text-sm mb-3">
-                    5. اختر الخدمة المطلوبة لمشروعك <span className="text-emerald-600">*</span>
+                <div className="bg-white/[0.02] p-5 rounded-2xl border border-white/[0.06]">
+                  <label className="block font-bold text-white text-sm mb-3">
+                    {c.t123}{" "}<span className="text-brand-300">*</span>
                   </label>
 
                   <div className="relative mb-4">
                     <select
                       value={selectedService}
                       onChange={(e) => setSelectedService(e.target.value)}
-                      className="w-full bg-white border-2 border-emerald-400 focus:border-emerald-600 rounded-xl py-3 pr-10 pl-4 text-sm font-black text-slate-900 outline-none transition-all cursor-pointer"
+                      className="w-full bg-white/[0.03] border border-white/10 focus:border-brand-400/40 rounded-xl py-3 ps-10 pe-4 text-sm font-bold text-white outline-none transition-all cursor-pointer"
                     >
                       {servicesList.map((srv, idx) => (
-                        <option key={idx} value={srv} className="font-bold text-slate-900">
+                        <option key={idx} value={srv} className="font-bold text-white">
                           {srv}
                         </option>
                       ))}
                     </select>
-                    <FaCogs className="absolute right-3.5 top-1/2 -translate-y-1/2 text-emerald-600 w-4 h-4 pointer-events-none" />
+                    <FaCogs className="absolute start-3.5 top-1/2 -translate-y-1/2 text-brand-300 w-4 h-4 pointer-events-none" />
                   </div>
 
                   <div className="flex flex-wrap gap-2">
@@ -473,15 +467,15 @@ export default function ContactClient() {
                         type="button"
                         key={idx}
                         onClick={() => setSelectedService(srv)}
-                        className={`px-3 py-2 rounded-xl text-xs font-black transition-all border-2 flex items-center gap-1.5 ${
+                        className={`px-3 py-2 rounded-xl text-xs font-bold transition-all border flex items-center gap-1.5 ${
                           selectedService === srv
-                            ? "bg-slate-900 text-emerald-400 border-emerald-500 shadow-md"
-                            : "bg-white text-slate-700 border-emerald-200 hover:border-emerald-400"
+                            ? "bg-night-900 text-brand-300 border-white/10 shadow-md"
+                            : "bg-white/[0.03] text-white/75 border-white/[0.06] hover:border-brand-400/40"
                         }`}
                       >
                         <FaCheckCircle
                           className={`w-3.5 h-3.5 ${
-                            selectedService === srv ? "text-emerald-400" : "text-slate-300"
+                            selectedService === srv ? "text-brand-300" : "text-white/70"
                           }`}
                         />
                         <span>{srv}</span>
@@ -491,8 +485,8 @@ export default function ContactClient() {
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
-                    <label className="block font-black text-slate-900 text-sm mb-2">
-                      6. متى ترغب في بدء المشروع؟
+                    <label className="block font-bold text-white text-sm mb-2">
+                      {c.t124}
                     </label>
                     <div className="grid grid-cols-2 gap-2">
                       {timelineOptions.map((tl, idx) => (
@@ -500,10 +494,10 @@ export default function ContactClient() {
                           type="button"
                           key={idx}
                           onClick={() => setStartTimeline(tl)}
-                          className={`p-2.5 rounded-xl text-xs font-black border-2 transition-all ${
+                          className={`p-2.5 rounded-xl text-xs font-bold border transition-all ${
                             startTimeline === tl
-                              ? "bg-emerald-600 text-white border-emerald-800 shadow-sm"
-                              : "bg-[#f5f7f5] text-slate-700 border-emerald-200 hover:border-emerald-400"
+                              ? "bg-brand-400 text-night-950 border-brand-400/40 shadow-sm"
+                              : "bg-white/[0.02] text-white/75 border-white/[0.06] hover:border-brand-400/40"
                           }`}
                         >
                           {tl}
@@ -513,16 +507,16 @@ export default function ContactClient() {
                   </div>
 
                   <div>
-                    <label className="block font-black text-slate-900 text-sm mb-2">
-                      7. فئة الباقة أو الميزانية:
+                    <label className="block font-bold text-white text-sm mb-2">
+                      {c.t125}
                     </label>
                     <select
                       value={budgetRange}
                       onChange={(e) => setBudgetRange(e.target.value)}
-                      className="w-full bg-[#f5f7f5] border-2 border-emerald-300 focus:border-emerald-600 rounded-2xl py-3.5 px-4 text-xs md:text-sm font-black text-slate-900 outline-none transition-all cursor-pointer"
+                      className="w-full bg-white/[0.02] border border-white/[0.08] focus:border-brand-400/40 rounded-2xl py-3.5 px-4 text-xs md:text-sm font-bold text-white outline-none transition-all cursor-pointer"
                     >
                       {budgetOptions.map((bo, idx) => (
-                        <option key={idx} value={bo} className="font-bold text-slate-900">
+                        <option key={idx} value={bo} className="font-bold text-white">
                           {bo}
                         </option>
                       ))}
@@ -530,175 +524,170 @@ export default function ContactClient() {
                   </div>
                 </div>
                 <div>
-                  <label className="block font-black text-slate-900 text-sm mb-2">
-                    8. نبذة عن فكرة مشروعك أو رابط موقعك الحالي (اختياري)
+                  <label className="block font-bold text-white text-sm mb-2">
+                    {c.t126}
                   </label>
                   <div className="relative">
                     <textarea
                       rows={3}
                       value={projectNotes}
                       onChange={(e) => setProjectNotes(e.target.value)}
-                      placeholder="اكتب أي تفاصيل تود مشاركتها معنا (مثال: طبيعة النشاط، عدد الصفحات، أمثلة لمواقع تعجبك...)"
-                      className="w-full bg-[#f5f7f5] border-2 border-emerald-300 focus:border-emerald-600 focus:bg-white rounded-2xl py-3.5 pr-11 pl-4 text-sm font-black text-slate-900 outline-none transition-all resize-none"
+                      placeholder={c.t127}
+                      className="w-full bg-white/[0.02] border border-white/[0.08] focus:border-brand-400/40 focus:bg-white/[0.03] rounded-2xl py-3.5 ps-11 pe-4 text-sm font-bold text-white outline-none transition-all resize-none"
                     />
-                    <FaCommentDots className="absolute right-4 top-4 text-emerald-600 w-4 h-4" />
+                    <FaCommentDots className="absolute start-4 top-4 text-brand-300 w-4 h-4" />
                   </div>
                 </div>
                 {formError && (
-                  <div className="bg-amber-50 border-2 border-amber-500 text-amber-900 px-4 py-3 rounded-xl text-xs md:text-sm font-black">
+                  <div className="bg-amber-50 border border-amber-500 text-amber-900 px-4 py-3 rounded-xl text-xs md:text-sm font-bold">
                     ⚠️ {formError}
                   </div>
                 )}
                 <button
                   type="submit"
-                  className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black text-base md:text-xl py-4.5 px-8 rounded-2xl shadow-[0_15px_30px_-5px_rgba(16,185,129,0.5)] border-2 border-emerald-800 transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-3 cursor-pointer"
+                  className="w-full bg-brand-400 hover:bg-brand-300 text-night-950 font-bold text-base md:text-xl py-4.5 px-8 rounded-2xl shadow-[0_15px_30px_-5px_rgba(16,185,129,0.5)] border border-brand-400/40 transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-3 cursor-pointer"
                 >
                   <FaWhatsapp className="w-7 h-7" />
-                  <span>إرسال البيانات وفتح الواتساب تلقائياً</span>
-                  <FaPaperPlane className="w-4 h-4 mr-1" />
+                  <span>{c.t128}</span>
+                  <FaPaperPlane className="w-4 h-4 ms-1" />
                 </button>
               </form>
-            </motion.div>
+            </div>
 
-            <motion.div
-              initial={{ opacity: 0, x: -25 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.15 }}
-              className="lg:col-span-4 space-y-6"
+            <div className="lg:col-span-4 space-y-6"
             >
-              <div className="bg-slate-800 border-4 border-emerald-500 rounded-3xl p-6 shadow-2xl">
-                <div className="flex items-center justify-between border-b border-slate-700 pb-3 mb-4">
-                  <span className="text-xs font-black text-emerald-400 flex items-center gap-1.5">
+              <div className="bg-night-800 border border-white/10 rounded-card p-6 shadow-2xl">
+                <div className="flex items-center justify-between border-b border-white/10 pb-3 mb-4">
+                  <span className="text-xs font-bold text-brand-300 flex items-center gap-1.5">
                     <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping inline-block" />
-                    معاينة رسالتك الجاهزة للإرسال
+                    {c.t129}
                   </span>
-                  <span className="text-xs font-mono text-slate-300 font-bold" dir="ltr">
+                  <span className="text-xs font-mono text-white/70 font-bold" dir="ltr">
                     {displayPhone}
                   </span>
                 </div>
 
-                <div className="bg-slate-900 rounded-2xl p-4 border border-emerald-500/40 text-xs md:text-sm space-y-2.5 font-bold text-slate-200">
-                  <p className="text-emerald-300 font-black border-b border-slate-800 pb-2">
-                    مرحباً م. عمرو، لدي طلب مشروع جديد:
+                <div className="bg-night-900 rounded-2xl p-4 border border-white/10 text-xs md:text-sm space-y-2.5 font-bold text-white/80">
+                  <p className="text-brand-300 font-bold border-b border-slate-800 pb-2">
+                    {c.t130}
                   </p>
                   <p>
-                    👤 <span className="text-slate-400">الاسم:</span>{" "}
-                    <span className="text-white font-black">{fullName || "يظهر هنا تلقائياً..."}</span>
+                    👤 <span className="text-subtle">{c.t131}</span>{" "}
+                    <span className="text-white font-bold">{fullName || c.t132}</span>
                   </p>
                   <p>
-                    📱 <span className="text-slate-400">الهاتف:</span>{" "}
-                    <span className="text-white font-black" dir="ltr">{phone || "---"}</span>
+                    📱 <span className="text-subtle">{c.t133}</span>{" "}
+                    <span className="text-white font-bold" dir="ltr">{phone || "---"}</span>
                   </p>
                   <p>
-                    📧 <span className="text-slate-400">الإيميل:</span>{" "}
-                    <span className="text-white font-black" dir="ltr">{email || "---"}</span>
+                    📧 <span className="text-subtle">{c.t134}</span>{" "}
+                    <span className="text-white font-bold" dir="ltr">{email || "---"}</span>
                   </p>
                   <p>
-                    🌍 <span className="text-slate-400">الدولة:</span>{" "}
-                    <span className="text-white font-black">{country}</span>
+                    🌍 <span className="text-subtle">{c.t135}</span>{" "}
+                    <span className="text-white font-bold">{country}</span>
                   </p>
                   <p>
-                    🚀 <span className="text-slate-400">الخدمة:</span>{" "}
-                    <span className="text-emerald-400 font-black">{selectedService}</span>
+                    🚀 <span className="text-subtle">{c.t136}</span>{" "}
+                    <span className="text-brand-300 font-bold">{selectedService}</span>
                   </p>
                   <p>
-                    ⏱ <span className="text-slate-400">البدء:</span>{" "}
-                    <span className="text-white font-black">{startTimeline}</span>
+                    ⏱ <span className="text-subtle">{c.t137}</span>{" "}
+                    <span className="text-white font-bold">{startTimeline}</span>
                   </p>
                   {projectNotes && (
                     <p className="border-t border-slate-800 pt-2">
-                      📝 <span className="text-slate-400">ملاحظات:</span>{" "}
-                      <span className="text-emerald-200">{projectNotes}</span>
+                      📝 <span className="text-subtle">{c.t138}</span>{" "}
+                      <span className="text-brand-200">{projectNotes}</span>
                     </p>
                   )}
                 </div>
               </div>
-              <div className="bg-slate-800 border-2 border-emerald-500/70 rounded-3xl p-6 space-y-5 shadow-xl">
-                <h3 className="text-lg font-black text-emerald-400 border-b border-slate-700 pb-3">
-                  لماذا تبدأ مشروعك مع م. عمرو سالم؟
+              <div className="bg-night-800 border border-white/10 rounded-card p-6 space-y-5 shadow-xl">
+                <h3 className="text-lg font-bold text-brand-300 border-b border-white/10 pb-3">
+                  {c.t139}
                 </h3>
 
                 <div className="flex items-start gap-3">
-                  <div className="bg-slate-900 p-3 rounded-xl border border-emerald-500/40 text-emerald-400 mt-0.5">
+                  <div className="bg-night-900 p-3 rounded-xl border border-white/10 text-brand-300 mt-0.5">
                     <FaBolt className="w-5 h-5" />
                   </div>
                   <div>
-                    <h4 className="font-black text-white text-sm md:text-base">تواصل مباشر مع المطور</h4>
-                    <p className="text-xs text-slate-300 font-bold leading-relaxed mt-1">
-                      تتعامل مباشرة مع م. عمرو سالم دون وسطاء، مما يضمن فهماً دقيقاً لمتطلباتك وسرعة في التنفيذ.
+                    <h4 className="font-bold text-white text-sm md:text-base">{c.t140}</h4>
+                    <p className="text-xs text-white/70 font-bold leading-relaxed mt-1">
+                      {c.t141}
                     </p>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <div className="bg-slate-900 p-3 rounded-xl border border-emerald-500/40 text-emerald-400 mt-0.5">
+                  <div className="bg-night-900 p-3 rounded-xl border border-white/10 text-brand-300 mt-0.5">
                     <FaAward className="w-5 h-5" />
                   </div>
                   <div>
-                    <h4 className="font-black text-white text-sm md:text-base">جودة برمجية وتأسيس SEO</h4>
-                    <p className="text-xs text-slate-300 font-bold leading-relaxed mt-1">
-                      كل موقع نسلمه يكون مهيأً بالكامل لتصدر نتائج بحث جوجل وبسرعة تحميل قياسية 99%.
+                    <h4 className="font-bold text-white text-sm md:text-base">{c.t142}</h4>
+                    <p className="text-xs text-white/70 font-bold leading-relaxed mt-1">
+                      {c.t143}
                     </p>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <div className="bg-slate-900 p-3 rounded-xl border border-emerald-500/40 text-emerald-400 mt-0.5">
+                  <div className="bg-night-900 p-3 rounded-xl border border-white/10 text-brand-300 mt-0.5">
                     <FaLock className="w-5 h-5" />
                   </div>
                   <div>
-                    <h4 className="font-black text-white text-sm md:text-base">ملكية كاملة 100% ودعم فني</h4>
-                    <p className="text-xs text-slate-300 font-bold leading-relaxed mt-1">
-                      تستلم ملكية كاملة للدومين والأكواد ولوحة التحكم، مع تدريب شامل ودعم فني مجاني بعد الإطلاق.
+                    <h4 className="font-bold text-white text-sm md:text-base">{c.t144}</h4>
+                    <p className="text-xs text-white/70 font-bold leading-relaxed mt-1">
+                      {c.t145}
                     </p>
                   </div>
                 </div>
               </div>
-            </motion.div>
+            </div>
 
           </div>
         </div>
       </section>
-      <section className="py-24 px-4 md:px-10 bg-white border-b-4 border-emerald-500">
+      <section className="py-24 px-4 md:px-10 bg-night-950 border-b border-white/10">
         <div className="max-w-7xl mx-auto">
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="bg-emerald-100 text-emerald-800 border border-emerald-400 px-4 py-1 rounded-full text-xs md:text-sm font-black inline-block mb-4">
-              قنوات مخصصة لخدمتك بسرعة
+            <span className="bg-brand-400/10 text-brand-300 border border-white/10 px-4 py-1 rounded-full text-xs md:text-sm font-bold inline-block mb-4">
+              {c.t146}
             </span>
-            <h2 className="text-3xl md:text-5xl font-black text-slate-900 mb-4">
-              اختر القسم المختص بـ <span className="text-emerald-600">استفسارك المباشر</span>
+            <h2 className="text-3xl md:text-5xl font-bold text-white mb-4">
+              {c.t147}{" "}<span className="text-brand-300">{c.t148}</span>
             </h2>
-            <p className="text-slate-600 font-bold text-base md:text-lg">
-              يمكنك أيضاً الضغط مباشرة على القسم الذي تود التحدث معه لفتح محادثة فورية:
+            <p className="text-muted font-bold text-base md:text-lg">
+              {c.t149}
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {contactDepartments.map((dept, idx) => (
-              <motion.div
+              <div
                 key={idx}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.08 }}
-                whileHover={{ y: -6 }}
-                className="bg-[#f5f7f5] border-4 border-emerald-500 rounded-3xl p-6 flex flex-col justify-between shadow-lg transition-all"
+               
+               
+               
+               
+               
+                className="bg-white/[0.02] border border-white/10 rounded-card p-6 flex flex-col justify-between shadow-lg transition-all"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-5">
-                    <div className="bg-white border-2 border-emerald-400 p-3.5 rounded-2xl shadow-sm">
+                    <div className="bg-white/[0.03] border border-white/10 p-3.5 rounded-2xl shadow-sm">
                       {dept.icon}
                     </div>
-                    <span className="bg-slate-900 text-emerald-400 text-[11px] font-black px-3 py-1 rounded-full border border-emerald-500">
+                    <span className="bg-night-900 text-brand-300 text-[11px] font-bold px-3 py-1 rounded-full border border-white/10">
                       {dept.badge}
                     </span>
                   </div>
 
-                  <h3 className="text-xl font-black text-slate-900 mb-3">
+                  <h3 className="text-xl font-bold text-white mb-3">
                     {dept.title}
                   </h3>
-                  <p className="text-slate-600 font-bold text-xs md:text-sm leading-relaxed mb-6">
+                  <p className="text-muted font-bold text-xs md:text-sm leading-relaxed mb-6">
                     {dept.desc}
                   </p>
                 </div>
@@ -707,27 +696,27 @@ export default function ContactClient() {
                   href={getDirectWhatsappLink(dept.waMessage)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs md:text-sm py-3.5 px-4 rounded-xl flex items-center justify-center gap-2 transition-colors shadow-md"
+                  className="w-full bg-brand-400 hover:bg-brand-300 text-night-950 font-bold text-xs md:text-sm py-3.5 px-4 rounded-xl flex items-center justify-center gap-2 transition-colors shadow-md"
                 >
                   <FaWhatsapp className="w-4 h-4" />
                   <span>{dept.actionText}</span>
                 </a>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
       </section>
-      <section className="py-24 px-4 md:px-10 bg-[#f5f7f5] border-b-4 border-emerald-500">
+      <section className="py-24 px-4 md:px-10 bg-night-900 border-b border-white/10">
         <div className="max-w-7xl mx-auto">
           <div className="text-center max-w-3xl mx-auto mb-14">
-            <span className="bg-emerald-600 text-white px-4 py-1.5 rounded-full text-xs md:text-sm font-black inline-block mb-4">
-              خبرة محلية وإقليمية واسعة
+            <span className="bg-brand-400 text-night-950 px-4 py-1.5 rounded-full text-xs md:text-sm font-bold inline-block mb-4">
+              {c.t150}
             </span>
-            <h2 className="text-3xl md:text-5xl font-black text-slate-900 mb-4">
-              نخدم الشركات والمتاجر في <span className="text-emerald-600">مصر، السعودية، الإمارات، والكويت</span>
+            <h2 className="text-3xl md:text-5xl font-bold text-white mb-4">
+              {c.t151}{" "}<span className="text-brand-300">{c.t152}</span>
             </h2>
-            <p className="text-slate-600 font-bold text-base md:text-lg">
-              اختر دولتك لتتعرف على خدمات الربط المالي واللوجستي والصفحات المخصصة لسوقك المحلي:
+            <p className="text-muted font-bold text-base md:text-lg">
+              {c.t153}
             </p>
           </div>
 
@@ -736,10 +725,10 @@ export default function ContactClient() {
               <button
                 key={idx}
                 onClick={() => setActiveRegionTab(idx)}
-                className={`p-4 rounded-2xl border-2 text-right font-black text-xs md:text-sm transition-all flex flex-col justify-between ${
+                className={`p-4 rounded-2xl border text-start font-bold text-xs md:text-sm transition-all flex flex-col justify-between ${
                   activeRegionTab === idx
-                    ? "bg-slate-900 text-emerald-400 border-emerald-500 shadow-xl scale-[1.02]"
-                    : "bg-white text-slate-800 border-emerald-200 hover:border-emerald-400"
+                    ? "bg-night-900 text-brand-300 border-white/10 shadow-xl scale-[1.02]"
+                    : "bg-white/[0.03] text-white/90 border-white/[0.06] hover:border-brand-400/40"
                 }`}
               >
                 <span className="text-lg mb-1 block">{hub.flag}</span>
@@ -748,84 +737,84 @@ export default function ContactClient() {
             ))}
           </div>
 
-          <AnimatePresence mode="wait">
-            <motion.div
+          <>
+            <div
               key={activeRegionTab}
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -15 }}
-              transition={{ duration: 0.3 }}
-              className="bg-white border-4 border-emerald-500 rounded-3xl p-8 md:p-12 shadow-xl"
+             
+             
+             
+             
+              className="bg-white/[0.03] border border-white/10 rounded-card p-8 md:p-12 shadow-xl"
             >
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                 <div className="lg:col-span-8">
-                  <span className="inline-block bg-emerald-100 text-emerald-900 border border-emerald-400 px-3.5 py-1 rounded-full text-xs font-black mb-4">
+                  <span className="inline-block bg-brand-400/10 text-brand-300 border border-white/10 px-3.5 py-1 rounded-full text-xs font-bold mb-4">
                     {regionalHubs[activeRegionTab].badge}
                   </span>
-                  <h3 className="text-2xl md:text-3xl font-black text-slate-900 mb-4">
+                  <h3 className="text-2xl md:text-3xl font-bold text-white mb-4">
                     {regionalHubs[activeRegionTab].title}
                   </h3>
-                  <p className="text-slate-700 font-bold text-base leading-relaxed mb-6">
+                  <p className="text-white/75 font-bold text-base leading-relaxed mb-6">
                     {regionalHubs[activeRegionTab].desc}
                   </p>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
                     {regionalHubs[activeRegionTab].localIntegrations.map((integ, iIdx) => (
-                      <div key={iIdx} className="bg-[#f5f7f5] p-3.5 rounded-xl border border-emerald-300 flex items-start gap-2.5">
-                        <FaCheckDouble className="text-emerald-600 w-4 h-4 mt-0.5 flex-shrink-0" />
-                        <span className="text-xs md:text-sm font-black text-slate-800">{integ}</span>
+                      <div key={iIdx} className="bg-white/[0.02] p-3.5 rounded-xl border border-white/[0.08] flex items-start gap-2.5">
+                        <FaCheckDouble className="text-brand-300 w-4 h-4 mt-0.5 flex-shrink-0" />
+                        <span className="text-xs md:text-sm font-bold text-white/90">{integ}</span>
                       </div>
                     ))}
                   </div>
                   <div className="flex flex-wrap items-center gap-2 pt-2">
-                    <span className="text-xs font-black text-slate-500 ml-2">صفحات الخدمة المخصصة:</span>
+                    <span className="text-xs font-bold text-subtle me-2">{c.t154}</span>
                     {regionalHubs[activeRegionTab].quickLinks.map((ql, qIdx) => (
                       <Link
                         key={qIdx}
                         href={ql.href}
-                        className="bg-slate-900 hover:bg-emerald-700 text-emerald-300 hover:text-white text-xs font-black px-3.5 py-2 rounded-xl transition-colors flex items-center gap-1.5"
+                        className="bg-night-900 hover:bg-brand-300 text-brand-300 hover:text-white text-xs font-bold px-3.5 py-2 rounded-xl transition-colors flex items-center gap-1.5"
                       >
                         <span>{ql.label}</span>
-                        <FaArrowLeft className="w-3 h-3" />
+                        <FaArrowLeft className="w-3 h-3 ltr:-scale-x-100" />
                       </Link>
                     ))}
                   </div>
                 </div>
 
-                <div className="lg:col-span-4 bg-slate-900 text-white border-2 border-emerald-500 rounded-2xl p-6 text-center flex flex-col items-center justify-center">
+                <div className="lg:col-span-4 bg-night-900 text-white border border-white/10 rounded-2xl p-6 text-center flex flex-col items-center justify-center">
                   <div className="text-5xl mb-3">{regionalHubs[activeRegionTab].flag}</div>
-                  <h4 className="text-xl font-black text-white mb-2">
-                    اطلب عرض سعر لمشروعك
+                  <h4 className="text-xl font-bold text-white mb-2">
+                    {c.t155}
                   </h4>
-                  <p className="text-slate-300 text-xs md:text-sm font-bold mb-6 leading-relaxed">
-                    تواصل معنا عبر الواتساب للحصول على استشارة مجانية وعرض سعر مخصص لسوقك المحلي.
+                  <p className="text-white/70 text-xs md:text-sm font-bold mb-6 leading-relaxed">
+                    {c.t156}
                   </p>
                   <a
-                    href={getDirectWhatsappLink(`مرحباً م. عمرو، أتواصل معك من (${regionalHubs[activeRegionTab].countryName}) وأرغب في تصميم مشروع رقمي`)}
+                    href={getDirectWhatsappLink(fmt(c.t157, regionalHubs[activeRegionTab].countryName))}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black py-3.5 px-6 rounded-xl flex items-center justify-center gap-2 transition-colors shadow-lg text-sm"
+                    className="w-full bg-brand-400 hover:bg-brand-300 text-night-950 font-bold py-3.5 px-6 rounded-xl flex items-center justify-center gap-2 transition-colors shadow-lg text-sm"
                   >
                     <FaWhatsapp className="w-5 h-5" />
-                    <span>تواصل عبر واتساب الآن</span>
+                    <span>{c.t158}</span>
                   </a>
                 </div>
               </div>
-            </motion.div>
-          </AnimatePresence>
+            </div>
+          </>
         </div>
       </section>
-      <section className="py-24 px-4 md:px-10 bg-white border-b-4 border-emerald-500">
+      <section className="py-24 px-4 md:px-10 bg-night-950 border-b border-white/10">
         <div className="max-w-7xl mx-auto">
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="bg-emerald-100 text-emerald-800 border border-emerald-400 px-4 py-1 rounded-full text-xs md:text-sm font-black inline-block mb-4">
-              رحلة عمل واضحة ومنظمة
+            <span className="bg-brand-400/10 text-brand-300 border border-white/10 px-4 py-1 rounded-full text-xs md:text-sm font-bold inline-block mb-4">
+              {c.t159}
             </span>
-            <h2 className="text-3xl md:text-5xl font-black text-slate-900 mb-4">
-              ماذا يحدث بعد <span className="text-emerald-600">تواصلك معنا اليوم</span>؟
+            <h2 className="text-3xl md:text-5xl font-bold text-white mb-4">
+              {c.t160}{" "}<span className="text-brand-300">{c.t161}</span>{c.t162}
             </h2>
-            <p className="text-slate-600 font-bold text-base md:text-lg">
-              نختصر عليك الوقت والجهد في 4 خطوات احترافية من أول رسالة وحتى إطلاق موقعك:
+            <p className="text-muted font-bold text-base md:text-lg">
+              {c.t163}
             </p>
           </div>
 
@@ -833,21 +822,21 @@ export default function ContactClient() {
             {onboardingSteps.map((step, idx) => (
               <div
                 key={idx}
-                className="bg-[#f5f7f5] border-4 border-emerald-500 rounded-3xl p-7 flex flex-col justify-between shadow-md hover:shadow-xl transition-all"
+                className="bg-white/[0.02] border border-white/10 rounded-card p-7 flex flex-col justify-between shadow-md hover:shadow-xl transition-all"
               >
                 <div>
                   <div className="flex items-center justify-between mb-5">
-                    <span className="w-12 h-12 rounded-2xl bg-slate-900 text-emerald-400 font-black text-xl flex items-center justify-center border-2 border-emerald-500">
+                    <span className="w-12 h-12 rounded-2xl bg-night-900 text-brand-300 font-bold text-xl flex items-center justify-center border border-white/10">
                       {step.stepNum}
                     </span>
-                    <span className="text-xs font-black text-emerald-800 bg-emerald-100 px-3 py-1 rounded-full border border-emerald-400">
+                    <span className="text-xs font-bold text-brand-300 bg-brand-400/10 px-3 py-1 rounded-full border border-white/10">
                       ⏱ {step.timeTag}
                     </span>
                   </div>
-                  <h3 className="text-xl font-black text-slate-900 mb-3">
+                  <h3 className="text-xl font-bold text-white mb-3">
                     {step.title}
                   </h3>
-                  <p className="text-slate-600 font-bold text-xs md:text-sm leading-relaxed">
+                  <p className="text-muted font-bold text-xs md:text-sm leading-relaxed">
                     {step.desc}
                   </p>
                 </div>
@@ -856,14 +845,14 @@ export default function ContactClient() {
           </div>
         </div>
       </section>
-      <section className="py-24 px-4 md:px-10 bg-[#f5f7f5] border-b-4 border-emerald-500">
+      <section className="py-24 px-4 md:px-10 bg-night-900 border-b border-white/10">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-14">
-            <span className="bg-emerald-100 text-emerald-800 border border-emerald-400 px-4 py-1 rounded-full text-xs md:text-sm font-black inline-block mb-3">
-              شفافية ووضوح تام قبل البدء
+            <span className="bg-brand-400/10 text-brand-300 border border-white/10 px-4 py-1 rounded-full text-xs md:text-sm font-bold inline-block mb-3">
+              {c.t164}
             </span>
-            <h2 className="text-3xl md:text-5xl font-black text-slate-900">
-              الأسئلة الشائعة حول <span className="text-emerald-600">التعاقد وبدء العمل</span>
+            <h2 className="text-3xl md:text-5xl font-bold text-white">
+              {c.t165}{" "}<span className="text-brand-300">{c.t166}</span>
             </h2>
           </div>
 
@@ -871,56 +860,51 @@ export default function ContactClient() {
             {contactFaqs.map((faq, idx) => (
               <div
                 key={idx}
-                className="bg-white border-2 border-emerald-500 rounded-2xl overflow-hidden shadow-sm"
+                className="bg-white/[0.03] border border-white/10 rounded-2xl overflow-hidden shadow-sm"
               >
                 <button
                   onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
-                  className="w-full p-5 md:p-6 text-right flex items-center justify-between gap-4 font-black text-base md:text-lg text-slate-900 hover:text-emerald-700 transition-colors"
+                  className="w-full p-5 md:p-6 text-start flex items-center justify-between gap-4 font-bold text-base md:text-lg text-white hover:text-brand-200 transition-colors"
                 >
                   <span>{faq.q}</span>
                   <FaChevronDown
-                    className={`w-5 h-5 text-emerald-600 flex-shrink-0 transition-transform duration-300 ${
+                    className={`w-5 h-5 text-brand-300 flex-shrink-0 transition-transform duration-300 ${
                       openFaq === idx ? "rotate-180" : ""
                     }`}
                   />
                 </button>
-                <AnimatePresence>
+                <>
                   {openFaq === idx && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.25 }}
-                      className="px-5 pb-6 md:px-6 text-slate-700 font-bold text-sm md:text-base leading-relaxed border-t border-emerald-200 pt-4 bg-[#f5f7f5]/60"
+                    <div className="px-5 pb-6 md:px-6 text-white/75 font-bold text-sm md:text-base leading-relaxed border-t border-white/[0.06] pt-4 bg-white/[0.02]"
                     >
                       {faq.a}
-                    </motion.div>
+                    </div>
                   )}
-                </AnimatePresence>
+                </>
               </div>
             ))}
           </div>
         </div>
       </section>
-      <section className="py-20 px-4 md:px-10 bg-slate-900 text-white relative overflow-hidden">
-        <div className="max-w-5xl mx-auto relative z-10 bg-gradient-to-br from-emerald-700 to-emerald-900 border-4 border-emerald-400 rounded-3xl p-8 md:p-14 text-center shadow-2xl">
-          <h2 className="text-3xl md:text-5xl font-black text-white mb-6 leading-tight">
-            تفضل التحدث المباشر بدون ملء نماذج؟
+      <section className="py-20 px-4 md:px-10 bg-night-900 text-white relative overflow-hidden">
+        <div className="max-w-5xl mx-auto relative z-10 bg-gradient-to-br from-emerald-700 to-emerald-900 border border-white/10 rounded-card p-8 md:p-14 text-center shadow-2xl">
+          <h2 className="text-3xl md:text-5xl font-bold text-white mb-6 leading-tight">
+            {c.t167}
           </h2>
-          <p className="text-emerald-100 font-bold text-base md:text-xl max-w-3xl mx-auto mb-10 leading-relaxed">
-            اضغط على الزر بالأسفل لفتح محادثة واتساب فورية مع م. عمرو سالم ومناقشة كافة تفاصيل مشروعك الآن.
+          <p className="text-brand-200 font-bold text-base md:text-xl max-w-3xl mx-auto mb-10 leading-relaxed">
+            {c.t168}
           </p>
 
           <a
-            href={getDirectWhatsappLink("مرحباً م. عمرو، أريد التحدث معك بخصوص تصميم وتطوير مشروع جديد")}
+            href={getDirectWhatsappLink(c.t169)}
             target="_blank"
             rel="noopener noreferrer"
-            title="تواصل عبر واتساب الآن"
-            className="inline-flex items-center justify-center gap-3 bg-white hover:bg-emerald-50 text-slate-900 font-black text-lg md:text-2xl px-10 py-5 rounded-2xl shadow-xl transition-transform hover:scale-105"
+            title={c.t158}
+            className="inline-flex items-center justify-center gap-3 bg-white/[0.03] hover:bg-brand-400/10 text-white font-bold text-lg md:text-2xl px-10 py-5 rounded-2xl shadow-xl transition-transform hover:scale-105"
           >
-            <FaWhatsapp className="w-8 h-8 text-emerald-600" />
+            <FaWhatsapp className="w-8 h-8 text-brand-300" />
             <span dir="ltr">{displayPhone}</span>
-            <span>- تحدث معنا الآن</span>
+            <span>{c.t170}</span>
           </a>
         </div>
       </section>

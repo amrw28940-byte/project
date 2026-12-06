@@ -1,11 +1,14 @@
 "use client";
 
+import { fmt } from "@/lib/fmt";
+import { DISPLAY_PHONE, WHATSAPP_NUMBER } from "@/lib/nav";
+import PagePortrait from "@/components/PagePortrait";
+import { useLocalHref } from "@/lib/use-local-href";
+
 import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import FloatingSocials from "@/components/FloatingSocials";
 import LazyVideo from "@/components/LazyVideo";
-import { FAQS } from "./faqs";
 import {
   FaWhatsapp,
   FaRocket,
@@ -63,7 +66,18 @@ import {
   FaProjectDiagram
 } from "react-icons/fa";
 
-export default function AboutPageClient() {
+export default function AboutPageClient({
+  c,
+  faq,
+  contactHref,
+  portraitAlt,
+}: {
+  c: Record<string, string>;
+  faq: { q: string; a: string }[];
+  contactHref: string;
+  portraitAlt: string;
+}) {
+  const localHref = useLocalHref();
   const [activeTimelineEra, setActiveTimelineEra] = useState<number>(3);
   const [activeTechDomain, setActiveTechDomain] = useState<number>(0);
   const [activePhilosophyTab, setActivePhilosophyTab] = useState<number>(0);
@@ -79,12 +93,12 @@ export default function AboutPageClient() {
   const [contactName, setContactName] = useState<string>("");
   const [contactPhone, setContactPhone] = useState<string>("");
   const [contactEmail, setContactEmail] = useState<string>("");
-  const [contactService, setContactService] = useState<string>("تصميم وتطوير موقع Next.js فائق السرعة");
+  const [contactService, setContactService] = useState<string>(c.t001);
   const [contactNotes, setContactNotes] = useState<string>("");
   const [formError, setFormError] = useState<string>("");
 
-  const whatsappNumber = "201020347946";
-  const displayPhone = "01020347946";
+  const whatsappNumber = WHATSAPP_NUMBER;
+  const displayPhone = DISPLAY_PHONE;
 
   const getWhatsappLink = (customMessage: string) => {
     return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(customMessage)}`;
@@ -93,105 +107,97 @@ export default function AboutPageClient() {
   const handleDirectCollaborationSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!contactName.trim() || !contactPhone.trim()) {
-      setFormError("يرجى إدخال الاسم ورقم الجوال (الواتساب) لبدء التواصل المباشر.");
+      setFormError(c.t002);
       return;
     }
     setFormError("");
 
-    const message = `مرحباً م. عمرو محمد السيد، تصفحت صفحة (من نحن) وأرغب في التعاون معك في مشروع جديد:
-----------------------------------
-👤 *الاسم / الشركة:* ${contactName}
-📱 *رقم الجوال:* ${contactPhone}
-📧 *البريد الإلكتروني:* ${contactEmail || "غير محدد"}
-🚀 *الخدمة المطلوبة:* ${contactService}
-📝 *نبذة عن المشروع:* ${contactNotes.trim() ? contactNotes : "أرغب في استشارة لتحديد خطة العمل"}
-----------------------------------
-أرجو التواصل معي لمناقشة التفاصيل وعرض السعر.`;
+    const message = fmt(c.t003, contactName, contactPhone, contactEmail || "غير محدد", contactService, contactNotes.trim() ? contactNotes : "أرغب في استشارة لتحديد خطة العمل");
 
     window.open(getWhatsappLink(message), "_blank", "noopener,noreferrer");
   };
 
   const careerStats = [
     {
-      number: "11+ سنة",
-      label: "خبرة تقنية متواصلة (منذ 2015)",
-      desc: "مسيرة احترافية في هندسة البرمجيات وتطوير الويب وتصدر محركات البحث",
-      icon: <FaHistory className="w-8 h-8 text-emerald-400" />
+      number: c.t004,
+      label: c.t005,
+      desc: c.t006,
+      icon: <FaHistory className="w-8 h-8 text-brand-300" />
     },
     {
       number: "+180",
-      label: "مشروع ومنصة رقمية ناجحة",
-      desc: "مواقع شركات، مصانع، منصات سياحية، ومتاجر إلكترونية في مصر والخليج",
-      icon: <FaAward className="w-8 h-8 text-emerald-400" />
+      label: c.t007,
+      desc: c.t008,
+      icon: <FaAward className="w-8 h-8 text-brand-300" />
     },
     {
       number: "99.9%",
-      label: "كفاءة أداء وسرعة برمجية",
-      desc: "التزام صارم بمعايير Google Core Web Vitals والكود النقي الخالي من الأخطاء",
-      icon: <FaBolt className="w-8 h-8 text-emerald-400" />
+      label: c.t009,
+      desc: c.t010,
+      icon: <FaBolt className="w-8 h-8 text-brand-300" />
     },
     {
-      number: "4 أسواق",
-      label: "حضور إقليمي في مصر والخليج",
-      desc: "حلول مفصلة لأسواق مصر، السعودية، الإمارات، ودولة الكويت",
-      icon: <FaGlobe className="w-8 h-8 text-emerald-400" />
+      number: c.t011,
+      label: c.t012,
+      desc: c.t013,
+      icon: <FaGlobe className="w-8 h-8 text-brand-300" />
     }
   ];
 
   const timelineEras = [
     {
       period: "2015 — 2017",
-      eraBadge: "البدايات وتأسيس القاعدة الهندسية",
-      title: "الانطلاق في عالم برمجة الويب وهندسة الأكواد الأساسية",
+      eraBadge: c.t014,
+      title: c.t015,
       description:
-        "بدأت رحلة م. عمرو محمد السيد في عام 2015 بشغف عميق لفهم كيف تعمل شبكة الويب من الجذور. خلال هذه المرحلة، تم التركيز على إتقان لغات الويب الأساسية (HTML5, CSS3, JavaScript, PHP & MySQL) وبناء القوالب المخصصة من الصفر، مع دراسة معمارية خوادم الاستضافة وقواعد البيانات.",
+        c.t016,
       milestones: [
-        "برمجة وتطوير أول 25 موقعاً إلكترونياً للشركات المحلية والأنشطة التجارية",
-        "التخصص المبكر في تطوير وتطويع نظام WordPress وبناء قوالب PHP مخصصة",
-        "دراسة خوارزميات محرك بحث جوجل وبدايات التخصص في الـ On-Page & Technical SEO",
-        "التركيز على كتابة كود برمجي نظيف وسريع يتفوق على القوالب الجاهزة"
+        c.t017,
+        c.t018,
+        c.t019,
+        c.t020
       ],
       techFocus: "HTML5 • CSS3 • JavaScript • PHP • MySQL • Custom WordPress"
     },
     {
       period: "2018 — 2020",
-      eraBadge: "ثورة التجارة الإلكترونية والتوسع الإقليمي",
-      title: "هندسة المتاجر الإلكترونية والانطلاق نحو أسواق الخليج العربي",
+      eraBadge: c.t021,
+      title: c.t022,
       description:
-        "مع الطفرة الكبيرة في التسوق عبر الإنترنت، توسع العمل ليشمل هندسة المتاجر الإلكترونية المتكاملة على منصتي WooCommerce و Shopify، والبدء في خدمة الشركات والبراندات في المملكة العربية السعودية والإمارات والكويت، مع إتقان ربط بوابات الدفع الإلكتروني وشركات الشحن.",
+        c.t023,
       milestones: [
-        "إطلاق عشرات المتاجر الإلكترونية عالية المبيعات في مصر والسعودية والكويت",
-        "إتقان لغة Shopify Liquid وتعريب القوالب العالمية باتجاه RTL أصيل",
-        "تحقيق نتائج قياسية للعملاء في تصدر الصفحة الأولى لجوجل (SEO) بدون إعلانات",
-        "إدارة وتأمين السيرفرات السحابية وحل مشاكل الأداء للمواقع ذات الزيارات العالية"
+        c.t024,
+        c.t025,
+        c.t026,
+        c.t027
       ],
       techFocus: "WooCommerce • Shopify Liquid • Technical SEO • Payment & Shipping APIs"
     },
     {
       period: "2021 — 2023",
-      eraBadge: "الجيل الحديث للويب والبرمجة التفاعلية",
-      title: "تبني معمارية React & Next.js وهندسة التحويل (CRO)",
+      eraBadge: c.t028,
+      title: c.t029,
       description:
-        "لمواكبة التطور العالمي في سرعة الويب، انتقل الاستوديو إلى اعتماد تقنيات الجيل الحديث (React.js, Next.js, TypeScript, Tailwind CSS) ونظام المحتوى المرن (Sanity CMS & Headless Architecture)، مع دمج علم النفس البيعي وتحسين معدل التحويل (CRO) في تصميم صفحات الهبوط.",
+        c.t030,
       milestones: [
-        "تطوير منصات ويب فائقة السرعة بتقنية Next.js SSR تفتح في أقل من ثانية",
-        "بناء أنظمة Headless E-Commerce تربط بين واجهة Next.js ومحرك Shopify/WP",
-        "تصميم صفحات هبوط تسويقية حققت مضاعفة في عائد الحملات الإعلانية (ROAS)",
-        "تجاوز حاجز الـ 120 مشروعاً ناجحاً في قطاعات السياحة، العقارات، المصانع، والطب"
+        c.t031,
+        c.t032,
+        c.t033,
+        c.t034
       ],
       techFocus: "Next.js • React • TypeScript • Tailwind CSS • Sanity CMS • CRO Funnels"
     },
     {
       period: "2024 — 2026",
-      eraBadge: "الريادة الرقمية، الذكاء الاصطناعي، والـ GEO",
-      title: "التكامل الشامل: Next.js 15، محركات البحث الذكية، وإنتاج الـ AI",
+      eraBadge: c.t035,
+      title: c.t036,
       description:
-        "اليوم، بعد مرور 11 عاماً من الخبرة المتراكمة، يقود م. عمرو محمد السيد (عمرو سالم) استوديو رقمياً متكاملاً يجمع بين أقصى درجات الأداء البرمجي (Next.js 15 App Router)، والتهيئة لمحركات بحث الجيل الجديد والذكاء الاصطناعي (SEO & GEO)، وإنتاج الإعلانات السينمائية بالذكاء الاصطناعي.",
+        c.t037,
       milestones: [
-        "تطوير معماريات ويب متقدمة تحقق 99.9% على مؤشرات Google Core Web Vitals",
-        "تهيئة مواقع العملاء للظهور في Google AI Overviews و ChatGPT و Perplexity",
-        "إطلاق قسم إنتاج الفيديوهات الإعلانية السينمائية بالذكاء الاصطناعي (AI Video Studio)",
-        "بناء شراكات استراتيجية طويلة الأمد مع كبرى الشركات والبراندات في مصر والخليج"
+        c.t038,
+        c.t039,
+        c.t040,
+        c.t041
       ],
       techFocus: "Next.js 15 • Headless Commerce • Semantic SEO & GEO • AI Video Production"
     }
@@ -199,10 +205,10 @@ export default function AboutPageClient() {
 
   const engineeringDomains = [
     {
-      domainTitle: "1. هندسة تطبيقات الويب الحديثة (Next.js 15 & React Architecture)",
-      badge: "الأداء الخارق 99.9%",
+      domainTitle: c.t042,
+      badge: c.t043,
       summary:
-        "بناء مواقع ومنصات رقمية تعمل بسرعة البرق باستخدام أحدث تقنيات العرض من السيرفر (SSR) والتوليد الثابت (SSG)، مما يضمن تجربة مستخدم تشبه تطبيقات الجوال وأفضلية مطلقة في أرشفة جوجل.",
+        c.t044,
       skills: [
         "Next.js 15 (App Router & Server Actions)",
         "React 19 & TypeScript (Type-Safe Code)",
@@ -213,10 +219,10 @@ export default function AboutPageClient() {
       ]
     },
     {
-      domainTitle: "2. هندسة المتاجر الإلكترونية (Shopify & WooCommerce Engineering)",
-      badge: "ماكينات بيع أونلاين",
+      domainTitle: c.t045,
+      badge: c.t046,
       summary:
-        "تطوير متاجر إلكترونية متكاملة ومصممة لرفع معدل إتمام الشراء (Checkout Conversion)، سواء عبر برمجة قوالب Shopify Liquid المخصصة أو بناء متاجر Headless أو تطوير WooCommerce فائق السرعة.",
+        c.t047,
       skills: [
         "Shopify Liquid OS 2.0 Custom Theme Development",
         "Shopify Storefront API (Headless Next.js Stores)",
@@ -227,10 +233,10 @@ export default function AboutPageClient() {
       ]
     },
     {
-      domainTitle: "3. تطوير وتطويع ووردبريس المتقدم (Custom WordPress & PHP)",
-      badge: "كود نقي بدون بطء",
+      domainTitle: c.t048,
+      badge: c.t049,
       summary:
-        "تحويل نظام ووردبريس إلى منصة مؤسسية صلبة وسريعة جداً عبر كتابة أكواد PHP Shortcodes مخصصة، وبناء أنواع منشورات وحقول ديناميكية تغني عن الإضافات الثقيلة وتحمي الموقع من الاختراق.",
+        c.t050,
       skills: [
         "Custom PHP Shortcodes & Functions Engineering",
         "Astra & Hello Theme Deep Customization",
@@ -241,10 +247,10 @@ export default function AboutPageClient() {
       ]
     },
     {
-      domainTitle: "4. هندسة السيو التقني والدلالي (Technical, Local & Semantic SEO)",
-      badge: "صدارة الصفحة الأولى #1",
+      domainTitle: c.t051,
+      badge: c.t052,
       summary:
-        "دمج خبرة المبرمج مع عقلية خبير السيو للسيطرة على نتائج البحث الأولى في جوجل ومحركات الذكاء الاصطناعي، عبر بناء السلطة الموضوعية (Topical Authority) والبيانات المنظمة المتقدمة.",
+        c.t053,
       skills: [
         "Advanced JSON-LD Schema Graph Engineering",
         "Core Web Vitals Optimization (LCP, INP, CLS)",
@@ -255,10 +261,10 @@ export default function AboutPageClient() {
       ]
     },
     {
-      domainTitle: "5. هندسة صفحات الهبوط والتتبع الإعلاني (CRO & Server-Side Tracking)",
-      badge: "مضاعفة عائد الإعلانات ROAS",
+      domainTitle: c.t054,
+      badge: c.t055,
       summary:
-        "تصميم وبرمجة أقماع بيعية وصفحات هبوط إقناعية تلتقط بيانات العملاء بأعلى معدل تحويل، مع إعداد التتبع عبر السيرفر لتدريب خوارزميات المنصات الإعلانية بدقة 100%.",
+        c.t056,
       skills: [
         "High-Converting Sales Funnels & Copywriting",
         "Meta Conversion API (CAPI) & TikTok Events API",
@@ -272,102 +278,102 @@ export default function AboutPageClient() {
 
   const studioPrinciples = [
     {
-      icon: <FaUserCheck className="w-8 h-8 text-emerald-600" />,
-      title: "1. تعامل مباشر مع المؤسس والمطور (Zero Middlemen)",
-      desc: "في الشركات التقليدية، تتحدث مع مندوب مبيعات لا يفهم البرمجة، ثم تضيع طلباتك بين الموظفين. هنا تتعامل مباشرة مع م. عمرو محمد السيد؛ من يفهم رؤيتك هو نفسه من يهندس الكود ويضمن الجودة."
+      icon: <FaUserCheck className="w-8 h-8 text-brand-300" />,
+      title: c.t057,
+      desc: c.t058
     },
     {
-      icon: <FaBolt className="w-8 h-8 text-emerald-600" />,
-      title: "2. الكود النظيف والسرعة عقيدة لا تقبل المساومة",
-      desc: "نرفض تماماً استخدام القوالب المقرصنة أو الإضافات العشوائية التي تبطئ المواقع. كل مشروع يُبنى بمعايير هندسية صارمة ليحقق أقصى سرعة تحميل على الهواتف الذكية."
+      icon: <FaBolt className="w-8 h-8 text-brand-300" />,
+      title: c.t059,
+      desc: c.t060
     },
     {
-      icon: <FaChartLine className="w-8 h-8 text-emerald-600" />,
-      title: "3. الموقع أداة استثمارية لجلب الأرباح وليس مجرد ديكور",
-      desc: "الجمال البصري وحده لا يكفي إذا لم يرن هاتفك بطلبات العملاء! لذلك نصمم كل صفحة بزر واتساب واضح، مسار بيعي مدروس، وتهيئة سيو تجلب لك مشترين حقيقيين."
+      icon: <FaChartLine className="w-8 h-8 text-brand-300" />,
+      title: c.t061,
+      desc: c.t062
     },
     {
-      icon: <FaLock className="w-8 h-8 text-emerald-600" />,
-      title: "4. ملكية كاملة 100% للعميل وشفافية مطلقة",
-      desc: "أنت المالك الوحيد والحصري للدومين، الاستضافة، حسابات المتجر، وكافة الأكواد البرمجية. نسلمك كل الصلاحيات الرسمية مع تدريب عملي شامل لتدير مشروعك بحرية وأمان."
+      icon: <FaLock className="w-8 h-8 text-brand-300" />,
+      title: c.t063,
+      desc: c.t064
     },
     {
-      icon: <FaSearchDollar className="w-8 h-8 text-emerald-600" />,
-      title: "5. السيو مدمج في الحمض النووي للموقع منذ اليوم الأول",
-      desc: "لا نبني الموقع ثم نفكر في السيو لاحقاً؛ بل نضع هيكلة الكلمات المفتاحية، ترويسات العناوين، والـ Schema Markup قبل كتابة أول سطر كود ليولد موقعك جاهزاً للتصدر."
+      icon: <FaSearchDollar className="w-8 h-8 text-brand-300" />,
+      title: c.t065,
+      desc: c.t066
     },
     {
-      icon: <FaHandshake className="w-8 h-8 text-emerald-600" />,
-      title: "6. شراكة نجاح طويلة الأمد ودعم فني حقيقي",
-      desc: "علاقتنا بك لا تنتهي عند تسليم الموقع واستلام الدفعة الأخيرة؛ بل نعتبر أنفسنا الشريك التقني المسؤول عن استقرار موقعك وتطويره ونمو مبيعاتك شهرًا بعد شهر."
+      icon: <FaHandshake className="w-8 h-8 text-brand-300" />,
+      title: c.t067,
+      desc: c.t068
     }
   ];
 
   const regionalExperience = [
     {
-      country: "جمهورية مصر العربية (القاهرة، الإسكندرية، وكافة المحافظات)",
+      country: c.t069,
       flag: "🇪🇬",
-      role: "المقر الرئيسي ومركز البحث والتطوير الهندسي",
-      desc: "على مدار 11 عاماً، ساهمنا في التحول الرقمي لعشرات الشركات، المصانع، شركات السياحة، العيادات، والبراندات في الإسكندرية والقاهرة الكبرى والمدن الصناعية، مع فهم عميق لآليات السوق المصري.",
+      role: c.t070,
+      desc: c.t071,
       capabilities: [
-        "ربط متكامل مع منظومة الدفع المصرية (Paymob, فوري، فودافون كاش، انستا باي، وفاليو)",
-        "أتمتة الشحن والتوصيل مع شركات (بوسطة Bosta، مايلرز Mylerz، وأرامكس)",
-        "تأسيس سيو محلي قوي للشركات والعيادات والعقارات في القاهرة والإسكندرية",
-        "بناء منصات تصدير وسياحة متعددة اللغات لجذب العملة الصعبة والعملاء الدوليين"
+        c.t072,
+        c.t073,
+        c.t074,
+        c.t075
       ],
       links: [
-        { title: "تصميم مواقع في مصر", href: "/ar/web-design-company-egypt" },
-        { title: "تصميم مواقع في القاهرة", href: "/ar/web-design-company-cairo" },
-        { title: "تصميم مواقع في الإسكندرية", href: "/ar/web-design-company-alexandria" }
+        { title: c.t076, href: "/ar/web-design-company-egypt" },
+        { title: c.t077, href: "/ar/web-design-company-cairo" },
+        { title: c.t078, href: "/ar/web-design-company-alexandria" }
       ]
     },
     {
-      country: "المملكة العربية السعودية (الرياض، جدة، الدمام، وكافة المناطق)",
+      country: c.t079,
       flag: "🇸🇦",
-      role: "شريك تقني للشركات والمتاجر المواكبة لرؤية 2030",
-      desc: "نفخر بخدمة قاعدة واسعة من الشركات، المؤسسات الخدمية، المطورين العقاريين، والمتاجر الإلكترونية في الرياض وجدة والمنطقة الشرقية، بتصاميم تواكب الفخامة والتطور التقني في المملكة.",
+      role: c.t080,
+      desc: c.t081,
       capabilities: [
-        "ربط رسمي مع بوابات الدفع السعودية (مدى Mada، Apple Pay، STC Pay، ميسر، و PayTabs)",
-        "تفعيل أنظمة التقسيط الأكثر طلباً في السعودية (تابي Tabby وتمارا Tamara)",
-        "ربط شركات الشحن واللوجستيات (سمسا SMSA، أرامكس، سبل، برق، وبوابة أوتو OTO)",
-        "تهيئة سيو محلي متقدم لتصدر البحث وخرائط جوجل في أحياء الرياض وجدة والدمام"
+        c.t082,
+        c.t083,
+        c.t084,
+        c.t085
       ],
       links: [
-        { title: "تصميم مواقع في السعودية", href: "/ar/web-design-company-saudi-arabia" },
-        { title: "تصميم مواقع في الرياض", href: "/ar/web-design-company-riyadh" },
-        { title: "تصميم مواقع في جدة", href: "/ar/web-design-company-jeddah" }
+        { title: c.t086, href: "/ar/web-design-company-saudi-arabia" },
+        { title: c.t087, href: "/ar/web-design-company-riyadh" },
+        { title: c.t088, href: "/ar/web-design-company-jeddah" }
       ]
     },
     {
-      country: "دولة الإمارات العربية المتحدة (دبي، أبوظبي، الشارقة)",
+      country: c.t089,
       flag: "🇦🇪",
-      role: "هندسة منصات عالمية ثنائية ومتعددة اللغات",
-      desc: "في سوق عالمي فائق التنافسية مثل دبي وأبوظبي والشارقة، نطور منصات عقارية، سياحية، تجارية، وخدمية بمعايير عالمية (Bilingual AR/EN) تخاطب المستثمرين والمقيمين من كافة الجنسيات.",
+      role: c.t090,
+      desc: c.t091,
       capabilities: [
-        "ربط بوابات الدفع المعتمدة في الإمارات (Stripe UAE, Network International, Telr, PayTabs)",
-        "تفعيل الدفع السريع عبر Apple Pay وتقسيط المشتريات عبر تابي وتمارا بالدرهم (AED)",
-        "ربط أنظمة إدارة علاقات العملاء العقارية والشركات (Bitrix24, HubSpot, Zoho CRM)",
-        "تأسيس سيو مزدوج اللغة (Arabic & English SEO) لاقتناص العملاء بدون تكلفة إعلانات باهظة"
+        c.t092,
+        c.t093,
+        c.t094,
+        c.t095
       ],
       links: [
-        { title: "تصميم مواقع في الإمارات", href: "/ar/web-design-company-uae" },
-        { title: "تصميم مواقع في دبي", href: "/ar/web-design-company-dubai" },
-        { title: "تصميم مواقع في الشارقة", href: "/ar/web-design-company-sharjah" }
+        { title: c.t096, href: "/ar/web-design-company-uae" },
+        { title: c.t097, href: "/ar/web-design-company-dubai" },
+        { title: c.t098, href: "/ar/web-design-company-sharjah" }
       ]
     },
     {
-      country: "دولة الكويت (العاصمة، حولي، السالمية، وكافة المحافظات)",
+      country: c.t099,
       flag: "🇰🇼",
-      role: "تطوير مواقع ومتاجر متكاملة مع منظومة KNET",
-      desc: "نقدم للمبادرين، الشركات، العيادات الطبية، والبراندات في دولة الكويت حلول ويب ومتاجر إلكترونية فائقة السرعة والأناقة، مصممة خصيصاً لتلبية ذوق وتطلعات المستهلك الكويتي.",
+      role: c.t100,
+      desc: c.t101,
       capabilities: [
-        "ربط رسمي ومباشر مع بوابة كي نت (KNET) عبر ماي فاتورة أو تاب أو Upayments",
-        "ضبط العملة بالدينار الكويتي (KWD) وتقسيم مناطق ومحافظات الكويت الستة للتوصيل",
-        "ربط شركات التوصيل السريع في الكويت (مشكور Mashkor، أرمادا، وبوستا بلس)",
-        "تحسين محركات البحث المحلي (Kuwait SEO) لتصدر نتائج جوجل الكويت"
+        c.t102,
+        c.t103,
+        c.t104,
+        c.t105
       ],
       links: [
-        { title: "تصميم مواقع في الكويت", href: "/ar/web-design-company-kuwait" }
+        { title: c.t106, href: "/ar/web-design-company-kuwait" }
       ]
     }
   ];
@@ -377,139 +383,139 @@ export default function AboutPageClient() {
       name: "Unique Web Solutions",
       domain: "uniquee-ws.com",
       url: "https://www.uniquee-ws.com/",
-      category: "وكالة حلول رقمية وبرمجيات",
+      category: c.t107,
       tech: "Custom Architecture & Advanced SEO"
     },
     {
       name: "The Light House",
       domain: "thelighthousee.com",
       url: "https://www.thelighthousee.com/en",
-      category: "منصة سياحة وغوص عالمية",
+      category: c.t108,
       tech: "Next.js App Router & Multilingual"
     },
     {
       name: "Pest Control SA",
       domain: "pest-control-sa.vercel.app",
       url: "https://pest-control-sa.vercel.app/",
-      category: "منصة خدمات منزلية بالسعودية",
+      category: c.t109,
       tech: "Next.js 99% Speed & Local SEO"
     },
     {
       name: "Cobra Plast Factory",
       domain: "cobra-plast.com",
       url: "https://cobra-plast.com/",
-      category: "مصنع وصناعات بلاستيكية B2B",
+      category: c.t110,
       tech: "Corporate Catalog & Industrial SEO"
     },
     {
       name: "AHMT Egypt Travel",
       domain: "ahmtegypttravel.com",
       url: "https://www.ahmtegypttravel.com/",
-      category: "شركة سياحة وحجوزات دولية",
+      category: c.t111,
       tech: "Dynamic Tour Booking & International SEO"
     },
     {
       name: "Amn Khaligi",
       domain: "amnkhaligi.com",
       url: "https://www.amnkhaligi.com/",
-      category: "أنظمة وحلول أمنية خليجية",
+      category: c.t112,
       tech: "Corporate Identity & High Performance"
     },
     {
       name: "Ads Agency Marketing",
       domain: "adsagencymarketing.com",
       url: "https://www.adsagencymarketing.com/",
-      category: "وكالة تسويق وإعلانات رقمية",
+      category: c.t113,
       tech: "Lead Generation & CRO Design"
     },
     {
       name: "Travel Friend AG",
       domain: "travelfriend-ag.com",
       url: "https://www.travelfriend-ag.com/",
-      category: "برامج سياحية أوروبية وعالمية",
+      category: c.t114,
       tech: "Multi-Language Tourism Platform"
     }
   ];
 
   const advisorBusinesses = [
     {
-      label: "شركة / مصنع / مقاولات / عيادة أو مؤسسة خدمية",
-      recService: "موقع مؤسسي فائق السرعة (Next.js أو Custom WordPress) + تأسيس SEO شامل",
-      recLink: "/ar/services/nextjs",
-      whyText: "لأنك تحتاج إلى واجهة رسمية تبني الثقة الفورية، تستعرض سابقة أعمالك وخدماتك، وتتصدر بحث جوجل لتجلب لك عقوداً واتصالات يومية."
+      label: c.t115,
+      recService: c.t116,
+      recLink: localHref("/services/nextjs"),
+      whyText: c.t117
     },
     {
-      label: "براند تجاري / محل ملابس أو عطور / تجارة إلكترونية",
-      recService: "متجر إلكتروني متكامل عالي التحويل (Shopify Custom Liquid أو WooCommerce)",
-      recLink: "/ar/services/shopify",
-      whyText: "لأنك تحتاج إلى ماكينة بيع أونلاين مربوطة ببوابات الدفع (Paymob / مدى / تابي / تمارا / KNET) وشركات الشحن مع تجربة شراء سريعة على الجوال."
+      label: c.t118,
+      recService: c.t119,
+      recLink: localHref("/services/shopify"),
+      whyText: c.t120
     },
     {
-      label: "لدي حملة إعلانية ممولة قريباً لمنتج أو مشروع عقاري/طبي",
-      recService: "صفحة هبوط بيعية خارقة السرعة (Landing Page) + فيديو إعلاني بالـ AI",
-      recLink: "/ar/services/landing-pages",
-      whyText: "لأن توجيه الإعلانات لصفحة هبوط مخصصة تفتح في 0.6 ثانية مع فيديو AI خاطف يضاعف معدل التحويل (CRO) ويمنع حرق ميزانيتك الإعلانية."
+      label: c.t121,
+      recService: c.t122,
+      recLink: localHref("/services/landing-pages"),
+      whyText: c.t123
     },
     {
-      label: "لدي موقع أو متجر حالي ولكنه بطيء أو لا يظهر في جوجل",
-      recService: "خطة تحسين محركات البحث (Technical & Semantic SEO) وتطوير الأداء",
-      recLink: "/ar/services/seo",
-      whyText: "لأننا سنقوم بفحص الكود البرمجي لموقعك، إصلاح مشاكل السرعة والأرشفة، وبناء خطة كلمات مفتاحية شرائية تضعك في الصفحة الأولى لجوجل."
+      label: c.t124,
+      recService: c.t125,
+      recLink: localHref("/services/seo"),
+      whyText: c.t126
     }
   ];
 
   const advisorGoals = [
-    "الحصول على عملاء ومبيعات سريعة من الإعلانات والواتساب",
-    "السيطرة المستدامة على الصفحة الأولى في محرك بحث جوجل (SEO)",
-    "بناء هوية رقمية عالمية والتوسع في أسواق الخليج والتصدير"
+    c.t127,
+    c.t128,
+    c.t129
   ];
 
   const advisorRegions = [
-    "السوق المصري (القاهرة، الإسكندرية، وكافة المحافظات)",
-    "السوق السعودي (الرياض، جدة، الدمام، وكافة المدن)",
-    "السوق الإماراتي أو الكويتي (دبي، أبوظبي، الشارقة، الكويت)",
-    "استهداف دولي متعدد الدول واللغات (عربي / إنجليزي)"
+    c.t130,
+    c.t131,
+    c.t132,
+    c.t133
   ];
 
   const comparisonMatrix = [
     {
-      criteria: "مستوى الخبرة ومن ينفذ مشروعك",
-      withAmr: "خبرة 11 عاماً (منذ 2015)؛ يشرف على هندسة وتنفيذ مشروعك م. عمرو محمد السيد مباشرة",
-      traditionalAgencies: "تتعاقد مع الشركة بمبلغ ضخم ثم يُسند مشروعك لمتدربين أو موظفين مبتدئين",
-      amateurFreelancers: "خبرة محدودة في جانب واحد (تصميم فقط أو تركيب قالب فقط) بدون رؤية شاملة"
+      criteria: c.t134,
+      withAmr: c.t135,
+      traditionalAgencies: c.t136,
+      amateurFreelancers: c.t137
     },
     {
-      criteria: "الجمع بين البرمجة والـ SEO والـ CRO",
-      withAmr: "تكامل نادر تحت سقف واحد: كود برمجي سريع + تأسيس سيو متقدم + هندسة إقناع بيعي",
-      traditionalAgencies: "انفصال بين قسم البرمجة وقسم التسويق مما يخرج موقعاً غير مهيأ لمحركات البحث",
-      amateurFreelancers: "تسليم الموقع بدون أي تهيئة للـ SEO أو تتبع البيكسلات الإعلانية"
+      criteria: c.t138,
+      withAmr: c.t139,
+      traditionalAgencies: c.t140,
+      amateurFreelancers: c.t141
     },
     {
-      criteria: "جودة الكود وسرعة الموقع على الجوال",
-      withAmr: "برمجة حديثة بـ Next.js 15 أو ووردبريس/شوبيفاي مخصص الكود بسرعة 96% إلى 99.9%",
-      traditionalAgencies: "اعتماد على قوالب تجارية ثقيلة ومستهلكة تبطئ الموقع وتضعف تجربة المستخدم",
-      amateurFreelancers: "استخدام قوالب وإضافات مقرصنة (Nulled) تعرض الموقع للاختراق والتوقف"
+      criteria: c.t142,
+      withAmr: c.t143,
+      traditionalAgencies: c.t144,
+      amateurFreelancers: c.t145
     },
     {
-      criteria: "الالتزام بالمواعيد والدعم الفني",
-      withAmr: "جدول زمني صارم، تواصل مباشر عبر واتساب، ودعم فني حقيقي بعد إطلاق المشروع",
-      traditionalAgencies: "بيروقراطية بطيئة وتأخير لشهور في التعديلات البسيطة والرد على التذاكر",
-      amateurFreelancers: "احتمالية اختفاء المنفذ بعد التسليم وعدم القدرة على الوصول إليه عند حدوث مشكلة"
+      criteria: c.t146,
+      withAmr: c.t147,
+      traditionalAgencies: c.t148,
+      amateurFreelancers: c.t149
     },
     {
-      criteria: "الملكية الكاملة للمشروع والأكواد",
-      withAmr: "ملكية 100% للعميل للدومين، الاستضافة، المتجر، وكافة الأكواد البرمجية منذ اليوم الأول",
-      traditionalAgencies: "احتكار بيانات الاستضافة أو الكود لربط العميل بعقود تجديد سنوية مبالغ فيها",
-      amateurFreelancers: "إعدادات حسابات غير منظمة قد تفقد العميل صلاحية الوصول لدومينه لاحقاً"
+      criteria: c.t150,
+      withAmr: c.t151,
+      traditionalAgencies: c.t152,
+      amateurFreelancers: c.t153
     }
   ];
 
-  const aboutFaqs = FAQS;
+  const aboutFaqs = faq;
 
   return (
-    <div className="min-h-screen bg-[#f5f7f5] text-slate-900 overflow-x-hidden" dir="rtl">
+    <div className="min-h-screen bg-night-900 text-white overflow-x-hidden" >
       <FloatingSocials />
-      <section className="relative w-full pt-32 pb-20 md:pt-40 md:pb-28 px-4 md:px-10 overflow-hidden bg-[#f5f7f5] border-b-4 border-emerald-500">
+      <section className="relative w-full pt-32 pb-20 md:pt-40 md:pb-28 px-4 md:px-10 overflow-hidden bg-night-900 border-b border-white/10">
         <div
           className="absolute inset-0 z-0 pointer-events-none"
           style={{
@@ -530,213 +536,201 @@ export default function AboutPageClient() {
 
         <div className="max-w-7xl mx-auto relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                        <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6 }}
-              className="lg:col-span-7 flex flex-col items-start text-right"
+                        <div className="lg:col-span-7 flex flex-col items-start text-start"
             >
-              <div className="inline-flex items-center gap-2 bg-emerald-100 border-2 border-emerald-500 text-emerald-900 px-4 py-1.5 rounded-full font-black text-xs md:text-sm mb-6 shadow-sm">
-                <FaMedal className="text-emerald-600 w-4 h-4" />
-                <span>من نحن — 11 عاماً من الريادة في هندسة الويب والـ SEO (2015 - 2026)</span>
+              <div className="inline-flex items-center gap-2 bg-brand-400/10 border border-white/10 text-brand-300 px-4 py-1.5 rounded-full font-bold text-xs md:text-sm mb-6 shadow-sm">
+                <FaMedal className="text-brand-300 w-4 h-4" />
+                <span>{c.t154}</span>
               </div>
 
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-slate-900 leading-[1.22] mb-6">
-                أنا <span className="text-emerald-600 underline decoration-emerald-400 decoration-4 underline-offset-8">عمرو محمد السيد</span>، أحول رؤيتك التجارية إلى منصة رقمية تقود السوق وتتصدّر جوجل
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-[1.22] mb-6">
+                {c.t155}{" "}<span className="text-brand-300 underline decoration-brand-400 decoration-4 underline-offset-8">{c.t156}</span>{c.t157}
               </h1>
 
-              <p className="text-base md:text-xl text-slate-700 font-bold leading-relaxed mb-8">
-                مرحباً بك في <strong className="text-slate-900">استوديو م. عمرو محمد السيد (عمرو سالم) الرقمي</strong>. منذ أكثر من <strong className="text-emerald-700">11 عاماً</strong>، بدأت رحلتي كمطور وباحث تقني شغوف بهندسة البرمجيات وتطوير المواقع. على مدار عقد كامل، قمت ببناء وتطوير وتصدر أكثر من <strong className="text-slate-900">180 موقعاً ومتجراً إلكترونياً ومنصة رقمية</strong> باستخدام أحدث التقنيات العالمية <strong className="text-emerald-700">(Next.js 15, WordPress, Shopify & Technical SEO)</strong> لخدمة كبرى الشركات والبراندات في مصر، السعودية، الإمارات، والكويت.
+              <p className="text-base md:text-xl text-white/75 font-bold leading-relaxed mb-8">
+                {c.t158}{" "}<strong className="text-white">{c.t159}</strong>{c.t160}{" "}<strong className="text-brand-300">{c.t161}</strong>{c.t162}{" "}<strong className="text-white">{c.t163}</strong>{" "}{c.t164}{" "}<strong className="text-brand-300">(Next.js 15, WordPress, Shopify & Technical SEO)</strong>{" "}{c.t165}
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full mb-8">
                 {[
-                  "خبرة عملية متواصلة لمدة 11 عاماً في البرمجة والـ SEO",
-                  "تطوير Full-Stack بـ Next.js 15 و WordPress و Shopify",
-                  "تعامل مباشر مع المؤسس والمطور لضمان أعلى دقة وسرعة",
-                  "سجل أعمال موثق (+180 مشروعاً) في مصر والخليج العربي"
+                  c.t166,
+                  c.t167,
+                  c.t168,
+                  c.t169
                 ].map((point, idx) => (
                   <div
                     key={idx}
-                    className="flex items-center gap-2.5 bg-white/95 border border-emerald-300 px-3.5 py-2.5 rounded-xl shadow-sm"
+                    className="flex items-center gap-2.5 bg-white/[0.04] border border-white/[0.08] px-3.5 py-2.5 rounded-xl shadow-sm"
                   >
-                    <FaCheckCircle className="text-emerald-600 flex-shrink-0 w-5 h-5" />
-                    <span className="text-xs md:text-sm font-black text-slate-800">{point}</span>
+                    <FaCheckCircle className="text-brand-300 flex-shrink-0 w-5 h-5" />
+                    <span className="text-xs md:text-sm font-bold text-white/90">{point}</span>
                   </div>
                 ))}
               </div>
               <div className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
                 <a
-                  href={getWhatsappLink("مرحباً م. عمرو محمد السيد، تصفحت صفحة من نحن وأرغب في مناقشة مشروع جديد معك")}
+                  href={getWhatsappLink(c.t170)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  title="تواصل مباشرة مع م. عمرو محمد السيد عبر واتساب"
-                  className="w-full sm:w-auto flex items-center justify-center gap-3 bg-emerald-600 hover:bg-emerald-700 text-white font-black text-base md:text-lg px-8 py-4 rounded-2xl shadow-[0_12px_25px_-5px_rgba(16,185,129,0.45)] border-2 border-emerald-700 transition-all transform hover:-translate-y-1"
+                  title={c.t171}
+                  className="w-full sm:w-auto flex items-center justify-center gap-3 bg-brand-400 hover:bg-brand-300 text-night-950 font-bold text-base md:text-lg px-8 py-4 rounded-2xl shadow-[0_12px_25px_-5px_rgba(16,185,129,0.45)] border border-brand-400/40 transition-all transform hover:-translate-y-1"
                 >
                   <FaWhatsapp className="w-6 h-6" />
-                  <span>تحدث معي مباشرة: {displayPhone}</span>
+                  <span>{c.t172}{" "}{displayPhone}</span>
                 </a>
 
                 <a
                   href="#journey-timeline"
-                  title="استكشف مسيرة الـ 11 عاماً"
-                  className="w-full sm:w-auto flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-black text-base md:text-lg px-7 py-4 rounded-2xl border-2 border-emerald-500 shadow-md transition-all"
+                  title={c.t173}
+                  className="w-full sm:w-auto flex items-center justify-center gap-2 bg-night-900 hover:bg-night-800 text-white font-bold text-base md:text-lg px-7 py-4 rounded-2xl border border-white/10 shadow-md transition-all"
                 >
-                  <span>مسيرة الـ 11 عاماً</span>
-                  <FaArrowLeft className="w-4 h-4 text-emerald-400" />
+                  <span>{c.t174}</span>
+                  <FaArrowLeft className="w-4 h-4 text-brand-300 ltr:-scale-x-100" />
                 </a>
               </div>
-            </motion.div>
-            <motion.div
-              initial={{ opacity: 0, scale: 0.92 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.6, delay: 0.15 }}
-              className="lg:col-span-5"
-            >
-              <div className="bg-white rounded-3xl border-4 border-emerald-500 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.2)] overflow-hidden">
-                <div className="bg-slate-900 px-4 py-3 border-b-2 border-emerald-500 flex items-center justify-between" dir="ltr">
+            </div>
+            <div className="relative lg:col-span-5">
+              <PagePortrait portrait="desk" alt={portraitAlt} priority className="max-w-[440px]" />
+              <div className="relative z-10 -mt-24 backdrop-blur bg-white/[0.03] rounded-card border border-white/10 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.2)] overflow-hidden">
+                <div className="bg-night-900 px-4 py-3 border-b border-white/10 flex items-center justify-between" dir="ltr">
                   <div className="flex items-center gap-2">
                     <span className="w-3 h-3 rounded-full bg-emerald-400 inline-block" />
-                    <span className="w-3 h-3 rounded-full bg-teal-500 inline-block" />
+                    <span className="w-3 h-3 rounded-full bg-tide-500 inline-block" />
                     <span className="w-3 h-3 rounded-full bg-slate-600 inline-block" />
                   </div>
-                  <span className="text-xs font-mono text-emerald-300 font-bold tracking-wider">
+                  <span className="text-xs font-mono text-brand-300 font-bold tracking-wider">
                     founder-profile — amr-el-sayed.tsx
                   </span>
                 </div>
-                <div className="relative w-full aspect-video bg-slate-950">
+                <div className="relative w-full aspect-video bg-night-950">
                   <LazyVideo
                     src="/hero.mp4"
                     autoPlay
                     className="w-full h-full object-cover opacity-90"
-                    title="م. عمرو محمد السيد - مطور مواقع وخبير سيو"
+                    title={c.t175}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-slate-950/30 pointer-events-none" />
 
-                  <div className="absolute bottom-3 right-3 left-3 bg-slate-900/90 backdrop-blur-md border border-emerald-500/60 rounded-2xl p-3.5 flex items-center justify-between">
+                  <div className="absolute bottom-3 start-3 end-3 bg-night-900/90 backdrop-blur-md border border-white/10 rounded-2xl p-3.5 flex items-center justify-between">
                     <div>
-                      <div className="text-sm md:text-base font-black text-white">
-                        م. عمرو محمد السيد (عمرو سالم)
+                      <div className="text-sm md:text-base font-bold text-white">
+                        {c.t176}
                       </div>
-                      <div className="text-xs font-bold text-emerald-400">
+                      <div className="text-xs font-bold text-brand-300">
                         Full-Stack Web Architect & Senior SEO Specialist
                       </div>
                     </div>
-                    <span className="bg-emerald-500 text-slate-950 font-black text-xs px-3 py-1 rounded-xl whitespace-nowrap">
-                      11+ سنة خبرة
+                    <span className="bg-brand-400 text-night-950 font-bold text-xs px-3 py-1 rounded-xl whitespace-nowrap">
+                      {c.t177}
                     </span>
                   </div>
                 </div>
-                <div className="p-5 bg-slate-900 text-white space-y-2.5 text-xs md:text-sm border-t-2 border-emerald-500">
+                <div className="p-5 bg-night-900 text-white space-y-2.5 text-xs md:text-sm border-t border-white/10">
                   <div className="flex items-center justify-between border-b border-slate-800 pb-2">
-                    <span className="text-slate-400 font-bold">بداية المسيرة المهنية:</span>
-                    <span className="font-black text-emerald-400">منذ عام 2015 (11 عاماً)</span>
+                    <span className="text-subtle font-bold">{c.t178}</span>
+                    <span className="font-bold text-brand-300">{c.t179}</span>
                   </div>
                   <div className="flex items-center justify-between border-b border-slate-800 pb-2">
-                    <span className="text-slate-400 font-bold">التخصص الهندسي الدقيق:</span>
-                    <span className="font-black text-white" dir="ltr">Next.js 15 • WP • Shopify • SEO</span>
+                    <span className="text-subtle font-bold">{c.t180}</span>
+                    <span className="font-bold text-white" dir="ltr">Next.js 15 • WP • Shopify • SEO</span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="text-slate-400 font-bold">نطاق الأسواق المخدومة:</span>
-                    <span className="font-black text-emerald-300">🇪🇬 مصر • 🇸🇦 السعودية • 🇦🇪 الإمارات • 🇰🇼 الكويت</span>
+                    <span className="text-subtle font-bold">{c.t181}</span>
+                    <span className="font-bold text-brand-300">{c.t182}</span>
                   </div>
                 </div>
               </div>
-            </motion.div>
+            </div>
 
           </div>
         </div>
       </section>
-      <section className="py-14 px-4 md:px-10 bg-slate-900 text-white border-b-4 border-emerald-500 relative overflow-hidden">
+      <section className="py-14 px-4 md:px-10 bg-night-900 text-white border-b border-white/10 relative overflow-hidden">
         <div className="max-w-7xl mx-auto relative z-10">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {careerStats.map((stat, idx) => (
-              <motion.div
+              <div
                 key={idx}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.1 }}
-                className="bg-slate-800/90 border-2 border-emerald-500/70 rounded-2xl p-6 flex flex-col items-center text-center shadow-lg hover:border-emerald-400 transition-all"
+               
+               
+               
+               
+                className="bg-night-800/90 border border-white/10 rounded-2xl p-6 flex flex-col items-center text-center shadow-lg hover:border-brand-400/40 transition-all"
               >
-                <div className="bg-slate-900 p-3.5 rounded-2xl border border-emerald-500/40 mb-4">
+                <div className="bg-night-900 p-3.5 rounded-2xl border border-white/10 mb-4">
                   {stat.icon}
                 </div>
-                <div className="text-3xl md:text-4xl font-black text-emerald-400 mb-1">
+                <div className="text-3xl md:text-4xl font-bold text-brand-300 mb-1">
                   {stat.number}
                 </div>
-                <div className="text-lg font-black text-white mb-2">
+                <div className="text-lg font-bold text-white mb-2">
                   {stat.label}
                 </div>
-                <p className="text-xs md:text-sm text-slate-300 font-bold">
+                <p className="text-xs md:text-sm text-white/70 font-bold">
                   {stat.desc}
                 </p>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
       </section>
-      <section className="py-24 px-4 md:px-10 bg-white border-b-4 border-emerald-500">
+      <section className="py-24 px-4 md:px-10 bg-night-950 border-b border-white/10">
         <div className="max-w-7xl mx-auto">
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="bg-emerald-100 text-emerald-800 border border-emerald-400 px-4 py-1 rounded-full text-sm font-black inline-block mb-4">
-              قصتنا وفلسفتنا في بناء النجاح الرقمي
+            <span className="bg-brand-400/10 text-brand-300 border border-white/10 px-4 py-1 rounded-full text-sm font-bold inline-block mb-4">
+              {c.t183}
             </span>
-            <h2 className="text-3xl md:text-5xl font-black text-slate-900 mb-6 leading-tight">
-              لماذا أسست هذا الاستوديو؟ وكيف نضع <span className="text-emerald-600">مشروعك في المقدمة</span>؟
+            <h2 className="text-3xl md:text-5xl font-bold text-white mb-6 leading-tight">
+              {c.t184}{" "}<span className="text-brand-300">{c.t185}</span>{c.t186}
             </h2>
-            <p className="text-slate-600 font-bold text-base md:text-lg leading-relaxed">
-              منذ اليوم الأول في مجالي قبل 11 عاماً، لاحظت فجوة خطيرة في سوق تصميم المواقع في العالم العربي:
+            <p className="text-muted font-bold text-base md:text-lg leading-relaxed">
+              {c.t187}
             </p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <motion.div
-              initial={{ opacity: 0, x: 25 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className="lg:col-span-6 space-y-6"
+            <div className="lg:col-span-6 space-y-6"
             >
-              <div className="bg-[#f5f7f5] p-6 md:p-8 rounded-3xl border-4 border-emerald-500 shadow-lg">
-                <h3 className="text-xl md:text-2xl font-black text-slate-900 mb-4 flex items-center gap-2.5">
-                  <FaLightbulb className="text-emerald-600 w-7 h-7 flex-shrink-0" />
-                  <span>سد الفجوة بين البرمجة الصماء والتسويق العشوائي</span>
+              <div className="bg-white/[0.02] p-6 md:p-8 rounded-card border border-white/10 shadow-lg">
+                <h3 className="text-xl md:text-2xl font-bold text-white mb-4 flex items-center gap-2.5">
+                  <FaLightbulb className="text-brand-300 w-7 h-7 flex-shrink-0" />
+                  <span>{c.t188}</span>
                 </h3>
-                <p className="text-slate-700 font-bold text-sm md:text-base leading-relaxed mb-4">
-                  عندما يذهب صاحب شركة أو متجر إلى مبرمج تقليدي، فإنه يحصل على موقع قد يبدو جيداً، لكنه لا يظهر في محرك بحث جوجل ولا يراعي نفسية المشتري! وعندما يذهب إلى شركة تسويق عادية، يعطونه خططاً نظرية لكنهم يفشلون في إصلاح بطء الكود البرمجي أو بناء بنية تحتية صلبة.
+                <p className="text-white/75 font-bold text-sm md:text-base leading-relaxed mb-4">
+                  {c.t189}
                 </p>
-                <p className="text-slate-900 font-black text-sm md:text-base leading-relaxed bg-white p-4 rounded-2xl border-2 border-emerald-400">
-                  لهذا السبب كرست الـ 11 سنة الماضية للجمع بين التخصصين معاً: <span className="text-emerald-700">مهندس برمجيات Full-Stack</span> يتقن أحدث تقنيات الكود (Next.js, WordPress, Shopify)، و<span className="text-emerald-700">خبير SEO & CRO</span> يعرف بدقة كيف يتصدر الموقع الصفحة الأولى في جوجل ويحول الزائر إلى عميل يدفع!
+                <p className="text-white font-bold text-sm md:text-base leading-relaxed bg-white/[0.03] p-4 rounded-2xl border border-white/10">
+                  {c.t190}{" "}<span className="text-brand-300">{c.t191}</span>{" "}{c.t192}<span className="text-brand-300">{c.t193}</span>{" "}{c.t194}
                 </p>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="bg-slate-900 text-white p-5 rounded-2xl border-2 border-emerald-500">
-                  <div className="text-emerald-400 font-black text-base mb-1">رسالتنا (Our Mission)</div>
-                  <p className="text-xs md:text-sm text-slate-300 font-bold leading-relaxed">
-                    تمكين الشركات والبراندات في مصر والخليج من امتلاك منصات رقمية عالمية المستوى تضاعف أرباحها وتغنيها عن الاستنزاف الإعلاني المستمر.
+                <div className="bg-night-900 text-white p-5 rounded-2xl border border-white/10">
+                  <div className="text-brand-300 font-bold text-base mb-1">{c.t195}</div>
+                  <p className="text-xs md:text-sm text-white/70 font-bold leading-relaxed">
+                    {c.t196}
                   </p>
                 </div>
-                <div className="bg-slate-900 text-white p-5 rounded-2xl border-2 border-emerald-500">
-                  <div className="text-emerald-400 font-black text-base mb-1">رؤيتنا (Our Vision)</div>
-                  <p className="text-xs md:text-sm text-slate-300 font-bold leading-relaxed">
-                    أن نكون الشريك التقني والتسويقي الأول لكل رائد أعمال يبحث عن الصدارة الحقيقية في عصر الذكاء الاصطناعي والويب الحديث.
+                <div className="bg-night-900 text-white p-5 rounded-2xl border border-white/10">
+                  <div className="text-brand-300 font-bold text-base mb-1">{c.t197}</div>
+                  <p className="text-xs md:text-sm text-white/70 font-bold leading-relaxed">
+                    {c.t198}
                   </p>
                 </div>
               </div>
-            </motion.div>
+            </div>
             <div className="lg:col-span-6">
-              <div className="bg-slate-900 text-white p-7 md:p-10 rounded-3xl border-4 border-emerald-500 shadow-2xl">
-                <div className="flex items-center justify-between border-b border-slate-700 pb-5 mb-6">
+              <div className="bg-night-900 text-white p-7 md:p-10 rounded-card border border-white/10 shadow-2xl">
+                <div className="flex items-center justify-between border-b border-white/10 pb-5 mb-6">
                   <div>
-                    <span className="text-xs font-black text-emerald-400 block mb-1">
-                      البطاقة التعريفية للمؤسس (Founder Bio Card)
+                    <span className="text-xs font-bold text-brand-300 block mb-1">
+                      {c.t199}
                     </span>
-                    <h3 className="text-2xl md:text-3xl font-black text-white">
-                      م. عمرو محمد السيد
+                    <h3 className="text-2xl md:text-3xl font-bold text-white">
+                      {c.t200}
                     </h3>
                   </div>
-                  <div className="bg-emerald-500/20 border-2 border-emerald-400 p-3.5 rounded-2xl text-emerald-400">
+                  <div className="bg-emerald-500/20 border border-white/10 p-3.5 rounded-2xl text-brand-300">
                     <FaCode className="w-8 h-8" />
                   </div>
                 </div>
@@ -744,51 +738,51 @@ export default function AboutPageClient() {
                 <div className="space-y-4 mb-8">
                   {[
                     {
-                      label: "الاسم المهني والشهرة:",
-                      val: "عمرو محمد السيد (عمرو سالم — Amr Salem)"
+                      label: c.t201,
+                      val: c.t202
                     },
                     {
-                      label: "سنوات الخبرة العملية:",
-                      val: "11+ عاماً من التطوير المستمر (2015 — 2026)"
+                      label: c.t203,
+                      val: c.t204
                     },
                     {
-                      label: "التخصصات الأساسية:",
-                      val: "تطوير المواقع، هندسة المتاجر الإلكترونية، والـ SEO"
+                      label: c.t205,
+                      val: c.t206
                     },
                     {
-                      label: "تقنيات البرمجة المعتمدة:",
+                      label: c.t207,
                       val: "Next.js 15, React, TypeScript, WordPress, Shopify Liquid"
                     },
                     {
-                      label: "منهجية العمل:",
-                      val: "الأداء أولاً (Speed-First) + التصميم للبيع (CRO) + تصدر جوجل"
+                      label: c.t208,
+                      val: c.t209
                     }
                   ].map((row, rIdx) => (
                     <div
                       key={rIdx}
-                      className="bg-slate-800/90 p-3.5 rounded-xl border border-emerald-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-1"
+                      className="bg-night-800/90 p-3.5 rounded-xl border border-emerald-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-1"
                     >
-                      <span className="text-xs font-bold text-slate-400">{row.label}</span>
-                      <span className="text-xs md:text-sm font-black text-emerald-300">{row.val}</span>
+                      <span className="text-xs font-bold text-subtle">{row.label}</span>
+                      <span className="text-xs md:text-sm font-bold text-brand-300">{row.val}</span>
                     </div>
                   ))}
                 </div>
 
                 <div className="flex flex-col sm:flex-row items-center gap-3">
                   <a
-                    href={getWhatsappLink("مرحباً م. عمرو محمد السيد، أتشرف بالتواصل معك لمناقشة مشروع رقمي جديد")}
+                    href={getWhatsappLink(c.t210)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full sm:w-auto flex-1 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black py-3.5 px-6 rounded-xl flex items-center justify-center gap-2 transition-colors shadow-lg text-sm"
+                    className="w-full sm:w-auto flex-1 bg-brand-400 hover:bg-brand-300 text-night-950 font-bold py-3.5 px-6 rounded-xl flex items-center justify-center gap-2 transition-colors shadow-lg text-sm"
                   >
                     <FaWhatsapp className="w-5 h-5" />
-                    <span>تواصل مع م. عمرو الآن</span>
+                    <span>{c.t211}</span>
                   </a>
                   <Link
-                    href="/ar/contact"
-                    className="w-full sm:w-auto bg-slate-800 hover:bg-slate-700 text-white font-black py-3.5 px-6 rounded-xl border border-emerald-400/60 text-center text-sm transition-colors"
+                    href={contactHref}
+                    className="w-full sm:w-auto bg-night-800 hover:bg-slate-700 text-white font-bold py-3.5 px-6 rounded-xl border border-emerald-400/60 text-center text-sm transition-colors"
                   >
-                    صفحة اتصل بنا ←
+                    {c.t212}
                   </Link>
                 </div>
               </div>
@@ -798,18 +792,18 @@ export default function AboutPageClient() {
       </section>
       <section
         id="journey-timeline"
-        className="py-24 px-4 md:px-10 bg-[#f5f7f5] border-b-4 border-emerald-500"
+        className="py-24 px-4 md:px-10 bg-night-900 border-b border-white/10"
       >
         <div className="max-w-7xl mx-auto">
           <div className="text-center max-w-3xl mx-auto mb-14">
-            <span className="bg-emerald-600 text-white px-4 py-1.5 rounded-full text-xs md:text-sm font-black inline-block mb-4">
-              رحلة التطور المستمر (2015 — 2026)
+            <span className="bg-brand-400 text-night-950 px-4 py-1.5 rounded-full text-xs md:text-sm font-bold inline-block mb-4">
+              {c.t213}
             </span>
-            <h2 className="text-3xl md:text-5xl font-black text-slate-900 mb-4">
-              مسيرة <span className="text-emerald-600">11 عاماً من الخبرة التقنية</span> والنجاحات
+            <h2 className="text-3xl md:text-5xl font-bold text-white mb-4">
+              {c.t214}{" "}<span className="text-brand-300">{c.t215}</span>{" "}{c.t216}
             </h2>
-            <p className="text-slate-700 font-bold text-base md:text-lg">
-              اضغط على أي مرحلة زمنية لتستعرض كيف تطورت تقنياتنا وخبراتنا لخدمة عملائنا عبر السنين:
+            <p className="text-white/75 font-bold text-base md:text-lg">
+              {c.t217}
             </p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
@@ -817,16 +811,16 @@ export default function AboutPageClient() {
               <button
                 key={idx}
                 onClick={() => setActiveTimelineEra(idx)}
-                className={`p-5 rounded-2xl border-4 text-right transition-all cursor-pointer ${
+                className={`p-5 rounded-2xl border text-start transition-all cursor-pointer ${
                   activeTimelineEra === idx
-                    ? "bg-slate-900 text-white border-emerald-500 shadow-xl scale-[1.02]"
-                    : "bg-white text-slate-800 border-emerald-200 hover:border-emerald-400"
+                    ? "bg-night-900 text-white border-white/10 shadow-xl scale-[1.02]"
+                    : "bg-white/[0.03] text-white/90 border-white/[0.06] hover:border-brand-400/40"
                 }`}
               >
                 <div className="flex items-center justify-between mb-2">
                   <span
-                    className={`font-mono font-black text-base md:text-lg ${
-                      activeTimelineEra === idx ? "text-emerald-400" : "text-emerald-700"
+                    className={`font-mono font-bold text-base md:text-lg ${
+                      activeTimelineEra === idx ? "text-brand-300" : "text-brand-300"
                     }`}
                     dir="ltr"
                   >
@@ -834,74 +828,74 @@ export default function AboutPageClient() {
                   </span>
                   <FaHistory
                     className={`w-4 h-4 ${
-                      activeTimelineEra === idx ? "text-emerald-400" : "text-slate-400"
+                      activeTimelineEra === idx ? "text-brand-300" : "text-subtle"
                     }`}
                   />
                 </div>
-                <div className="font-black text-xs md:text-sm leading-snug">
+                <div className="font-bold text-xs md:text-sm leading-snug">
                   {era.eraBadge}
                 </div>
               </button>
             ))}
           </div>
-          <AnimatePresence mode="wait">
-            <motion.div
+          <>
+            <div
               key={activeTimelineEra}
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -15 }}
-              transition={{ duration: 0.3 }}
-              className="bg-white border-4 border-emerald-500 rounded-3xl p-8 md:p-12 shadow-xl"
+             
+             
+             
+             
+              className="bg-white/[0.03] border border-white/10 rounded-card p-8 md:p-12 shadow-xl"
             >
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-emerald-100 pb-6 mb-6">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/[0.06] pb-6 mb-6">
                 <div>
-                  <span className="bg-emerald-100 text-emerald-900 border border-emerald-400 px-3.5 py-1 rounded-full text-xs font-black inline-block mb-2">
-                    المرحلة الزمنية: {timelineEras[activeTimelineEra].period}
+                  <span className="bg-brand-400/10 text-brand-300 border border-white/10 px-3.5 py-1 rounded-full text-xs font-bold inline-block mb-2">
+                    {c.t218}{" "}{timelineEras[activeTimelineEra].period}
                   </span>
-                  <h3 className="text-2xl md:text-3xl font-black text-slate-900">
+                  <h3 className="text-2xl md:text-3xl font-bold text-white">
                     {timelineEras[activeTimelineEra].title}
                   </h3>
                 </div>
-                <div className="bg-slate-900 text-emerald-400 font-mono text-xs font-bold px-4 py-2.5 rounded-xl border border-emerald-500" dir="ltr">
+                <div className="bg-night-900 text-brand-300 font-mono text-xs font-bold px-4 py-2.5 rounded-xl border border-white/10" dir="ltr">
                   {timelineEras[activeTimelineEra].techFocus}
                 </div>
               </div>
 
-              <p className="text-slate-700 font-bold text-base md:text-lg leading-relaxed mb-8">
+              <p className="text-white/75 font-bold text-base md:text-lg leading-relaxed mb-8">
                 {timelineEras[activeTimelineEra].description}
               </p>
 
-              <h4 className="font-black text-emerald-800 text-sm md:text-base mb-4">
-                أبرز الإنجازات والمحطات في هذه الفترة:
+              <h4 className="font-bold text-brand-300 text-sm md:text-base mb-4">
+                {c.t219}
               </h4>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {timelineEras[activeTimelineEra].milestones.map((ms, mIdx) => (
                   <div
                     key={mIdx}
-                    className="bg-[#f5f7f5] p-4 rounded-2xl border-2 border-emerald-300 flex items-start gap-3"
+                    className="bg-white/[0.02] p-4 rounded-2xl border border-white/[0.08] flex items-start gap-3"
                   >
-                    <FaCheckDouble className="text-emerald-600 w-4 h-4 mt-1 flex-shrink-0" />
-                    <span className="font-black text-slate-800 text-xs md:text-sm leading-relaxed">
+                    <FaCheckDouble className="text-brand-300 w-4 h-4 mt-1 flex-shrink-0" />
+                    <span className="font-bold text-white/90 text-xs md:text-sm leading-relaxed">
                       {ms}
                     </span>
                   </div>
                 ))}
               </div>
-            </motion.div>
-          </AnimatePresence>
+            </div>
+          </>
         </div>
       </section>
-      <section className="py-24 px-4 md:px-10 bg-slate-900 text-white border-b-4 border-emerald-500">
+      <section className="py-24 px-4 md:px-10 bg-night-900 text-white border-b border-white/10">
         <div className="max-w-7xl mx-auto">
           <div className="text-center max-w-3xl mx-auto mb-14">
-            <span className="bg-emerald-500/20 text-emerald-300 border border-emerald-400 px-4 py-1 rounded-full text-xs md:text-sm font-black inline-block mb-4">
-              القدرات البرمجية والتسويقية للاستوديو
+            <span className="bg-emerald-500/20 text-brand-300 border border-white/10 px-4 py-1 rounded-full text-xs md:text-sm font-bold inline-block mb-4">
+              {c.t220}
             </span>
-            <h2 className="text-3xl md:text-5xl font-black text-white mb-6">
-              الترسانة التقنية التي نوظفها <span className="text-emerald-400">لصناعة تفوقك</span>
+            <h2 className="text-3xl md:text-5xl font-bold text-white mb-6">
+              {c.t221}{" "}<span className="text-brand-300">{c.t222}</span>
             </h2>
-            <p className="text-slate-300 font-bold text-base md:text-lg">
-              نمتلك خبرة عميقة في 5 مجالات تقنية وتسويقية متكاملة تغنيك عن التعامل مع عدة جهات متفرقة:
+            <p className="text-white/70 font-bold text-base md:text-lg">
+              {c.t223}
             </p>
           </div>
 
@@ -911,18 +905,18 @@ export default function AboutPageClient() {
                 <button
                   key={idx}
                   onClick={() => setActiveTechDomain(idx)}
-                  className={`w-full p-4.5 rounded-2xl border-2 text-right font-black text-xs md:text-sm transition-all flex items-center justify-between gap-3 cursor-pointer ${
+                  className={`w-full p-4.5 rounded-2xl border text-start font-bold text-xs md:text-sm transition-all flex items-center justify-between gap-3 cursor-pointer ${
                     activeTechDomain === idx
-                      ? "bg-emerald-500 text-slate-950 border-white shadow-[0_0_25px_rgba(16,185,129,0.4)]"
-                      : "bg-slate-800 text-slate-200 border-emerald-500/40 hover:border-emerald-400"
+                      ? "bg-brand-400 text-night-950 border-white shadow-[0_0_25px_rgba(16,185,129,0.4)]"
+                      : "bg-night-800 text-white/80 border-white/10 hover:border-brand-400/40"
                   }`}
                 >
                   <span>{dom.domainTitle}</span>
                   <span
                     className={`text-[10px] px-2.5 py-1 rounded-full whitespace-nowrap ${
                       activeTechDomain === idx
-                        ? "bg-slate-950 text-emerald-400"
-                        : "bg-slate-900 text-emerald-300"
+                        ? "bg-night-950 text-brand-300"
+                        : "bg-night-900 text-brand-300"
                     }`}
                   >
                     {dom.badge}
@@ -931,115 +925,115 @@ export default function AboutPageClient() {
               ))}
             </div>
 
-            <div className="lg:col-span-7 bg-slate-800 border-4 border-emerald-500 rounded-3xl p-8 md:p-10 shadow-2xl">
-              <span className="inline-block bg-emerald-500/20 text-emerald-300 border border-emerald-400 px-3.5 py-1 rounded-full text-xs font-black mb-4">
+            <div className="lg:col-span-7 bg-night-800 border border-white/10 rounded-card p-8 md:p-10 shadow-2xl">
+              <span className="inline-block bg-emerald-500/20 text-brand-300 border border-white/10 px-3.5 py-1 rounded-full text-xs font-bold mb-4">
                 {engineeringDomains[activeTechDomain].badge}
               </span>
-              <h3 className="text-2xl md:text-3xl font-black text-emerald-400 mb-4">
+              <h3 className="text-2xl md:text-3xl font-bold text-brand-300 mb-4">
                 {engineeringDomains[activeTechDomain].domainTitle}
               </h3>
-              <p className="text-slate-200 font-bold text-base leading-relaxed mb-8">
+              <p className="text-white/80 font-bold text-base leading-relaxed mb-8">
                 {engineeringDomains[activeTechDomain].summary}
               </p>
 
-              <h4 className="text-xs font-black text-slate-400 uppercase mb-3">
-                المهارات والأدوات الهندسية المتقنة في هذا القسم:
+              <h4 className="text-xs font-bold text-subtle uppercase mb-3">
+                {c.t224}
               </h4>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8" dir="ltr">
                 {engineeringDomains[activeTechDomain].skills.map((sk, sIdx) => (
                   <div
                     key={sIdx}
-                    className="bg-slate-900 p-3.5 rounded-xl border border-emerald-500/40 flex items-center gap-2.5"
+                    className="bg-night-900 p-3.5 rounded-xl border border-white/10 flex items-center gap-2.5"
                   >
-                    <FaCheckCircle className="text-emerald-400 w-4 h-4 flex-shrink-0" />
+                    <FaCheckCircle className="text-brand-300 w-4 h-4 flex-shrink-0" />
                     <span className="font-mono font-bold text-white text-xs">{sk}</span>
                   </div>
                 ))}
               </div>
 
               <a
-                href={getWhatsappLink(`مرحباً م. عمرو، أرغب في الاستفادة من خبرتكم في (${engineeringDomains[activeTechDomain].domainTitle}) لمشروعي`)}
+                href={getWhatsappLink(fmt(c.t225, engineeringDomains[activeTechDomain].domainTitle))}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black px-7 py-3.5 rounded-xl transition-colors shadow-lg text-sm"
+                className="inline-flex items-center gap-2 bg-brand-400 hover:bg-brand-300 text-night-950 font-bold px-7 py-3.5 rounded-xl transition-colors shadow-lg text-sm"
               >
                 <FaWhatsapp className="w-5 h-5" />
-                <span>اطلب استشارة في هذا التخصص الآن</span>
+                <span>{c.t226}</span>
               </a>
             </div>
           </div>
         </div>
       </section>
-      <section className="py-24 px-4 md:px-10 bg-white border-b-4 border-emerald-500">
+      <section className="py-24 px-4 md:px-10 bg-night-950 border-b border-white/10">
         <div className="max-w-7xl mx-auto">
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="bg-emerald-100 text-emerald-800 border border-emerald-400 px-4 py-1 rounded-full text-xs md:text-sm font-black inline-block mb-4">
-              قيمنا ومبادئنا المهنية الراسخة
+            <span className="bg-brand-400/10 text-brand-300 border border-white/10 px-4 py-1 rounded-full text-xs md:text-sm font-bold inline-block mb-4">
+              {c.t227}
             </span>
-            <h2 className="text-3xl md:text-5xl font-black text-slate-900 mb-6">
-              دستور العمل في <span className="text-emerald-600">استوديو م. عمرو محمد السيد</span>
+            <h2 className="text-3xl md:text-5xl font-bold text-white mb-6">
+              {c.t228}{" "}<span className="text-brand-300">{c.t229}</span>
             </h2>
-            <p className="text-slate-600 font-bold text-base md:text-lg">
-              6 مبادئ أساسية نلتزم بها في كل مشروع لنضمن لعميلنا تجربة تطوير مريحة ونتائج تفوق التوقعات:
+            <p className="text-muted font-bold text-base md:text-lg">
+              {c.t230}
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
             {studioPrinciples.map((prin, idx) => (
-              <motion.div
+              <div
                 key={idx}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.08 }}
-                whileHover={{ y: -6 }}
-                className="bg-[#f5f7f5] border-4 border-emerald-500 rounded-3xl p-7 flex flex-col justify-between shadow-md hover:shadow-xl transition-all"
+               
+               
+               
+               
+               
+                className="bg-white/[0.02] border border-white/10 rounded-card p-7 flex flex-col justify-between shadow-md hover:shadow-xl transition-all"
               >
                 <div>
-                  <div className="bg-white border-2 border-emerald-400 w-16 h-16 rounded-2xl flex items-center justify-center mb-5 shadow-sm">
+                  <div className="bg-white/[0.03] border border-white/10 w-16 h-16 rounded-2xl flex items-center justify-center mb-5 shadow-sm">
                     {prin.icon}
                   </div>
-                  <h3 className="text-xl font-black text-slate-900 mb-3 leading-snug">
+                  <h3 className="text-xl font-bold text-white mb-3 leading-snug">
                     {prin.title}
                   </h3>
-                  <p className="text-slate-700 font-bold text-sm leading-relaxed">
+                  <p className="text-white/75 font-bold text-sm leading-relaxed">
                     {prin.desc}
                   </p>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
       </section>
-      <section className="py-24 px-4 md:px-10 bg-[#f5f7f5] border-b-4 border-emerald-500">
+      <section className="py-24 px-4 md:px-10 bg-night-900 border-b border-white/10">
         <div className="max-w-6xl mx-auto">
           <div className="text-center max-w-3xl mx-auto mb-14">
-            <span className="bg-emerald-600 text-white px-4 py-1.5 rounded-full text-xs md:text-sm font-black inline-block mb-4">
-              أداة التوجيه التقني الذكي
+            <span className="bg-brand-400 text-night-950 px-4 py-1.5 rounded-full text-xs md:text-sm font-bold inline-block mb-4">
+              {c.t231}
             </span>
-            <h2 className="text-3xl md:text-5xl font-black text-slate-900 mb-4">
-              اعرف الحل الأنسب لمشروعك من <span className="text-emerald-600">م. عمرو محمد السيد</span>
+            <h2 className="text-3xl md:text-5xl font-bold text-white mb-4">
+              {c.t232}{" "}<span className="text-brand-300">{c.t200}</span>
             </h2>
-            <p className="text-slate-600 font-bold text-base md:text-lg">
-              حدد طبيعة نشاطك وهدفك الحالي لتحصل على توصية هندسية فورية بأفضل تقنية وخدمة تناسبك:
+            <p className="text-muted font-bold text-base md:text-lg">
+              {c.t233}
             </p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <div className="lg:col-span-7 bg-white border-4 border-emerald-500 rounded-3xl p-6 md:p-8 space-y-6 shadow-lg">
+            <div className="lg:col-span-7 bg-white/[0.03] border border-white/10 rounded-card p-6 md:p-8 space-y-6 shadow-lg">
               <div>
-                <label className="block font-black text-slate-900 text-base mb-3">
-                  1. ما هي طبيعة مشروعك أو احتياجك الحالي؟
+                <label className="block font-bold text-white text-base mb-3">
+                  {c.t234}
                 </label>
                 <div className="grid grid-cols-1 gap-2.5">
                   {advisorBusinesses.map((biz, idx) => (
                     <button
                       key={idx}
                       onClick={() => setAdvisorBusinessType(idx)}
-                      className={`p-3.5 rounded-xl border-2 text-right font-black text-xs md:text-sm transition-all cursor-pointer ${
+                      className={`p-3.5 rounded-xl border text-start font-bold text-xs md:text-sm transition-all cursor-pointer ${
                         advisorBusinessType === idx
-                          ? "bg-slate-900 text-emerald-400 border-emerald-500 shadow-md"
-                          : "bg-[#f5f7f5] text-slate-800 border-emerald-200 hover:border-emerald-400"
+                          ? "bg-night-900 text-brand-300 border-white/10 shadow-md"
+                          : "bg-white/[0.02] text-white/90 border-white/[0.06] hover:border-brand-400/40"
                       }`}
                     >
                       {biz.label}
@@ -1049,18 +1043,18 @@ export default function AboutPageClient() {
               </div>
 
               <div>
-                <label className="block font-black text-slate-900 text-base mb-3">
-                  2. ما هو هدفك التجاري الأهم خلال الأشهر القادمة؟
+                <label className="block font-bold text-white text-base mb-3">
+                  {c.t235}
                 </label>
                 <div className="grid grid-cols-1 gap-2.5">
                   {advisorGoals.map((gl, idx) => (
                     <button
                       key={idx}
                       onClick={() => setAdvisorPrimaryGoal(idx)}
-                      className={`p-3.5 rounded-xl border-2 text-right font-black text-xs md:text-sm transition-all cursor-pointer ${
+                      className={`p-3.5 rounded-xl border text-start font-bold text-xs md:text-sm transition-all cursor-pointer ${
                         advisorPrimaryGoal === idx
-                          ? "bg-emerald-600 text-white border-emerald-800 shadow-md"
-                          : "bg-[#f5f7f5] text-slate-800 border-emerald-200 hover:border-emerald-400"
+                          ? "bg-brand-400 text-night-950 border-brand-400/40 shadow-md"
+                          : "bg-white/[0.02] text-white/90 border-white/[0.06] hover:border-brand-400/40"
                       }`}
                     >
                       {gl}
@@ -1070,18 +1064,18 @@ export default function AboutPageClient() {
               </div>
 
               <div>
-                <label className="block font-black text-slate-900 text-base mb-3">
-                  3. ما هو السوق الجغرافي المستهدف؟
+                <label className="block font-bold text-white text-base mb-3">
+                  {c.t236}
                 </label>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   {advisorRegions.map((reg, idx) => (
                     <button
                       key={idx}
                       onClick={() => setAdvisorTargetRegion(idx)}
-                      className={`p-3 rounded-xl border-2 text-right font-black text-xs transition-all cursor-pointer ${
+                      className={`p-3 rounded-xl border text-start font-bold text-xs transition-all cursor-pointer ${
                         advisorTargetRegion === idx
-                          ? "bg-slate-900 text-emerald-400 border-emerald-500 shadow-md"
-                          : "bg-[#f5f7f5] text-slate-800 border-emerald-200 hover:border-emerald-400"
+                          ? "bg-night-900 text-brand-300 border-white/10 shadow-md"
+                          : "bg-white/[0.02] text-white/90 border-white/[0.06] hover:border-brand-400/40"
                       }`}
                     >
                       {reg}
@@ -1090,64 +1084,64 @@ export default function AboutPageClient() {
                 </div>
               </div>
             </div>
-            <div className="lg:col-span-5 bg-slate-900 text-white border-4 border-emerald-500 rounded-3xl p-7 md:p-8 shadow-2xl">
-              <div className="inline-block bg-emerald-500 text-slate-950 px-3.5 py-1 rounded-full text-xs font-black mb-4">
-                توصية م. عمرو محمد السيد لمشروعك
+            <div className="lg:col-span-5 bg-night-900 text-white border border-white/10 rounded-card p-7 md:p-8 shadow-2xl">
+              <div className="inline-block bg-brand-400 text-night-950 px-3.5 py-1 rounded-full text-xs font-bold mb-4">
+                {c.t237}
               </div>
-              <h3 className="text-xl md:text-2xl font-black text-emerald-400 mb-3 leading-snug">
+              <h3 className="text-xl md:text-2xl font-bold text-brand-300 mb-3 leading-snug">
                 {advisorBusinesses[advisorBusinessType].recService}
               </h3>
-              <p className="text-slate-300 text-xs md:text-sm font-bold leading-relaxed mb-6">
+              <p className="text-white/70 text-xs md:text-sm font-bold leading-relaxed mb-6">
                 {advisorBusinesses[advisorBusinessType].whyText}
               </p>
 
-              <div className="space-y-2.5 border-t border-b border-slate-700 py-4 mb-6 text-xs">
+              <div className="space-y-2.5 border-t border-b border-white/10 py-4 mb-6 text-xs">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-slate-400 font-bold">الهدف المختار:</span>
-                  <span className="font-black text-white">{advisorGoals[advisorPrimaryGoal]}</span>
+                  <span className="text-subtle font-bold">{c.t238}</span>
+                  <span className="font-bold text-white">{advisorGoals[advisorPrimaryGoal]}</span>
                 </div>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-slate-400 font-bold">السوق المستهدف:</span>
-                  <span className="font-black text-emerald-300">{advisorRegions[advisorTargetRegion]}</span>
+                  <span className="text-subtle font-bold">{c.t239}</span>
+                  <span className="font-bold text-brand-300">{advisorRegions[advisorTargetRegion]}</span>
                 </div>
               </div>
 
               <div className="space-y-3">
                 <a
                   href={getWhatsappLink(
-                    `مرحباً م. عمرو محمد السيد، استخدمت مستشار الموقع:\n- نشاطي: ${advisorBusinesses[advisorBusinessType].label}\n- التوصية: ${advisorBusinesses[advisorBusinessType].recService}\n- السوق: ${advisorRegions[advisorTargetRegion]}\nأرغب في معرفة التفاصيل وعرض السعر.`
+                    fmt(c.t240, advisorBusinesses[advisorBusinessType].label, advisorBusinesses[advisorBusinessType].recService, advisorRegions[advisorTargetRegion])
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black py-4 px-6 rounded-2xl flex items-center justify-center gap-2 transition-all shadow-lg text-sm"
+                  className="w-full bg-brand-400 hover:bg-brand-300 text-night-950 font-bold py-4 px-6 rounded-2xl flex items-center justify-center gap-2 transition-all shadow-lg text-sm"
                 >
                   <FaWhatsapp className="w-5 h-5" />
-                  <span>اعتمد هذه الخطة وتواصل معي الآن</span>
+                  <span>{c.t241}</span>
                 </a>
 
                 <Link
                   href={advisorBusinesses[advisorBusinessType].recLink}
-                  className="w-full bg-slate-800 hover:bg-slate-700 text-white font-black py-3 px-6 rounded-xl border border-emerald-500/50 flex items-center justify-center gap-2 text-xs transition-colors"
+                  className="w-full bg-night-800 hover:bg-slate-700 text-white font-bold py-3 px-6 rounded-xl border border-emerald-500/50 flex items-center justify-center gap-2 text-xs transition-colors"
                 >
-                  <span>تصفح تفاصيل هذه الخدمة</span>
-                  <FaArrowLeft className="w-3 h-3 text-emerald-400" />
+                  <span>{c.t242}</span>
+                  <FaArrowLeft className="w-3 h-3 text-brand-300 ltr:-scale-x-100" />
                 </Link>
               </div>
             </div>
           </div>
         </div>
       </section>
-      <section className="py-24 px-4 md:px-10 bg-white border-b-4 border-emerald-500">
+      <section className="py-24 px-4 md:px-10 bg-night-950 border-b border-white/10">
         <div className="max-w-7xl mx-auto">
           <div className="text-center max-w-3xl mx-auto mb-14">
-            <span className="bg-emerald-100 text-emerald-800 border border-emerald-400 px-4 py-1 rounded-full text-xs md:text-sm font-black inline-block mb-4">
-              خبرة محلية وإقليمية ممتدة منذ 2015
+            <span className="bg-brand-400/10 text-brand-300 border border-white/10 px-4 py-1 rounded-full text-xs md:text-sm font-bold inline-block mb-4">
+              {c.t243}
             </span>
-            <h2 className="text-3xl md:text-5xl font-black text-slate-900 mb-4">
-              الأسواق التي نخدمها في <span className="text-emerald-600">مصر، السعودية، الإمارات، والكويت</span>
+            <h2 className="text-3xl md:text-5xl font-bold text-white mb-4">
+              {c.t244}{" "}<span className="text-brand-300">{c.t245}</span>
             </h2>
-            <p className="text-slate-600 font-bold text-base md:text-lg">
-              اختر دولتك لتتعرف على خبرتنا في ربط منظومات الدفع والشحن وتصدر نتائج البحث المحلية:
+            <p className="text-muted font-bold text-base md:text-lg">
+              {c.t246}
             </p>
           </div>
 
@@ -1156,10 +1150,10 @@ export default function AboutPageClient() {
               <button
                 key={idx}
                 onClick={() => setActiveMarketHub(idx)}
-                className={`p-4 rounded-2xl border-2 text-right font-black text-xs md:text-sm transition-all flex flex-col justify-between cursor-pointer ${
+                className={`p-4 rounded-2xl border text-start font-bold text-xs md:text-sm transition-all flex flex-col justify-between cursor-pointer ${
                   activeMarketHub === idx
-                    ? "bg-slate-900 text-emerald-400 border-emerald-500 shadow-lg scale-[1.02]"
-                    : "bg-[#f5f7f5] text-slate-800 border-emerald-200 hover:border-emerald-400"
+                    ? "bg-night-900 text-brand-300 border-white/10 shadow-lg scale-[1.02]"
+                    : "bg-white/[0.02] text-white/90 border-white/[0.06] hover:border-brand-400/40"
                 }`}
               >
                 <span className="text-2xl mb-1 block">{hub.flag}</span>
@@ -1168,53 +1162,53 @@ export default function AboutPageClient() {
             ))}
           </div>
 
-          <div className="bg-[#f5f7f5] border-4 border-emerald-500 rounded-3xl p-8 md:p-10 shadow-xl">
-            <span className="inline-block bg-emerald-600 text-white px-3.5 py-1 rounded-full text-xs font-black mb-3">
+          <div className="bg-white/[0.02] border border-white/10 rounded-card p-8 md:p-10 shadow-xl">
+            <span className="inline-block bg-brand-400 text-night-950 px-3.5 py-1 rounded-full text-xs font-bold mb-3">
               {regionalExperience[activeMarketHub].role}
             </span>
-            <h3 className="text-2xl md:text-3xl font-black text-slate-900 mb-4">
+            <h3 className="text-2xl md:text-3xl font-bold text-white mb-4">
               {regionalExperience[activeMarketHub].country}
             </h3>
-            <p className="text-slate-700 font-bold text-base leading-relaxed mb-6">
+            <p className="text-white/75 font-bold text-base leading-relaxed mb-6">
               {regionalExperience[activeMarketHub].desc}
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-8">
               {regionalExperience[activeMarketHub].capabilities.map((cap, cIdx) => (
-                <div key={cIdx} className="bg-white p-4 rounded-xl border border-emerald-300 flex items-start gap-2.5 shadow-sm">
-                  <FaCheckCircle className="text-emerald-600 w-4 h-4 mt-0.5 flex-shrink-0" />
-                  <span className="font-black text-slate-800 text-xs md:text-sm">{cap}</span>
+                <div key={cIdx} className="bg-white/[0.03] p-4 rounded-xl border border-white/[0.08] flex items-start gap-2.5 shadow-sm">
+                  <FaCheckCircle className="text-brand-300 w-4 h-4 mt-0.5 flex-shrink-0" />
+                  <span className="font-bold text-white/90 text-xs md:text-sm">{cap}</span>
                 </div>
               ))}
             </div>
 
-            <div className="flex flex-wrap items-center gap-2.5 pt-4 border-t border-emerald-200">
-              <span className="text-xs font-black text-slate-600 ml-2">استكشف صفحاتنا المخصصة لهذا السوق:</span>
+            <div className="flex flex-wrap items-center gap-2.5 pt-4 border-t border-white/[0.06]">
+              <span className="text-xs font-bold text-muted me-2">{c.t247}</span>
               {regionalExperience[activeMarketHub].links.map((lnk, lIdx) => (
                 <Link
                   key={lIdx}
                   href={lnk.href}
-                  className="bg-slate-900 hover:bg-emerald-600 text-white font-black text-xs px-4 py-2.5 rounded-xl flex items-center gap-1.5 transition-colors"
+                  className="bg-night-900 hover:bg-brand-300 text-white font-bold text-xs px-4 py-2.5 rounded-xl flex items-center gap-1.5 transition-colors"
                 >
                   <span>{lnk.title}</span>
-                  <FaArrowLeft className="w-3 h-3 text-emerald-400" />
+                  <FaArrowLeft className="w-3 h-3 text-brand-300 ltr:-scale-x-100" />
                 </Link>
               ))}
             </div>
           </div>
         </div>
       </section>
-      <section className="py-24 px-4 md:px-10 bg-[#f5f7f5] border-b-4 border-emerald-500">
+      <section className="py-24 px-4 md:px-10 bg-night-900 border-b border-white/10">
         <div className="max-w-7xl mx-auto">
           <div className="text-center max-w-3xl mx-auto mb-14">
-            <span className="bg-emerald-100 text-emerald-800 border border-emerald-400 px-4 py-1 rounded-full text-xs md:text-sm font-black inline-block mb-4">
-              أعمالنا تتحدث عن خبرتنا
+            <span className="bg-brand-400/10 text-brand-300 border border-white/10 px-4 py-1 rounded-full text-xs md:text-sm font-bold inline-block mb-4">
+              {c.t248}
             </span>
-            <h2 className="text-3xl md:text-5xl font-black text-slate-900 mb-4">
-              نماذج حية من المواقع التي <span className="text-emerald-600">قمنا ببنائها وتطويرها</span>
+            <h2 className="text-3xl md:text-5xl font-bold text-white mb-4">
+              {c.t249}{" "}<span className="text-brand-300">{c.t250}</span>
             </h2>
-            <p className="text-slate-600 font-bold text-base md:text-lg">
-              نؤمن بأن أفضل دليل على الكفاءة هو العمل الحي؛ اضغط على أي مشروع لزيارته ومعاينة سرعته وجودته بنفسك:
+            <p className="text-muted font-bold text-base md:text-lg">
+              {c.t251}
             </p>
           </div>
 
@@ -1225,77 +1219,77 @@ export default function AboutPageClient() {
                 href={proj.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                title={`معاينة موقع ${proj.name}`}
-                className="group bg-white hover:bg-slate-900 border-3 border-emerald-500 rounded-2xl p-5 shadow-md hover:shadow-xl transition-all flex flex-col justify-between"
+                title={fmt(c.t252, proj.name)}
+                className="group bg-white/[0.03] hover:bg-night-800 border-3 border-white/10 rounded-2xl p-5 shadow-md hover:shadow-xl transition-all flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="text-[11px] font-black bg-emerald-100 group-hover:bg-emerald-500/20 text-emerald-900 group-hover:text-emerald-300 px-2.5 py-1 rounded-lg border border-emerald-400/50">
+                    <span className="text-[11px] font-bold bg-brand-400/10 group-hover:bg-emerald-500/20 text-brand-300 group-hover:text-brand-300 px-2.5 py-1 rounded-lg border border-emerald-400/50">
                       {proj.category}
                     </span>
-                    <FaExternalLinkAlt className="w-3.5 h-3.5 text-slate-400 group-hover:text-emerald-400" />
+                    <FaExternalLinkAlt className="w-3.5 h-3.5 text-subtle group-hover:text-brand-300" />
                   </div>
-                  <h3 className="text-lg font-black text-slate-900 group-hover:text-white mb-1 transition-colors">
+                  <h3 className="text-lg font-bold text-white group-hover:text-white mb-1 transition-colors">
                     {proj.name}
                   </h3>
-                  <p className="text-xs font-mono text-emerald-700 group-hover:text-emerald-400 font-bold mb-4" dir="ltr">
+                  <p className="text-xs font-mono text-brand-300 group-hover:text-brand-300 font-bold mb-4" dir="ltr">
                     {proj.domain}
                   </p>
                 </div>
 
-                <div className="pt-3 border-t border-emerald-100 group-hover:border-slate-800 flex items-center justify-between text-[11px] font-black text-slate-500 group-hover:text-slate-300">
+                <div className="pt-3 border-t border-white/[0.06] group-hover:border-slate-800 flex items-center justify-between text-[11px] font-bold text-subtle group-hover:text-white/70">
                   <span dir="ltr">{proj.tech}</span>
-                  <span className="text-emerald-600 group-hover:text-emerald-400">زيارة ←</span>
+                  <span className="text-brand-300 group-hover:text-brand-300">{c.t253}</span>
                 </div>
               </a>
             ))}
           </div>
         </div>
       </section>
-      <section className="py-20 px-4 md:px-10 bg-white border-b-4 border-emerald-500">
+      <section className="py-20 px-4 md:px-10 bg-night-950 border-b border-white/10">
         <div className="max-w-6xl mx-auto">
           <div className="text-center max-w-3xl mx-auto mb-14">
-            <h2 className="text-3xl md:text-5xl font-black text-slate-900 mb-4">
-              الفرق بين التعاون مع <span className="text-emerald-600">م. عمرو محمد السيد</span> والخيارات الأخرى
+            <h2 className="text-3xl md:text-5xl font-bold text-white mb-4">
+              {c.t254}{" "}<span className="text-brand-300">{c.t200}</span>{" "}{c.t255}
             </h2>
-            <p className="text-slate-700 font-bold text-base md:text-lg">
-              لماذا يفضل أصحاب الشركات والبراندات الطموحة التعامل المباشر مع استوديو هندسي متخصص؟
+            <p className="text-white/75 font-bold text-base md:text-lg">
+              {c.t256}
             </p>
           </div>
 
-          <div className="bg-white border-4 border-emerald-500 rounded-3xl overflow-hidden shadow-xl">
+          <div className="bg-white/[0.03] border border-white/10 rounded-card overflow-hidden shadow-xl">
             <div className="overflow-x-auto">
-              <table className="w-full text-right border-collapse">
+              <table className="w-full text-start border-collapse">
                 <thead>
-                  <tr className="bg-slate-900 text-white border-b-4 border-emerald-500">
-                    <th className="p-4 md:p-6 font-black text-sm md:text-base">معيار المقارنة</th>
-                    <th className="p-4 md:p-6 font-black text-sm md:text-base text-emerald-400 bg-slate-800">
-                      مع م. عمرو محمد السيد (خبرة 11 عاماً)
+                  <tr className="bg-night-900 text-white border-b border-white/10">
+                    <th className="p-4 md:p-6 font-bold text-sm md:text-base">{c.t257}</th>
+                    <th className="p-4 md:p-6 font-bold text-sm md:text-base text-brand-300 bg-night-800">
+                      {c.t258}
                     </th>
-                    <th className="p-4 md:p-6 font-black text-sm md:text-base text-slate-300">
-                      شركات التسويق التقليدية
+                    <th className="p-4 md:p-6 font-bold text-sm md:text-base text-white/70">
+                      {c.t259}
                     </th>
-                    <th className="p-4 md:p-6 font-black text-sm md:text-base text-slate-400">
-                      المستقلون الهواة (قوالب جاهزة)
+                    <th className="p-4 md:p-6 font-bold text-sm md:text-base text-subtle">
+                      {c.t260}
                     </th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-emerald-100">
                   {comparisonMatrix.map((row, idx) => (
                     <tr key={idx} className="hover:bg-emerald-50/40 transition-colors">
-                      <td className="p-4 md:p-5 font-black text-slate-900 text-xs md:text-sm bg-[#f5f7f5]">
+                      <td className="p-4 md:p-5 font-bold text-white text-xs md:text-sm bg-white/[0.02]">
                         {row.criteria}
                       </td>
-                      <td className="p-4 md:p-5 font-black text-emerald-800 text-xs md:text-sm bg-emerald-50/30">
+                      <td className="p-4 md:p-5 font-bold text-brand-300 text-xs md:text-sm bg-emerald-50/30">
                         <div className="flex items-start gap-2">
-                          <FaCheckCircle className="text-emerald-600 flex-shrink-0 w-4 h-4 mt-0.5" />
+                          <FaCheckCircle className="text-brand-300 flex-shrink-0 w-4 h-4 mt-0.5" />
                           <span>{row.withAmr}</span>
                         </div>
                       </td>
-                      <td className="p-4 md:p-5 font-bold text-slate-600 text-xs md:text-sm">
+                      <td className="p-4 md:p-5 font-bold text-muted text-xs md:text-sm">
                         {row.traditionalAgencies}
                       </td>
-                      <td className="p-4 md:p-5 font-bold text-slate-500 text-xs md:text-sm">
+                      <td className="p-4 md:p-5 font-bold text-subtle text-xs md:text-sm">
                         {row.amateurFreelancers}
                       </td>
                     </tr>
@@ -1306,26 +1300,26 @@ export default function AboutPageClient() {
           </div>
         </div>
       </section>
-      <section className="py-24 px-4 md:px-10 bg-slate-900 text-white border-b-4 border-emerald-500 relative overflow-hidden">
+      <section className="py-24 px-4 md:px-10 bg-night-900 text-white border-b border-white/10 relative overflow-hidden">
         <div className="max-w-5xl mx-auto relative z-10">
-          <div className="bg-white text-slate-900 rounded-3xl border-4 border-emerald-500 p-6 sm:p-10 md:p-12 shadow-2xl">
+          <div className="bg-white/[0.03] text-white rounded-card border border-white/10 p-6 sm:p-10 md:p-12 shadow-2xl">
             <div className="text-center max-w-2xl mx-auto mb-10">
-              <span className="bg-emerald-100 text-emerald-900 border border-emerald-400 px-4 py-1 rounded-full text-xs font-black inline-block mb-3">
-                تواصل مباشر بدون وسطاء
+              <span className="bg-brand-400/10 text-brand-300 border border-white/10 px-4 py-1 rounded-full text-xs font-bold inline-block mb-3">
+                {c.t261}
               </span>
-              <h2 className="text-2xl sm:text-4xl font-black text-slate-900 mb-3">
-                ابدأ مشروعك اليوم مع <span className="text-emerald-600">م. عمرو محمد السيد</span>
+              <h2 className="text-2xl sm:text-4xl font-bold text-white mb-3">
+                {c.t262}{" "}<span className="text-brand-300">{c.t200}</span>
               </h2>
-              <p className="text-slate-600 font-bold text-sm md:text-base">
-                املأ بياناتك واختر الخدمة المطلوبة، وستنتقل رسالتك مباشرة إلى الواتساب الشخصي للرد عليك فوراً باستشارة مجانية وعرض سعر:
+              <p className="text-muted font-bold text-sm md:text-base">
+                {c.t263}
               </p>
             </div>
 
             <form onSubmit={handleDirectCollaborationSubmit} className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
                 <div>
-                  <label className="block font-black text-slate-900 text-xs md:text-sm mb-2">
-                    الاسم الكامل / اسم الشركة <span className="text-emerald-600">*</span>
+                  <label className="block font-bold text-white text-xs md:text-sm mb-2">
+                    {c.t264}{" "}<span className="text-brand-300">*</span>
                   </label>
                   <div className="relative">
                     <input
@@ -1333,16 +1327,16 @@ export default function AboutPageClient() {
                       required
                       value={contactName}
                       onChange={(e) => setContactName(e.target.value)}
-                      placeholder="اكتب اسمك الكريم..."
-                      className="w-full bg-[#f5f7f5] border-2 border-emerald-300 focus:border-emerald-600 rounded-2xl py-3.5 pr-10 pl-4 text-sm font-black text-slate-900 outline-none"
+                      placeholder={c.t265}
+                      className="w-full bg-white/[0.02] border border-white/[0.08] focus:border-brand-400/40 rounded-2xl py-3.5 ps-10 pe-4 text-sm font-bold text-white outline-none"
                     />
-                    <FaUser className="absolute right-3.5 top-1/2 -translate-y-1/2 text-emerald-600 w-4 h-4" />
+                    <FaUser className="absolute start-3.5 top-1/2 -translate-y-1/2 text-brand-300 w-4 h-4" />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block font-black text-slate-900 text-xs md:text-sm mb-2">
-                    رقم الجوال (واتساب) <span className="text-emerald-600">*</span>
+                  <label className="block font-bold text-white text-xs md:text-sm mb-2">
+                    {c.t266}{" "}<span className="text-brand-300">*</span>
                   </label>
                   <div className="relative">
                     <input
@@ -1351,17 +1345,17 @@ export default function AboutPageClient() {
                       value={contactPhone}
                       onChange={(e) => setContactPhone(e.target.value)}
                       placeholder="010xxxxxxx / +9665xxxxxxx"
-                      className="w-full bg-[#f5f7f5] border-2 border-emerald-300 focus:border-emerald-600 rounded-2xl py-3.5 pr-10 pl-4 text-sm font-black text-slate-900 outline-none"
+                      className="w-full bg-white/[0.02] border border-white/[0.08] focus:border-brand-400/40 rounded-2xl py-3.5 pr-10 pl-4 text-sm font-bold text-white outline-none"
                       dir="ltr"
                       style={{ textAlign: "right" }}
                     />
-                    <FaPhoneAlt className="absolute right-3.5 top-1/2 -translate-y-1/2 text-emerald-600 w-4 h-4" />
+                    <FaPhoneAlt className="absolute start-3.5 top-1/2 -translate-y-1/2 text-brand-300 w-4 h-4" />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block font-black text-slate-900 text-xs md:text-sm mb-2">
-                    البريد الإلكتروني (اختياري)
+                  <label className="block font-bold text-white text-xs md:text-sm mb-2">
+                    {c.t267}
                   </label>
                   <div className="relative">
                     <input
@@ -1369,102 +1363,102 @@ export default function AboutPageClient() {
                       value={contactEmail}
                       onChange={(e) => setContactEmail(e.target.value)}
                       placeholder="name@company.com"
-                      className="w-full bg-[#f5f7f5] border-2 border-emerald-300 focus:border-emerald-600 rounded-2xl py-3.5 pr-10 pl-4 text-sm font-black text-slate-900 outline-none"
+                      className="w-full bg-white/[0.02] border border-white/[0.08] focus:border-brand-400/40 rounded-2xl py-3.5 pr-10 pl-4 text-sm font-bold text-white outline-none"
                       dir="ltr"
                       style={{ textAlign: "right" }}
                     />
-                    <FaEnvelope className="absolute right-3.5 top-1/2 -translate-y-1/2 text-emerald-600 w-4 h-4" />
+                    <FaEnvelope className="absolute start-3.5 top-1/2 -translate-y-1/2 text-brand-300 w-4 h-4" />
                   </div>
                 </div>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 <div>
-                  <label className="block font-black text-slate-900 text-xs md:text-sm mb-2">
-                    اختر الخدمة المطلوبة
+                  <label className="block font-bold text-white text-xs md:text-sm mb-2">
+                    {c.t268}
                   </label>
                   <select
                     value={contactService}
                     onChange={(e) => setContactService(e.target.value)}
-                    className="w-full bg-[#f5f7f5] border-2 border-emerald-300 focus:border-emerald-600 rounded-2xl py-3.5 px-4 text-sm font-black text-slate-900 outline-none cursor-pointer"
+                    className="w-full bg-white/[0.02] border border-white/[0.08] focus:border-brand-400/40 rounded-2xl py-3.5 px-4 text-sm font-bold text-white outline-none cursor-pointer"
                   >
-                    <option value="تصميم وتطوير موقع Next.js فائق السرعة">تصميم وتطوير موقع Next.js فائق السرعة</option>
-                    <option value="تصميم وتطوير موقع ووردبريس / متجر ووكومرس">تصميم وتطوير موقع ووردبريس / متجر ووكومرس</option>
-                    <option value="تصميم وبرمجة متجر شوبيفاي (Shopify)">تصميم وبرمجة متجر شوبيفاي (Shopify)</option>
-                    <option value="تحسين محركات البحث وتصدر جوجل (SEO)">تحسين محركات البحث وتصدر جوجل (SEO)</option>
-                    <option value="تصميم صفحة هبوط إعلانية عالية التحويل (CRO)">تصميم صفحة هبوط إعلانية عالية التحويل (CRO)</option>
-                    <option value="إنتاج فيديو إعلاني بالذكاء الاصطناعي (AI Video)">إنتاج فيديو إعلاني بالذكاء الاصطناعي (AI Video)</option>
-                    <option value="استشارة شاملة لمشروع جديد">استشارة شاملة لمشروع جديد</option>
+                    <option value={c.t001}>{c.t001}</option>
+                    <option value={c.t269}>{c.t269}</option>
+                    <option value={c.t270}>{c.t270}</option>
+                    <option value={c.t271}>{c.t271}</option>
+                    <option value={c.t272}>{c.t272}</option>
+                    <option value={c.t273}>{c.t273}</option>
+                    <option value={c.t274}>{c.t274}</option>
                   </select>
                 </div>
 
                 <div>
-                  <label className="block font-black text-slate-900 text-xs md:text-sm mb-2">
-                    ملاحظات سريعة عن مشروعك (اختياري)
+                  <label className="block font-bold text-white text-xs md:text-sm mb-2">
+                    {c.t275}
                   </label>
                   <input
                     type="text"
                     value={contactNotes}
                     onChange={(e) => setContactNotes(e.target.value)}
-                    placeholder="اكتب مجال عملك أو أي تفاصيل إضافية..."
-                    className="w-full bg-[#f5f7f5] border-2 border-emerald-300 focus:border-emerald-600 rounded-2xl py-3.5 px-4 text-sm font-black text-slate-900 outline-none"
+                    placeholder={c.t276}
+                    className="w-full bg-white/[0.02] border border-white/[0.08] focus:border-brand-400/40 rounded-2xl py-3.5 px-4 text-sm font-bold text-white outline-none"
                   />
                 </div>
               </div>
 
               {formError && (
-                <div className="bg-amber-50 border-2 border-amber-500 text-amber-900 px-4 py-3 rounded-xl text-xs md:text-sm font-black">
+                <div className="bg-amber-50 border border-amber-500 text-amber-900 px-4 py-3 rounded-xl text-xs md:text-sm font-bold">
                   ⚠️ {formError}
                 </div>
               )}
 
               <button
                 type="submit"
-                className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black text-base md:text-lg py-4 px-8 rounded-2xl shadow-lg border-2 border-emerald-800 transition-all flex items-center justify-center gap-3 cursor-pointer"
+                className="w-full bg-brand-400 hover:bg-brand-300 text-night-950 font-bold text-base md:text-lg py-4 px-8 rounded-2xl shadow-lg border border-brand-400/40 transition-all flex items-center justify-center gap-3 cursor-pointer"
               >
                 <FaWhatsapp className="w-6 h-6" />
-                <span>إرسال البيانات والتحدث مع م. عمرو عبر واتساب</span>
+                <span>{c.t277}</span>
                 <FaPaperPlane className="w-4 h-4" />
               </button>
             </form>
           </div>
         </div>
       </section>
-      <section className="py-20 px-4 md:px-10 bg-white border-b-4 border-emerald-500">
-        <div className="max-w-5xl mx-auto bg-[#f5f7f5] border-4 border-emerald-500 rounded-3xl p-8 md:p-12 shadow-lg">
-          <h2 className="text-2xl md:text-4xl font-black text-slate-900 mb-6 border-r-4 border-emerald-500 pr-4">
-            م. عمرو محمد السيد (عمرو سالم): 11 عاماً من هندسة المواقع المتصدرة في مصر والخليج
+      <section className="py-20 px-4 md:px-10 bg-night-950 border-b border-white/10">
+        <div className="max-w-5xl mx-auto bg-white/[0.02] border border-white/10 rounded-card p-8 md:p-12 shadow-lg">
+          <h2 className="text-2xl md:text-4xl font-bold text-white mb-6 border-s-4 border-white/10 ps-4">
+            {c.t278}
           </h2>
 
-          <div className="space-y-6 text-slate-700 font-bold text-base leading-relaxed">
+          <div className="space-y-6 text-white/75 font-bold text-base leading-relaxed">
             <p>
-              عندما تبحث عن <strong className="text-slate-900">أفضل شركة تصميم مواقع إلكترونية أو خبير سيو (SEO)</strong> لبناء مشروعك، فإن العامل الحاسم بين النجاح والفشل هو <strong className="text-emerald-700">الخبرة العملية الموثقة (Experience & Authority)</strong> لمن يقف خلف الكود البرمجي. على مدار أكثر من 11 سنة (منذ عام 2015)، عمل <strong className="text-slate-900">م. عمرو محمد السيد</strong> على هندسة وتطوير مئات المنصات الرقمية التي لم تكتفِ بالظهور بمظهر عصري، بل سيطرت على المراكز الأولى في محرك بحث جوجل وحققت نمواً مضاعفاً في المبيعات.
+              {c.t279}{" "}<strong className="text-white">{c.t280}</strong>{" "}{c.t281}{" "}<strong className="text-brand-300">{c.t282}</strong>{" "}{c.t283}{" "}<strong className="text-white">{c.t200}</strong>{" "}{c.t284}
             </p>
 
-            <h3 className="text-xl md:text-2xl font-black text-emerald-700 pt-2">
-              1. لماذا نركز على الأداء البرمجي (Next.js 15 & Clean Code)؟
+            <h3 className="text-xl md:text-2xl font-bold text-brand-300 pt-2">
+              {c.t285}
             </h3>
             <p>
-              في عام 2026، أصبحت سرعة تصفح الموقع على الهاتف المحمول هي المعيار الأول لبقاء العميل وإتمام الشراء. من خلال إتقان أطر العمل الحديثة مثل <strong className="text-slate-900">Next.js 15 و React و TypeScript</strong>، إلى جانب تطوير قوالب <strong className="text-emerald-700">WordPress و Shopify Liquid</strong> النظيفة والخالية من الإضافات المرهقة، نضمن لعملائنا مواقع تفتح في أقل من ثانية واحدة وتجتاز اختبارات Google Core Web Vitals بدرجة 99/100.
+              {c.t286}{" "}<strong className="text-white">{c.t287}</strong>{c.t288}{" "}<strong className="text-brand-300">{c.t289}</strong>{" "}{c.t290}
             </p>
 
-            <h3 className="text-xl md:text-2xl font-black text-emerald-700 pt-2">
-              2. ريادة السيو التقني والدلالي والتهيئة لمحركات الذكاء الاصطناعي (SEO & GEO)
+            <h3 className="text-xl md:text-2xl font-bold text-brand-300 pt-2">
+              {c.t291}
             </h3>
             <p>
-              لا تقتصر مهمتنا على تسليمك موقعاً جميلاً؛ بل نقوم ببناء البنية التحتية للسيو (Technical SEO، هيكلة السيلو، وأكواد JSON-LD Schema) بالتوازي مع كتابة المحتوى الدلالي الذي يلبي نية الباحث الشرائية. هذا النهج يضمن ظهور شركتك في صدارة نتائج بحث جوجل التقليدية، وخرائط جوجل (Local Pack)، وداخل إجابات محركات الذكاء الاصطناعي الحديثة.
+              {c.t292}
             </p>
           </div>
         </div>
       </section>
-      <section className="py-24 px-4 md:px-10 bg-[#f5f7f5] border-b-4 border-emerald-500">
+      <section className="py-24 px-4 md:px-10 bg-night-900 border-b border-white/10">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-14">
-            <span className="bg-emerald-100 text-emerald-800 border border-emerald-400 px-4 py-1 rounded-full text-xs md:text-sm font-black inline-block mb-3">
-              إجابات شاملة وواضحة عن مسيرتنا وخدماتنا
+            <span className="bg-brand-400/10 text-brand-300 border border-white/10 px-4 py-1 rounded-full text-xs md:text-sm font-bold inline-block mb-3">
+              {c.t293}
             </span>
-            <h2 className="text-3xl md:text-5xl font-black text-slate-900">
-              الأسئلة الشائعة حول <span className="text-emerald-600">م. عمرو محمد السيد واستوديو العمل</span>
+            <h2 className="text-3xl md:text-5xl font-bold text-white">
+              {c.t294}{" "}<span className="text-brand-300">{c.t295}</span>
             </h2>
           </div>
 
@@ -1472,64 +1466,59 @@ export default function AboutPageClient() {
             {aboutFaqs.map((faq, idx) => (
               <div
                 key={idx}
-                className="bg-white border-2 border-emerald-500 rounded-2xl overflow-hidden shadow-sm"
+                className="bg-white/[0.03] border border-white/10 rounded-2xl overflow-hidden shadow-sm"
               >
                 <button
                   onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
-                  className="w-full p-5 md:p-6 text-right flex items-center justify-between gap-4 font-black text-base md:text-lg text-slate-900 hover:text-emerald-700 transition-colors cursor-pointer"
+                  className="w-full p-5 md:p-6 text-start flex items-center justify-between gap-4 font-bold text-base md:text-lg text-white hover:text-brand-200 transition-colors cursor-pointer"
                 >
                   <span>{faq.q}</span>
                   <FaChevronDown
-                    className={`w-5 h-5 text-emerald-600 flex-shrink-0 transition-transform duration-300 ${
+                    className={`w-5 h-5 text-brand-300 flex-shrink-0 transition-transform duration-300 ${
                       openFaq === idx ? "rotate-180" : ""
                     }`}
                   />
                 </button>
-                <AnimatePresence>
+                <>
                   {openFaq === idx && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.25 }}
-                      className="px-5 pb-6 md:px-6 text-slate-700 font-bold text-sm md:text-base leading-relaxed border-t border-emerald-200 pt-4 bg-[#f5f7f5]/60"
+                    <div className="px-5 pb-6 md:px-6 text-white/75 font-bold text-sm md:text-base leading-relaxed border-t border-white/[0.06] pt-4 bg-white/[0.02]"
                     >
                       {faq.a}
-                    </motion.div>
+                    </div>
                   )}
-                </AnimatePresence>
+                </>
               </div>
             ))}
           </div>
         </div>
       </section>
-      <section className="py-20 px-4 md:px-10 bg-slate-900 text-white relative overflow-hidden">
-        <div className="max-w-5xl mx-auto relative z-10 bg-gradient-to-br from-emerald-700 to-emerald-900 border-4 border-emerald-400 rounded-3xl p-8 md:p-14 text-center shadow-2xl">
-          <h2 className="text-3xl md:text-5xl font-black text-white mb-6 leading-tight">
-            ضع خبرة 11 عاماً في خدمة نجاح مشروعك القادم!
+      <section className="py-20 px-4 md:px-10 bg-night-900 text-white relative overflow-hidden">
+        <div className="max-w-5xl mx-auto relative z-10 bg-gradient-to-br from-emerald-700 to-emerald-900 border border-white/10 rounded-card p-8 md:p-14 text-center shadow-2xl">
+          <h2 className="text-3xl md:text-5xl font-bold text-white mb-6 leading-tight">
+            {c.t296}
           </h2>
-          <p className="text-emerald-100 font-bold text-base md:text-xl max-w-3xl mx-auto mb-10 leading-relaxed">
-            تواصل الآن مباشرة مع م. عمرو محمد السيد عبر الواتساب للحصول على استشارة تقنية وتسويقية مجانية وخطة عمل تضع شركتك في الصدارة.
+          <p className="text-brand-200 font-bold text-base md:text-xl max-w-3xl mx-auto mb-10 leading-relaxed">
+            {c.t297}
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <a
-              href={getWhatsappLink("مرحباً م. عمرو محمد السيد، أرغب في بدء مشروع جديد معك")}
+              href={getWhatsappLink(c.t298)}
               target="_blank"
               rel="noopener noreferrer"
-              title="تواصل عبر واتساب الآن"
-              className="w-full sm:w-auto bg-white hover:bg-emerald-50 text-slate-900 font-black text-lg md:text-xl px-10 py-5 rounded-2xl shadow-xl flex items-center justify-center gap-3 transition-transform hover:scale-105"
+              title={c.t299}
+              className="w-full sm:w-auto bg-white/[0.03] hover:bg-brand-400/10 text-white font-bold text-lg md:text-xl px-10 py-5 rounded-2xl shadow-xl flex items-center justify-center gap-3 transition-transform hover:scale-105"
             >
-              <FaWhatsapp className="w-7 h-7 text-emerald-600" />
-              <span>واتساب مباشر: {displayPhone}</span>
+              <FaWhatsapp className="w-7 h-7 text-brand-300" />
+              <span>{c.t300}{" "}{displayPhone}</span>
             </a>
 
             <Link
-              href="/ar/contact"
-              title="صفحة اتصل بنا"
-              className="w-full sm:w-auto bg-slate-900 hover:bg-slate-800 text-white font-black text-lg px-8 py-5 rounded-2xl border-2 border-emerald-300 transition-colors"
+              href={contactHref}
+              title={c.t301}
+              className="w-full sm:w-auto bg-night-900 hover:bg-night-800 text-white font-bold text-lg px-8 py-5 rounded-2xl border border-white/[0.08] transition-colors"
             >
-              صفحة اتصل بنا
+              {c.t301}
             </Link>
           </div>
         </div>

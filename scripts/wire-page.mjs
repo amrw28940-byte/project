@@ -26,6 +26,7 @@ function stripProp(src, name) {
 s = s.replace(/import \{[^}]*\} from "framer-motion";\n/, "");
 s = s.replace(/<motion\.(\w+)/g, "<$1").replace(/<\/motion\.(\w+)>/g, "</$1>");
 for (const p of ["initial", "animate", "exit", "transition", "whileInView", "viewport", "whileHover", "whileTap", "layout"]) s = stripProp(s, p);
+s = s.replace(/\slayout(?=[\s>])/g, "");
 s = s.replace(/<AnimatePresence[^>]*>/g, "<>").replace(/<\/AnimatePresence>/g, "</>");
 s = s.replace(/import \{ FAQS \} from "\.\/faqs";\n/, "");
 s = s.replace(/= FAQS;/g, "= faq;");

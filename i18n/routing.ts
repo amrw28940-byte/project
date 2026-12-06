@@ -156,7 +156,8 @@ export type AppPathname = keyof typeof PATHNAMES;
 export type StaticPathname = Exclude<AppPathname, `${string}[${string}`>;
 
 export const TRANSLATED: Partial<Record<AppPathname, readonly Locale[]>> = {
-  "/services/nextjs": ["ar", "en"],
+  "/services/nextjs": LOCALES,
+  "/contact": LOCALES,
 };
 
 export const AVAILABLE: Record<AppPathname, readonly Locale[]> = Object.fromEntries(

@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { SITE_URL } from "@/lib/site";
 import { ORG_ID, WEBSITE_ID, organizationNode, websiteNode, personNode } from "@/lib/schema";
-import { type Locale } from "@/i18n/routing";
+import { notFound } from "next/navigation";
+import { hasLocale } from "next-intl";
+import { routing, type Locale } from "@/i18n/routing";
 import { i18nAlternates } from "@/i18n/seo";
 import JsonLd from "@/components/JsonLd";
 import FloatingSocials from "@/components/FloatingSocials";
@@ -21,7 +23,9 @@ import Contact from "@/components/Contact";
 import { offerCatalogNode } from "@/lib/schema";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]">): Promise<Metadata> {
-  const locale = (await params).locale as Locale;
+  const { locale: raw } = await params;
+  if (!hasLocale(routing.locales, raw)) return {};
+  const locale = raw as Locale;
   const t = await getTranslations({ locale, namespace: "Meta" });
   const { alternates, openGraph } = i18nAlternates(locale, "/");
   return {
@@ -38,7 +42,9 @@ export async function generateMetadata({ params }: PageProps<"/[locale]">): Prom
 }
 
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
-  const locale = (await params).locale as Locale;
+  const { locale: raw } = await params;
+  if (!hasLocale(routing.locales, raw)) notFound();
+  const locale = raw as Locale;
   setRequestLocale(locale);
   const [t, tp] = await Promise.all([getTranslations("Meta"), getTranslations("Pricing")]);
   const url = `${SITE_URL}/${locale}`;

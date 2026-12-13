@@ -1,8 +1,8 @@
-import Image from "next/image";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { Container, ForwardArrow, SectionHeading, cx } from "@/components/ui";
 import { ServiceIcon } from "@/components/ServiceIcon";
+import LazyVideo from "@/components/LazyVideo";
 import { SERVICES, type ServiceKey } from "@/lib/nav";
 import { isAvailable, type Locale } from "@/i18n/routing";
 import { localizedPath } from "@/i18n/seo";
@@ -16,13 +16,13 @@ const LAYOUT: Record<ServiceKey, string> = {
   ai: "lg:col-span-2",
 };
 
-const VISUALS: Record<ServiceKey, { src: string; width: number; height: number }> = {
-  nextjs: { src: "/nextjs.webp", width: 640, height: 360 },
-  seo: { src: "/seo-animated.webp", width: 360, height: 640 },
-  shopify: { src: "/shopify.webp", width: 640, height: 360 },
-  wordpress: { src: "/wordpress.webp", width: 640, height: 360 },
-  landing: { src: "/landing.webp", width: 640, height: 360 },
-  ai: { src: "/ai-video.webp", width: 640, height: 360 },
+const VISUALS: Record<ServiceKey, { name: string; width: number; height: number }> = {
+  nextjs: { name: "nextjs", width: 640, height: 360 },
+  seo: { name: "seo", width: 360, height: 640 },
+  shopify: { name: "shopify", width: 640, height: 360 },
+  wordpress: { name: "wordpress", width: 640, height: 360 },
+  landing: { name: "landing", width: 640, height: 360 },
+  ai: { name: "ai-video", width: 640, height: 360 },
 };
 
 function Visual({ k }: { k: ServiceKey }) {
@@ -31,13 +31,13 @@ function Visual({ k }: { k: ServiceKey }) {
   const portrait = v.height > v.width;
   return (
     <div className={cx("overflow-hidden rounded-xl border border-white/[0.07] bg-night-950/70", portrait && "relative h-full min-h-48")}>
-      <Image
-        src={v.src}
-        alt={t(`items.${k}.name`)}
+      <LazyVideo
+        src={`/videos/${v.name}.mp4`}
+        poster={`/videos/${v.name}-poster.webp`}
+        autoPlay
+        aria-label={t(`items.${k}.name`)}
         width={v.width}
         height={v.height}
-        unoptimized
-        sizes={LAYOUT[k].includes("col-span-2") ? "(min-width: 1024px) 66vw, (min-width: 640px) 50vw, 100vw" : "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"}
         className={portrait ? "h-full w-full object-cover" : "h-auto w-full"}
       />
     </div>

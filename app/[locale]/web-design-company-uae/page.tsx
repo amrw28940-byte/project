@@ -3,6 +3,7 @@ import { ORG_ID, organizationNode } from "@/lib/schema";
 import JsonLd from "@/components/JsonLd";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import UAEDesignClient from './UAEDesignClient';
+import AreaLinks from "@/components/AreaLinks";
 
 import { FAQS } from "./faqs";
 export const metadata: Metadata = {
@@ -102,6 +103,7 @@ export default function WebsiteDesignUAEPage() {
     <>
       <JsonLd data={jsonLd} />
       <UAEDesignClient />
+      <AreaLinks place="الإمارات" regions={["uae", "dubai", "sharjah"]} cities={[{ name: "دبي", href: "/ar/web-design-company-dubai" }, { name: "الشارقة", href: "/ar/web-design-company-sharjah" }]} />
     </>
   );
 }

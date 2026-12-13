@@ -3,6 +3,7 @@ import { ORG_ID, organizationNode } from "@/lib/schema";
 import JsonLd from "@/components/JsonLd";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import SaudiDesignClient from './SaudiDesignClient';
+import AreaLinks from "@/components/AreaLinks";
 
 import { FAQS } from "./faqs";
 export const metadata: Metadata = {
@@ -99,6 +100,7 @@ export default function WebsiteDesignSaudiArabiaPage() {
     <>
       <JsonLd data={jsonLd} />
       <SaudiDesignClient />
+      <AreaLinks place="السعودية" regions={["riyadh", "jeddah", "saudi"]} cities={[{ name: "الرياض", href: "/ar/web-design-company-riyadh" }, { name: "جدة", href: "/ar/web-design-company-jeddah" }]} />
     </>
   );
 }

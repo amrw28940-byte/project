@@ -3,6 +3,7 @@ import { ORG_ID, organizationNode } from "@/lib/schema";
 import JsonLd from "@/components/JsonLd";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import SharjahDesignClient from './SharjahDesignClient';
+import AreaLinks from "@/components/AreaLinks";
 
 import { FAQS } from "./faqs";
 export const metadata: Metadata = {
@@ -104,6 +105,7 @@ export default function WebsiteDesignSharjahPage() {
     <>
       <JsonLd data={jsonLd} />
       <SharjahDesignClient />
+      <AreaLinks place="الشارقة" regions={["sharjah"]} />
     </>
   );
 }

@@ -1,4 +1,18 @@
-export type RegionKey = "cairo" | "giza" | "alex" | "delta" | "upper";
+export type RegionKey =
+  | "cairo"
+  | "giza"
+  | "alex"
+  | "delta"
+  | "upper"
+  | "riyadh"
+  | "jeddah"
+  | "saudi"
+  | "dubai"
+  | "sharjah"
+  | "uae"
+  | "kuwait";
+
+export type CountryKey = "eg" | "sa" | "ae" | "kw";
 
 type Item = { title: string; text: string };
 

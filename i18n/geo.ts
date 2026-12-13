@@ -57,8 +57,6 @@ export function resolveLocale(input: {
   const byCountry = localeForCountry(input.country, input.acceptLanguage);
   if (byCountry) return byCountry;
 
-  if (input.country) return DEFAULT_LOCALE;
-
   const browser = parseAcceptLanguage(input.acceptLanguage).find(isLocale);
   return browser ?? DEFAULT_LOCALE;
 }

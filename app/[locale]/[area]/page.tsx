@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { ChevronDown, MapPin } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import { setRequestLocale } from "next-intl/server";
-import { AREAS, REGIONS, areaBySlug, areaPath, areaSegment, findArea, type Area } from "@/content/areas";
+import { AREAS, COUNTRIES, REGIONS, areaBySlug, areaPath, areaSegment, findArea, type Area } from "@/content/areas";
 import { PRICES } from "@/lib/pricing";
 import { absoluteUrl } from "@/lib/site";
 import { ORG_ID, WEBSITE_ID, breadcrumbNode, organizationNode } from "@/lib/schema";
@@ -27,21 +27,25 @@ const titleOf = (a: Area) => `شركة تصميم مواقع الكترونية 
 
 function sharedFaq(a: Area) {
   const p = PRICES.ar;
+  const country = REGIONS[a.region].country;
   const local = a.region === "alex";
+  const abroad = country !== "eg";
   return [
     {
       q: `كم سعر تصميم موقع الكتروني في ${a.name}؟`,
-      a: `أسعارنا ثابتة ومعلنة لكل عملائنا في ${a.name}: الباقة الأساسية بـ $${p.basic} (حتى 3 صفحات وتسليم خلال 3–5 أيام)، باقة الأعمال بـ $${p.business} (حتى 7 صفحات مع لوحة تحكم وتسليم خلال 7–10 أيام)، والباقة المتقدمة أو المتجر الإلكتروني بـ $${p.advanced} (تسليم خلال 12–18 يوماً). تقدر تدفع بالجنيه المصري بسعر اليوم.`,
+      a: `أسعارنا ثابتة ومعلنة بالدولار الأمريكي لكل عملائنا في ${a.name}: الباقة الأساسية بـ $${p.basic} (حتى 3 صفحات وتسليم خلال 3–5 أيام)، وباقة الأعمال بـ $${p.business} (حتى 7 صفحات مع لوحة تحكم وتسليم خلال 7–10 أيام)، والباقة المتقدمة أو المتجر الإلكتروني بـ $${p.advanced} (تسليم خلال 12–18 يوماً).`,
     },
     {
       q: local ? `هل يمكن مقابلتكم وجهاً لوجه في ${a.name}؟` : `هل لديكم مكتب في ${a.name}؟`,
       a: local
-        ? `استوديو عمرو سالم مقره الإسكندرية، لذلك نقدر نرتب مقابلة مع عملائنا في ${a.name} عند الحاجة، ومعظم المتابعة بتتم أونلاين عبر واتساب ومكالمات الفيديو لتوفير وقتك.`
-        : `لا، مقرنا في الإسكندرية ونخدم عملاءنا في ${a.name} أونلاين بالكامل عبر واتساب ومكالمات الفيديو. بتتعامل مباشرة مع المطور اللي بيصمم موقعك من أول مكالمة لحد الإطلاق والدعم.`,
+        ? `مقر استوديو عمرو سالم في الإسكندرية، لذلك يمكننا ترتيب مقابلة مع عملائنا في ${a.name} عند الحاجة، وتتم معظم المتابعة أونلاين عبر واتساب ومكالمات الفيديو لتوفير وقتك.`
+        : abroad
+          ? `لا، مقرنا في الإسكندرية بمصر، ونخدم عملاءنا في ${a.name} و${COUNTRIES[country].name} أونلاين بالكامل عبر واتساب ومكالمات الفيديو في أوقات تناسب يوم عملك، وتتعامل مباشرة مع المطور الذي يصمم موقعك من أول مكالمة حتى الإطلاق والدعم.`
+          : `لا، مقرنا في الإسكندرية ونخدم عملاءنا في ${a.name} أونلاين بالكامل عبر واتساب ومكالمات الفيديو، وتتعامل مباشرة مع المطور الذي يصمم موقعك من أول مكالمة حتى الإطلاق والدعم.`,
     },
     {
       q: `هل يظهر موقعي في خرائط جوجل لعملاء ${a.name}؟`,
-      a: `نعم. نجهز صفحة النشاط على Google Business Profile ونربطها بالموقع، ونضيف البيانات المنظمة (Schema) للعنوان ومنطقة الخدمة، ونكتب محتوى الصفحات بالكلمات اللي بيبحث بيها عملاء ${a.name} فعلاً.`,
+      a: `نعم. نجهز ملف النشاط التجاري على Google Business Profile ونربطه بالموقع، ونضيف البيانات المنظمة (Schema) للعنوان ومنطقة الخدمة، ونكتب محتوى الصفحات بالكلمات التي يبحث بها عملاء ${a.name} فعلاً.`,
     },
   ];
 }
@@ -51,9 +55,9 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/[area]">
   const a = locale === "ar" ? findArea(segment) : undefined;
   if (!a) return {};
   const path = areaPath(a);
-  const title = `${titleOf(a)} | تصميم مواقع ومتاجر تتصدر جوجل`;
+  const title = titleOf(a).length <= 46 ? `${titleOf(a)} | عمرو سالم` : titleOf(a);
   return {
-    title,
+    title: { absolute: title },
     description: a.lead,
     keywords: [
       titleOf(a),
@@ -75,10 +79,18 @@ export default async function AreaPage({ params }: PageProps<"/[locale]/[area]">
   setRequestLocale(locale);
 
   const region = REGIONS[a.region];
+  const country = COUNTRIES[region.country];
   const url = absoluteUrl(areaPath(a));
   const faq = [...a.faq, ...sharedFaq(a)];
   const nearby = a.nearby.map(areaBySlug).filter((x): x is Area => Boolean(x));
   const message = `مرحباً م. عمرو، أرغب في تصميم موقع إلكتروني لنشاطي في ${a.name}.`;
+  const place = a.nameEn.endsWith(country.nameEn) ? a.nameEn : `${a.nameEn}, ${country.nameEn}`;
+  const crumbs = [
+    { name: "الرئيسية", path: "/ar" },
+    { name: `تصميم مواقع في ${country.name}`, path: country.path },
+    ...(region.parentPath !== country.path ? [{ name: `تصميم مواقع في ${region.parentName}`, path: region.parentPath }] : []),
+    { name: a.name, path: areaPath(a) },
+  ];
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -100,7 +112,7 @@ export default async function AreaPage({ params }: PageProps<"/[locale]/[area]">
         name: `تصميم مواقع الكترونية في ${a.name}`,
         serviceType: "Web design and development",
         provider: { "@id": ORG_ID },
-        areaServed: { "@type": "Place", name: `${a.nameEn}, Egypt` },
+        areaServed: { "@type": "Place", name: place },
         offers: (["basic", "business", "advanced"] as const).map((k) => ({
           "@type": "Offer",
           price: PRICES.ar[k],
@@ -113,12 +125,7 @@ export default async function AreaPage({ params }: PageProps<"/[locale]/[area]">
         "@id": `${url}#faq`,
         mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
       },
-      breadcrumbNode([
-        { name: "الرئيسية", path: "/ar" },
-        { name: "تصميم مواقع في مصر", path: "/ar/web-design-company-egypt" },
-        ...(region.parentPath !== "/ar/web-design-company-egypt" ? [{ name: `تصميم مواقع في ${region.parentName}`, path: region.parentPath }] : []),
-        { name: a.name, path: areaPath(a) },
-      ]),
+      breadcrumbNode(crumbs),
     ],
   };
 
@@ -132,10 +139,12 @@ export default async function AreaPage({ params }: PageProps<"/[locale]/[area]">
         <Container className="grid items-end gap-10 pt-16 sm:pt-24 lg:grid-cols-[1.35fr_0.65fr]">
           <div className="flex flex-col items-start gap-7">
             <nav aria-label="مسار التنقل" className="flex flex-wrap items-center gap-2 text-xs text-subtle">
-              <Link href="/ar" className="hover:text-white">الرئيسية</Link>
-              <span aria-hidden>/</span>
-              <Link href={region.parentPath} className="hover:text-white">تصميم مواقع في {region.parentName}</Link>
-              <span aria-hidden>/</span>
+              {crumbs.slice(0, -1).map((c) => (
+                <span key={c.path} className="flex items-center gap-2">
+                  <Link href={c.path} className="hover:text-white">{c.name}</Link>
+                  <span aria-hidden>/</span>
+                </span>
+              ))}
               <span className="text-white/70">{a.name}</span>
             </nav>
             <Eyebrow>{region.label}</Eyebrow>
@@ -170,7 +179,7 @@ export default async function AreaPage({ params }: PageProps<"/[locale]/[area]">
 
       <section aria-labelledby="market-title" className="py-16 sm:py-20">
         <Container className="max-w-5xl">
-          <SectionHeading id="market-title" title={`سوق ${a.name} أونلاين: ليه موقعك لازم يكون مختلف`} />
+          <SectionHeading id="market-title" title={`لماذا يحتاج نشاطك في ${a.name} إلى موقع مختلف؟`} />
           <div className="mt-8 grid gap-6 text-base leading-8 text-white/80 sm:text-lg sm:leading-9 lg:grid-cols-2">
             {a.intro.map((p) => (
               <p key={p} className="reveal">{p}</p>
@@ -181,7 +190,7 @@ export default async function AreaPage({ params }: PageProps<"/[locale]/[area]">
 
       <section aria-labelledby="sectors-title" className="bg-night-900 py-20 sm:py-28">
         <Container>
-          <SectionHeading id="sectors-title" title={`مواقع مصممة لأنشطة ${a.name}`} lead={`كل نشاط في ${a.name} له عميل مختلف وطريقة بحث مختلفة، وده اللي بنبني عليه هيكل الموقع ومحتواه.`} />
+          <SectionHeading id="sectors-title" title={`مواقع مصممة لأنشطة ${a.name}`} lead={`لكل نشاط في ${a.name} عميل مختلف وطريقة بحث مختلفة، وعلى ذلك نبني هيكل الموقع ومحتواه.`} />
           <ul className="mt-10 grid gap-4 md:grid-cols-2">
             {a.sectors.map((s, i) => (
               <li key={s.title} className="reveal flex gap-5 rounded-card border border-white/[0.08] bg-night-950/60 p-7">
@@ -198,12 +207,12 @@ export default async function AreaPage({ params }: PageProps<"/[locale]/[area]">
 
       <section aria-labelledby="why-title" className="py-16 sm:py-20">
         <Container>
-          <SectionHeading id="why-title" title={`ليه تختار استوديو عمرو سالم لموقعك في ${a.name}؟`} />
+          <SectionHeading id="why-title" title={`لماذا تختار استوديو عمرو سالم لموقعك في ${a.name}؟`} />
           <ul className="mt-10 grid gap-4 md:grid-cols-3">
             {[
-              { title: "سرعة تحميل أقل من ثانيتين", text: `نبني بـ Next.js وووردبريس محسّن، فموقعك يفتح بسرعة على موبايلات عملائك في ${a.name} حتى على باقات الإنترنت الضعيفة، وده عامل أساسي في ترتيب جوجل.` },
-              { title: "SEO محلي من أول سطر كود", text: `هيكل صفحات، عناوين، بيانات منظمة، وربط مع خرائط جوجل عشان تظهر لما حد يدور على خدمتك في ${a.name} والمناطق اللي حواليها.` },
-              { title: "دفع وشحن جاهزين للسوق المصري", text: "ربط مع Paymob وفوري وInstaPay والدفع عند الاستلام، وشركات الشحن زي بوسطة وأرامكس، عشان تستقبل طلبات من كل المحافظات." },
+              { title: "سرعة تحميل أقل من ثانيتين", text: `نبني بـ Next.js وووردبريس محسّن، فيفتح موقعك بسرعة على هواتف عملائك في ${a.name}، والسرعة عامل أساسي في ترتيب جوجل ونسبة الشراء.` },
+              { title: "SEO محلي من أول سطر كود", text: `هيكل صفحات وعناوين وبيانات منظمة وربط بخرائط جوجل، لتظهر عندما يبحث أحد عن خدمتك في ${a.name} والمناطق المحيطة.` },
+              { title: `دفع وشحن جاهزان لـ${country.market}`, text: `ربط مع ${country.payments}، وشركات الشحن مثل ${country.shipping}، لتستقبل الطلبات وتحصّل المدفوعات بسهولة.` },
             ].map((w) => (
               <li key={w.title} className="reveal rounded-card border border-white/[0.08] bg-white/[0.02] p-7">
                 <h3 className="mb-3 text-lg font-semibold">{w.title}</h3>
@@ -219,7 +228,7 @@ export default async function AreaPage({ params }: PageProps<"/[locale]/[area]">
           <SectionHeading
             id="local-title"
             title={`خطة تصدر بحث جوجل في ${a.name}`}
-            lead={`عميلك بيكتب "${a.name}" أو اسم الشارع أو المعلم القريب منه في البحث. بنستهدف المناطق والمعالم دي في محتوى الموقع وصفحة خرائط جوجل:`}
+            lead={`يكتب عميلك "${a.name}" أو اسم الشارع أو المَعلم القريب منه في البحث، لذلك نستهدف هذه المناطق والمعالم في محتوى الموقع وملف خرائط جوجل:`}
           />
           <ul className="mt-8 flex flex-wrap gap-2.5">
             {a.landmarks.map((l) => (
@@ -231,9 +240,9 @@ export default async function AreaPage({ params }: PageProps<"/[locale]/[area]">
           </ul>
           <ol className="mt-10 grid gap-4 md:grid-cols-3">
             {[
-              { title: "بحث الكلمات المحلية", text: `نحدد الكلمات اللي بيستخدمها عملاء ${a.name} فعلاً، زي "اسم الخدمة + ${a.name}"، ونبني عليها صفحات الموقع.` },
-              { title: "خرائط جوجل والتقييمات", text: "نجهز ملف النشاط التجاري ونربطه بالموقع، ونعمل لك نظام بسيط لطلب التقييمات من عملائك بعد كل عملية بيع." },
-              { title: "محتوى وروابط محلية", text: `صفحات خدمات ومقالات بتتكلم عن احتياجات عملاء ${a.name}، مع تسجيل نشاطك في الأدلة المحلية الموثوقة.` },
+              { title: "بحث الكلمات المحلية", text: `نحدد الكلمات التي يستخدمها عملاء ${a.name} فعلاً، مثل "اسم الخدمة + ${a.name}"، ونبني عليها صفحات الموقع.` },
+              { title: "خرائط جوجل والتقييمات", text: "نجهز ملف النشاط التجاري ونربطه بالموقع، ونضع لك طريقة بسيطة لطلب التقييمات من عملائك بعد كل عملية بيع." },
+              { title: "محتوى وروابط محلية", text: `صفحات خدمات ومقالات تتناول احتياجات عملاء ${a.name}، مع تسجيل نشاطك في الأدلة المحلية الموثوقة.` },
             ].map((s, i) => (
               <li key={s.title} className="reveal rounded-card border border-white/[0.08] bg-night-950/60 p-6">
                 <span className="font-mono text-sm text-brand-300/80" dir="ltr">0{i + 1}</span>

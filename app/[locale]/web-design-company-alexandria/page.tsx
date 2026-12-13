@@ -3,6 +3,7 @@ import { ORG_ID, organizationNode } from "@/lib/schema";
 import JsonLd from "@/components/JsonLd";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import AlexandriaDesignClient from './AlexandriaDesignClient';
+import AreaLinks from "@/components/AreaLinks";
 
 import { FAQS } from "./faqs";
 export const metadata: Metadata = {
@@ -98,6 +99,7 @@ export default function WebsiteDesignAlexandriaPage() {
     <>
       <JsonLd data={jsonLd} />
       <AlexandriaDesignClient />
+      <AreaLinks place="الإسكندرية" regions={["alex"]} />
     </>
   );
 }

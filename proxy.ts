@@ -11,6 +11,13 @@ export default function proxy(request: NextRequest) {
 
   let response: NextResponse;
 
+  const first = pathname.split("/")[1] ?? "";
+  if (first !== first.toLowerCase() && (routing.locales as readonly string[]).includes(first.toLowerCase())) {
+    const url = request.nextUrl.clone();
+    url.pathname = `/${first.toLowerCase()}${pathname.slice(first.length + 1)}`;
+    return NextResponse.redirect(url, 308);
+  }
+
   if (pathname === "/") {
     if (isBot(request.headers.get("user-agent"))) {
       response = NextResponse.next();

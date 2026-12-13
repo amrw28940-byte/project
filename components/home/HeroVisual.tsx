@@ -87,7 +87,7 @@ export default function HeroVisual({ textures, stills, portrait }: Props) {
                   width={640}
                   height={857}
                   sizes="(min-width: 1024px) 220px, 190px"
-                  loading="lazy"
+                  loading="eager"
                   className="h-auto w-full"
                 />
               </div>
@@ -101,6 +101,7 @@ export default function HeroVisual({ textures, stills, portrait }: Props) {
             width={portrait.width}
             height={portrait.height}
             sizes="(min-width: 1024px) 520px, 80vw"
+            preload
             className="h-full w-auto object-contain object-bottom drop-shadow-[0_0_28px_rgb(52_211_153/0.35)] [mask-image:linear-gradient(to_top,transparent,#000_14%)]"
           />
         </div>

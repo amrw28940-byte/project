@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
     applicationName: SITE_NAME,
     title: {
       default: t("homeTitle"),
-      template: `%s | ${SITE_NAME}`,
+      template: "%s",
     },
     description: t("homeDescription"),
     openGraph: {

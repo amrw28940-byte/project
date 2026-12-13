@@ -7,7 +7,7 @@ import { PUBLISHED, blogLocales } from "@/lib/blog";
 import type { Locale } from "@/i18n/routing";
 import { getPathname } from "@/i18n/navigation";
 import { MARKETS, type Market } from "@/content/markets";
-import { AREAS, areaPath } from "@/content/areas";
+import { AREAS, AREAS_UPDATED, areaPath } from "@/content/areas";
 
 export const revalidate = 3600;
 
@@ -126,6 +126,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const areaEntries: MetadataRoute.Sitemap = AREAS.map((a) => ({
     url: absoluteUrl(areaPath(a)),
+    lastModified: AREAS_UPDATED,
     changeFrequency: "monthly",
     priority: 0.7,
   }));

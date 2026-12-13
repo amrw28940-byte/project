@@ -72,18 +72,18 @@ export default function AlexandriaDesignClient() {
   };
 
   const egyptLocations = [
-    { title: "شركة تصميم مواقع الكترونية في القاهرة", slug: "websitedesigncompanycairo", category: "cairo", area: "القاهرة" },
-    { title: "شركة تصميم مواقع الكترونية في مدينة نصر", slug: "websitedesigncompanynasrcity", category: "cairo", area: "مدينة نصر" },
-    { title: "شركة تصميم مواقع الكترونية في مصر الجديدة", slug: "websitedesigncompanyheliopolis", category: "cairo", area: "مصر الجديدة" },
-    { title: "شركة تصميم مواقع الكترونية في التجمع الخامس", slug: "websitedesigncompanyfifthsettlement", category: "cairo", area: "التجمع الخامس" },
-    { title: "شركة تصميم مواقع الكترونية في الإسكندرية", slug: "websitedesigncompanyalexandria", category: "alex", area: "الإسكندرية" },
-    { title: "شركة تصميم مواقع الكترونية في سموحة", slug: "websitedesigncompanysmouha", category: "alex", area: "سموحة" },
-    { title: "شركة تصميم مواقع الكترونية في سيدي جابر", slug: "websitedesigncompanysidigaber", category: "alex", area: "سيدي جابر" },
-    { title: "شركة تصميم مواقع الكترونية في الجيزة", slug: "websitedesigncompanygiza", category: "giza", area: "الجيزة" },
-    { title: "شركة تصميم مواقع الكترونية في الشيخ زايد", slug: "websitedesigncompanysheikhzayed", category: "giza", area: "الشيخ زايد" },
-    { title: "شركة تصميم مواقع الكترونية في 6 اكتوبر", slug: "websitedesigncompanyoctober", category: "giza", area: "6 أكتوبر" },
-    { title: "شركة تصميم مواقع الكترونية في المنصورة", slug: "websitedesigncompanymansoura", category: "delta", area: "المنصورة" },
-    { title: "شركة تصميم مواقع الكترونية في طنطا", slug: "websitedesigncompanytanta", category: "delta", area: "طنطا" }
+    { title: "شركة تصميم مواقع الكترونية في القاهرة", slug: "ar/web-design-company-cairo", category: "cairo", area: "القاهرة" },
+    { title: "شركة تصميم مواقع الكترونية في مدينة نصر", slug: "ar/web-design-company-nasr-city", category: "cairo", area: "مدينة نصر" },
+    { title: "شركة تصميم مواقع الكترونية في مصر الجديدة", slug: "ar/web-design-company-heliopolis", category: "cairo", area: "مصر الجديدة" },
+    { title: "شركة تصميم مواقع الكترونية في التجمع الخامس", slug: "ar/web-design-company-fifth-settlement", category: "cairo", area: "التجمع الخامس" },
+    { title: "شركة تصميم مواقع الكترونية في الإسكندرية", slug: "ar/web-design-company-alexandria", category: "alex", area: "الإسكندرية" },
+    { title: "شركة تصميم مواقع الكترونية في سموحة", slug: "ar/web-design-company-smouha", category: "alex", area: "سموحة" },
+    { title: "شركة تصميم مواقع الكترونية في سيدي جابر", slug: "ar/web-design-company-sidi-gaber", category: "alex", area: "سيدي جابر" },
+    { title: "شركة تصميم مواقع الكترونية في الجيزة", slug: "ar/web-design-company-giza", category: "giza", area: "الجيزة" },
+    { title: "شركة تصميم مواقع الكترونية في الشيخ زايد", slug: "ar/web-design-company-sheikh-zayed", category: "giza", area: "الشيخ زايد" },
+    { title: "شركة تصميم مواقع الكترونية في 6 اكتوبر", slug: "ar/web-design-company-october", category: "giza", area: "6 أكتوبر" },
+    { title: "شركة تصميم مواقع الكترونية في المنصورة", slug: "ar/web-design-company-mansoura", category: "delta", area: "المنصورة" },
+    { title: "شركة تصميم مواقع الكترونية في طنطا", slug: "ar/web-design-company-tanta", category: "delta", area: "طنطا" }
   ];
 
   const areaCategories = [

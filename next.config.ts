@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
+import { AREAS } from "./content/areas";
 
 const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
 
@@ -16,6 +17,19 @@ const CITY_SLUGS: Record<string, string> = {
   alexandria: "alexandria",
 };
 
+const OLD_AREA_SLUGS: Record<string, string> = {
+  alrehab: "rehab",
+  elshorouk: "shorouk",
+  tenthofadan: "tenth-of-ramadan",
+  shubraalkhaymah: "shubra-el-kheima",
+};
+
+const LEGACY_AREAS: Record<string, string> = {
+  ...Object.fromEntries(Object.entries(CITY_SLUGS).map(([old, slug]) => [old, `web-design-company-${slug}`])),
+  ...Object.fromEntries(AREAS.map((a) => [a.slug.replace(/-/g, ""), `web-design-company-${a.slug}`])),
+  ...Object.fromEntries(Object.entries(OLD_AREA_SLUGS).map(([old, slug]) => [old, `web-design-company-${slug}`])),
+};
+
 const LEGACY_REDIRECTS = [
   { source: "/about", destination: "/ar/about" },
   { source: "/contact", destination: "/ar/contact" },
@@ -27,10 +41,10 @@ const LEGACY_REDIRECTS = [
     source: "/services/:service(nextjs|seo|shopify|wordpress|landing-pages)",
     destination: "/ar/services/:service",
   },
-  ...Object.entries(CITY_SLUGS).map(([old, slug]) => ({
-    source: `/websitedesigncompany${old}`,
-    destination: `/ar/web-design-company-${slug}`,
-  })),
+  ...Object.entries(LEGACY_AREAS).flatMap(([old, segment]) => [
+    { source: `/websitedesigncompany${old}`, destination: `/ar/${segment}` },
+    { source: `/:locale(ar|en|fr|de|es|it|ru)/websitedesigncompany${old}`, destination: `/ar/${segment}` },
+  ]),
   { source: "/ar/services/vidioai", destination: "/ar/services/ai-video" },
 ].map((r) => ({ ...r, statusCode: 301 as const }));
 

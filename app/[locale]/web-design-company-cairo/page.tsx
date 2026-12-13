@@ -3,6 +3,7 @@ import { ORG_ID, organizationNode } from "@/lib/schema";
 import JsonLd from "@/components/JsonLd";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import CairoDesignClient from './CairoDesignClient';
+import { AREA_LINKS } from "@/content/areas";
 
 import { FAQS } from "./faqs";
 export const metadata: Metadata = {
@@ -99,7 +100,7 @@ export default function WebsiteDesignCairoPage() {
   return (
     <>
       <JsonLd data={jsonLd} />
-      <CairoDesignClient />
+      <CairoDesignClient locations={AREA_LINKS.filter((l) => (l.category === "cairo" || l.category === "giza") && l.href !== "/ar/web-design-company-cairo")} />
     </>
   );
 }

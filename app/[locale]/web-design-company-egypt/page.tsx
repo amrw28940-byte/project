@@ -3,6 +3,7 @@ import { ORG_ID, organizationNode } from "@/lib/schema";
 import JsonLd from "@/components/JsonLd";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import EgyptDesignClient from './EgyptDesignClient';
+import { AREA_LINKS } from "@/content/areas";
 
 import { FAQS } from "./faqs";
 export const metadata: Metadata = {
@@ -104,7 +105,7 @@ export default function WebsiteDesignEgyptPage() {
   return (
     <>
       <JsonLd data={jsonLd} />
-      <EgyptDesignClient />
+      <EgyptDesignClient locations={AREA_LINKS} />
     </>
   );
 }

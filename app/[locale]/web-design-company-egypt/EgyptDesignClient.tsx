@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import FloatingSocials from "@/components/FloatingSocials";
+import type { AreaLink } from "@/content/areas";
 import { FAQS } from "./faqs";
 import {
   FaWhatsapp,
@@ -50,7 +51,7 @@ import {
   FaStore
 } from "react-icons/fa";
 
-export default function EgyptDesignClient() {
+export default function EgyptDesignClient({ locations }: { locations: AreaLink[] }) {
   const [activeRegion, setActiveRegion] = useState<number>(0);
   const [activeTech, setActiveTech] = useState<string>("nextjs");
   const [activeSector, setActiveSector] = useState<number>(0);
@@ -70,89 +71,7 @@ export default function EgyptDesignClient() {
   const [activeAreaTab, setActiveAreaTab] = useState<string>("all");
   const [areaSearchQuery, setAreaSearchQuery] = useState<string>("");
 
-  const egyptLocations = [
-    { title: "شركة تصميم مواقع الكترونية في القاهرة", slug: "websitedesigncompanycairo", category: "cairo", area: "القاهرة" },
-    { title: "شركة تصميم مواقع الكترونية في مدينة نصر", slug: "websitedesigncompanynasrcity", category: "cairo", area: "مدينة نصر" },
-    { title: "شركة تصميم مواقع الكترونية في مصر الجديدة", slug: "websitedesigncompanyheliopolis", category: "cairo", area: "مصر الجديدة" },
-    { title: "شركة تصميم مواقع الكترونية في التجمع الخامس", slug: "websitedesigncompanyfifthsettlement", category: "cairo", area: "التجمع الخامس" },
-    { title: "شركة تصميم مواقع الكترونية في القاهرة الجديدة", slug: "websitedesigncompanynewcairo", category: "cairo", area: "القاهرة الجديدة" },
-    { title: "شركة تصميم مواقع الكترونية في العاصمة الادارية", slug: "websitedesigncompanynewcapital", category: "cairo", area: "العاصمة الإدارية" },
-    { title: "شركة تصميم مواقع الكترونية في المعادي", slug: "websitedesigncompanymaadi", category: "cairo", area: "المعادي" },
-    { title: "شركة تصميم مواقع الكترونية في المقطم", slug: "websitedesigncompanymokattam", category: "cairo", area: "المقطم" },
-    { title: "شركة تصميم مواقع الكترونية في الرحاب", slug: "websitedesigncompanyalrehab", category: "cairo", area: "الرحاب" },
-    { title: "شركة تصميم مواقع الكترونية في مدينتي", slug: "websitedesigncompanymadinaty", category: "cairo", area: "مدينتي" },
-    { title: "شركة تصميم مواقع الكترونية في الشروق", slug: "websitedesigncompanyelshorouk", category: "cairo", area: "الشروق" },
-    { title: "شركة تصميم مواقع الكترونية في العبور", slug: "websitedesigncompanyobour", category: "cairo", area: "العبور" },
-    { title: "شركة تصميم مواقع الكترونية في بدر", slug: "websitedesigncompanybadrcity", category: "cairo", area: "مدينة بدر" },
-    { title: "شركة تصميم مواقع الكترونية في وسط البلد", slug: "websitedesigncompanydowntowncairo", category: "cairo", area: "وسط البلد" },
-    { title: "شركة تصميم مواقع الكترونية في الزمالك", slug: "websitedesigncompanyzamalek", category: "cairo", area: "الزمالك" },
-    { title: "شركة تصميم مواقع الكترونية في جاردن سيتي", slug: "websitedesigncompanygardencity", category: "cairo", area: "جاردن سيتي" },
-    { title: "شركة تصميم مواقع الكترونية في شبرا", slug: "websitedesigncompanyshubra", category: "cairo", area: "شبرا" },
-    { title: "شركة تصميم مواقع الكترونية في عين شمس", slug: "websitedesigncompanyainshams", category: "cairo", area: "عين شمس" },
-    { title: "شركة تصميم مواقع الكترونية في حلمية الزيتون", slug: "websitedesigncompanyzeitoun", category: "cairo", area: "الزيتون" },
-    { title: "شركة تصميم مواقع الكترونية في العباسية", slug: "websitedesigncompanyabbasia", category: "cairo", area: "العباسية" },
-    { title: "شركة تصميم مواقع الكترونية في المنيل", slug: "websitedesigncompanymanial", category: "cairo", area: "المنيل" },
-    { title: "شركة تصميم مواقع الكترونية في حلوان", slug: "websitedesigncompanyhelwan", category: "cairo", area: "حلوان" },
-    { title: "شركة تصميم مواقع الكترونية في النزهة الجديدة", slug: "websitedesigncompanynozha", category: "cairo", area: "النزهة الجديدة" },
-    { title: "شركة تصميم مواقع الكترونية في شيراتون", slug: "websitedesigncompanysheraton", category: "cairo", area: "شيراتون" },
-
-    { title: "شركة تصميم مواقع الكترونية في الجيزة", slug: "websitedesigncompanygiza", category: "giza", area: "الجيزة" },
-    { title: "شركة تصميم مواقع الكترونية في المهندسين", slug: "websitedesigncompanymohandessin", category: "giza", area: "المهندسين" },
-    { title: "شركة تصميم مواقع الكترونية في الدقي", slug: "websitedesigncompanydokki", category: "giza", area: "الدقي" },
-    { title: "شركة تصميم مواقع الكترونية في الشيخ زايد", slug: "websitedesigncompanysheikhzayed", category: "giza", area: "الشيخ زايد" },
-    { title: "شركة تصميم مواقع الكترونية في 6 اكتوبر", slug: "websitedesigncompanyoctober", category: "giza", area: "6 أكتوبر" },
-    { title: "شركة تصميم مواقع الكترونية في الهرم", slug: "websitedesigncompanyharam", category: "giza", area: "الهرم" },
-    { title: "شركة تصميم مواقع الكترونية في فيصل", slug: "websitedesigncompanyfaisal", category: "giza", area: "فيصل" },
-    { title: "شركة تصميم مواقع الكترونية في حدائق الاهرام", slug: "websitedesigncompanyhadayekalahram", category: "giza", area: "حدائق الأهرام" },
-    { title: "شركة تصميم مواقع الكترونية في العجوزة", slug: "websitedesigncompanyagouza", category: "giza", area: "العجوزة" },
-    { title: "شركة تصميم مواقع الكترونية في القرية الذكية", slug: "websitedesigncompanysmartvillage", category: "giza", area: "القرية الذكية" },
-    { title: "شركة تصميم مواقع الكترونية في حدائق اكتوبر", slug: "websitedesigncompanyhadayekoctober", category: "giza", area: "حدائق أكتوبر" },
-    { title: "شركة تصميم مواقع الكترونية في امبابة", slug: "websitedesigncompanyimbaba", category: "giza", area: "إمبابة" },
-
-    { title: "شركة تصميم مواقع الكترونية في اسكندرية", slug: "websitedesigncompanyalexandria", category: "alex", area: "الإسكندرية" },
-    { title: "شركة تصميم مواقع الكترونية في سموحة", slug: "websitedesigncompanysmouha", category: "alex", area: "سموحة" },
-    { title: "شركة تصميم مواقع الكترونية في سيدي جابر", slug: "websitedesigncompanysidigaber", category: "alex", area: "سيدي جابر" },
-    { title: "شركة تصميم مواقع الكترونية في رشدي", slug: "websitedesigncompanyroushdy", category: "alex", area: "رشدي" },
-    { title: "شركة تصميم مواقع الكترونية في لوران", slug: "websitedesigncompanyloran", category: "alex", area: "لوران" },
-    { title: "شركة تصميم مواقع الكترونية في ميامي", slug: "websitedesigncompanymiami", category: "alex", area: "ميامي" },
-    { title: "شركة تصميم مواقع الكترونية في المنتزه", slug: "websitedesigncompanymontaza", category: "alex", area: "المنتزه" },
-    { title: "شركة تصميم مواقع الكترونية في محطة الرمل", slug: "websitedesigncompanyramlstation", category: "alex", area: "محطة الرمل" },
-    { title: "شركة تصميم مواقع الكترونية في برج العرب", slug: "websitedesigncompanyborgelarab", category: "alex", area: "برج العرب" },
-    { title: "شركة تصميم مواقع الكترونية في العجمي", slug: "websitedesigncompanyagami", category: "alex", area: "العجمي" },
-    { title: "شركة تصميم مواقع الكترونية في الساحل الشمالي", slug: "websitedesigncompanynorthcoast", category: "alex", area: "الساحل الشمالي" },
-    { title: "شركة تصميم مواقع الكترونية في العلمين الجديدة", slug: "websitedesigncompanynewalamein", category: "alex", area: "العلمين الجديدة" },
-    { title: "شركة تصميم مواقع الكترونية في مرسى مطروح", slug: "websitedesigncompanymatrouh", category: "alex", area: "مرسى مطروح" },
-
-    { title: "شركة تصميم مواقع الكترونية في المنصورة", slug: "websitedesigncompanymansoura", category: "delta", area: "المنصورة" },
-    { title: "شركة تصميم مواقع الكترونية في طنطا", slug: "websitedesigncompanytanta", category: "delta", area: "طنطا" },
-    { title: "شركة تصميم مواقع الكترونية في المحلة الكبرى", slug: "websitedesigncompanymahalla", category: "delta", area: "المحلة الكبرى" },
-    { title: "شركة تصميم مواقع الكترونية في الزقازيق", slug: "websitedesigncompanyzagazig", category: "delta", area: "الزقازيق" },
-    { title: "شركة تصميم مواقع الكترونية في العاشر من رمضان", slug: "websitedesigncompanytenthofadan", category: "delta", area: "العاشر من رمضان" },
-    { title: "شركة تصميم مواقع الكترونية في دمياط", slug: "websitedesigncompanydamietta", category: "delta", area: "دمياط" },
-    { title: "شركة تصميم مواقع الكترونية في دمياط الجديدة", slug: "websitedesigncompanynewdamietta", category: "delta", area: "دمياط الجديدة" },
-    { title: "شركة تصميم مواقع الكترونية في شبين الكوم", slug: "websitedesigncompanyshibinelkom", category: "delta", area: "شبين الكوم" },
-    { title: "شركة تصميم مواقع الكترونية في مدينة السادات", slug: "websitedesigncompanysadatcity", category: "delta", area: "مدينة السادات" },
-    { title: "شركة تصميم مواقع الكترونية في بنها", slug: "websitedesigncompanybanha", category: "delta", area: "بنها" },
-    { title: "شركة تصميم مواقع الكترونية في شبرا الخيمة", slug: "websitedesigncompanyshubraalkhaymah", category: "delta", area: "شبرا الخيمة" },
-    { title: "شركة تصميم مواقع الكترونية في كفر الشيخ", slug: "websitedesigncompanykafrelsheikh", category: "delta", area: "كفر الشيخ" },
-    { title: "شركة تصميم مواقع الكترونية في دمنهور", slug: "websitedesigncompanydamanhour", category: "delta", area: "دمنهور" },
-    { title: "شركة تصميم مواقع الكترونية في بورسعيد", slug: "websitedesigncompanyportsaid", category: "delta", area: "بورسعيد" },
-    { title: "شركة تصميم مواقع الكترونية في الاسماعيلية", slug: "websitedesigncompanyismailia", category: "delta", area: "الإسماعيلية" },
-    { title: "شركة تصميم مواقع الكترونية في السويس", slug: "websitedesigncompanysuez", category: "delta", area: "السويس" },
-    { title: "شركة تصميم مواقع الكترونية في العين السخنة", slug: "websitedesigncompanyainsokhna", category: "delta", area: "العين السخنة" },
-
-    { title: "شركة تصميم مواقع الكترونية في الغردقة", slug: "websitedesigncompanyhurghada", category: "upper", area: "الغردقة" },
-    { title: "شركة تصميم مواقع الكترونية في شرم الشيخ", slug: "websitedesigncompanysharmelsheikh", category: "upper", area: "شرم الشيخ" },
-    { title: "شركة تصميم مواقع الكترونية في الجونة", slug: "websitedesigncompanyelgouna", category: "upper", area: "الجونة" },
-    { title: "شركة تصميم مواقع الكترونية في الاقصر", slug: "websitedesigncompanyluxor", category: "upper", area: "الأقصر" },
-    { title: "شركة تصميم مواقع الكترونية في اسوان", slug: "websitedesigncompanyaswan", category: "upper", area: "أسوان" },
-    { title: "شركة تصميم مواقع الكترونية في اسيوط", slug: "websitedesigncompanyassiut", category: "upper", area: "أسيوط" },
-    { title: "شركة تصميم مواقع الكترونية في المنيا", slug: "websitedesigncompanyminya", category: "upper", area: "المنيا" },
-    { title: "شركة تصميم مواقع الكترونية في بني سويف", slug: "websitedesigncompanybenisuef", category: "upper", area: "بني سويف" },
-    { title: "شركة تصميم مواقع الكترونية في الفيوم", slug: "websitedesigncompanyfayoum", category: "upper", area: "الفيوم" },
-    { title: "شركة تصميم مواقع الكترونية في سوهاج", slug: "websitedesigncompanysohag", category: "upper", area: "سوهاج" },
-    { title: "شركة تصميم مواقع الكترونية في قنا", slug: "websitedesigncompanyqena", category: "upper", area: "قنا" }
-  ];
+  const egyptLocations = locations;
 
   const areaCategories = [
     { id: "all", label: "كل مناطق مصر (+75 منطقة)" },
@@ -168,7 +87,7 @@ export default function EgyptDesignClient() {
     const matchesSearch =
       loc.title.includes(areaSearchQuery) ||
       loc.area.includes(areaSearchQuery) ||
-      loc.slug.includes(areaSearchQuery.toLowerCase());
+      loc.href.includes(areaSearchQuery.toLowerCase());
     return matchesTab && matchesSearch;
   });
 
@@ -2121,7 +2040,6 @@ export default function EgyptDesignClient() {
         </div>
       </section>
 
-      {false && (
       <section className="py-24 px-4 md:px-10 bg-[#f5f7f5] border-b-4 border-emerald-500 relative overflow-hidden">
         <div
           className="absolute inset-0 z-0 pointer-events-none"
@@ -2187,8 +2105,8 @@ export default function EgyptDesignClient() {
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
             {filteredEgyptLocations.map((loc) => (
               <Link
-                key={loc.slug}
-                href={`/${loc.slug}`}
+                key={loc.href}
+                href={loc.href}
                 title={loc.title}
                 className="group bg-white hover:bg-slate-900 border-2 border-emerald-400 hover:border-emerald-500 rounded-2xl p-4 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between h-full"
               >
@@ -2208,7 +2126,7 @@ export default function EgyptDesignClient() {
 
                 <div className="flex items-center justify-between pt-2.5 border-t border-emerald-100 group-hover:border-slate-800 text-[11px] font-bold">
                   <span className="font-mono text-slate-400 group-hover:text-slate-400 truncate max-w-[170px]" dir="ltr">
-                    /{loc.slug}
+                    {loc.href.replace("/ar/", "/")}
                   </span>
                   <span className="text-emerald-600 group-hover:text-emerald-400 font-black flex items-center gap-1">
                     <span>تصفح</span>
@@ -2220,7 +2138,6 @@ export default function EgyptDesignClient() {
           </div>
         </div>
       </section>
-      )}
     </div>
   );
 }

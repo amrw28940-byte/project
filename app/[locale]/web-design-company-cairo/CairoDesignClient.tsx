@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import FloatingSocials from "@/components/FloatingSocials";
+import type { AreaLink } from "@/content/areas";
 import { FAQS } from "./faqs";
 import FaqList from "@/components/FaqList";
 import {
@@ -50,7 +51,7 @@ import {
   FaStore
 } from "react-icons/fa";
 
-export default function CairoDesignClient() {
+export default function CairoDesignClient({ locations }: { locations: AreaLink[] }) {
   const [activeDist, setActiveDist] = useState<number>(0);
   const [activeTech, setActiveTech] = useState<string>("nextjs");
   const [activeSector, setActiveSector] = useState<number>(0);
@@ -74,26 +75,12 @@ export default function CairoDesignClient() {
     return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(customMessage)}`;
   };
 
-  const egyptLocations = [
-    { title: "شركة تصميم مواقع الكترونية في القاهرة", slug: "websitedesigncompanycairo", category: "cairo", area: "القاهرة" },
-    { title: "شركة تصميم مواقع الكترونية في مدينة نصر", slug: "websitedesigncompanynasrcity", category: "cairo", area: "مدينة نصر" },
-    { title: "شركة تصميم مواقع الكترونية في مصر الجديدة", slug: "websitedesigncompanyheliopolis", category: "cairo", area: "مصر الجديدة" },
-    { title: "شركة تصميم مواقع الكترونية في التجمع الخامس", slug: "websitedesigncompanyfifthsettlement", category: "cairo", area: "التجمع الخامس" },
-    { title: "شركة تصميم مواقع الكترونية في القاهرة الجديدة", slug: "websitedesigncompanynewcairo", category: "cairo", area: "القاهرة الجديدة" },
-    { title: "شركة تصميم مواقع الكترونية في العاصمة الادارية", slug: "websitedesigncompanynewcapital", category: "cairo", area: "العاصمة الإدارية" },
-    { title: "شركة تصميم مواقع الكترونية في المعادي", slug: "websitedesigncompanymaadi", category: "cairo", area: "المعادي" },
-    { title: "شركة تصميم مواقع الكترونية في الإسكندرية", slug: "websitedesigncompanyalexandria", category: "alex", area: "الإسكندرية" },
-    { title: "شركة تصميم مواقع الكترونية في الجيزة", slug: "websitedesigncompanygiza", category: "giza", area: "الجيزة" },
-    { title: "شركة تصميم مواقع الكترونية في الشيخ زايد", slug: "websitedesigncompanysheikhzayed", category: "giza", area: "الشيخ زايد" },
-    { title: "شركة تصميم مواقع الكترونية في 6 اكتوبر", slug: "websitedesigncompanyoctober", category: "giza", area: "6 أكتوبر" },
-    { title: "شركة تصميم مواقع الكترونية في المنصورة", slug: "websitedesigncompanymansoura", category: "delta", area: "المنصورة" }
-  ];
+  const egyptLocations = locations;
 
   const areaCategories = [
-    { id: "all", label: "كل مناطق القاهرة الكبرى ومصر" },
+    { id: "all", label: "كل مناطق القاهرة الكبرى" },
     { id: "cairo", label: "القاهرة وأحيائها" },
-    { id: "giza", label: "الجيزة وأكتوبر وزايد" },
-    { id: "alex", label: "الإسكندرية" }
+    { id: "giza", label: "الجيزة وأكتوبر وزايد" }
   ];
 
   const filteredEgyptLocations = egyptLocations.filter((loc) => {
@@ -101,7 +88,7 @@ export default function CairoDesignClient() {
     const matchesSearch =
       loc.title.includes(areaSearchQuery) ||
       loc.area.includes(areaSearchQuery) ||
-      loc.slug.includes(areaSearchQuery.toLowerCase());
+      loc.href.includes(areaSearchQuery.toLowerCase());
     return matchesTab && matchesSearch;
   });
 
@@ -1908,7 +1895,6 @@ export default function CairoDesignClient() {
         </div>
       </section>
 
-      {false && (
         <section className="py-24 px-4 md:px-10 bg-[#f5f7f5] border-b-4 border-emerald-500 relative overflow-hidden" dir="rtl">
           <div
             className="absolute inset-0 z-0 pointer-events-none"
@@ -1973,8 +1959,8 @@ export default function CairoDesignClient() {
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
               {filteredEgyptLocations.map((loc) => (
                 <Link
-                  key={loc.slug}
-                  href={`/${loc.slug}`}
+                  key={loc.href}
+                  href={loc.href}
                   title={loc.title}
                   className="group bg-white hover:bg-slate-900 border-2 border-emerald-400 hover:border-emerald-500 rounded-2xl p-4 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between h-full"
                 >
@@ -1994,7 +1980,7 @@ export default function CairoDesignClient() {
 
                   <div className="flex items-center justify-between pt-2.5 border-t border-emerald-100 group-hover:border-slate-800 text-[11px] font-bold">
                     <span className="font-mono text-slate-400 group-hover:text-slate-400 truncate max-w-[170px]" dir="ltr">
-                      /{loc.slug}
+                      {loc.href.replace("/ar/", "/")}
                     </span>
                     <span className="text-emerald-600 group-hover:text-emerald-400 font-black flex items-center gap-1">
                       <span>تصفح</span>
@@ -2006,7 +1992,6 @@ export default function CairoDesignClient() {
             </div>
           </div>
         </section>
-      )}
 
       <FaqList title="الأسئلة الشائعة حول تصميم المواقع في القاهرة" items={cairoFaqs} />
 

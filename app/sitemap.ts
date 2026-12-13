@@ -7,6 +7,7 @@ import { PUBLISHED, blogLocales } from "@/lib/blog";
 import type { Locale } from "@/i18n/routing";
 import { getPathname } from "@/i18n/navigation";
 import { MARKETS, type Market } from "@/content/markets";
+import { AREAS, areaPath } from "@/content/areas";
 
 export const revalidate = 3600;
 
@@ -123,5 +124,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     };
   });
 
-  return [rootEntry, ...staticEntries, ...marketEntries, ...postEntries];
+  const areaEntries: MetadataRoute.Sitemap = AREAS.map((a) => ({
+    url: absoluteUrl(areaPath(a)),
+    changeFrequency: "monthly",
+    priority: 0.7,
+  }));
+
+  return [rootEntry, ...staticEntries, ...marketEntries, ...areaEntries, ...postEntries];
 }

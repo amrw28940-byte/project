@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { ORG_ID, organizationNode } from "@/lib/schema";
 import JsonLd from "@/components/JsonLd";
+import LocalShowcase from "@/components/LocalShowcase";
+import { setRequestLocale } from "next-intl/server";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import AlexandriaDesignClient from './AlexandriaDesignClient';
 import AreaLinks from "@/components/AreaLinks";
@@ -8,7 +10,7 @@ import AreaLinks from "@/components/AreaLinks";
 import { FAQS } from "./faqs";
 export const metadata: Metadata = {
   title: 'شركة تصميم مواقع الكترونية في الإسكندرية | برمجة مواقع ومتاجر متصدرة',
-  description: 'أفضل شركة تصميم مواقع الكترونية في الإسكندرية (سموحة، سيدي جابر، رشدي، لوران، ميامي، برج العرب، الساحل الشمالي). نصمم مواقع شركات ومتاجر إلكترونية فائقة السرعة بـ Next.js وووردبريس مع ربط Paymob، فوري، بوسطة، وتصدر جوجل SEO.',
+  description: 'شركة تصميم مواقع الكترونية في الإسكندرية: مواقع شركات ومتاجر سريعة لسموحة وسيدي جابر ورشدي والساحل الشمالي، مع ربط Paymob وفوري وبوسطة وتصدر جوجل.',
   keywords: [
     'شركة تصميم مواقع الكترونية في الإسكندرية',
     'تصميم مواقع الإسكندرية',
@@ -38,6 +40,7 @@ export const metadata: Metadata = {
 };
 
 export default function WebsiteDesignAlexandriaPage() {
+  setRequestLocale("ar");
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -99,6 +102,7 @@ export default function WebsiteDesignAlexandriaPage() {
     <>
       <JsonLd data={jsonLd} />
       <AlexandriaDesignClient />
+      <LocalShowcase pricingHeading="أسعار تصميم المواقع في الإسكندرية" />
       <AreaLinks place="الإسكندرية" regions={["alex"]} />
     </>
   );

@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { ORG_ID, organizationNode } from "@/lib/schema";
 import JsonLd from "@/components/JsonLd";
+import LocalShowcase from "@/components/LocalShowcase";
+import { setRequestLocale } from "next-intl/server";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import UAEDesignClient from './UAEDesignClient';
 import AreaLinks from "@/components/AreaLinks";
@@ -8,7 +10,7 @@ import AreaLinks from "@/components/AreaLinks";
 import { FAQS } from "./faqs";
 export const metadata: Metadata = {
   title: 'شركة تصميم مواقع الكترونية في الامارات | برمجة مواقع ومتاجر متصدرة',
-  description: 'أفضل شركة تصميم مواقع الكترونية في الامارات (دبي، أبوظبي، الشارقة، عجمان، رأس الخيمة، الفجيرة). نصمم مواقع شركات وعقارات ومتاجر إلكترونية فائقة السرعة بـ Next.js وووردبريس مع ربط Stripe، تابي، تمارا، وتصدر جوجل SEO.',
+  description: 'شركة تصميم مواقع الكترونية في الإمارات: مواقع شركات وعقارات ومتاجر سريعة في دبي وأبوظبي والشارقة وعجمان، ثنائية اللغة مع ربط Stripe وتابي وتصدر جوجل.',
   keywords: [
     'شركة تصميم مواقع الكترونية في الامارات',
     'تصميم مواقع الامارات',
@@ -39,6 +41,7 @@ export const metadata: Metadata = {
 };
 
 export default function WebsiteDesignUAEPage() {
+  setRequestLocale("ar");
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -103,6 +106,7 @@ export default function WebsiteDesignUAEPage() {
     <>
       <JsonLd data={jsonLd} />
       <UAEDesignClient />
+      <LocalShowcase pricingHeading="أسعار تصميم المواقع في الإمارات" />
       <AreaLinks place="الإمارات" regions={["uae", "dubai", "sharjah"]} cities={[{ name: "دبي", href: "/ar/web-design-company-dubai" }, { name: "الشارقة", href: "/ar/web-design-company-sharjah" }]} />
     </>
   );

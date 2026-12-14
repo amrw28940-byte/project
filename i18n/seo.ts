@@ -19,7 +19,7 @@ export function i18nAlternates(
   const languages: Record<string, string> = {};
   if (available.length > 1) {
     for (const l of available) languages[l] = localizedPath(l, href);
-    if (pathname === "/") languages["x-default"] = "/";
+    if (pathname === "/") languages["x-default"] = "/ar";
   }
 
   return {

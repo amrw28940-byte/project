@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { ORG_ID, organizationNode } from "@/lib/schema";
 import JsonLd from "@/components/JsonLd";
+import LocalShowcase from "@/components/LocalShowcase";
+import { setRequestLocale } from "next-intl/server";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import KuwaitDesignClient from './KuwaitDesignClient';
 import AreaLinks from "@/components/AreaLinks";
@@ -8,7 +10,7 @@ import AreaLinks from "@/components/AreaLinks";
 import { FAQS } from "./faqs";
 export const metadata: Metadata = {
   title: 'شركة تصميم مواقع الكترونية في الكويت | برمجة مواقع ومتاجر كي نت',
-  description: 'أفضل شركة تصميم مواقع الكترونية في الكويت (العاصمة، حولي، السالمية، الفروانية، الجهراء، الأحمدي). نصمم مواقع شركات ومتاجر إلكترونية فائقة السرعة بـ Next.js وووردبريس مع ربط كي نت KNET، ماي فاتورة، وتصدر جوجل SEO.',
+  description: 'شركة تصميم مواقع الكترونية في الكويت: مواقع شركات ومتاجر سريعة للعاصمة وحولي والسالمية والفروانية، مع ربط كي نت وماي فاتورة وتصدر نتائج جوجل.',
   keywords: [
     'شركة تصميم مواقع الكترونية في الكويت',
     'شركة تصميم مواقع بالكويت',
@@ -40,6 +42,7 @@ export const metadata: Metadata = {
 };
 
 export default function WebsiteDesignKuwaitPage() {
+  setRequestLocale("ar");
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -103,6 +106,7 @@ export default function WebsiteDesignKuwaitPage() {
     <>
       <JsonLd data={jsonLd} />
       <KuwaitDesignClient />
+      <LocalShowcase pricingHeading="أسعار تصميم المواقع في الكويت" />
       <AreaLinks place="الكويت" regions={["kuwait"]} />
     </>
   );

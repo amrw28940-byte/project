@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { ORG_ID, organizationNode } from "@/lib/schema";
 import JsonLd from "@/components/JsonLd";
+import LocalShowcase from "@/components/LocalShowcase";
+import { setRequestLocale } from "next-intl/server";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import EgyptDesignClient from './EgyptDesignClient';
 import { AREA_LINKS } from "@/content/areas";
@@ -8,7 +10,7 @@ import { AREA_LINKS } from "@/content/areas";
 import { FAQS } from "./faqs";
 export const metadata: Metadata = {
   title: 'شركة تصميم مواقع الكترونية في مصر | برمجة مواقع ومتاجر متصدرة',
-  description: 'أفضل شركة تصميم مواقع الكترونية في مصر (القاهرة، الإسكندرية، التجمع الخامس، الشيخ زايد، 6 أكتوبر، المنصورة). نصمم مواقع شركات وعقارات وسياحة ومتاجر إلكترونية فائقة السرعة بـ Next.js وووردبريس مع ربط Paymob، فوري، فاليو، وبوسطة وتصدر جوجل SEO.',
+  description: 'شركة تصميم مواقع الكترونية في مصر: مواقع شركات وعقارات وسياحة ومتاجر سريعة بـ Next.js وووردبريس، مع ربط Paymob وفوري وفاليو وبوسطة وتصدر نتائج جوجل.',
   keywords: [
     'شركة تصميم مواقع الكترونية في مصر',
     'شركة تصميم مواقع في مصر',
@@ -40,6 +42,7 @@ export const metadata: Metadata = {
 };
 
 export default function WebsiteDesignEgyptPage() {
+  setRequestLocale("ar");
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -106,6 +109,7 @@ export default function WebsiteDesignEgyptPage() {
     <>
       <JsonLd data={jsonLd} />
       <EgyptDesignClient locations={AREA_LINKS} />
+      <LocalShowcase pricingHeading="أسعار تصميم المواقع في مصر" />
     </>
   );
 }

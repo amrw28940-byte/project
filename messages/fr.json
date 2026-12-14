@@ -1,7 +1,7 @@
 {
   "Meta": {
     "homeTitle": "Agence web : création de sites et référencement SEO | Amr Salem Studio",
-    "homeDescription": "Agence web spécialisée dans la création de sites Next.js ultra-rapides, de sites WordPress et de boutiques Shopify, avec un référencement SEO intégré dès le départ pour se positionner sur Google.",
+    "homeDescription": "Agence web : création de sites Next.js ultra-rapides, de sites WordPress et de boutiques Shopify, avec un SEO intégré dès le départ pour Google.",
     "ogDescription": "Nous transformons votre vision digitale en un site rapide et soigné, conçu pour se hisser en tête des résultats de recherche.",
     "ogTitle": "Création de sites web qui se positionnent sur Google",
     "orgDescription": "Studio de conception et développement web : Next.js, WordPress, Shopify et référencement naturel (SEO)."
@@ -422,7 +422,7 @@
   },
   "Legal": {
     "title": "Mentions légales",
-    "metaDescription": "Mentions légales et coordonnées d'Amr Salem Studio.",
+    "metaDescription": "Mentions légales d'Amr Salem Studio : responsable du site, adresse à Alexandrie (Égypte), moyens de contact et conditions d'utilisation du contenu.",
     "provider": "Éditeur du site",
     "contact": "Contact",
     "phone": "Téléphone / WhatsApp",
@@ -439,7 +439,7 @@
   },
   "Privacy": {
     "title": "Politique de confidentialité",
-    "metaDescription": "Comment Amr Salem Studio traite les données personnelles sur ce site.",
+    "metaDescription": "Politique de confidentialité d'Amr Salem Studio : données collectées via les formulaires et cookies, finalités, sous-traitants et exercice de vos droits.",
     "intro": "Cette politique explique quelles données personnelles sont traitées lorsque vous visitez ce site ou nous contactez, et quels sont vos droits.",
     "controllerTitle": "Responsable du traitement",
     "controllerText": "Responsable du traitement des données sur ce site :",

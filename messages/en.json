@@ -1,7 +1,7 @@
 {
   "Meta": {
     "homeTitle": "Web Design & SEO Agency – Fast Next.js Websites | Amr Salem Studio",
-    "homeDescription": "Web design agency building fast Next.js websites, WordPress sites and Shopify stores, with technical SEO built in from day one to rank on Google. Founded by developer Amr Salem in 2016.",
+    "homeDescription": "Web design agency building fast Next.js websites, WordPress sites and Shopify stores, with technical SEO built in from day one to rank on Google.",
     "ogDescription": "We turn your digital vision into a fast, beautifully designed website built to rank at the top of search results.",
     "ogTitle": "Web design that ranks on Google",
     "orgDescription": "Web design and development studio: Next.js, WordPress, Shopify and search engine optimization (SEO)."
@@ -422,7 +422,7 @@
   },
   "Legal": {
     "title": "Imprint",
-    "metaDescription": "Legal information and contact details for Amr Salem Studio.",
+    "metaDescription": "Legal notice for Amr Salem Studio: who runs this website, the studio's location in Alexandria, Egypt, how to contact us and the terms for using our content.",
     "provider": "Website owner",
     "contact": "Contact",
     "phone": "Phone / WhatsApp",
@@ -434,7 +434,7 @@
   },
   "Privacy": {
     "title": "Privacy Policy",
-    "metaDescription": "How Amr Salem Studio processes personal data on this website.",
+    "metaDescription": "Privacy policy of Amr Salem Studio: what data we collect through contact forms and cookies, why we use it, who processes it and how to request deletion.",
     "intro": "This policy explains which personal data is processed when you visit this website or contact us, and which rights you have.",
     "controllerTitle": "Controller",
     "controllerText": "Responsible for data processing on this website:",

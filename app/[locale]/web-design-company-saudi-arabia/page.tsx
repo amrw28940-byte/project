@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { ORG_ID, organizationNode } from "@/lib/schema";
 import JsonLd from "@/components/JsonLd";
+import LocalShowcase from "@/components/LocalShowcase";
+import { setRequestLocale } from "next-intl/server";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import SaudiDesignClient from './SaudiDesignClient';
 import AreaLinks from "@/components/AreaLinks";
@@ -8,7 +10,7 @@ import AreaLinks from "@/components/AreaLinks";
 import { FAQS } from "./faqs";
 export const metadata: Metadata = {
   title: 'شركة تصميم مواقع الكترونية في السعودية | حلول رقمية بمعايير عالمية',
-  description: 'أفضل شركة تصميم مواقع الكترونية في السعودية (الرياض، جدة، الدمام). نصمم مواقع شركات ومتاجر إلكترونية فائقة السرعة بـ Next.js وووردبريس مع ربط مدى، تمارا، تابي، وتصدر نتائج جوجل SEO.',
+  description: 'شركة تصميم مواقع الكترونية في السعودية: مواقع شركات ومتاجر سريعة للرياض وجدة والدمام وكل المدن، مع ربط مدى وتابي وتمارا وتصدر نتائج جوجل.',
   keywords: [
     'شركة تصميم مواقع الكترونية في السعودية',
     'تصميم مواقع الرياض',
@@ -38,6 +40,7 @@ export const metadata: Metadata = {
 };
 
 export default function WebsiteDesignSaudiArabiaPage() {
+  setRequestLocale("ar");
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -100,6 +103,7 @@ export default function WebsiteDesignSaudiArabiaPage() {
     <>
       <JsonLd data={jsonLd} />
       <SaudiDesignClient />
+      <LocalShowcase pricingHeading="أسعار تصميم المواقع في السعودية" />
       <AreaLinks place="السعودية" regions={["riyadh", "jeddah", "saudi"]} cities={[{ name: "الرياض", href: "/ar/web-design-company-riyadh" }, { name: "جدة", href: "/ar/web-design-company-jeddah" }]} />
     </>
   );

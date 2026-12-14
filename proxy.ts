@@ -1,7 +1,7 @@
 import createMiddleware from "next-intl/middleware";
 import { NextResponse, type NextRequest } from "next/server";
 import { routing } from "./i18n/routing";
-import { COUNTRY_COOKIE, LOCALE_COOKIE, isBot, resolveLocale } from "./i18n/geo";
+import { COUNTRY_COOKIE, LOCALE_COOKIE, resolveLocale } from "./i18n/geo";
 
 const intl = createMiddleware(routing);
 
@@ -19,20 +19,16 @@ export default function proxy(request: NextRequest) {
   }
 
   if (pathname === "/") {
-    if (isBot(request.headers.get("user-agent"))) {
-      response = NextResponse.next();
-    } else {
-      const locale = resolveLocale({
-        cookie: request.cookies.get(LOCALE_COOKIE)?.value,
-        country,
-        acceptLanguage: request.headers.get("accept-language"),
-      });
-      const url = request.nextUrl.clone();
-      url.pathname = `/${locale}`;
-      response = NextResponse.redirect(url, 302);
-    }
+    const locale = resolveLocale({
+      cookie: request.cookies.get(LOCALE_COOKIE)?.value,
+      country,
+      acceptLanguage: request.headers.get("accept-language"),
+    });
+    const url = request.nextUrl.clone();
+    url.pathname = `/${locale}`;
+    response = NextResponse.redirect(url, 302);
     response.headers.set("Cache-Control", "private, no-store");
-    response.headers.set("Vary", "Cookie, Accept-Language, User-Agent");
+    response.headers.set("Vary", "Cookie, Accept-Language");
   } else {
     response = intl(request);
   }

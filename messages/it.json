@@ -1,7 +1,7 @@
 {
   "Meta": {
     "homeTitle": "Web agency: realizzazione siti web e SEO | Amr Salem Studio",
-    "homeDescription": "Web agency specializzata nella realizzazione di siti web veloci in Next.js, siti WordPress ed e-commerce Shopify, con posizionamento SEO integrato fin dal primo giorno per scalare Google.",
+    "homeDescription": "Web agency per siti veloci in Next.js, siti WordPress ed e-commerce Shopify, con posizionamento SEO integrato fin dal primo giorno per scalare Google.",
     "ogDescription": "Trasformiamo la tua visione digitale in un sito veloce e curato, progettato per arrivare in cima ai risultati di ricerca.",
     "ogTitle": "Siti web che si posizionano su Google",
     "orgDescription": "Studio di web design e sviluppo: Next.js, WordPress, Shopify e ottimizzazione per i motori di ricerca (SEO)."
@@ -422,7 +422,7 @@
   },
   "Legal": {
     "title": "Note legali",
-    "metaDescription": "Note legali e contatti di Amr Salem Studio.",
+    "metaDescription": "Note legali di Amr Salem Studio: responsabile del sito, sede ad Alessandria d'Egitto, recapiti per contattarci e condizioni d'uso dei contenuti.",
     "provider": "Titolare del sito",
     "contact": "Contatti",
     "phone": "Telefono / WhatsApp",
@@ -434,7 +434,7 @@
   },
   "Privacy": {
     "title": "Privacy policy",
-    "metaDescription": "Come Amr Salem Studio tratta i dati personali su questo sito.",
+    "metaDescription": "Privacy policy di Amr Salem Studio: quali dati raccogliamo con moduli e cookie, perché li usiamo, chi li tratta e come esercitare i tuoi diritti.",
     "intro": "Questa informativa spiega quali dati personali vengono trattati quando visiti questo sito o ci contatti, e quali diritti hai.",
     "controllerTitle": "Titolare del trattamento",
     "controllerText": "Titolare del trattamento dei dati su questo sito:",

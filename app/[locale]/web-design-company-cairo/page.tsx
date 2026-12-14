@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { ORG_ID, organizationNode } from "@/lib/schema";
 import JsonLd from "@/components/JsonLd";
+import LocalShowcase from "@/components/LocalShowcase";
+import { setRequestLocale } from "next-intl/server";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import CairoDesignClient from './CairoDesignClient';
 import { AREA_LINKS } from "@/content/areas";
@@ -8,7 +10,7 @@ import { AREA_LINKS } from "@/content/areas";
 import { FAQS } from "./faqs";
 export const metadata: Metadata = {
   title: 'شركة تصميم مواقع الكترونية في القاهرة | برمجة مواقع ومتاجر متصدرة',
-  description: 'أفضل شركة تصميم مواقع الكترونية في القاهرة (مدينة نصر، مصر الجديدة، التجمع الخامس، المعادي، وسط البلد، العاصمة الإدارية). نصمم مواقع شركات وعقارات ومتاجر إلكترونية فائقة السرعة بـ Next.js وووردبريس مع ربط Paymob، فوري، بوسطة، وتصدر جوجل SEO.',
+  description: 'شركة تصميم مواقع الكترونية في القاهرة: مواقع شركات وعقارات ومتاجر سريعة لمدينة نصر والتجمع والمعادي والعاصمة الإدارية، مع ربط Paymob وفوري وتصدر جوجل.',
   keywords: [
     'شركة تصميم مواقع الكترونية في القاهرة',
     'تصميم مواقع القاهرة',
@@ -39,6 +41,7 @@ export const metadata: Metadata = {
 };
 
 export default function WebsiteDesignCairoPage() {
+  setRequestLocale("ar");
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -101,6 +104,7 @@ export default function WebsiteDesignCairoPage() {
     <>
       <JsonLd data={jsonLd} />
       <CairoDesignClient locations={AREA_LINKS.filter((l) => (l.category === "cairo" || l.category === "giza") && l.href !== "/ar/web-design-company-cairo")} />
+      <LocalShowcase pricingHeading="أسعار تصميم المواقع في القاهرة" />
     </>
   );
 }

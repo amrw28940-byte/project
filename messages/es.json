@@ -1,7 +1,7 @@
 {
   "Meta": {
     "homeTitle": "Agencia de diseño web y SEO – webs rápidas con Next.js | Amr Salem Studio",
-    "homeDescription": "Agencia de diseño web que crea sitios Next.js ultrarrápidos, webs en WordPress y tiendas Shopify, con posicionamiento SEO integrado desde el primer día para aparecer en lo más alto de Google.",
+    "homeDescription": "Agencia de diseño web: sitios Next.js ultrarrápidos, webs en WordPress y tiendas Shopify, con SEO integrado desde el primer día para posicionar en Google.",
     "ogDescription": "Convertimos tu visión digital en una web rápida y cuidada, creada para posicionarse en lo más alto de los resultados de búsqueda.",
     "ogTitle": "Diseño web que se posiciona en Google",
     "orgDescription": "Estudio de diseño y desarrollo web: Next.js, WordPress, Shopify y posicionamiento en buscadores (SEO)."
@@ -422,7 +422,7 @@
   },
   "Legal": {
     "title": "Aviso legal",
-    "metaDescription": "Aviso legal y datos de contacto de Amr Salem Studio.",
+    "metaDescription": "Aviso legal de Amr Salem Studio: responsable del sitio web, ubicación en Alejandría (Egipto), datos de contacto y condiciones de uso del contenido.",
     "provider": "Titular del sitio web",
     "contact": "Contacto",
     "phone": "Teléfono / WhatsApp",
@@ -434,7 +434,7 @@
   },
   "Privacy": {
     "title": "Política de privacidad",
-    "metaDescription": "Cómo trata Amr Salem Studio los datos personales en esta web.",
+    "metaDescription": "Política de privacidad de Amr Salem Studio: qué datos recogemos con formularios y cookies, para qué los usamos y cómo ejercer tus derechos sobre ellos.",
     "intro": "Esta política explica qué datos personales se tratan cuando visitas esta web o nos contactas, y qué derechos tienes.",
     "controllerTitle": "Responsable del tratamiento",
     "controllerText": "Responsable del tratamiento de datos en esta web:",

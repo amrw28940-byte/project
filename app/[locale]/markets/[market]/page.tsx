@@ -4,6 +4,9 @@ import { ChevronDown } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { MARKETS, findMarket, type Market } from "@/content/markets";
+import { CITIES, CITY_LABELS, citiesOfMarket, findCity, type City } from "@/content/cities";
+import Link from "next/link";
+import CityView from "./CityView";
 import { OG_LOCALE, type Locale } from "@/i18n/routing";
 import { getPathname } from "@/i18n/navigation";
 import { absoluteUrl } from "@/lib/site";
@@ -13,20 +16,30 @@ import { ButtonLink, Container, Eyebrow, ForwardArrow, SectionHeading } from "@/
 import Image from "next/image";
 import JsonLd from "@/components/JsonLd";
 import Tilt3D from "@/components/Tilt3D";
-import Pricing from "@/components/home/Pricing";
+import LocalShowcase from "@/components/LocalShowcase";
 import Process from "@/components/home/Process";
 import Contact from "@/components/Contact";
 import FloatingSocials from "@/components/FloatingSocials";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
-  return MARKETS.map((m) => ({ locale: m.locale, market: m.slug }));
+  return [...MARKETS, ...CITIES].map((m) => ({ locale: m.locale, market: m.slug }));
 }
 
-const marketPath = (m: Market) => getPathname({ locale: m.locale, href: { pathname: "/markets/[market]", params: { market: m.slug } } });
+const marketPath = (m: Market | City) => getPathname({ locale: m.locale, href: { pathname: "/markets/[market]", params: { market: m.slug } } });
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/markets/[market]">): Promise<Metadata> {
   const { locale, market: slug } = await params;
+  const city = findCity(locale, slug);
+  if (city) {
+    const path = marketPath(city);
+    return {
+      title: { absolute: city.metaTitle },
+      description: city.metaDescription,
+      alternates: { canonical: path },
+      openGraph: { title: city.metaTitle, description: city.metaDescription, url: path, locale: OG_LOCALE[city.locale], type: "website" },
+    };
+  }
   const m = findMarket(locale, slug);
   if (!m) return {};
   const siblings = MARKETS.filter((x) => x.locale === m.locale);
@@ -42,9 +55,17 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/markets/
 
 export default async function MarketPage({ params }: PageProps<"/[locale]/markets/[market]">) {
   const { locale, market: slug } = await params;
+  const city = findCity(locale, slug);
+  if (city) {
+    const parent = findMarket(locale, city.market);
+    if (!parent) notFound();
+    setRequestLocale(locale);
+    return <CityPage city={city} market={parent} />;
+  }
   const m = findMarket(locale, slug);
   if (!m) notFound();
   setRequestLocale(locale);
+  const cities = citiesOfMarket(locale, m.slug);
   const [t, tc, tp, tn] = await Promise.all([
     getTranslations("Markets"),
     getTranslations("Common"),
@@ -173,7 +194,7 @@ export default async function MarketPage({ params }: PageProps<"/[locale]/market
         </Container>
       </section>
 
-      <Pricing heading={t("pricingTitle")} />
+      <LocalShowcase pricingHeading={t("pricingTitle")} />
       <Process />
 
       <section aria-labelledby="faq-title" className="py-20 sm:py-28">
@@ -193,8 +214,74 @@ export default async function MarketPage({ params }: PageProps<"/[locale]/market
         </Container>
       </section>
 
+      {cities.length > 0 ? (
+        <section aria-labelledby="cities-title" className="border-t border-white/[0.06] py-20 sm:py-24">
+          <Container>
+            <SectionHeading id="cities-title" title={CITY_LABELS[m.locale].citiesTitle(m.countryName)} lead={CITY_LABELS[m.locale].citiesLead} />
+            <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {cities.map((c) => (
+                <li key={c.slug}>
+                  <Link
+                    href={marketPath(c)}
+                    className="group flex h-full flex-col gap-1 rounded-card border border-white/[0.08] bg-white/[0.02] p-5 transition hover:border-brand-400/40"
+                  >
+                    <span className="font-semibold group-hover:text-brand-200">{c.eyebrow}</span>
+                    <span className="text-sm text-muted">{c.landmarks.slice(0, 2).join(" · ")}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Container>
+        </section>
+      ) : null}
+
       <Contact />
       <FloatingSocials />
     </div>
+  );
+}
+
+async function CityPage({ city, market }: { city: City; market: Market }) {
+  const tn = await getTranslations("Nav");
+  const url = absoluteUrl(marketPath(city));
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      organizationNode(),
+      {
+        "@type": "WebPage",
+        "@id": `${url}#webpage`,
+        url,
+        name: city.metaTitle,
+        description: city.metaDescription,
+        inLanguage: city.locale,
+        isPartOf: { "@id": WEBSITE_ID },
+        about: { "@id": `${url}#service` },
+      },
+      {
+        "@type": "Service",
+        "@id": `${url}#service`,
+        name: `${city.h1} ${city.h1Highlight}`,
+        serviceType: "Web design and development",
+        provider: { "@id": ORG_ID },
+        areaServed: { "@type": "City", name: city.nameEn, containedInPlace: { "@type": "Country", name: market.countryName } },
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${url}#faq`,
+        mainEntity: city.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+      },
+      breadcrumbNode([
+        { name: tn("home"), path: `/${city.locale}` },
+        { name: market.navLabel, path: marketPath(market) },
+        { name: city.name, path: marketPath(city) },
+      ]),
+    ],
+  };
+  return (
+    <>
+      <JsonLd data={jsonLd} />
+      <CityView city={city} market={market} cityPath={marketPath} marketPath={marketPath(market)} />
+    </>
   );
 }

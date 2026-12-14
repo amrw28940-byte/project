@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { ORG_ID, organizationNode } from "@/lib/schema";
 import JsonLd from "@/components/JsonLd";
+import LocalShowcase from "@/components/LocalShowcase";
+import { setRequestLocale } from "next-intl/server";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import DubaiDesignClient from './DubaiDesignClient';
 import AreaLinks from "@/components/AreaLinks";
@@ -8,7 +10,7 @@ import AreaLinks from "@/components/AreaLinks";
 import { FAQS } from "./faqs";
 export const metadata: Metadata = {
   title: 'شركة تصميم مواقع الكترونية في دبي | برمجة مواقع ومتاجر متصدرة',
-  description: 'أفضل شركة تصميم مواقع الكترونية في دبي (الخليج التجاري، دبي مارينا، DIFC، جميرا، JLT، جبل علي). نصمم مواقع عقارية، سياحية، شركات، ومتاجر إلكترونية فائقة السرعة بـ Next.js وووردبريس مع ربط Stripe، تابي، تمارا، وتصدر جوجل SEO.',
+  description: 'شركة تصميم مواقع الكترونية في دبي: مواقع عقارية وسياحية وشركات ومتاجر سريعة ثنائية اللغة بـ Next.js وووردبريس، مع ربط Stripe وتابي وتمارا وتصدر جوجل.',
   keywords: [
     'شركة تصميم مواقع الكترونية في دبي',
     'تصميم مواقع الكترونية في دبي',
@@ -40,6 +42,7 @@ export const metadata: Metadata = {
 };
 
 export default function WebsiteDesignDubaiPage() {
+  setRequestLocale("ar");
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -111,6 +114,7 @@ export default function WebsiteDesignDubaiPage() {
     <>
       <JsonLd data={jsonLd} />
       <DubaiDesignClient />
+      <LocalShowcase pricingHeading="أسعار تصميم المواقع في دبي" />
       <AreaLinks place="دبي" regions={["dubai"]} />
     </>
   );

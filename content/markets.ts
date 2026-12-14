@@ -143,7 +143,7 @@ export const MARKETS: Market[] = [
     navLabel: "Création de site web en France",
     metaTitle: "Création de site web et référencement SEO pour les entreprises en France",
     metaDescription:
-      "Agence web pour les entreprises en France : sites Next.js et WordPress, boutiques Shopify et référencement naturel. Offres à prix fixe dès 155 €, conformes au RGPD.",
+      "Agence web pour les entreprises en France : sites Next.js et WordPress, boutiques Shopify et SEO. Offres à prix fixe dès 155 €, conformes au RGPD.",
     eyebrow: "Création de site web pour la France",
     h1: "Des sites rapides et bien référencés",
     h1Highlight: "pour les entreprises françaises",
@@ -180,7 +180,7 @@ export const MARKETS: Market[] = [
     navLabel: "Création de site web au Maroc",
     metaTitle: "Création de site web et e-commerce au Maroc – sites bilingues français-arabe",
     metaDescription:
-      "Création de sites web et de boutiques en ligne pour les entreprises au Maroc : sites bilingues français-arabe, paiement à la livraison, référencement SEO. Prix fixes dès 155 €.",
+      "Création de sites web et boutiques en ligne au Maroc : sites bilingues français-arabe, paiement à la livraison et SEO. Prix fixes dès 155 €.",
     eyebrow: "Création de site web pour le Maroc",
     h1: "Des sites bilingues français-arabe",
     h1Highlight: "pour les entreprises au Maroc",
@@ -217,7 +217,7 @@ export const MARKETS: Market[] = [
     navLabel: "Diseño web en España",
     metaTitle: "Diseño web y posicionamiento SEO para empresas en España",
     metaDescription:
-      "Agencia de diseño web para empresas en España: webs rápidas con Next.js y WordPress, tiendas Shopify y posicionamiento SEO. Precios fijos desde 145 €, adaptadas al RGPD.",
+      "Agencia de diseño web en España: webs rápidas con Next.js y WordPress, tiendas Shopify y SEO. Precios fijos desde 145 €, adaptadas al RGPD.",
     eyebrow: "Diseño web para España",
     h1: "Webs rápidas y bien posicionadas",
     h1Highlight: "para empresas en España",
@@ -254,7 +254,7 @@ export const MARKETS: Market[] = [
     navLabel: "Diseño de páginas web en México",
     metaTitle: "Diseño de páginas web y tiendas en línea para negocios en México",
     metaDescription:
-      "Diseño de páginas web, tiendas en línea y posicionamiento SEO para negocios en México. Pagos con Mercado Pago y OXXO, aviso de privacidad, precios fijos desde 145 €.",
+      "Diseño de páginas web, tiendas en línea y SEO para negocios en México. Pagos con Mercado Pago y OXXO, aviso de privacidad y precios fijos.",
     eyebrow: "Diseño web para México",
     h1: "Páginas web y tiendas en línea",
     h1Highlight: "para negocios en México",
@@ -328,7 +328,7 @@ export const MARKETS: Market[] = [
     navLabel: "Разработка сайтов для России",
     metaTitle: "Разработка сайтов и SEO-продвижение для бизнеса в России",
     metaDescription:
-      "Разработка сайтов и интернет-магазинов для бизнеса в России: WordPress и Next.js, продвижение в Яндексе и Google, оплата через ЮKassa и СБП. Фиксированные цены от $135.",
+      "Разработка сайтов и интернет-магазинов для бизнеса в России: WordPress и Next.js, продвижение в Яндексе и Google, оплата ЮKassa и СБП.",
     eyebrow: "Разработка сайтов для России",
     h1: "Быстрые сайты и интернет-магазины",
     h1Highlight: "для бизнеса в России",

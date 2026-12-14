@@ -8,6 +8,7 @@ import { fontVariables } from "@/lib/fonts";
 import { LOCALES, OG_LOCALE, dirOf, routing } from "@/i18n/routing";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import VideoTicker from "@/components/VideoTicker";
 import WebMCPProvider from "@/components/WebMCPProvider";
 import LanguageBanner from "@/components/LanguageBanner";
 import Consent from "@/components/consent/Consent";
@@ -70,6 +71,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
           <main id="main" className="flex-1 w-full">
             {children}
           </main>
+          <VideoTicker locale={locale} />
           <Footer />
           <LanguageBanner />
           {process.env.NEXT_PUBLIC_GA_ID || process.env.NEXT_PUBLIC_YANDEX_METRIKA_ID ? <Consent /> : null}

@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     canonical: "/",
     languages: {
       ...Object.fromEntries(LOCALES.map((l) => [l, `/${l}`])),
-      "x-default": "/",
+      "x-default": "/ar",
     },
   },
   openGraph: {

@@ -61,12 +61,5 @@ export function resolveLocale(input: {
   return browser ?? DEFAULT_LOCALE;
 }
 
-const BOT_RE =
-  /bot|crawl|spider|slurp|bingpreview|mediapartners|adsbot|yandex|baidu|duckduck|facebookexternalhit|embedly|quora link preview|whatsapp|telegrambot|applebot|petalbot|semrush|ahrefs|mj12|dotbot|lighthouse|pagespeed|gtmetrix|headlesschrome/i;
-
-export function isBot(userAgent: string | null | undefined) {
-  return !userAgent || BOT_RE.test(userAgent);
-}
-
 export const LOCALE_COOKIE = "NEXT_LOCALE";
 export const COUNTRY_COOKIE = "geo_country";

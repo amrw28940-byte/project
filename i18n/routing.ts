@@ -3,7 +3,7 @@ import { defineRouting } from "next-intl/routing";
 export const LOCALES = ["ar", "en", "fr", "de", "es", "it", "ru"] as const;
 export type Locale = (typeof LOCALES)[number];
 
-export const DEFAULT_LOCALE: Locale = "en";
+export const DEFAULT_LOCALE: Locale = "ar";
 
 export const RTL_LOCALES: readonly Locale[] = ["ar"];
 export const dirOf = (locale: Locale) => (RTL_LOCALES.includes(locale) ? "rtl" : "ltr");
@@ -162,6 +162,9 @@ export const TRANSLATED: Partial<Record<AppPathname, readonly Locale[]>> = {
   "/about": LOCALES,
   "/services/seo": LOCALES,
   "/services/shopify": LOCALES,
+  "/services/wordpress": LOCALES,
+  "/services/landing-pages": LOCALES,
+  "/services/ai-video": LOCALES,
 };
 
 export const AVAILABLE: Record<AppPathname, readonly Locale[]> = Object.fromEntries(

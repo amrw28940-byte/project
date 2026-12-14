@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { ORG_ID, organizationNode } from "@/lib/schema";
 import JsonLd from "@/components/JsonLd";
+import LocalShowcase from "@/components/LocalShowcase";
+import { setRequestLocale } from "next-intl/server";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import SharjahDesignClient from './SharjahDesignClient';
 import AreaLinks from "@/components/AreaLinks";
@@ -8,7 +10,7 @@ import AreaLinks from "@/components/AreaLinks";
 import { FAQS } from "./faqs";
 export const metadata: Metadata = {
   title: 'شركة تصميم مواقع الكترونية في الشارقة | برمجة مواقع ومتاجر متصدرة',
-  description: 'أفضل شركة تصميم مواقع الكترونية في الشارقة (المجاز، مويلح، الخان، النهدة، الصناعية، SAIF Zone، الحمرية). نصمم مواقع شركات ومصانع وعقارات ومتاجر إلكترونية فائقة السرعة بـ Next.js وووردبريس مع ربط Stripe، تابي، تمارا، وتصدر جوجل SEO.',
+  description: 'شركة تصميم مواقع الكترونية في الشارقة: مواقع شركات ومصانع وعقارات ومتاجر سريعة ثنائية اللغة بـ Next.js وووردبريس، مع ربط تابي وتمارا وتصدر جوجل.',
   keywords: [
     'شركة تصميم مواقع الكترونية في الشارقة',
     'تصميم مواقع الكترونية في الشارقة',
@@ -40,6 +42,7 @@ export const metadata: Metadata = {
 };
 
 export default function WebsiteDesignSharjahPage() {
+  setRequestLocale("ar");
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -105,6 +108,7 @@ export default function WebsiteDesignSharjahPage() {
     <>
       <JsonLd data={jsonLd} />
       <SharjahDesignClient />
+      <LocalShowcase pricingHeading="أسعار تصميم المواقع في الشارقة" />
       <AreaLinks place="الشارقة" regions={["sharjah"]} />
     </>
   );

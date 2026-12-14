@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { ORG_ID, organizationNode } from "@/lib/schema";
 import JsonLd from "@/components/JsonLd";
+import LocalShowcase from "@/components/LocalShowcase";
+import { setRequestLocale } from "next-intl/server";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import RiyadhDesignClient from './RiyadhDesignClient';
 import AreaLinks from "@/components/AreaLinks";
@@ -8,7 +10,7 @@ import AreaLinks from "@/components/AreaLinks";
 import { FAQS } from "./faqs";
 export const metadata: Metadata = {
   title: 'شركة تصميم مواقع الكترونية في الرياض | برمجة مواقع ومتاجر متصدرة',
-  description: 'أفضل شركة تصميم مواقع الكترونية في الرياض (الملقا، العليا، الياسمين، النرجس، KAFD). نصمم مواقع شركات ومتاجر إلكترونية فائقة السرعة بـ Next.js وووردبريس مع ربط مدى، تمارا، تابي، وتصدر جوجل SEO.',
+  description: 'شركة تصميم مواقع الكترونية في الرياض: مواقع شركات ومتاجر سريعة لأحياء العليا والملقا والياسمين والنرجس، مع ربط مدى وتابي وتمارا وتصدر نتائج جوجل.',
   keywords: [
     'شركة تصميم مواقع الكترونية في الرياض',
     'تصميم مواقع الرياض',
@@ -39,6 +41,7 @@ export const metadata: Metadata = {
 };
 
 export default function WebsiteDesignRiyadhPage() {
+  setRequestLocale("ar");
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -99,6 +102,7 @@ export default function WebsiteDesignRiyadhPage() {
     <>
       <JsonLd data={jsonLd} />
       <RiyadhDesignClient />
+      <LocalShowcase pricingHeading="أسعار تصميم المواقع في الرياض" />
       <AreaLinks place="الرياض" regions={["riyadh"]} />
     </>
   );

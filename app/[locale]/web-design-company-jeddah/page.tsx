@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { ORG_ID, organizationNode } from "@/lib/schema";
 import JsonLd from "@/components/JsonLd";
+import LocalShowcase from "@/components/LocalShowcase";
+import { setRequestLocale } from "next-intl/server";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import JeddahDesignClient from './JeddahDesignClient';
 import AreaLinks from "@/components/AreaLinks";
@@ -8,7 +10,7 @@ import AreaLinks from "@/components/AreaLinks";
 import { FAQS } from "./faqs";
 export const metadata: Metadata = {
   title: 'شركة تصميم مواقع الكترونية في جدة | برمجة مواقع ومتاجر متصدرة',
-  description: 'أفضل شركة تصميم مواقع الكترونية في جدة (طريق الملك، التحلية، الروضة، أبحر، الشاطئ، السلامة). نصمم مواقع شركات، سياحة، استيراد، ومتاجر إلكترونية فائقة السرعة بـ Next.js وووردبريس مع ربط مدى، تمارا، تابي، وتصدر جوجل SEO.',
+  description: 'شركة تصميم مواقع الكترونية في جدة: مواقع شركات وسياحة واستيراد ومتاجر سريعة لأحياء جدة من البلد إلى أبحر، مع ربط مدى وتابي وتمارا وتصدر نتائج جوجل.',
   keywords: [
     'شركة تصميم مواقع الكترونية في جدة',
     'تصميم مواقع جدة',
@@ -40,6 +42,7 @@ export const metadata: Metadata = {
 };
 
 export default function WebsiteDesignJeddahPage() {
+  setRequestLocale("ar");
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -101,6 +104,7 @@ export default function WebsiteDesignJeddahPage() {
     <>
       <JsonLd data={jsonLd} />
       <JeddahDesignClient />
+      <LocalShowcase pricingHeading="أسعار تصميم المواقع في جدة" />
       <AreaLinks place="جدة" regions={["jeddah"]} />
     </>
   );

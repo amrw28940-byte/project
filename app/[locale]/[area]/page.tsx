@@ -13,7 +13,7 @@ import { whatsappLink } from "@/lib/nav";
 import { ButtonLink, Container, Eyebrow, ForwardArrow, SectionHeading } from "@/components/ui";
 import JsonLd from "@/components/JsonLd";
 import Tilt3D from "@/components/Tilt3D";
-import Pricing from "@/components/home/Pricing";
+import LocalShowcase from "@/components/LocalShowcase";
 import Process from "@/components/home/Process";
 import Contact from "@/components/Contact";
 import FloatingSocials from "@/components/FloatingSocials";
@@ -254,7 +254,7 @@ export default async function AreaPage({ params }: PageProps<"/[locale]/[area]">
         </Container>
       </section>
 
-      <Pricing heading={`أسعار تصميم المواقع في ${a.name}`} />
+      <LocalShowcase pricingHeading={`أسعار تصميم المواقع في ${a.name}`} />
       <Process />
 
       <section aria-labelledby="faq-title" className="py-20 sm:py-28">

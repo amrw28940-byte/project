@@ -1,15 +1,18 @@
 import type { MetadataRoute } from "next";
 import { client } from "@/sanity/lib/client";
 import { absoluteUrl } from "@/lib/site";
-import { AVAILABLE, LOCALES, type StaticPathname as AppPathname } from "@/i18n/routing";
+import { AVAILABLE, type StaticPathname as AppPathname } from "@/i18n/routing";
 import { localizedPath } from "@/i18n/seo";
 import { PUBLISHED, blogLocales } from "@/lib/blog";
 import type { Locale } from "@/i18n/routing";
 import { getPathname } from "@/i18n/navigation";
 import { MARKETS, type Market } from "@/content/markets";
+import { CITIES, CITIES_UPDATED, type City } from "@/content/cities";
 import { AREAS, AREAS_UPDATED, areaPath } from "@/content/areas";
 
 export const revalidate = 3600;
+
+const PAGES_UPDATED = "2026-12-14";
 
 type Freq = NonNullable<MetadataRoute.Sitemap[number]["changeFrequency"]>;
 
@@ -72,28 +75,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       locales.length > 1
         ? {
             ...Object.fromEntries(locales.map((l) => [l, absoluteUrl(localizedPath(l, r.path))])),
-            ...(r.path === "/" ? { "x-default": absoluteUrl("/") } : {}),
+            ...(r.path === "/" ? { "x-default": absoluteUrl("/ar") } : {}),
           }
         : undefined;
     return locales.map((l) => ({
       url: absoluteUrl(localizedPath(l, r.path)),
+      lastModified: PAGES_UPDATED,
       changeFrequency: r.changeFrequency,
       priority: r.priority,
       ...(languages ? { alternates: { languages } } : {}),
     }));
   });
-
-  const rootEntry: MetadataRoute.Sitemap[number] = {
-    url: absoluteUrl("/"),
-    changeFrequency: "weekly",
-    priority: 1,
-    alternates: {
-      languages: {
-        ...Object.fromEntries(LOCALES.map((l) => [l, absoluteUrl(localizedPath(l, "/"))])),
-        "x-default": absoluteUrl("/"),
-      },
-    },
-  };
 
   const postUrl = (l: string, slug: string) => absoluteUrl(`/${l}/blog/${encodeURIComponent(slug)}`);
   const postEntries: MetadataRoute.Sitemap = posts.map((p) => {
@@ -110,12 +102,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     };
   });
 
-  const marketUrl = (m: Market) =>
+  const marketUrl = (m: Market | City) =>
     absoluteUrl(getPathname({ locale: m.locale, href: { pathname: "/markets/[market]", params: { market: m.slug } } }));
   const marketEntries: MetadataRoute.Sitemap = MARKETS.map((m) => {
     const siblings = MARKETS.filter((x) => x.locale === m.locale);
     return {
       url: marketUrl(m),
+      lastModified: PAGES_UPDATED,
       changeFrequency: "monthly",
       priority: 0.9,
       ...(siblings.length > 1
@@ -124,6 +117,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     };
   });
 
+  const cityEntries: MetadataRoute.Sitemap = CITIES.map((c) => ({
+    url: marketUrl(c),
+    lastModified: CITIES_UPDATED,
+    changeFrequency: "monthly",
+    priority: 0.7,
+  }));
+
   const areaEntries: MetadataRoute.Sitemap = AREAS.map((a) => ({
     url: absoluteUrl(areaPath(a)),
     lastModified: AREAS_UPDATED,
@@ -131,5 +131,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }));
 
-  return [rootEntry, ...staticEntries, ...marketEntries, ...areaEntries, ...postEntries];
+  return [...staticEntries, ...marketEntries, ...cityEntries, ...areaEntries, ...postEntries];
 }

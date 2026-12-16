@@ -13,6 +13,7 @@ export type PostDoc = {
   slug?: { _type: "slug"; current: string };
   excerpt?: string;
   mainImage?: { alt?: string; title?: string; [k: string]: unknown };
+  localizedImages?: Record<string, { asset?: unknown; [k: string]: unknown } | undefined>;
   htmlImagesGallery?: { _key: string; alt?: string; [k: string]: unknown }[];
   fullHtmlCode?: string;
   body?: Block[];
@@ -90,7 +91,7 @@ export function applySegments(
   const copy: PostDoc = structuredClone(doc);
 
   copy.title = t("title", doc.title) as string | undefined;
-  copy.excerpt = t("excerpt", doc.excerpt) as string | undefined;
+  copy.excerpt = doc.excerpt && shorten(t("excerpt", doc.excerpt) as string, 250);
   if (copy.mainImage) {
     copy.mainImage.alt = t("mainImage.alt", doc.mainImage?.alt) as string | undefined;
     copy.mainImage.title = t("mainImage.title", doc.mainImage?.title) as string | undefined;
@@ -120,14 +121,29 @@ export function applySegments(
   return copy;
 }
 
+const CYRILLIC: Record<string, string> = {
+  а: "a", б: "b", в: "v", г: "g", д: "d", е: "e", ё: "e", ж: "zh", з: "z", и: "i", й: "j", к: "k", л: "l", м: "m", н: "n", о: "o", п: "p",
+  р: "r", с: "s", т: "t", у: "u", ф: "f", х: "h", ц: "c", ч: "ch", ш: "sh", щ: "shch", ъ: "", ы: "y", ь: "", э: "e", ю: "yu", я: "ya",
+};
+
+export function shorten(input: string, max: number): string {
+  if (input.length <= max) return input;
+  return input.slice(0, max - 1).replace(/\s+\S*$/, "").replace(/[\s,;:.]+$/, "") + "…";
+}
+
 export function toSlug(input: string): string {
   return input
+    .replace(/[а-яё]/gi, (c) => CYRILLIC[c.toLowerCase()] ?? "")
+    .replace(/['’]/g, " ")
     .normalize("NFKD")
     .replace(/[̀-ͯ]/g, "")
     .toLowerCase()
     .replace(/ß/g, "ss")
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "")
+    .split("-")
+    .slice(0, 10)
+    .join("-")
     .slice(0, 96)
     .replace(/-+$/g, "");
 }

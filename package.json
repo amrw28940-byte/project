@@ -14,7 +14,6 @@
     "migrate:language": "tsx --env-file-if-exists=.env.local scripts/sanity-set-language.ts"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.17.0",
     "@portabletext/react": "^8.0.1",
     "@sanity/client": "^8.18.0",
     "@sanity/document-internationalization": "^7.0.1",

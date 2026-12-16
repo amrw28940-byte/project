@@ -1,6 +1,7 @@
 import React from 'react'
 import { defineField, defineType, useFormValue } from 'sanity'
 import { projectId, dataset } from '../env'
+import { TRANSLATION_LOCALES } from '../lib/translateRequest'
 function ImageUrlCopier(props: any) {
   const { renderDefault, path } = props
   const parentPath = path.slice(0, -1)
@@ -165,6 +166,17 @@ export const postType = defineType({
           title: 'عنوان الصورة (Image Title)',
         },
       ],
+    }),
+    defineField({
+      name: 'localizedImages',
+      title: '🌍 صورة مختلفة لكل لغة (اختياري)',
+      description: 'اللغة اللي تسيبها فاضية هتاخد الصورة البارزة اللي فوق تلقائياً.',
+      type: 'object',
+      options: { collapsible: true, collapsed: true, columns: 2 },
+      hidden: ({ document }) => Boolean(document?.language && document.language !== 'ar'),
+      fields: TRANSLATION_LOCALES.map(({ id, title }) =>
+        defineField({ name: id, title, type: 'image', options: { hotspot: true } })
+      ),
     }),
     defineField({
       name: 'category',

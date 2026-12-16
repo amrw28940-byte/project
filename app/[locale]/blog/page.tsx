@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { client, urlFor } from "@/sanity/lib/client";
-import { notFound } from "next/navigation";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { SITE_NAME, SITE_URL, absoluteUrl } from "@/lib/site";
 import { LOCALES, OG_LOCALE, type Locale } from "@/i18n/routing";
@@ -68,7 +67,6 @@ export default async function BlogPage({ params }: PageProps<"/[locale]/blog">) 
   const locale = (await params).locale as Locale;
   setRequestLocale(locale);
   const [posts, t, messages] = await Promise.all([getPosts(locale), getTranslations("BlogPage"), getMessages()]);
-  if (locale !== "ar" && posts.length === 0) notFound();
   const categories = messages.BlogCategories as unknown as Record<string, { value: string; label: string }>;
 
   const jsonLd = {

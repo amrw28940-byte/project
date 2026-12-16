@@ -165,6 +165,7 @@ export const TRANSLATED: Partial<Record<AppPathname, readonly Locale[]>> = {
   "/services/wordpress": LOCALES,
   "/services/landing-pages": LOCALES,
   "/services/ai-video": LOCALES,
+  "/blog": LOCALES,
 };
 
 export const AVAILABLE: Record<AppPathname, readonly Locale[]> = Object.fromEntries(

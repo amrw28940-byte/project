@@ -84,7 +84,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       <Process />
       <About />
       <Testimonials />
-      {locale === "ar" ? <LatestPosts /> : null}
+      <LatestPosts locale={locale} />
       <FinalCta />
       <Contact />
       <FloatingSocials />

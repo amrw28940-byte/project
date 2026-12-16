@@ -1,6 +1,7 @@
+import { revalidatePath } from "next/cache";
 import { NextResponse, type NextRequest } from "next/server";
 import { TARGET_LOCALES, type TargetLocale } from "@/lib/translate/glossary";
-import { translatePost } from "@/lib/translate/sanity";
+import { translatePost, writeClient } from "@/lib/translate/sanity";
 import { apiVersion, projectId } from "@/sanity/env";
 
 export const runtime = "nodejs";
@@ -10,9 +11,7 @@ const ALLOWED_ROLES = new Set(["administrator", "editor"]);
 
 type SanityUser = { id: string; name?: string; role?: string; roles?: { name: string }[] };
 
-async function verifySanityUser(request: NextRequest): Promise<SanityUser | null> {
-  const token = request.headers.get("authorization")?.match(/^Bearer\s+(.+)$/i)?.[1];
-  if (!token) return null;
+async function verifySanityUser(token: string): Promise<SanityUser | null> {
   const res = await fetch(`https://${projectId}.api.sanity.io/v${apiVersion}/users/me`, {
     headers: { authorization: `Bearer ${token}` },
     cache: "no-store",
@@ -25,12 +24,8 @@ async function verifySanityUser(request: NextRequest): Promise<SanityUser | null
 }
 
 export async function POST(request: NextRequest) {
-  const user = await verifySanityUser(request);
-  if (!user) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
-
-  if (!process.env.ANTHROPIC_API_KEY || !process.env.SANITY_API_WRITE_TOKEN) {
-    return NextResponse.json({ error: "server is missing ANTHROPIC_API_KEY or SANITY_API_WRITE_TOKEN" }, { status: 500 });
-  }
+  const token = request.headers.get("authorization")?.match(/^Bearer\s+(.+)$/i)?.[1];
+  if (!token || !(await verifySanityUser(token))) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 
   const body = (await request.json().catch(() => null)) as { documentId?: unknown; locale?: unknown } | null;
   const documentId = typeof body?.documentId === "string" ? body.documentId : "";
@@ -40,7 +35,13 @@ export async function POST(request: NextRequest) {
   }
 
   try {
-    const [result] = await translatePost(documentId, [locale]);
+    const [result] = await translatePost(documentId, [locale], { client: writeClient(token) });
+    if (result.ok) {
+      revalidatePath("/[locale]/blog", "page");
+      revalidatePath("/[locale]/blog/[slug]", "page");
+      revalidatePath("/[locale]", "page");
+      revalidatePath("/sitemap.xml");
+    }
     return NextResponse.json(result, { status: result.ok ? 200 : 502 });
   } catch (error) {
     return NextResponse.json({ error: error instanceof Error ? error.message : "translation failed" }, { status: 500 });

@@ -5,6 +5,7 @@ import { visionTool } from "@sanity/vision";
 import { defineConfig } from "sanity";
 import { structureTool } from "sanity/structure";
 import { documentInternationalization } from "@sanity/document-internationalization";
+import { createPublishAndTranslateAction } from "./sanity/actions/PublishAndTranslateAction";
 import { TranslateAction } from "./sanity/actions/TranslateAction";
 import { apiVersion, dataset, projectId } from "./sanity/env";
 import { schema } from "./sanity/schemaTypes";
@@ -112,7 +113,10 @@ export default defineConfig({
   schema,
   auth: { loginMethod: "token" },
   document: {
-    actions: (prev, context) => (context.schemaType === "post" ? [...prev, TranslateAction] : prev),
+    actions: (prev, context) =>
+      context.schemaType === "post"
+        ? [...prev.map((action) => (action.action === "publish" ? createPublishAndTranslateAction(action) : action)), TranslateAction]
+        : prev,
   },
   studio: {
     components: {

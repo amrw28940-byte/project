@@ -1,15 +1,13 @@
 import { createClient, type SanityClient } from "@sanity/client";
 import { randomUUID } from "node:crypto";
-import Anthropic from "@anthropic-ai/sdk";
 import { applySegments, extractSegments, toSlug, type PostDoc } from "./post";
-import { translateSegments, type TranslationUsage } from "./claude";
+import { translateSegments } from "./google";
 import type { TargetLocale } from "./glossary";
 
 export const SOURCE_LANGUAGE = "ar";
 const METADATA_TYPE = "translation.metadata";
 
-export function writeClient(): SanityClient {
-  const token = process.env.SANITY_API_WRITE_TOKEN;
+export function writeClient(token = process.env.SANITY_API_WRITE_TOKEN): SanityClient {
   if (!token) throw new Error("SANITY_API_WRITE_TOKEN is not set");
   return createClient({
     projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || "xcrcr109",
@@ -39,12 +37,15 @@ async function getSource(client: SanityClient, id: string): Promise<{ doc: PostD
     client.getDocument<PostDoc>(`drafts.${base}`),
     client.getDocument<PostDoc>(base),
   ]);
-  const doc = draft ?? published;
+  const doc = published ?? draft;
   if (!doc || doc._type !== "post") throw new Error(`Post ${base} not found`);
   if (doc.language && doc.language !== SOURCE_LANGUAGE) throw new Error(`Post ${base} is a ${doc.language} translation, translate from the Arabic original`);
   const ids = [draft && `drafts.${base}`, published && base].filter((x): x is string => Boolean(x));
   return { doc: { ...doc, _id: base }, ids };
 }
+
+const currentSlug = (client: SanityClient, id: string) =>
+  client.fetch<string | null>(`*[_id == $id][0].slug.current`, { id });
 
 async function uniqueSlug(client: SanityClient, slug: string, locale: string, selfId: string) {
   const base = toSlug(slug) || `post-${newKey()}`;
@@ -92,55 +93,59 @@ function reference(language: string, ref: string) {
     language,
     _key: newKey(),
     _type: "internationalizedArrayReferenceValue",
-    value: { _type: "reference", _ref: ref, _weak: true, _strengthenOnPublish: { type: "post" } },
+    value: { _type: "reference", _ref: ref, _weak: true },
   };
 }
 
 export type LocaleResult =
-  | { locale: TargetLocale; ok: true; documentId: string; slug: string; created: boolean; usage: TranslationUsage; preview?: PostDoc }
+  | { locale: TargetLocale; ok: true; documentId: string; slug: string; created: boolean; preview?: PostDoc }
   | { locale: TargetLocale; ok: false; error: string };
 
 export async function translatePost(
   sourceId: string,
   locales: readonly TargetLocale[],
-  options: { dryRun?: boolean; client?: SanityClient; anthropic?: Anthropic } = {}
+  options: { dryRun?: boolean; client?: SanityClient } = {}
 ): Promise<LocaleResult[]> {
   const client = options.client ?? writeClient();
-  const anthropic = options.anthropic ?? new Anthropic();
   const { doc: source, ids: sourceIds } = await getSource(client, sourceId);
+  if (!options.dryRun && !sourceIds.includes(source._id)) throw new Error("انشر المقال العربي الأول وبعدها ترجمه");
   const segments = extractSegments(source);
   const results: LocaleResult[] = [];
 
   for (const locale of locales) {
     try {
-      const { slug, translated, usage } = await translateSegments(locale, segments, anthropic);
+      const { slug, translated } = await translateSegments(locale, segments);
       const metadata = await getMetadata(client, source._id);
       const existing = metadata?.translations.find((t) => t.language === locale)?.ref;
       const targetId = existing ? publishedId(existing) : randomUUID();
 
       let doc = applySegments(source, translated, newKey);
       doc = await mapReferences(client, doc, locale);
-      const finalSlug = options.dryRun ? toSlug(slug) : await uniqueSlug(client, slug, locale, targetId);
+      const image = source.localizedImages?.[locale];
+      if (image?.asset) doc.mainImage = { ...image, alt: doc.mainImage?.alt ?? doc.title, title: doc.mainImage?.title };
+      const finalSlug = options.dryRun ? toSlug(slug) : (await currentSlug(client, targetId)) ?? (await uniqueSlug(client, slug, locale, targetId));
 
       const rest = Object.fromEntries(
-        Object.entries(doc).filter(([k]) => !["_rev", "_createdAt", "_updatedAt"].includes(k))
+        Object.entries(doc).filter(([k]) => !["_rev", "_createdAt", "_updatedAt", "author", "categories", "localizedImages"].includes(k))
       ) as PostDoc;
-      const draft: PostDoc = {
+      const post: PostDoc = {
         ...rest,
-        _id: `drafts.${targetId}`,
+        publishedAt: source.publishedAt ?? source._createdAt,
+        _id: targetId,
         _type: "post",
         language: locale,
         slug: { _type: "slug", current: finalSlug },
       };
 
       if (options.dryRun) {
-        results.push({ locale, ok: true, documentId: draft._id, slug: finalSlug, created: !existing, usage, preview: draft });
+        results.push({ locale, ok: true, documentId: post._id, slug: finalSlug, created: !existing, preview: post });
         continue;
       }
 
       const tx = client.transaction();
       if (!source.language) for (const id of sourceIds) tx.patch(id, (p) => p.setIfMissing({ language: SOURCE_LANGUAGE }));
-      tx.createOrReplace(draft);
+      tx.createOrReplace(post);
+      tx.delete(`drafts.${targetId}`);
       if (!existing) {
         const sourceRef = reference(SOURCE_LANGUAGE, source._id);
         const metadataId = metadata?._id ?? randomUUID();
@@ -151,7 +156,7 @@ export async function translatePost(
       }
       await tx.commit();
 
-      results.push({ locale, ok: true, documentId: draft._id, slug: finalSlug, created: !existing, usage });
+      results.push({ locale, ok: true, documentId: post._id, slug: finalSlug, created: !existing });
     } catch (error) {
       results.push({ locale, ok: false, error: error instanceof Error ? error.message : String(error) });
     }

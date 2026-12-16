@@ -1,8 +1,7 @@
 import { writeFileSync } from "node:fs";
 import { createClient } from "@sanity/client";
 import { TARGET_LOCALES, type TargetLocale } from "../lib/translate/glossary";
-import { translatePost, writeClient, type LocaleResult } from "../lib/translate/sanity";
-import { TRANSLATION_MODEL } from "../lib/translate/claude";
+import { translatePost, writeClient } from "../lib/translate/sanity";
 
 const args = process.argv.slice(2);
 const flag = (name: string) => args.includes(`--${name}`);
@@ -11,22 +10,13 @@ const value = (name: string) => {
   return i >= 0 ? args[i + 1] : undefined;
 };
 
-const PRICE = { input: 4, output: 20, cacheRead: 0.2, cacheWrite: 5 };
-
 function usage() {
   console.log(`Usage:
   npm run translate -- --sample <slug-or-id> [--locales en]      translate one post, print it, write nothing
   npm run translate -- --all [--locales en,fr,de,es,it,ru] [--force] [--limit N] [--apply]
 
-  --apply   write drafts to Sanity (without it, --all only lists what would be translated)
-  --force   re-translate locales that already have a translation (their drafts get replaced)`);
-}
-
-function cost(results: LocaleResult[]) {
-  const u = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 };
-  for (const r of results) if (r.ok) for (const k of Object.keys(u) as (keyof typeof u)[]) u[k] += r.usage[k];
-  const usd = (u.input * PRICE.input + u.output * PRICE.output + u.cacheRead * PRICE.cacheRead + u.cacheWrite * PRICE.cacheWrite) / 1e6;
-  return `${u.input} in / ${u.output} out / ${u.cacheRead} cache read tokens ≈ $${usd.toFixed(3)} (${TRANSLATION_MODEL})`;
+  --apply   publish translations to Sanity (without it, --all only lists what would be translated)
+  --force   re-translate locales that already have a translation (the published translations get replaced)`);
 }
 
 function readClient() {
@@ -46,7 +36,6 @@ async function main() {
 
   const sample = value("sample");
   if (sample) {
-    if (!process.env.ANTHROPIC_API_KEY) throw new Error("ANTHROPIC_API_KEY is not set");
     const client = readClient();
     const id = await client.fetch<string | null>(`*[_type == "post" && (_id == $s || slug.current == $s)][0]._id`, { s: sample });
     if (!id) throw new Error(`No post found for "${sample}"`);
@@ -67,7 +56,6 @@ async function main() {
       console.log(`keywords:       ${(p.seoKeywords ?? []).join(" · ")}`);
       console.log(`full document:  ${file}`);
     }
-    console.log(`\n${cost(results)}`);
     return;
   }
 
@@ -88,16 +76,12 @@ async function main() {
 
   console.log(`${plan.length} posts to translate:`);
   for (const p of plan) console.log(`- ${p.title} → ${p.todo.join(", ")}`);
-  if (!flag("apply")) return console.log("\nDry run. Add --apply to translate and save drafts.");
-  if (!process.env.ANTHROPIC_API_KEY) throw new Error("ANTHROPIC_API_KEY is not set");
+  if (!flag("apply")) return console.log("\nDry run. Add --apply to translate and publish.");
 
-  const all: LocaleResult[] = [];
   for (const p of plan) {
     const results = await translatePost(p._id, p.todo, { client });
-    all.push(...results);
     for (const r of results) console.log(r.ok ? `✓ ${p.title} [${r.locale}] → ${r.documentId} (${r.slug})` : `✗ ${p.title} [${r.locale}] ${r.error}`);
   }
-  console.log(`\n${cost(all)}`);
 }
 
 main().catch((e) => {

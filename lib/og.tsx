@@ -152,6 +152,38 @@ export async function renderOgImage({ title, eyebrow, backgroundUrl, dir = "rtl"
   );
 }
 
+/**
+ * Share image for pages that already have a finished cover with the headline
+ * baked into the artwork (blog posts). The cover is used as-is, full bleed:
+ * stamping the title on top of it printed the headline twice.
+ */
+export async function renderCoverOgImage(imageUrl: string) {
+  return new ImageResponse(
+    (
+      <div
+        style={{
+          width: "100%",
+          height: "100%",
+          display: "flex",
+          backgroundColor: "#020617",
+        }}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={imageUrl}
+          alt=""
+          width={OG_SIZE.width}
+          height={OG_SIZE.height}
+          style={{ width: "100%", height: "100%", objectFit: "cover" }}
+        />
+      </div>
+    ),
+    {
+      ...OG_SIZE,
+    }
+  );
+}
+
 export function ogImageRoute(options: OgOptions) {
   return function Image() {
     return renderOgImage(options);

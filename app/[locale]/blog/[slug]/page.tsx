@@ -10,6 +10,7 @@ import { LOCALES, OG_LOCALE, type Locale } from "@/i18n/routing";
 import { CATEGORY_FIELD, DATE_FIELD, LANG_FILTER, POST_DATE, TRANSLATIONS_PROJECTION, categoryLabel, formatDate, postAlternates, postPath, DATE_LOCALE, type PostTranslation } from "@/lib/blog";
 import { ORG_ID, PERSON_ID, organizationNode, personNode, breadcrumbNode } from "@/lib/schema";
 import JsonLd from "@/components/JsonLd";
+import InArticlePromo from "@/components/blog/InArticlePromo";
 
 import {
   FaCalendarAlt,
@@ -354,6 +355,25 @@ export default async function SinglePostPage({
     notFound();
   }
   const portableTextComponents = makePortableText(locale, t, categories);
+
+  // Where the in-article promo goes: at the section heading nearest the middle
+  // of the body, so the block sits mid-article instead of at the end.
+  const promoIndex = (() => {
+    const blocks = (post.body ?? []) as Array<{ style?: string; children?: Array<{ text?: string }> } | null>;
+    if (!blocks.length) return -1;
+    const weight = (block: (typeof blocks)[number]) =>
+      (block?.children ?? []).reduce((sum, child) => sum + (child?.text?.length ?? 0), 0) + 1;
+    const total = blocks.reduce((sum, block) => sum + weight(block), 0);
+    const headings: Array<{ index: number; before: number }> = [];
+    let seen = 0;
+    blocks.forEach((block, index) => {
+      if (block && block.style === "h2" && index > 0) headings.push({ index, before: seen });
+      seen += weight(block);
+    });
+    if (!headings.length) return -1;
+    const half = total / 2;
+    return headings.reduce((best, heading) => (Math.abs(heading.before - half) < Math.abs(best.before - half) ? heading : best), headings[0]).index;
+  })();
   const waMessage = t("waMessage", { title: post.title });
 
   const latestFive = data?.latestFive || [];
@@ -504,9 +524,20 @@ export default async function SinglePostPage({
                   />
                 )}
 
+                {post.body && promoIndex > 0 && (
+                  <PortableText
+                    value={post.body.slice(0, promoIndex)}
+                    components={portableTextComponents}
+                  />
+                )}
+
+                {post.body && promoIndex > 0 && (
+                  <InArticlePromo locale={locale} currentId={post._id} />
+                )}
+
                 {post.body && (
                   <PortableText
-                    value={post.body}
+                    value={post.body.slice(promoIndex > 0 ? promoIndex : 0)}
                     components={portableTextComponents}
                   />
                 )}
@@ -879,4 +910,4 @@ export default async function SinglePostPage({
       </div>
     </article>
   );
-}
+    }

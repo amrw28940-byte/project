@@ -34,12 +34,25 @@ export const formatDate = (date: string, locale: Locale) =>
 
 export const postPath = (locale: Locale, slug: string) => `/${locale}/blog/${slug}`;
 
-export type PostTranslation = { language: Locale; slug: string };
+export type PostTranslation = { language: Locale; slug: string; youtubeId?: string | null };
 
 export const TRANSLATIONS_PROJECTION = `"translations": *[_type == "translation.metadata" && references(^._id)][0].translations[]{
   "language": coalesce(value->language, language),
-  "slug": value->slug.current
+  "slug": value->slug.current,
+  "youtubeId": value->youtubeId
 }[defined(slug)]`;
+
+/**
+ * Accepts a bare YouTube id or any of the usual link shapes and returns the id.
+ * Returns undefined for anything it cannot recognise, so a bad value renders no player.
+ */
+export const youtubeIdFrom = (value?: string | null): string | undefined => {
+  const raw = (value ?? "").trim();
+  if (!raw) return undefined;
+  if (/^[A-Za-z0-9_-]{11}$/.test(raw)) return raw;
+  const match = raw.match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([A-Za-z0-9_-]{11})/);
+  return match ? match[1] : undefined;
+};
 
 export async function blogLocales(): Promise<Locale[]> {
   try {

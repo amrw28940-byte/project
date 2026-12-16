@@ -179,6 +179,13 @@ export const postType = defineType({
       ),
     }),
     defineField({
+      name: 'youtubeId',
+      title: '🎬 فيديو يوتيوب للمقال (اختياري)',
+      description:
+        'معرّف الفيديو أو رابطه الكامل. اكتبه على المقال العربي فقط، وكل اللغات هتعرضه تلقائياً. لو عايز لغة معينة تعرض فيديو مختلف، اكتبه في نسختها.',
+      type: 'string',
+    }),
+    defineField({
       name: 'category',
       title: 'تصنيف المقال',
       type: 'string',

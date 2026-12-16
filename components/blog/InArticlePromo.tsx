@@ -21,6 +21,31 @@ const STRINGS: Partial<Record<Locale, PromoStrings>> = {
     linkPhrase: "web design services",
     heading: "Read more",
   },
+  fr: {
+    sentence: "Je conçois et développe des sites web, et le détail de mes services de création de sites figure sur mon site.",
+    linkPhrase: "services de création de sites",
+    heading: "À lire aussi",
+  },
+  de: {
+    sentence: "Ich entwerfe und entwickle Websites, und die Details meiner Webdesign-Leistungen stehen auf meiner Website.",
+    linkPhrase: "Webdesign-Leistungen",
+    heading: "Weiterlesen",
+  },
+  es: {
+    sentence: "Diseño y desarrollo sitios web, y los detalles de mis servicios de diseño web están en mi sitio.",
+    linkPhrase: "servicios de diseño web",
+    heading: "Lee también",
+  },
+  it: {
+    sentence: "Realizzo e sviluppo siti web, e i dettagli dei miei servizi di web design sono sul mio sito.",
+    linkPhrase: "servizi di web design",
+    heading: "Leggi anche",
+  },
+  ru: {
+    sentence: "Я проектирую и разрабатываю сайты, а подробности моих услуг по веб-дизайну есть на моём сайте.",
+    linkPhrase: "услуг по веб-дизайну",
+    heading: "Читайте также",
+  },
 };
 
 type RecentPost = { _id: string; title?: string; slug?: string };

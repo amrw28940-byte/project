@@ -6,7 +6,7 @@ import { AVAILABLE, LOCALE_NAMES, LOCALES, type Locale, type StaticPathname } fr
 import { localizedPath } from "@/i18n/seo";
 import { getPathname } from "@/i18n/navigation";
 import { loadPageContent } from "@/lib/page-content";
-import { PUBLISHED } from "@/lib/blog";
+import { POST_DATE, PUBLISHED } from "@/lib/blog";
 import { MARKETS } from "@/content/markets";
 
 export const revalidate = 3600;
@@ -111,7 +111,7 @@ type Post = { title: string; slug: string; language: Locale; excerpt?: string };
 async function getPosts(): Promise<Post[]> {
   try {
     return await client.fetch<Post[]>(
-      `*[_type == "post" && defined(slug.current) && ${PUBLISHED}] | order(publishedAt desc)[0...40] {
+      `*[_type == "post" && defined(slug.current) && ${PUBLISHED}] | order(${POST_DATE} desc)[0...40] {
         title,
         "slug": slug.current,
         "language": coalesce(language, "ar"),

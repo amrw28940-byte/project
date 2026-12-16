@@ -5,7 +5,7 @@ import { client, urlFor } from "@/sanity/lib/client";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { SITE_NAME, SITE_URL, absoluteUrl } from "@/lib/site";
 import { LOCALES, OG_LOCALE, type Locale } from "@/i18n/routing";
-import { LANG_FILTER, blogLocales, categoryLabel, formatDate, postPath } from "@/lib/blog";
+import { CATEGORY_FIELD, DATE_FIELD, LANG_FILTER, POST_DATE, blogLocales, categoryLabel, formatDate, postPath } from "@/lib/blog";
 import { ORG_ID, WEBSITE_ID, breadcrumbNode } from "@/lib/schema";
 import JsonLd from "@/components/JsonLd";
 import {
@@ -46,15 +46,15 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/blog">):
 
 async function getPosts(lang: Locale) {
   try {
-    const query = `*[_type == "post" && defined(slug.current) && ${LANG_FILTER}] | order(publishedAt desc) {
+    const query = `*[_type == "post" && defined(slug.current) && ${LANG_FILTER}] | order(${POST_DATE} desc) {
       _id,
       title,
       "slug": slug.current,
       excerpt,
       mainImage,
-      category,
+      ${CATEGORY_FIELD},
       readingTime,
-      publishedAt
+      ${DATE_FIELD}
     }`;
     return await client.fetch(query, { lang });
   } catch (error) {

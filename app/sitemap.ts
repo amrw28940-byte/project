@@ -3,7 +3,7 @@ import { client } from "@/sanity/lib/client";
 import { absoluteUrl } from "@/lib/site";
 import { AVAILABLE, type StaticPathname as AppPathname } from "@/i18n/routing";
 import { localizedPath } from "@/i18n/seo";
-import { PUBLISHED, blogLocales } from "@/lib/blog";
+import { POST_DATE, PUBLISHED, blogLocales } from "@/lib/blog";
 import type { Locale } from "@/i18n/routing";
 import { getPathname } from "@/i18n/navigation";
 import { MARKETS, type Market } from "@/content/markets";
@@ -50,7 +50,7 @@ type PostEntry = { slug: string; language: Locale; updatedAt: string; translatio
 async function getPosts(): Promise<PostEntry[]> {
   try {
     return await client.fetch<PostEntry[]>(
-      `*[_type == "post" && defined(slug.current) && ${PUBLISHED}] | order(publishedAt desc) {
+      `*[_type == "post" && defined(slug.current) && ${PUBLISHED}] | order(${POST_DATE} desc) {
         "slug": slug.current,
         "language": coalesce(language, "ar"),
         "updatedAt": _updatedAt,

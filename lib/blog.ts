@@ -4,6 +4,21 @@ import { LOCALES, type Locale } from "@/i18n/routing";
 export const LANG_FILTER = `(($lang == "ar" && (!defined(language) || language == "ar")) || language == $lang)`;
 export const PUBLISHED = `!(_id in path("drafts.**"))`;
 
+export const POST_DATE = "coalesce(publishedAt, _createdAt)";
+export const DATE_FIELD = `"publishedAt": ${POST_DATE}`;
+export const CATEGORY_FIELD = `"category": select(
+  defined(category._ref) => select(
+    category->slug.current == "seo" => "تحسين محركات البحث (SEO)",
+    category->slug.current in ["nextjs", "next-js"] => "تطوير مواقع Next.js",
+    category->slug.current == "wordpress" => "تطوير ووردبريس",
+    category->slug.current == "shopify" => "متاجر شوبيفاي",
+    category->slug.current in ["landing-pages", "cro"] => "صفحات الهبوط CRO",
+    category->slug.current in ["ai", "artificial-intelligence"] => "الذكاء الاصطناعي",
+    category->title
+  ),
+  category
+)`;
+
 export const DATE_LOCALE: Record<Locale, string> = {
   ar: "ar-EG",
   en: "en-US",
@@ -40,8 +55,8 @@ export async function blogLocales(): Promise<Locale[]> {
   }
 }
 
-export function categoryLabel(value: string | undefined, categories: Record<string, { value: string; label: string }>) {
-  if (!value) return value;
+export function categoryLabel(value: unknown, categories: Record<string, { value: string; label: string }>) {
+  if (typeof value !== "string" || !value) return undefined;
   return Object.values(categories).find((c) => c.value === value)?.label ?? value;
 }
 

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { getMessages, getTranslations } from "next-intl/server";
 import { ButtonLink, Container, ForwardArrow, SectionHeading } from "@/components/ui";
 import type { Locale } from "@/i18n/routing";
-import { LANG_FILTER, PUBLISHED, categoryLabel, formatDate, postPath } from "@/lib/blog";
+import { CATEGORY_FIELD, DATE_FIELD, LANG_FILTER, POST_DATE, PUBLISHED, categoryLabel, formatDate, postPath } from "@/lib/blog";
 import { client, urlFor } from "@/sanity/lib/client";
 
 type Post = {
@@ -20,8 +20,8 @@ async function getPosts(lang: Locale): Promise<Post[]> {
   try {
     return await client.fetch<Post[]>(
       `*[_type == "post" && defined(slug.current) && ${PUBLISHED} && ${LANG_FILTER}]
-        | order(publishedAt desc)[0...3] {
-          _id, title, "slug": slug.current, excerpt, category, publishedAt, mainImage
+        | order(${POST_DATE} desc)[0...3] {
+          _id, title, "slug": slug.current, excerpt, ${CATEGORY_FIELD}, ${DATE_FIELD}, mainImage
         }`,
       { lang },
       { next: { revalidate: 3600 } }

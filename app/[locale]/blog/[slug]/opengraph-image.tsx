@@ -1,7 +1,7 @@
 import { renderOgImage, OG_SIZE, OG_CONTENT_TYPE } from "@/lib/og";
 import { client, urlFor } from "@/sanity/lib/client";
 import { stripBrandSuffix } from "@/lib/site";
-import { LANG_FILTER, categoryLabel } from "@/lib/blog";
+import { CATEGORY_FIELD, LANG_FILTER, categoryLabel } from "@/lib/blog";
 import { dirOf, type Locale } from "@/i18n/routing";
 
 export const alt = "Amr Salem Studio";
@@ -18,7 +18,7 @@ export default async function Image({ params }: { params: Promise<{ locale: stri
   let post: OgPost = null;
   try {
     post = await client.fetch<OgPost>(
-      `*[_type == "post" && slug.current == $slug && ${LANG_FILTER}][0]{ title, seoTitle, category, mainImage }`,
+      `*[_type == "post" && slug.current == $slug && ${LANG_FILTER}][0]{ title, seoTitle, ${CATEGORY_FIELD}, mainImage }`,
       { slug: decodeURIComponent(slug), lang: locale }
     );
   } catch (error) {

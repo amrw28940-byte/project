@@ -7,7 +7,7 @@ import { client, urlFor } from "@/sanity/lib/client";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { SITE_NAME, absoluteUrl, stripBrandSuffix } from "@/lib/site";
 import { LOCALES, OG_LOCALE, type Locale } from "@/i18n/routing";
-import { LANG_FILTER, TRANSLATIONS_PROJECTION, categoryLabel, formatDate, postAlternates, postPath, DATE_LOCALE, type PostTranslation } from "@/lib/blog";
+import { CATEGORY_FIELD, DATE_FIELD, LANG_FILTER, POST_DATE, TRANSLATIONS_PROJECTION, categoryLabel, formatDate, postAlternates, postPath, DATE_LOCALE, type PostTranslation } from "@/lib/blog";
 import { ORG_ID, PERSON_ID, organizationNode, personNode, breadcrumbNode } from "@/lib/schema";
 import JsonLd from "@/components/JsonLd";
 
@@ -57,9 +57,9 @@ async function getPostData(slug: string, lang: Locale) {
       "slug": slug.current,
       excerpt,
       mainImage,
-      category,
+      ${CATEGORY_FIELD},
       readingTime,
-      publishedAt,
+      ${DATE_FIELD},
       "updatedAt": _updatedAt,
       "createdAt": _createdAt,
       views,
@@ -74,7 +74,7 @@ async function getPostData(slug: string, lang: Locale) {
             "slug": slug.current,
             excerpt,
             mainImage,
-            category,
+            ${CATEGORY_FIELD},
             readingTime
           }
         }
@@ -85,43 +85,43 @@ async function getPostData(slug: string, lang: Locale) {
         "slug": slug.current,
         excerpt,
         mainImage,
-        category,
+        ${CATEGORY_FIELD},
         readingTime,
-        publishedAt
+        ${DATE_FIELD}
       },
       seoTitle,
       seoDescription,
       seoKeywords,
       faqs
     },
-    "latestFive": *[_type == "post" && slug.current != $slug && ${LANG_FILTER}] | order(publishedAt desc)[0...5] {
+    "latestFive": *[_type == "post" && slug.current != $slug && ${LANG_FILTER}] | order(${POST_DATE} desc)[0...5] {
       _id,
       title,
       "slug": slug.current,
       mainImage,
-      category,
+      ${CATEGORY_FIELD},
       readingTime,
-      publishedAt
+      ${DATE_FIELD}
     },
-    "mostViewedFive": *[_type == "post" && slug.current != $slug && ${LANG_FILTER}] | order(coalesce(views, readingTime, 0) desc, publishedAt desc)[0...5] {
+    "mostViewedFive": *[_type == "post" && slug.current != $slug && ${LANG_FILTER}] | order(coalesce(views, readingTime, 0) desc, ${POST_DATE} desc)[0...5] {
       _id,
       title,
       "slug": slug.current,
       mainImage,
-      category,
+      ${CATEGORY_FIELD},
       readingTime,
       views,
-      publishedAt
+      ${DATE_FIELD}
     },
-    "latestTen": *[_type == "post" && slug.current != $slug && ${LANG_FILTER}] | order(publishedAt desc)[0...10] {
+    "latestTen": *[_type == "post" && slug.current != $slug && ${LANG_FILTER}] | order(${POST_DATE} desc)[0...10] {
       _id,
       title,
       "slug": slug.current,
       excerpt,
       mainImage,
-      category,
+      ${CATEGORY_FIELD},
       readingTime,
-      publishedAt
+      ${DATE_FIELD}
     }
   }`;
 
@@ -172,7 +172,7 @@ export async function generateMetadata({
   };
 }
 
-const makePortableText = (locale: Locale, t: T): PortableTextComponents => ({
+const makePortableText = (locale: Locale, t: T, categories: Record<string, { value: string; label: string }>): PortableTextComponents => ({
   block: {
     normal: ({ children }) => (
       <p className="text-slate-800 font-bold text-base sm:text-lg leading-loose mb-6">
@@ -319,7 +319,7 @@ const makePortableText = (locale: Locale, t: T): PortableTextComponents => ({
                   <div className="flex-1 min-w-0">
                     {relPost.category && (
                       <span className="text-[10px] font-black text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-md inline-block mb-1">
-                        {relPost.category}
+                        {categoryLabel(relPost.category, categories)}
                       </span>
                     )}
                     <h4 className="font-black text-slate-900 group-hover:text-emerald-700 transition-colors text-sm sm:text-base line-clamp-2 leading-snug">
@@ -353,7 +353,7 @@ export default async function SinglePostPage({
   if (!post) {
     notFound();
   }
-  const portableTextComponents = makePortableText(locale, t);
+  const portableTextComponents = makePortableText(locale, t, categories);
   const waMessage = t("waMessage", { title: post.title });
 
   const latestFive = data?.latestFive || [];

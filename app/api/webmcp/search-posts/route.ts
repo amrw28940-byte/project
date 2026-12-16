@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { client } from "../../../../sanity/lib/client";
+import { CATEGORY_FIELD, POST_DATE } from "@/lib/blog";
 import { SITE_URL } from "@/lib/site";
 
 export async function GET(request: Request) {
@@ -8,18 +9,18 @@ export async function GET(request: Request) {
 
   try {
     const query = q
-      ? `*[_type == "post" && (!defined(language) || language == "ar") && (title match $q || excerpt match $q || category match $q)] | order(publishedAt desc)[0...6] {
+      ? `*[_type == "post" && (!defined(language) || language == "ar") && (title match $q || excerpt match $q || category match $q)] | order(${POST_DATE} desc)[0...6] {
           title,
           "slug": slug.current,
           excerpt,
-          category,
+          ${CATEGORY_FIELD},
           publishedAt
         }`
-      : `*[_type == "post" && (!defined(language) || language == "ar")] | order(publishedAt desc)[0...6] {
+      : `*[_type == "post" && (!defined(language) || language == "ar")] | order(${POST_DATE} desc)[0...6] {
           title,
           "slug": slug.current,
           excerpt,
-          category,
+          ${CATEGORY_FIELD},
           publishedAt
         }`;
 

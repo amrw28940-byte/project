@@ -7,10 +7,11 @@ import { client, urlFor } from "@/sanity/lib/client";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { SITE_NAME, absoluteUrl, stripBrandSuffix } from "@/lib/site";
 import { LOCALES, OG_LOCALE, type Locale } from "@/i18n/routing";
-import { CATEGORY_FIELD, DATE_FIELD, LANG_FILTER, POST_DATE, TRANSLATIONS_PROJECTION, categoryLabel, formatDate, postAlternates, postPath, DATE_LOCALE, type PostTranslation } from "@/lib/blog";
+import { CATEGORY_FIELD, DATE_FIELD, LANG_FILTER, POST_DATE, TRANSLATIONS_PROJECTION, categoryLabel, formatDate, postAlternates, postPath, DATE_LOCALE, youtubeIdFrom, type PostTranslation } from "@/lib/blog";
 import { ORG_ID, PERSON_ID, organizationNode, personNode, breadcrumbNode } from "@/lib/schema";
 import JsonLd from "@/components/JsonLd";
 import InArticlePromo from "@/components/blog/InArticlePromo";
+import ArticleVideo from "@/components/blog/ArticleVideo";
 
 import {
   FaCalendarAlt,
@@ -58,6 +59,7 @@ async function getPostData(slug: string, lang: Locale) {
       "slug": slug.current,
       excerpt,
       mainImage,
+      youtubeId,
       ${CATEGORY_FIELD},
       readingTime,
       ${DATE_FIELD},
@@ -376,6 +378,26 @@ export default async function SinglePostPage({
   })();
   const waMessage = t("waMessage", { title: post.title });
 
+  // The video id lives on the Arabic source and every other locale reads it from
+  // the translation set, so a new translation never has to copy it. A locale can
+  // still override it by setting its own youtubeId.
+  const videoId =
+    youtubeIdFrom(post.youtubeId) ??
+    youtubeIdFrom(post.translations?.find((item: PostTranslation) => item.language === "ar")?.youtubeId);
+
+  // The player closes the opening section: the first h2 after the intro. With no
+  // section headings it goes after the first paragraph instead.
+  const videoIndex = (() => {
+    if (!videoId) return -1;
+    const blocks = (post.body ?? []) as Array<{ style?: string } | null>;
+    if (!blocks.length) return -1;
+    const firstHeading = blocks.findIndex((block, index) => index > 0 && block?.style === "h2");
+    if (firstHeading > 0) return firstHeading;
+    return blocks.length > 1 ? 1 : -1;
+  })();
+  const withVideo = videoIndex > 0;
+  const promoAfterVideo = withVideo && promoIndex >= videoIndex;
+
   const latestFive = data?.latestFive || [];
   const mostViewedFive = data?.mostViewedFive || [];
   const latestTen = data?.latestTen || [];
@@ -524,22 +546,43 @@ export default async function SinglePostPage({
                   />
                 )}
 
-                {post.body && promoIndex > 0 && (
+                {post.body && !withVideo && promoIndex > 0 && (
                   <PortableText
                     value={post.body.slice(0, promoIndex)}
                     components={portableTextComponents}
                   />
                 )}
 
-                {post.body && promoIndex > 0 && (
+                {post.body && !withVideo && promoIndex > 0 && (
                   <InArticlePromo locale={locale} currentId={post._id} />
                 )}
 
-                {post.body && (
+                {post.body && !withVideo && (
                   <PortableText
                     value={post.body.slice(promoIndex > 0 ? promoIndex : 0)}
                     components={portableTextComponents}
                   />
+                )}
+
+                {post.body && withVideo && (
+                  <>
+                    <PortableText
+                      value={post.body.slice(0, videoIndex)}
+                      components={portableTextComponents}
+                    />
+                    <ArticleVideo id={videoId as string} title={post.title} />
+                    {promoAfterVideo && (
+                      <PortableText
+                        value={post.body.slice(videoIndex, promoIndex)}
+                        components={portableTextComponents}
+                      />
+                    )}
+                    {promoAfterVideo && <InArticlePromo locale={locale} currentId={post._id} />}
+                    <PortableText
+                      value={post.body.slice(promoAfterVideo ? promoIndex : videoIndex)}
+                      components={portableTextComponents}
+                    />
+                  </>
                 )}
 
                 {post.seoKeywords && post.seoKeywords.length > 0 && (
@@ -910,4 +953,4 @@ export default async function SinglePostPage({
       </div>
     </article>
   );
-    }
+  }

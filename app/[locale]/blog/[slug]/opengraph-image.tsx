@@ -1,4 +1,4 @@
-import { renderOgImage, OG_SIZE, OG_CONTENT_TYPE } from "@/lib/og";
+import { renderCoverOgImage, renderOgImage, OG_SIZE, OG_CONTENT_TYPE } from "@/lib/og";
 import { client, urlFor } from "@/sanity/lib/client";
 import { stripBrandSuffix } from "@/lib/site";
 import { CATEGORY_FIELD, LANG_FILTER, categoryLabel } from "@/lib/blog";
@@ -25,15 +25,19 @@ export default async function Image({ params }: { params: Promise<{ locale: stri
     console.error("og-image: failed to fetch post", error);
   }
 
+  // The article cover already carries the headline, so it is used as the share
+  // image as-is. Stamping the title over it printed the headline twice.
+  if (post?.mainImage) {
+    return renderCoverOgImage(
+      urlFor(post.mainImage).width(1200).height(630).fit("crop").format("jpg").quality(80).url()
+    );
+  }
+
   const title = stripBrandSuffix(post?.title || post?.seoTitle || messages.BlogPost.ogFallback);
-  const backgroundUrl = post?.mainImage
-    ? urlFor(post.mainImage).width(1200).height(630).format("jpg").quality(75).url()
-    : null;
 
   return renderOgImage({
     eyebrow: categoryLabel(post?.category, messages.BlogCategories) || messages.BlogPost.ogEyebrow,
     title,
-    backgroundUrl,
     dir: dirOf(locale),
   });
 }

@@ -445,7 +445,7 @@
       },
       {
         "title": "Cookies and local storage",
-        "body": "We only use storage that is strictly necessary for functions you request. It does not require consent:",
+        "body": "Without your consent, we only use storage that is strictly necessary for functions you request:",
         "list": [
           "NEXT_LOCALE: remembers the language you chose (1 year).",
           "geo_country: your country code as provided by our hosting provider, used to suggest a language (1 day).",
@@ -466,6 +466,17 @@
     "analyticsNone": "We currently do not use analytics or advertising cookies. If we add such services, they will only run after you consent in the cookie banner, and this policy will be updated.",
     "analyticsGa": "With your consent we use Google Analytics 4 (Google Ireland Limited) to understand how the website is used. Google may process data in the USA. Legal basis: Art. 6(1)(a) GDPR. You can withdraw your consent at any time via “Cookie settings” in the footer.",
     "analyticsYm": "With your consent we use Yandex Metrica (YANDEX LLC, Russia) to measure visits. Legal basis: Art. 6(1)(a) GDPR. You can withdraw your consent at any time via “Cookie settings” in the footer.",
+    "ads": {
+      "title": "Advertising (Google AdSense)",
+      "body": [
+        "We may show ads on this website through Google AdSense. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website or other websites. Google's use of advertising cookies enables it and its partners to serve ads to you based on your visit to this website and/or other sites on the internet.",
+        "These vendors may place and read cookies in your browser, or use web beacons and IP addresses to collect information when ads are served. In the European Economic Area, the United Kingdom and Switzerland, we ask for your consent first where the law requires it."
+      ],
+      "optOut": "You can opt out of personalised advertising in",
+      "optOutLink": "Google Ads Settings",
+      "learn": "To learn how Google uses data, see",
+      "learnLink": "Google's policy for partner sites"
+    },
     "rightsTitle": "Your rights",
     "rights": "You have the right to access, rectify and erase your data, to restrict processing, to data portability, and to object to processing based on legitimate interest. To exercise these rights, write to {email}. You also have the right to lodge a complaint with a data protection supervisory authority, in particular in the country where you live.",
     "retentionTitle": "Storage period",

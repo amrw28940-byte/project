@@ -152,11 +152,6 @@ export async function renderOgImage({ title, eyebrow, backgroundUrl, dir = "rtl"
   );
 }
 
-/**
- * Share image for pages that already have a finished cover with the headline
- * baked into the artwork (blog posts). The cover is used as-is, full bleed:
- * stamping the title on top of it printed the headline twice.
- */
 export async function renderCoverOgImage(imageUrl: string) {
   return new ImageResponse(
     (

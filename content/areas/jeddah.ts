@@ -51,7 +51,7 @@ export const JEDDAH_AREAS: Area[] = [
   },
   {
     slug: "al-rawdah-jeddah",
-    name: "الروضة",
+    name: "الروضة بجدة",
     nameEn: "Al Rawdah, Jeddah",
     region: "jeddah",
     lead: "شركة تصميم مواقع الكترونية في حي الروضة بجدة لبراندات ومحلات شارع التحلية والمقاهي وصالونات التجميل والعيادات، متاجر ومواقع تبيع وتحجز أونلاين.",

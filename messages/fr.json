@@ -450,7 +450,7 @@
       },
       {
         "title": "Cookies et stockage local",
-        "body": "Nous utilisons uniquement des traceurs strictement nécessaires aux fonctions que vous demandez ; ils ne requièrent pas de consentement :",
+        "body": "Sans votre consentement, nous utilisons uniquement des traceurs strictement nécessaires aux fonctions que vous demandez :",
         "list": [
           "NEXT_LOCALE : mémorise la langue choisie (1 an).",
           "geo_country : code de votre pays fourni par notre hébergeur, pour vous suggérer une langue (1 jour).",
@@ -471,6 +471,17 @@
     "analyticsNone": "Nous n'utilisons actuellement aucun cookie de mesure d'audience ou de publicité. Si nous ajoutons de tels services, ils ne fonctionneront qu'après votre consentement via le bandeau cookies, et cette politique sera mise à jour.",
     "analyticsGa": "Avec votre consentement, nous utilisons Google Analytics 4 (Google Ireland Limited) pour comprendre l'utilisation du site. Google peut traiter des données aux États-Unis. Base légale : art. 6, par. 1, a du RGPD. Vous pouvez retirer votre consentement à tout moment via « Paramètres des cookies » en bas de page.",
     "analyticsYm": "Avec votre consentement, nous utilisons Yandex Metrica (YANDEX LLC, Russie) pour mesurer les visites. Base légale : art. 6, par. 1, a du RGPD. Vous pouvez retirer votre consentement à tout moment via « Paramètres des cookies » en bas de page.",
+    "ads": {
+      "title": "Publicité (Google AdSense)",
+      "body": [
+        "Nous pouvons afficher des annonces sur ce site via Google AdSense. Des fournisseurs tiers, dont Google, utilisent des cookies pour diffuser des annonces en fonction de vos visites antérieures sur ce site ou sur d'autres sites. Les cookies publicitaires permettent à Google et à ses partenaires de vous proposer des annonces en fonction de votre visite sur ce site et/ou sur d'autres sites Internet.",
+        "Ces fournisseurs peuvent déposer et lire des cookies dans votre navigateur, ou utiliser des balises web et des adresses IP pour collecter des informations lors de la diffusion des annonces. Dans l'Espace économique européen, au Royaume-Uni et en Suisse, nous demandons d'abord votre consentement lorsque la loi l'exige."
+      ],
+      "optOut": "Vous pouvez désactiver la publicité personnalisée dans les",
+      "optOutLink": "paramètres des annonces Google",
+      "learn": "Pour savoir comment Google utilise les données, consultez les",
+      "learnLink": "règles de Google pour les sites partenaires"
+    },
     "rightsTitle": "Vos droits",
     "rights": "Vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation du traitement, de portabilité de vos données et d'opposition aux traitements fondés sur l'intérêt légitime. Pour exercer ces droits, écrivez à {email}. Vous pouvez également introduire une réclamation auprès d'une autorité de contrôle, notamment la CNIL si vous résidez en France.",
     "retentionTitle": "Durée de conservation",

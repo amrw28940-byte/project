@@ -45,7 +45,7 @@ export default function LanguageBanner() {
     try {
       name = new Intl.DisplayNames([target], { type: "region" }).of(country) ?? country;
     } catch {}
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- بيعتمد على الكوكيز (متاحة على المتصفح بس)
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setSuggest({ locale: target, country: name });
   }, [locale]);
 

@@ -12,6 +12,7 @@ import VideoTicker from "@/components/VideoTicker";
 import WebMCPProvider from "@/components/WebMCPProvider";
 import LanguageBanner from "@/components/LanguageBanner";
 import Consent from "@/components/consent/Consent";
+import { HAS_OPTIONAL_SERVICES } from "@/components/consent/state";
 import { VERIFICATION } from "@/lib/site";
 
 export function generateStaticParams() {
@@ -74,7 +75,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
           <VideoTicker locale={locale} />
           <Footer />
           <LanguageBanner />
-          {process.env.NEXT_PUBLIC_GA_ID || process.env.NEXT_PUBLIC_YANDEX_METRIKA_ID ? <Consent /> : null}
+          {HAS_OPTIONAL_SERVICES ? <Consent /> : null}
         </NextIntlClientProvider>
       </body>
     </html>

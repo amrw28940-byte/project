@@ -7,13 +7,14 @@ import LegalPage from "@/components/LegalPage";
 import JsonLd from "@/components/JsonLd";
 import { absoluteUrl } from "@/lib/site";
 import { WEBSITE_ID, breadcrumbNode } from "@/lib/schema";
+import { GA_ID, GTM_ID } from "@/components/consent/state";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
 }
 
-const GA = Boolean(process.env.NEXT_PUBLIC_GA_ID);
+const GA = Boolean(GTM_ID || GA_ID);
 const YM = Boolean(process.env.NEXT_PUBLIC_YANDEX_METRIKA_ID);
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/privacy">): Promise<Metadata> {
@@ -77,6 +78,18 @@ export default async function PrivacyPage({ params }: PageProps<"/[locale]/priva
         {!GA && !YM ? <p>{t("analyticsNone")}</p> : null}
         {GA ? <p>{t("analyticsGa")}</p> : null}
         {YM ? <p>{t("analyticsYm")}</p> : null}
+      </section>
+      <section>
+        <h2>{t("ads.title")}</h2>
+        {(t.raw("ads.body") as string[]).map((text) => (
+          <p key={text}>{text}</p>
+        ))}
+        <p>
+          {t("ads.optOut")}{" "}
+          <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">{t("ads.optOutLink")}</a>.{" "}
+          {t("ads.learn")}{" "}
+          <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">{t("ads.learnLink")}</a>.
+        </p>
       </section>
       <section>
         <h2>{t("rightsTitle")}</h2>

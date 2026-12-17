@@ -4,11 +4,6 @@ import { useState } from "react";
 
 type Props = { id: string; title: string };
 
-/**
- * Vertical (9:16) YouTube embed for a blog article.
- * Nothing is requested from YouTube until the reader presses play, and the
- * player itself is the nocookie domain, so no cookies are set before playback.
- */
 export default function ArticleVideo({ id, title }: Props) {
   const [playing, setPlaying] = useState(false);
   const [thumbFailed, setThumbFailed] = useState(false);

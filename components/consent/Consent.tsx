@@ -5,7 +5,7 @@ import Script from "next/script";
 import { useLocale, useTranslations } from "next-intl";
 import { getPathname } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
-import { CONSENT_COOKIE, GA_ID, HAS_OPTIONAL_SERVICES, OPEN_EVENT, YM_ID, openCookieSettings, readConsent, type Choice } from "./state";
+import { CONSENT_COOKIE, GA_ID, GTM_ID, HAS_OPTIONAL_SERVICES, OPEN_EVENT, YM_ID, openCookieSettings, readConsent, type Choice } from "./state";
 
 function saveConsent(choice: Choice) {
   document.cookie = `${CONSENT_COOKIE}=${choice}; path=/; max-age=31536000; samesite=lax`;
@@ -14,6 +14,11 @@ function saveConsent(choice: Choice) {
 function Analytics() {
   return (
     <>
+      {GTM_ID ? (
+        <Script id="gtm-init" strategy="afterInteractive">
+          {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM_ID}');`}
+        </Script>
+      ) : null}
       {GA_ID ? (
         <>
           <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />

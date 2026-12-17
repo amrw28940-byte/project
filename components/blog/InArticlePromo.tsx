@@ -7,9 +7,6 @@ const SERVICE_URL = "https://amrsalm.com";
 
 type PromoStrings = { sentence: string; linkPhrase: string; heading: string };
 
-// Only locales with approved copy render the block. The remaining locales are
-// added here once their wording exists; until then nothing is shown for them
-// rather than English text on a non-English page.
 const STRINGS: Partial<Record<Locale, PromoStrings>> = {
   ar: {
     sentence: "أصمم وأطوّر المواقع الإلكترونية، وتفاصيل خدمات تصميم المواقع موجودة على موقعي.",

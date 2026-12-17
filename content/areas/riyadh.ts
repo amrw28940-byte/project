@@ -219,7 +219,7 @@ export const RIYADH_AREAS: Area[] = [
   },
   {
     slug: "al-rawdah-riyadh",
-    name: "الروضة",
+    name: "الروضة بالرياض",
     nameEn: "Al Rawdah, Riyadh",
     region: "riyadh",
     lead: "تصميم مواقع الكترونية في حي الروضة بالرياض لمحلات الأثاث والمفروشات والعبايات والمطاعم والعيادات على طريق خريص، مواقع ومتاجر تبيع لكل الرياض والمملكة.",

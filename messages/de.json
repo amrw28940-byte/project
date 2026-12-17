@@ -454,7 +454,7 @@
       },
       {
         "title": "Cookies und lokale Speicherung",
-        "body": "Wir verwenden ausschließlich Speicherungen, die für von Ihnen angeforderte Funktionen unbedingt erforderlich sind (§ 25 Abs. 2 TDDDG). Eine Einwilligung ist dafür nicht nötig:",
+        "body": "Ohne Ihre Einwilligung verwenden wir ausschließlich Speicherungen, die für von Ihnen angeforderte Funktionen unbedingt erforderlich sind (§ 25 Abs. 2 TDDDG):",
         "list": [
           "NEXT_LOCALE: speichert die von Ihnen gewählte Sprache (1 Jahr).",
           "geo_country: Ihr Ländercode, wie ihn unser Hosting-Anbieter übermittelt, um eine Sprache vorzuschlagen (1 Tag).",
@@ -475,6 +475,17 @@
     "analyticsNone": "Wir setzen derzeit keine Analyse- oder Werbe-Cookies ein. Sollten wir solche Dienste ergänzen, werden sie erst nach Ihrer Einwilligung im Cookie-Banner aktiv, und diese Erklärung wird aktualisiert.",
     "analyticsGa": "Mit Ihrer Einwilligung nutzen wir Google Analytics 4 (Google Ireland Limited), um die Nutzung der Website zu verstehen. Google kann Daten in den USA verarbeiten. Rechtsgrundlage: Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG. Sie können Ihre Einwilligung jederzeit über „Cookie-Einstellungen“ im Footer widerrufen.",
     "analyticsYm": "Mit Ihrer Einwilligung nutzen wir Yandex Metrica (YANDEX LLC, Russland) zur Reichweitenmessung. Rechtsgrundlage: Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG. Sie können Ihre Einwilligung jederzeit über „Cookie-Einstellungen“ im Footer widerrufen.",
+    "ads": {
+      "title": "Werbung (Google AdSense)",
+      "body": [
+        "Auf dieser Website können Anzeigen über Google AdSense erscheinen. Drittanbieter, einschließlich Google, verwenden Cookies, um Anzeigen auf Grundlage Ihrer früheren Besuche auf dieser oder anderen Websites zu schalten. Durch Werbe-Cookies können Google und seine Partner Ihnen Anzeigen auf Grundlage Ihres Besuchs auf dieser Website und/oder anderen Websites im Internet zeigen.",
+        "Diese Anbieter können Cookies in Ihrem Browser setzen und auslesen oder Web Beacons und IP-Adressen nutzen, um bei der Anzeigenauslieferung Informationen zu erheben. Im Europäischen Wirtschaftsraum, im Vereinigten Königreich und in der Schweiz holen wir vorher Ihre Einwilligung ein, soweit dies gesetzlich erforderlich ist."
+      ],
+      "optOut": "Personalisierte Werbung können Sie hier deaktivieren:",
+      "optOutLink": "Google-Einstellungen für Werbung",
+      "learn": "Wie Google Daten verwendet, erfahren Sie hier:",
+      "learnLink": "Google-Richtlinie für Partnerwebsites"
+    },
     "rightsTitle": "Ihre Rechte",
     "rights": "Sie haben das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung Ihrer Daten, auf Datenübertragbarkeit sowie auf Widerspruch gegen Verarbeitungen auf Grundlage berechtigter Interessen. Schreiben Sie uns dazu an {email}. Außerdem haben Sie das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren, insbesondere in dem Land, in dem Sie wohnen.",
     "retentionTitle": "Speicherdauer",

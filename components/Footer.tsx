@@ -8,6 +8,7 @@ import { getPathname } from "@/i18n/navigation";
 import { CONTACT_EMAIL, DISPLAY_PHONE, LOCATIONS, MAIN_NAV, SERVICES, SOCIALS, locationHref, whatsappLink } from "@/lib/nav";
 import { LOCALES, LOCALE_NAMES, isAvailable, type StaticPathname as AppPathname, type Locale } from "@/i18n/routing";
 import { localizedPath } from "@/i18n/seo";
+import { HAS_OPTIONAL_SERVICES } from "@/components/consent/state";
 
 const SOCIAL_ICONS = { whatsapp: FaWhatsapp, facebook: FaFacebookF, linkedin: FaLinkedinIn };
 
@@ -182,7 +183,7 @@ export default function Footer() {
             <Link href={localizedPath(locale, "/privacy")} className="transition hover:text-brand-300">
               {tPrivacy("title")}
             </Link>
-            {process.env.NEXT_PUBLIC_GA_ID || process.env.NEXT_PUBLIC_YANDEX_METRIKA_ID ? (
+            {HAS_OPTIONAL_SERVICES ? (
               <CookieSettingsButton label={tfl("cookies")} className="transition hover:text-brand-300" />
             ) : null}
           </nav>

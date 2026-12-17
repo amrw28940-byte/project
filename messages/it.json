@@ -445,7 +445,7 @@
       },
       {
         "title": "Cookie e memorizzazione locale",
-        "body": "Usiamo solo memorizzazioni strettamente necessarie per le funzioni che richiedi; non serve il consenso:",
+        "body": "Senza il tuo consenso usiamo solo memorizzazioni strettamente necessarie per le funzioni che richiedi:",
         "list": [
           "NEXT_LOCALE: ricorda la lingua che hai scelto (1 anno).",
           "geo_country: codice del tuo paese fornito dal nostro hosting, per suggerirti una lingua (1 giorno).",
@@ -466,6 +466,17 @@
     "analyticsNone": "Al momento non usiamo cookie di analisi o pubblicitari. Se aggiungeremo tali servizi, funzioneranno solo dopo il tuo consenso nel banner dei cookie e questa informativa verrà aggiornata.",
     "analyticsGa": "Con il tuo consenso usiamo Google Analytics 4 (Google Ireland Limited) per capire come viene usato il sito. Google può trattare dati negli USA. Base giuridica: art. 6, par. 1, lett. a GDPR. Puoi revocare il consenso in qualsiasi momento da «Impostazioni cookie» nel footer.",
     "analyticsYm": "Con il tuo consenso usiamo Yandex Metrica (YANDEX LLC, Russia) per misurare le visite. Base giuridica: art. 6, par. 1, lett. a GDPR. Puoi revocare il consenso in qualsiasi momento da «Impostazioni cookie» nel footer.",
+    "ads": {
+      "title": "Pubblicità (Google AdSense)",
+      "body": [
+        "Su questo sito possiamo mostrare annunci tramite Google AdSense. I fornitori di terze parti, incluso Google, usano i cookie per pubblicare annunci basati sulle tue visite precedenti a questo o ad altri siti web. I cookie pubblicitari consentono a Google e ai suoi partner di mostrarti annunci basati sulla tua visita a questo sito e/o ad altri siti Internet.",
+        "Questi fornitori possono installare e leggere cookie nel tuo browser, oppure usare web beacon e indirizzi IP per raccogliere informazioni durante la pubblicazione degli annunci. Nello Spazio economico europeo, nel Regno Unito e in Svizzera chiediamo prima il tuo consenso quando la legge lo richiede."
+      ],
+      "optOut": "Puoi disattivare la pubblicità personalizzata dalle",
+      "optOutLink": "impostazioni annunci di Google",
+      "learn": "Per sapere come Google usa i dati, consulta le",
+      "learnLink": "norme di Google per i siti partner"
+    },
     "rightsTitle": "I tuoi diritti",
     "rights": "Hai il diritto di accesso, rettifica, cancellazione, limitazione del trattamento, portabilità dei dati e opposizione ai trattamenti basati sul legittimo interesse. Per esercitarli scrivi a {email}. Hai inoltre il diritto di proporre reclamo a un'autorità di controllo, come il Garante per la protezione dei dati personali se risiedi in Italia.",
     "retentionTitle": "Periodo di conservazione",

@@ -42,10 +42,6 @@ export const TRANSLATIONS_PROJECTION = `"translations": *[_type == "translation.
   "youtubeId": value->youtubeId
 }[defined(slug)]`;
 
-/**
- * Accepts a bare YouTube id or any of the usual link shapes and returns the id.
- * Returns undefined for anything it cannot recognise, so a bad value renders no player.
- */
 export const youtubeIdFrom = (value?: string | null): string | undefined => {
   const raw = (value ?? "").trim();
   if (!raw) return undefined;

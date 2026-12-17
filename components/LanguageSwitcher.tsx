@@ -27,15 +27,21 @@ function useHreflang() {
   return map;
 }
 
+const fallbackFor = (pathname: string) => (pathname === "/blog/[slug]" ? "/blog" : "/");
+
 export function useLocaleHref() {
+  const locale = useLocale() as Locale;
   const pathname = usePathname() as AppPathname;
   const params = useParams();
   const alternates = useHreflang();
   return (target: Locale) => {
     if (alternates[target]) return alternates[target]!;
-    if (!isAvailable(pathname, target)) return getPathname({ locale: target, href: "/" });
+    const dynamic = pathname.includes("[");
+    if (dynamic ? target !== locale : !isAvailable(pathname, target)) {
+      return getPathname({ locale: target, href: fallbackFor(pathname) });
+    }
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const href = (pathname.includes("[") ? { pathname, params } : pathname) as any;
+    const href = (dynamic ? { pathname, params } : pathname) as any;
     return getPathname({ locale: target, href });
   };
 }
@@ -64,7 +70,7 @@ export default function LanguageSwitcher({ variant = "menu" }: { variant?: "menu
 
   const items = LOCALES.map((l) => {
     const sameLocale = l === locale;
-    const available = isAvailable(pathname, l) || hrefFor(l) !== getPathname({ locale: l, href: "/" });
+    const available = (!pathname.includes("[") && isAvailable(pathname, l)) || hrefFor(l) !== getPathname({ locale: l, href: fallbackFor(pathname) });
     return (
       <li key={l}>
         <a

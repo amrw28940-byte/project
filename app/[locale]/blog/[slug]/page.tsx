@@ -358,8 +358,6 @@ export default async function SinglePostPage({
   }
   const portableTextComponents = makePortableText(locale, t, categories);
 
-  // Where the in-article promo goes: at the section heading nearest the middle
-  // of the body, so the block sits mid-article instead of at the end.
   const promoIndex = (() => {
     const blocks = (post.body ?? []) as Array<{ style?: string; children?: Array<{ text?: string }> } | null>;
     if (!blocks.length) return -1;
@@ -378,15 +376,10 @@ export default async function SinglePostPage({
   })();
   const waMessage = t("waMessage", { title: post.title });
 
-  // The video id lives on the Arabic source and every other locale reads it from
-  // the translation set, so a new translation never has to copy it. A locale can
-  // still override it by setting its own youtubeId.
   const videoId =
     youtubeIdFrom(post.youtubeId) ??
     youtubeIdFrom(post.translations?.find((item: PostTranslation) => item.language === "ar")?.youtubeId);
 
-  // The player closes the opening section: the first h2 after the intro. With no
-  // section headings it goes after the first paragraph instead.
   const videoIndex = (() => {
     if (!videoId) return -1;
     const blocks = (post.body ?? []) as Array<{ style?: string } | null>;

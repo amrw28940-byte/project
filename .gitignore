@@ -20,6 +20,8 @@
 # production
 /build
 
+/public/_img/
+
 # misc
 .DS_Store
 *.pem

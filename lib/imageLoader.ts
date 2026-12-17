@@ -1,0 +1,27 @@
+"use client";
+
+import { IMAGE_WIDTHS } from "./imageWidths.mjs";
+
+type LoaderProps = { src: string; width: number; quality?: number };
+
+function sanityUrl(src: string, width: number, quality: number) {
+  const url = new URL(src);
+  const p = url.searchParams;
+  const baseWidth = Number(p.get("w"));
+  const baseHeight = Number(p.get("h"));
+  const target = baseWidth ? Math.min(width, baseWidth) : width;
+  p.set("w", String(target));
+  if (baseWidth && baseHeight) p.set("h", String(Math.round((baseHeight * target) / baseWidth)));
+  if (!p.has("fit")) p.set("fit", "max");
+  if (!p.has("fm")) p.set("auto", "format");
+  p.set("q", String(quality));
+  return url.toString();
+}
+
+export default function imageLoader({ src, width, quality = 75 }: LoaderProps) {
+  if (src.startsWith("https://cdn.sanity.io/")) return sanityUrl(src, width, quality);
+  if (!src.startsWith("/") || !/\.(webp|png|jpe?g)$/i.test(src)) return src;
+  if (process.env.NODE_ENV !== "production") return `${src}?w=${width}`;
+  const size = IMAGE_WIDTHS.find((w) => w >= width) ?? IMAGE_WIDTHS[IMAGE_WIDTHS.length - 1];
+  return `/_img/${size}${encodeURI(decodeURI(src))}.webp`;
+}

@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 import { AREAS } from "./content/areas";
+import { DEVICE_SIZES, IMAGE_SIZES } from "./lib/imageWidths.mjs";
 
 const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
 
@@ -55,10 +56,11 @@ const nextConfig: NextConfig = {
   },
 
   images: {
-    formats: ["image/avif", "image/webp"],
-    minimumCacheTTL: 2678400,
+    loader: "custom",
+    loaderFile: "./lib/imageLoader.ts",
+    imageSizes: IMAGE_SIZES,
+    deviceSizes: DEVICE_SIZES,
     qualities: [70, 75, 80],
-    remotePatterns: [{ protocol: "https", hostname: "cdn.sanity.io" }],
   },
 
   compress: true,

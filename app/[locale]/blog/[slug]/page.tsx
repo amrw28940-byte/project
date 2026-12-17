@@ -518,7 +518,7 @@ export default async function SinglePostPage({
               </div>
 
               {post.mainImage && (
-                <div className="relative w-full h-[260px] sm:h-[460px] bg-slate-950 border-b-4 border-emerald-500">
+                <div className="relative w-full aspect-video sm:aspect-auto sm:h-[460px] bg-slate-950 border-b-4 border-emerald-500">
                   <Image
                     src={mainImageUrl}
                     alt={mainImageAlt}
@@ -946,4 +946,4 @@ export default async function SinglePostPage({
       </div>
     </article>
   );
-  }
+    }

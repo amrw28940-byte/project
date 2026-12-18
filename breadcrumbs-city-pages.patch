@@ -1,0 +1,220 @@
+diff --git a/app/[locale]/web-design-company-alexandria/page.tsx b/app/[locale]/web-design-company-alexandria/page.tsx
+index 7d1405e..a274c08 100644
+--- a/app/[locale]/web-design-company-alexandria/page.tsx
++++ b/app/[locale]/web-design-company-alexandria/page.tsx
+@@ -1,5 +1,5 @@
+ import type { Metadata } from 'next';
+-import { ORG_ID, organizationNode } from "@/lib/schema";
++import { ORG_ID, organizationNode, breadcrumbNode } from "@/lib/schema";
+ import JsonLd from "@/components/JsonLd";
+ import LocalShowcase from "@/components/LocalShowcase";
+ import { setRequestLocale } from "next-intl/server";
+@@ -45,6 +45,10 @@ export default function WebsiteDesignAlexandriaPage() {
+     "@context": "https://schema.org",
+     "@graph": [
+       organizationNode(),
++      breadcrumbNode([
++        { name: "الرئيسية", path: "/ar" },
++        { name: "الإسكندرية", path: "/ar/web-design-company-alexandria" },
++      ]),
+       {
+         "@type": "Service",
+         "provider": { "@id": ORG_ID },
+diff --git a/app/[locale]/web-design-company-cairo/page.tsx b/app/[locale]/web-design-company-cairo/page.tsx
+index d2d96da..a54053d 100644
+--- a/app/[locale]/web-design-company-cairo/page.tsx
++++ b/app/[locale]/web-design-company-cairo/page.tsx
+@@ -1,5 +1,5 @@
+ import type { Metadata } from 'next';
+-import { ORG_ID, organizationNode } from "@/lib/schema";
++import { ORG_ID, organizationNode, breadcrumbNode } from "@/lib/schema";
+ import JsonLd from "@/components/JsonLd";
+ import LocalShowcase from "@/components/LocalShowcase";
+ import { setRequestLocale } from "next-intl/server";
+@@ -46,6 +46,10 @@ export default function WebsiteDesignCairoPage() {
+     "@context": "https://schema.org",
+     "@graph": [
+       organizationNode(),
++      breadcrumbNode([
++        { name: "الرئيسية", path: "/ar" },
++        { name: "القاهرة", path: "/ar/web-design-company-cairo" },
++      ]),
+       {
+         "@type": "Service",
+         "provider": { "@id": ORG_ID },
+diff --git a/app/[locale]/web-design-company-dubai/page.tsx b/app/[locale]/web-design-company-dubai/page.tsx
+index 4f685c9..bbbce96 100644
+--- a/app/[locale]/web-design-company-dubai/page.tsx
++++ b/app/[locale]/web-design-company-dubai/page.tsx
+@@ -1,5 +1,5 @@
+ import type { Metadata } from 'next';
+-import { ORG_ID, organizationNode } from "@/lib/schema";
++import { ORG_ID, organizationNode, breadcrumbNode } from "@/lib/schema";
+ import JsonLd from "@/components/JsonLd";
+ import LocalShowcase from "@/components/LocalShowcase";
+ import { setRequestLocale } from "next-intl/server";
+@@ -47,6 +47,10 @@ export default function WebsiteDesignDubaiPage() {
+     "@context": "https://schema.org",
+     "@graph": [
+       organizationNode(),
++      breadcrumbNode([
++        { name: "الرئيسية", path: "/ar" },
++        { name: "دبي", path: "/ar/web-design-company-dubai" },
++      ]),
+       {
+         "@type": "Service",
+         "provider": { "@id": ORG_ID },
+diff --git a/app/[locale]/web-design-company-egypt/page.tsx b/app/[locale]/web-design-company-egypt/page.tsx
+index 46ccec8..fb2aed1 100644
+--- a/app/[locale]/web-design-company-egypt/page.tsx
++++ b/app/[locale]/web-design-company-egypt/page.tsx
+@@ -1,5 +1,5 @@
+ import type { Metadata } from 'next';
+-import { ORG_ID, organizationNode } from "@/lib/schema";
++import { ORG_ID, organizationNode, breadcrumbNode } from "@/lib/schema";
+ import JsonLd from "@/components/JsonLd";
+ import LocalShowcase from "@/components/LocalShowcase";
+ import { setRequestLocale } from "next-intl/server";
+@@ -47,6 +47,10 @@ export default function WebsiteDesignEgyptPage() {
+     "@context": "https://schema.org",
+     "@graph": [
+       organizationNode(),
++      breadcrumbNode([
++        { name: "الرئيسية", path: "/ar" },
++        { name: "مصر", path: "/ar/web-design-company-egypt" },
++      ]),
+       {
+         "@type": "Service",
+         "provider": { "@id": ORG_ID },
+diff --git a/app/[locale]/web-design-company-jeddah/page.tsx b/app/[locale]/web-design-company-jeddah/page.tsx
+index 471d723..4fad95f 100644
+--- a/app/[locale]/web-design-company-jeddah/page.tsx
++++ b/app/[locale]/web-design-company-jeddah/page.tsx
+@@ -1,5 +1,5 @@
+ import type { Metadata } from 'next';
+-import { ORG_ID, organizationNode } from "@/lib/schema";
++import { ORG_ID, organizationNode, breadcrumbNode } from "@/lib/schema";
+ import JsonLd from "@/components/JsonLd";
+ import LocalShowcase from "@/components/LocalShowcase";
+ import { setRequestLocale } from "next-intl/server";
+@@ -47,6 +47,10 @@ export default function WebsiteDesignJeddahPage() {
+     "@context": "https://schema.org",
+     "@graph": [
+       organizationNode(),
++      breadcrumbNode([
++        { name: "الرئيسية", path: "/ar" },
++        { name: "جدة", path: "/ar/web-design-company-jeddah" },
++      ]),
+       {
+         "@type": "Service",
+         "provider": { "@id": ORG_ID },
+diff --git a/app/[locale]/web-design-company-kuwait/page.tsx b/app/[locale]/web-design-company-kuwait/page.tsx
+index a6fa154..bf4c037 100644
+--- a/app/[locale]/web-design-company-kuwait/page.tsx
++++ b/app/[locale]/web-design-company-kuwait/page.tsx
+@@ -1,5 +1,5 @@
+ import type { Metadata } from 'next';
+-import { ORG_ID, organizationNode } from "@/lib/schema";
++import { ORG_ID, organizationNode, breadcrumbNode } from "@/lib/schema";
+ import JsonLd from "@/components/JsonLd";
+ import LocalShowcase from "@/components/LocalShowcase";
+ import { setRequestLocale } from "next-intl/server";
+@@ -47,6 +47,10 @@ export default function WebsiteDesignKuwaitPage() {
+     "@context": "https://schema.org",
+     "@graph": [
+       organizationNode(),
++      breadcrumbNode([
++        { name: "الرئيسية", path: "/ar" },
++        { name: "الكويت", path: "/ar/web-design-company-kuwait" },
++      ]),
+       {
+         "@type": "Service",
+         "provider": { "@id": ORG_ID },
+diff --git a/app/[locale]/web-design-company-riyadh/page.tsx b/app/[locale]/web-design-company-riyadh/page.tsx
+index 64b0fd6..d42a182 100644
+--- a/app/[locale]/web-design-company-riyadh/page.tsx
++++ b/app/[locale]/web-design-company-riyadh/page.tsx
+@@ -1,5 +1,5 @@
+ import type { Metadata } from 'next';
+-import { ORG_ID, organizationNode } from "@/lib/schema";
++import { ORG_ID, organizationNode, breadcrumbNode } from "@/lib/schema";
+ import JsonLd from "@/components/JsonLd";
+ import LocalShowcase from "@/components/LocalShowcase";
+ import { setRequestLocale } from "next-intl/server";
+@@ -46,6 +46,10 @@ export default function WebsiteDesignRiyadhPage() {
+     "@context": "https://schema.org",
+     "@graph": [
+       organizationNode(),
++      breadcrumbNode([
++        { name: "الرئيسية", path: "/ar" },
++        { name: "الرياض", path: "/ar/web-design-company-riyadh" },
++      ]),
+       {
+         "@type": "Service",
+         "provider": { "@id": ORG_ID },
+diff --git a/app/[locale]/web-design-company-saudi-arabia/page.tsx b/app/[locale]/web-design-company-saudi-arabia/page.tsx
+index e1c7f72..af25a03 100644
+--- a/app/[locale]/web-design-company-saudi-arabia/page.tsx
++++ b/app/[locale]/web-design-company-saudi-arabia/page.tsx
+@@ -1,5 +1,5 @@
+ import type { Metadata } from 'next';
+-import { ORG_ID, organizationNode } from "@/lib/schema";
++import { ORG_ID, organizationNode, breadcrumbNode } from "@/lib/schema";
+ import JsonLd from "@/components/JsonLd";
+ import LocalShowcase from "@/components/LocalShowcase";
+ import { setRequestLocale } from "next-intl/server";
+@@ -45,6 +45,10 @@ export default function WebsiteDesignSaudiArabiaPage() {
+     "@context": "https://schema.org",
+     "@graph": [
+       organizationNode(),
++      breadcrumbNode([
++        { name: "الرئيسية", path: "/ar" },
++        { name: "السعودية", path: "/ar/web-design-company-saudi-arabia" },
++      ]),
+       {
+         "@type": "Service",
+         "provider": { "@id": ORG_ID },
+diff --git a/app/[locale]/web-design-company-sharjah/page.tsx b/app/[locale]/web-design-company-sharjah/page.tsx
+index 850de0f..0adbe30 100644
+--- a/app/[locale]/web-design-company-sharjah/page.tsx
++++ b/app/[locale]/web-design-company-sharjah/page.tsx
+@@ -1,5 +1,5 @@
+ import type { Metadata } from 'next';
+-import { ORG_ID, organizationNode } from "@/lib/schema";
++import { ORG_ID, organizationNode, breadcrumbNode } from "@/lib/schema";
+ import JsonLd from "@/components/JsonLd";
+ import LocalShowcase from "@/components/LocalShowcase";
+ import { setRequestLocale } from "next-intl/server";
+@@ -47,6 +47,10 @@ export default function WebsiteDesignSharjahPage() {
+     "@context": "https://schema.org",
+     "@graph": [
+       organizationNode(),
++      breadcrumbNode([
++        { name: "الرئيسية", path: "/ar" },
++        { name: "الشارقة", path: "/ar/web-design-company-sharjah" },
++      ]),
+       {
+         "@type": "Service",
+         "provider": { "@id": ORG_ID },
+diff --git a/app/[locale]/web-design-company-uae/page.tsx b/app/[locale]/web-design-company-uae/page.tsx
+index a629631..9d2bc9d 100644
+--- a/app/[locale]/web-design-company-uae/page.tsx
++++ b/app/[locale]/web-design-company-uae/page.tsx
+@@ -1,5 +1,5 @@
+ import type { Metadata } from 'next';
+-import { ORG_ID, organizationNode } from "@/lib/schema";
++import { ORG_ID, organizationNode, breadcrumbNode } from "@/lib/schema";
+ import JsonLd from "@/components/JsonLd";
+ import LocalShowcase from "@/components/LocalShowcase";
+ import { setRequestLocale } from "next-intl/server";
+@@ -46,6 +46,10 @@ export default function WebsiteDesignUAEPage() {
+     "@context": "https://schema.org",
+     "@graph": [
+       organizationNode(),
++      breadcrumbNode([
++        { name: "الرئيسية", path: "/ar" },
++        { name: "الإمارات", path: "/ar/web-design-company-uae" },
++      ]),
+       {
+         "@type": "Service",
+         "provider": { "@id": ORG_ID },

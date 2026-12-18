@@ -1,0 +1,23 @@
+name: apply-breadcrumbs
+on:
+  push:
+    branches:
+      - seo/breadcrumbs-city-pages
+permissions:
+  contents: write
+jobs:
+  apply:
+    if: contains(github.event.head_commit.message, 'APPLY_BREADCRUMBS')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: seo/breadcrumbs-city-pages
+      - name: Apply the prepared patch
+        run: |
+          git apply --verbose breadcrumbs-city-pages.patch
+          git config user.name "amrw28940-byte"
+          git config user.email "amrw28940@gmail.com"
+          git add -A
+          git commit -m "seo: BreadcrumbList on the ten city and country pages"
+          git push origin HEAD:seo/breadcrumbs-city-pages

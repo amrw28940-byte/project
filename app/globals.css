@@ -75,7 +75,11 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
   /* Match the page so the scrollbar gutter never shows a strip of another colour.
-     The market landing pages are the only ones that open on the light #f5f7f5 band. */
+     The market landing pages are the only pages that open on the light #f5f7f5 band:
+     /ar/web-design-company-{cairo,dubai,riyadh,jeddah,kuwait,egypt,saudi-arabia,uae,sharjah,alexandria}
+     (the ten app/[locale]/web-design-company-* routes; the city and area pages stay dark).
+     The selector below keys off the class name of that band, so renaming the band class
+     in those pages turns the rule off silently: if you change the band, change it here too. */
   background-color: var(--color-night-950);
 }
 

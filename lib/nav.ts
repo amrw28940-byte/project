@@ -30,6 +30,7 @@ export const SERVICES = [
 export const MAIN_NAV = [
   { key: "home", href: "/", anchor: "" },
   { key: "work", href: "/projects", anchor: "#work" },
+  { key: "caseStudy", href: "/case-studies/the-light-house-hurghada", anchor: "" },
   { key: "blog", href: "/blog", anchor: "" },
   { key: "about", href: "/about", anchor: "#about" },
   { key: "contact", href: "/contact", anchor: "#contact" },

@@ -102,7 +102,7 @@ export default function Header() {
           <Link
             href={home}
             aria-current={pathname === "/" ? "page" : undefined}
-            className={`rounded-full px-4 py-2 text-sm font-medium transition ${pathname === "/" ? "text-white" : "text-white/70 hover:text-white"}`}
+            className={`whitespace-nowrap rounded-full px-2.5 py-2 text-sm font-medium transition xl:px-4 ${pathname === "/" ? "text-white" : "text-white/70 hover:text-white"}`}
           >
             {t("home")}
           </Link>
@@ -113,7 +113,7 @@ export default function Header() {
               aria-expanded={servicesOpen}
               aria-controls="services-menu"
               onClick={() => setServicesOpen((v) => !v)}
-              className={`flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium transition ${
+              className={`flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-2 text-sm font-medium transition xl:px-4 ${
                 servicesActive || servicesOpen ? "text-white" : "text-white/70 hover:text-white"
               }`}
             >
@@ -184,7 +184,7 @@ export default function Header() {
                 key={item.key}
                 href={item.url}
                 aria-current={active ? "page" : undefined}
-                className={`rounded-full px-4 py-2 text-sm font-medium transition ${active ? "text-white" : "text-white/70 hover:text-white"}`}
+                className={`whitespace-nowrap rounded-full px-2.5 py-2 text-sm font-medium transition xl:px-4 ${active ? "text-white" : "text-white/70 hover:text-white"}`}
               >
                 {t(item.key)}
               </Link>
@@ -198,7 +198,7 @@ export default function Header() {
             href={consult}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden h-10 items-center gap-2 rounded-full bg-brand-400 px-5 text-sm font-semibold text-night-950 shadow-[0_8px_30px_-8px_rgb(52_211_153/0.7)] transition hover:bg-brand-300 sm:inline-flex"
+            className="hidden h-10 items-center gap-2 rounded-full bg-brand-400 px-5 text-sm font-semibold text-night-950 shadow-[0_8px_30px_-8px_rgb(52_211_153/0.7)] transition hover:bg-brand-300 sm:inline-flex lg:hidden xl:inline-flex whitespace-nowrap"
           >
             {tc("bookConsult")}
           </a>

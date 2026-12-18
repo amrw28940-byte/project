@@ -7,12 +7,21 @@ import { POST_DATE, PUBLISHED, blogLocales } from "@/lib/blog";
 import type { Locale } from "@/i18n/routing";
 import { getPathname } from "@/i18n/navigation";
 import { MARKETS, type Market } from "@/content/markets";
-import { CITIES, CITIES_UPDATED, type City } from "@/content/cities";
-import { AREAS, AREAS_UPDATED, areaPath } from "@/content/areas";
+import { CITIES, type City } from "@/content/cities";
+import { AREAS, areaPath } from "@/content/areas";
 
 export const revalidate = 3600;
 
-const PAGES_UPDATED = "2026-12-18";
+/*
+ * lastmod is only emitted where we know the page's real last content change: blog
+ * posts, from Sanity's _updatedAt. Every other entry deliberately omits it.
+ *
+ * It used to carry a single hardcoded date (PAGES_UPDATED) for every static and
+ * market URL, which said "all 478 pages changed today" on every deploy. A lastmod
+ * Google learns to disbelieve is worse than no lastmod at all, and it invites a
+ * full recrawl on every build. If a page type later gets a real per-page date,
+ * add it back for that type only.
+ */
 
 type Freq = NonNullable<MetadataRoute.Sitemap[number]["changeFrequency"]>;
 
@@ -82,7 +91,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         : undefined;
     return locales.map((l) => ({
       url: absoluteUrl(localizedPath(l, r.path)),
-      lastModified: PAGES_UPDATED,
       changeFrequency: r.changeFrequency,
       priority: r.priority,
       ...(languages ? { alternates: { languages } } : {}),
@@ -110,7 +118,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const siblings = MARKETS.filter((x) => x.locale === m.locale);
     return {
       url: marketUrl(m),
-      lastModified: PAGES_UPDATED,
       changeFrequency: "monthly",
       priority: 0.9,
       ...(siblings.length > 1
@@ -121,14 +128,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const cityEntries: MetadataRoute.Sitemap = CITIES.map((c) => ({
     url: marketUrl(c),
-    lastModified: CITIES_UPDATED,
     changeFrequency: "monthly",
     priority: 0.7,
   }));
 
   const areaEntries: MetadataRoute.Sitemap = AREAS.map((a) => ({
     url: absoluteUrl(areaPath(a)),
-    lastModified: AREAS_UPDATED,
     changeFrequency: "monthly",
     priority: 0.7,
   }));

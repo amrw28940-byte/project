@@ -1,0 +1,101 @@
+{
+  "meta": {
+    "title": "Website Design Pricing — Clear Packages from Amr Salem Studio",
+    "description": "How much does a website cost? Three fixed-price packages for company websites, business sites and online stores, with delivery times, what is included and answers to common questions.",
+    "ogTitle": "Website design pricing: three clear packages",
+    "ogDescription": "Fixed, published prices for a company website, a business site with a control panel, or a full online store.",
+    "breadcrumb": "Pricing",
+    "catalogName": "Website design packages"
+  },
+  "hero": {
+    "eyebrow": "Pricing",
+    "title": "What does a website cost?",
+    "highlight": "Here are the real numbers",
+    "lead": "Three packages with a fixed, published price, a clear delivery time and a written list of what is included. Pick the one that fits your project, or message me and I will tell you honestly which one you need.",
+    "cta": "Ask which package fits",
+    "compare": "See the packages"
+  },
+  "choose": {
+    "title": "Which package do you need?",
+    "lead": "The price depends on what the site has to do, not on how big your company is.",
+    "items": [
+      {
+        "pkg": "basic",
+        "title": "You need to be found and contacted",
+        "text": "A short company profile, a landing page for an ad campaign or a single service. Up to three pages, linked to WhatsApp and a contact form."
+      },
+      {
+        "pkg": "business",
+        "title": "You need a full website you can update",
+        "text": "Several services, a blog or two languages, and a control panel so you can edit text and images yourself without a developer."
+      },
+      {
+        "pkg": "advanced",
+        "title": "You sell online",
+        "text": "A store or platform with products, payment gateways, shipping, tracking pixels and analytics, plus the legal pages a store needs."
+      }
+    ]
+  },
+  "included": {
+    "title": "Included with every package",
+    "items": [
+      {
+        "title": "You own everything",
+        "text": "The domain, hosting, store accounts and all the code are registered in your name. Nothing is held back to tie you to renewals."
+      },
+      {
+        "title": "Built for phones first",
+        "text": "Every page is designed and tested on mobile, where most of your visitors arrive."
+      },
+      {
+        "title": "Training and handover",
+        "text": "You receive full access and a walkthrough of how to manage your site on your own."
+      },
+      {
+        "title": "Support after launch",
+        "text": "A free support period after the site goes live, so any issue is fixed without extra cost."
+      }
+    ]
+  },
+  "proof": {
+    "title": "See what a fast site looks like",
+    "text": "The Light House diving center site scored 100 on desktop and 97 on mobile in PageSpeed Insights. The case study explains how.",
+    "link": "Read the case study"
+  },
+  "faq": {
+    "title": "Pricing questions",
+    "items": [
+      {
+        "q": "Is the price fixed?",
+        "a": "Yes. Each package has a fixed, published price for the scope written under it. If your project needs more than that, we agree on the price in writing before any work starts."
+      },
+      {
+        "q": "How long does delivery take?",
+        "a": "The Basic package takes 3–5 days, Business 7–10 days, and Advanced / E-commerce 12–18 days, counted from when the content and requirements are ready."
+      },
+      {
+        "q": "Who owns the domain, hosting and code?",
+        "a": "You do. Everything is registered in your name from day one, and you receive all access and logins at handover."
+      },
+      {
+        "q": "Is there support after launch?",
+        "a": "Yes. The Business package includes 30 days of technical support and the Advanced package includes 60 days of support and training."
+      },
+      {
+        "q": "Which payment gateways can you connect to a store?",
+        "a": "Stripe, PayTabs, Telr, Paymob, Mada, Apple Pay, STC Pay, Tabby, Tamara and KNET, depending on your country, along with local shipping companies."
+      },
+      {
+        "q": "I'm not sure which package I need. What should I do?",
+        "a": "Send a short message on WhatsApp describing your business and what you want the site to do. I will recommend the smallest package that does the job."
+      }
+    ]
+  },
+  "cta": {
+    "title": "Tell me about your project,",
+    "highlight": "get a clear answer",
+    "lead": "One message is enough to know which package fits and when it can be delivered.",
+    "primary": "Message on WhatsApp",
+    "message": "Hi Amr, I saw your pricing page and I'd like to know which package fits my project."
+  }
+}

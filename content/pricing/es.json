@@ -1,0 +1,101 @@
+{
+  "meta": {
+    "title": "Precios de diseño web — Paquetes claros de Amr Salem Studio",
+    "description": "¿Cuánto cuesta una página web? Tres paquetes de precio fijo para una web corporativa, una web de empresa o una tienda online, con plazos de entrega, qué incluyen y respuestas a las dudas frecuentes.",
+    "ogTitle": "Precios de diseño web: tres paquetes claros",
+    "ogDescription": "Precios fijos y publicados para una web corporativa, una web de empresa con panel de control o una tienda online completa.",
+    "breadcrumb": "Precios",
+    "catalogName": "Paquetes de diseño web"
+  },
+  "hero": {
+    "eyebrow": "Precios",
+    "title": "¿Cuánto cuesta una página web?",
+    "highlight": "Estas son las cifras reales",
+    "lead": "Tres paquetes con precio fijo y publicado, un plazo de entrega claro y la lista escrita de lo que incluye cada uno. Elige el que encaje con tu proyecto o escríbeme y te diré con sinceridad cuál necesitas.",
+    "cta": "¿Qué paquete me conviene?",
+    "compare": "Ver los paquetes"
+  },
+  "choose": {
+    "title": "¿Qué paquete necesitas?",
+    "lead": "El precio depende de lo que tiene que hacer la web, no del tamaño de tu empresa.",
+    "items": [
+      {
+        "pkg": "basic",
+        "title": "Que te encuentren y te contacten",
+        "text": "Una web corporativa breve, una landing page para una campaña o un solo servicio. Hasta tres páginas, con WhatsApp y formulario de contacto."
+      },
+      {
+        "pkg": "business",
+        "title": "Una web completa que actualizas tú",
+        "text": "Varios servicios, un blog o dos idiomas y un panel de control para cambiar textos e imágenes sin depender de un programador."
+      },
+      {
+        "pkg": "advanced",
+        "title": "Vender por internet",
+        "text": "Una tienda o plataforma con productos, pasarelas de pago, envíos, píxeles de seguimiento y analítica, además de las páginas legales necesarias."
+      }
+    ]
+  },
+  "included": {
+    "title": "Incluido en todos los paquetes",
+    "items": [
+      {
+        "title": "Todo es tuyo",
+        "text": "El dominio, el hosting, las cuentas de la tienda y todo el código quedan a tu nombre. No se retiene nada para atarte a renovaciones."
+      },
+      {
+        "title": "Pensado primero para el móvil",
+        "text": "Cada página se diseña y se prueba en móvil, de donde llega la mayoría de tus visitas."
+      },
+      {
+        "title": "Formación y entrega",
+        "text": "Recibes todos los accesos y una explicación práctica para gestionar tu web por tu cuenta."
+      },
+      {
+        "title": "Soporte tras el lanzamiento",
+        "text": "Un periodo de soporte gratuito después de publicar la web, para corregir cualquier problema sin coste extra."
+      }
+    ]
+  },
+  "proof": {
+    "title": "Mira cómo es una web rápida",
+    "text": "La web del centro de buceo The Light House obtuvo 100 en escritorio y 97 en móvil en PageSpeed Insights. El caso de éxito explica cómo.",
+    "link": "Leer el caso de éxito"
+  },
+  "faq": {
+    "title": "Preguntas sobre precios",
+    "items": [
+      {
+        "q": "¿El precio es fijo?",
+        "a": "Sí. Cada paquete tiene un precio fijo y publicado para el alcance descrito. Si tu proyecto necesita más, acordamos el precio por escrito antes de empezar."
+      },
+      {
+        "q": "¿Cuánto tarda la entrega?",
+        "a": "Básico de 3 a 5 días, Empresa de 7 a 10 días y Avanzado / Tienda online de 12 a 18 días, contados desde que el contenido y los requisitos están listos."
+      },
+      {
+        "q": "¿De quién son el dominio, el hosting y el código?",
+        "a": "Tuyos. Todo queda a tu nombre desde el primer día y recibes todos los accesos en la entrega."
+      },
+      {
+        "q": "¿Hay soporte después del lanzamiento?",
+        "a": "Sí. El paquete Empresa incluye 30 días de soporte técnico y el Avanzado 60 días de soporte y formación."
+      },
+      {
+        "q": "¿Qué pasarelas de pago puedes integrar?",
+        "a": "Stripe, PayTabs, Telr, Paymob, Apple Pay, Tabby, Tamara y otras según tu país, junto con empresas de envío locales."
+      },
+      {
+        "q": "No sé qué paquete necesito. ¿Qué hago?",
+        "a": "Envíame un mensaje corto por WhatsApp contando tu negocio y lo que quieres que haga la web. Te recomendaré el paquete más pequeño que cumpla el objetivo."
+      }
+    ]
+  },
+  "cta": {
+    "title": "Cuéntame tu proyecto",
+    "highlight": "y recibe una respuesta clara",
+    "lead": "Un solo mensaje basta para saber qué paquete encaja y cuándo puede estar listo.",
+    "primary": "Escribir por WhatsApp",
+    "message": "Hola Amr, he visto tu página de precios y quiero saber qué paquete encaja con mi proyecto."
+  }
+}

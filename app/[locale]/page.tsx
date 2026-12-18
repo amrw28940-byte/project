@@ -5,7 +5,7 @@ import { ORG_ID, WEBSITE_ID, organizationNode, websiteNode, personNode } from "@
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { routing, type Locale } from "@/i18n/routing";
-import { i18nAlternates } from "@/i18n/seo";
+import { i18nAlternates, localizedPath } from "@/i18n/seo";
 import JsonLd from "@/components/JsonLd";
 import FloatingSocials from "@/components/FloatingSocials";
 import Hero from "@/components/home/Hero";
@@ -82,7 +82,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       <Work />
       <FeaturedCaseStudy locale={locale} />
       <Stats />
-      <Pricing />
+      <Pricing moreHref={localizedPath(locale, "/pricing")} />
       <Process />
       <About />
       <Testimonials />

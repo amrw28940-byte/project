@@ -1,12 +1,20 @@
 import { Check } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import { useLocale, useTranslations } from "next-intl";
-import { Container, SectionHeading, cx } from "@/components/ui";
+import { ButtonLink, Container, ForwardArrow, SectionHeading, cx } from "@/components/ui";
 import { whatsappLink } from "@/lib/nav";
 import { PACKAGES, PRICES, formatPrice } from "@/lib/pricing";
 import type { Locale } from "@/i18n/routing";
 
-export default function Pricing({ id = "pricing", heading }: { id?: string; heading?: string }) {
+export default function Pricing({
+  id = "pricing",
+  heading,
+  moreHref,
+}: {
+  id?: string;
+  heading?: string;
+  moreHref?: string;
+}) {
   const t = useTranslations("Pricing");
   const locale = useLocale() as Locale;
   const prices = PRICES[locale];
@@ -80,6 +88,14 @@ export default function Pricing({ id = "pricing", heading }: { id?: string; head
             );
           })}
         </ul>
+        {moreHref ? (
+          <div className="mt-10 flex justify-center">
+            <ButtonLink href={moreHref} variant="ghost" size="lg">
+              {t("more")}
+              <ForwardArrow />
+            </ButtonLink>
+          </div>
+        ) : null}
       </Container>
     </section>
   );

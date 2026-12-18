@@ -133,6 +133,15 @@ export const PATHNAMES = {
     ru: "/razrabotka-sajtov/[market]",
   },
   "/case-studies/the-light-house-hurghada": "/case-studies/the-light-house-hurghada",
+  "/pricing": {
+    ar: "/pricing",
+    en: "/pricing",
+    fr: "/tarifs",
+    de: "/preise",
+    es: "/precios",
+    it: "/prezzi",
+    ru: "/ceny",
+  },
   "/privacy": {
     ar: "/privacy",
     en: "/privacy-policy",
@@ -168,6 +177,7 @@ export const TRANSLATED: Partial<Record<AppPathname, readonly Locale[]>> = {
   "/services/ai-video": LOCALES,
   "/blog": LOCALES,
   "/case-studies/the-light-house-hurghada": LOCALES,
+  "/pricing": LOCALES,
 };
 
 export const AVAILABLE: Record<AppPathname, readonly Locale[]> = Object.fromEntries(

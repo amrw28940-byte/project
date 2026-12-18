@@ -1,0 +1,101 @@
+{
+  "meta": {
+    "title": "Webdesign Preise — Klare Pakete von Amr Salem Studio",
+    "description": "Was kostet eine Website? Drei Pakete zum Festpreis für Firmenwebsite, Business-Website oder Onlineshop, mit Lieferzeit, Leistungsumfang und Antworten auf häufige Fragen.",
+    "ogTitle": "Webdesign Preise: drei klare Pakete",
+    "ogDescription": "Feste, veröffentlichte Preise für eine Firmenwebsite, eine Business-Website mit Verwaltung oder einen kompletten Onlineshop.",
+    "breadcrumb": "Preise",
+    "catalogName": "Webdesign-Pakete"
+  },
+  "hero": {
+    "eyebrow": "Preise",
+    "title": "Was kostet eine Website?",
+    "highlight": "Hier sind die echten Zahlen",
+    "lead": "Drei Pakete mit festem, veröffentlichtem Preis, klarer Lieferzeit und schriftlichem Leistungsumfang. Wählen Sie das passende Paket oder schreiben Sie mir, und ich sage Ihnen ehrlich, welches Sie brauchen.",
+    "cta": "Welches Paket passt?",
+    "compare": "Pakete ansehen"
+  },
+  "choose": {
+    "title": "Welches Paket brauchen Sie?",
+    "lead": "Der Preis hängt davon ab, was die Website leisten soll, nicht von der Größe Ihres Unternehmens.",
+    "items": [
+      {
+        "pkg": "basic",
+        "title": "Gefunden und kontaktiert werden",
+        "text": "Eine kurze Firmenpräsenz, eine Landingpage für eine Kampagne oder eine einzelne Leistung. Bis zu drei Seiten mit WhatsApp und Kontaktformular."
+      },
+      {
+        "pkg": "business",
+        "title": "Eine komplette Website, die Sie selbst pflegen",
+        "text": "Mehrere Leistungen, ein Blog oder zwei Sprachen und eine Verwaltung, in der Sie Texte und Bilder ohne Entwickler ändern."
+      },
+      {
+        "pkg": "advanced",
+        "title": "Online verkaufen",
+        "text": "Ein Shop oder eine Plattform mit Produkten, Zahlungsanbietern, Versand, Tracking-Pixeln und Analytics sowie den nötigen Rechtstexten."
+      }
+    ]
+  },
+  "included": {
+    "title": "In jedem Paket enthalten",
+    "items": [
+      {
+        "title": "Alles gehört Ihnen",
+        "text": "Domain, Hosting, Shop-Konten und der gesamte Code laufen auf Ihren Namen. Nichts wird zurückgehalten, um Sie an Verlängerungen zu binden."
+      },
+      {
+        "title": "Mobile zuerst",
+        "text": "Jede Seite wird für das Smartphone gestaltet und getestet, denn von dort kommen die meisten Besucher."
+      },
+      {
+        "title": "Schulung und Übergabe",
+        "text": "Sie erhalten alle Zugänge und eine Einweisung, um Ihre Website selbst zu verwalten."
+      },
+      {
+        "title": "Support nach dem Launch",
+        "text": "Eine kostenlose Supportphase nach dem Livegang, damit Probleme ohne Zusatzkosten behoben werden."
+      }
+    ]
+  },
+  "proof": {
+    "title": "So sieht eine schnelle Website aus",
+    "text": "Die Website des Tauchzentrums The Light House erreichte in PageSpeed Insights 100 auf dem Desktop und 97 auf dem Smartphone. Die Fallstudie zeigt, wie.",
+    "link": "Fallstudie lesen"
+  },
+  "faq": {
+    "title": "Fragen zu den Preisen",
+    "items": [
+      {
+        "q": "Ist der Preis fest?",
+        "a": "Ja. Jedes Paket hat einen festen, veröffentlichten Preis für den beschriebenen Umfang. Braucht Ihr Projekt mehr, vereinbaren wir den Preis schriftlich vor Arbeitsbeginn."
+      },
+      {
+        "q": "Wie lange dauert die Lieferung?",
+        "a": "Basis 3–5 Tage, Business 7–10 Tage und Advanced / Onlineshop 12–18 Tage, gerechnet ab dem Zeitpunkt, an dem Inhalte und Anforderungen bereitstehen."
+      },
+      {
+        "q": "Wem gehören Domain, Hosting und Code?",
+        "a": "Ihnen. Alles läuft vom ersten Tag an auf Ihren Namen, und Sie erhalten bei der Übergabe alle Zugänge."
+      },
+      {
+        "q": "Gibt es Support nach dem Launch?",
+        "a": "Ja. Das Business-Paket enthält 30 Tage technischen Support, das Advanced-Paket 60 Tage Support und Schulung."
+      },
+      {
+        "q": "Welche Zahlungsanbieter binden Sie an?",
+        "a": "Stripe, PayTabs, Telr, Paymob, Apple Pay, Tabby, Tamara und weitere Anbieter je nach Land, dazu lokale Versanddienstleister."
+      },
+      {
+        "q": "Ich weiß nicht, welches Paket ich brauche. Was nun?",
+        "a": "Schicken Sie mir eine kurze WhatsApp-Nachricht mit Ihrem Geschäft und dem Ziel der Website. Ich empfehle Ihnen das kleinste Paket, das die Aufgabe erfüllt."
+      }
+    ]
+  },
+  "cta": {
+    "title": "Erzählen Sie mir von Ihrem Projekt,",
+    "highlight": "Sie bekommen eine klare Antwort",
+    "lead": "Eine Nachricht genügt, um zu wissen, welches Paket passt und wann es fertig ist.",
+    "primary": "Per WhatsApp schreiben",
+    "message": "Hallo Amr, ich habe Ihre Preisseite gesehen und möchte wissen, welches Paket zu meinem Projekt passt."
+  }
+}

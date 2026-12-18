@@ -28,7 +28,7 @@ export default function Footer() {
   const home = localizedPath(locale, "/");
   const link = (href: AppPathname, anchor: string) =>
     isAvailable(href, locale) ? localizedPath(locale, href) : anchor ? `${home}${anchor}` : null;
-  const studioLinks = MAIN_NAV.slice(1)
+  const studioLinks = [...MAIN_NAV.slice(1), { key: "pricing", href: "/pricing", anchor: "#pricing" } as const]
     .map((item) => ({ key: item.key, url: link(item.href, item.anchor) }))
     .filter((item): item is { key: (typeof item)["key"]; url: string } => item.url !== null);
 

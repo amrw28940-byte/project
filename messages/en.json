@@ -20,6 +20,7 @@
     "services": "Services",
     "work": "Work",
     "caseStudy": "Case study",
+    "pricing": "Pricing",
     "blog": "Blog",
     "about": "About",
     "contact": "Contact",
@@ -357,6 +358,7 @@
     }
   },
   "Pricing": {
+    "more": "Full pricing details and FAQ",
     "eyebrow": "Pricing",
     "title": "Clear packages,",
     "titleHighlight": "transparent prices",

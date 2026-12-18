@@ -1,0 +1,101 @@
+{
+  "meta": {
+    "title": "Tarifs création de site web — Formules claires | Amr Salem Studio",
+    "description": "Combien coûte un site web ? Trois formules à prix fixe pour un site vitrine, un site d'entreprise ou une boutique en ligne, avec délais de livraison, contenu inclus et réponses aux questions fréquentes.",
+    "ogTitle": "Tarifs création de site web : trois formules claires",
+    "ogDescription": "Des prix fixes et publiés pour un site vitrine, un site d'entreprise avec back-office ou une boutique en ligne complète.",
+    "breadcrumb": "Tarifs",
+    "catalogName": "Formules de création de site web"
+  },
+  "hero": {
+    "eyebrow": "Tarifs",
+    "title": "Combien coûte un site web ?",
+    "highlight": "Voici les vrais chiffres",
+    "lead": "Trois formules à prix fixe et publié, avec un délai de livraison clair et la liste écrite de ce qui est inclus. Choisissez celle qui correspond à votre projet, ou écrivez-moi et je vous dirai honnêtement laquelle il vous faut.",
+    "cta": "Quelle formule me convient ?",
+    "compare": "Voir les formules"
+  },
+  "choose": {
+    "title": "Quelle formule vous faut-il ?",
+    "lead": "Le prix dépend de ce que le site doit faire, pas de la taille de votre entreprise.",
+    "items": [
+      {
+        "pkg": "basic",
+        "title": "Être trouvé et contacté",
+        "text": "Un site vitrine court, une landing page pour une campagne publicitaire ou un seul service. Jusqu'à trois pages, reliées à WhatsApp et à un formulaire de contact."
+      },
+      {
+        "pkg": "business",
+        "title": "Un site complet que vous mettez à jour",
+        "text": "Plusieurs services, un blog ou deux langues, et un back-office pour modifier vous-même textes et images sans développeur."
+      },
+      {
+        "pkg": "advanced",
+        "title": "Vendre en ligne",
+        "text": "Une boutique ou une plateforme avec produits, moyens de paiement, livraison, pixels de suivi et analytics, ainsi que les pages légales nécessaires."
+      }
+    ]
+  },
+  "included": {
+    "title": "Inclus dans toutes les formules",
+    "items": [
+      {
+        "title": "Tout vous appartient",
+        "text": "Le domaine, l'hébergement, les comptes de la boutique et tout le code sont à votre nom. Rien n'est retenu pour vous lier à des renouvellements."
+      },
+      {
+        "title": "Pensé d'abord pour le mobile",
+        "text": "Chaque page est conçue et testée sur mobile, d'où vient la majorité de vos visiteurs."
+      },
+      {
+        "title": "Formation et remise",
+        "text": "Vous recevez tous les accès et une prise en main pour gérer votre site en autonomie."
+      },
+      {
+        "title": "Support après la mise en ligne",
+        "text": "Une période de support gratuite après le lancement, pour corriger tout problème sans frais supplémentaires."
+      }
+    ]
+  },
+  "proof": {
+    "title": "Voyez à quoi ressemble un site rapide",
+    "text": "Le site du centre de plongée The Light House a obtenu 100 sur ordinateur et 97 sur mobile dans PageSpeed Insights. L'étude de cas explique comment.",
+    "link": "Lire l'étude de cas"
+  },
+  "faq": {
+    "title": "Questions sur les tarifs",
+    "items": [
+      {
+        "q": "Le prix est-il fixe ?",
+        "a": "Oui. Chaque formule a un prix fixe et publié pour le périmètre décrit. Si votre projet demande davantage, nous convenons du prix par écrit avant de commencer."
+      },
+      {
+        "q": "Quel est le délai de livraison ?",
+        "a": "3 à 5 jours pour la formule Essentielle, 7 à 10 jours pour Business et 12 à 18 jours pour Avancée / E-commerce, à partir du moment où le contenu et les besoins sont prêts."
+      },
+      {
+        "q": "Qui possède le domaine, l'hébergement et le code ?",
+        "a": "Vous. Tout est à votre nom dès le premier jour, et vous recevez tous les accès à la livraison."
+      },
+      {
+        "q": "Y a-t-il un support après la mise en ligne ?",
+        "a": "Oui. La formule Business inclut 30 jours de support technique et la formule Avancée 60 jours de support et de formation."
+      },
+      {
+        "q": "Quels moyens de paiement pouvez-vous intégrer ?",
+        "a": "Stripe, PayTabs, Telr, Paymob, Apple Pay, Tabby, Tamara et d'autres passerelles selon votre pays, ainsi que les transporteurs locaux."
+      },
+      {
+        "q": "Je ne sais pas quelle formule choisir. Que faire ?",
+        "a": "Envoyez un court message sur WhatsApp décrivant votre activité et ce que le site doit faire. Je vous recommanderai la plus petite formule qui répond au besoin."
+      }
+    ]
+  },
+  "cta": {
+    "title": "Parlez-moi de votre projet,",
+    "highlight": "obtenez une réponse claire",
+    "lead": "Un seul message suffit pour savoir quelle formule convient et quand elle peut être livrée.",
+    "primary": "Écrire sur WhatsApp",
+    "message": "Bonjour Amr, j'ai vu votre page tarifs et j'aimerais savoir quelle formule convient à mon projet."
+  }
+}

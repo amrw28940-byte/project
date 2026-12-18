@@ -1,0 +1,101 @@
+{
+  "meta": {
+    "title": "Prezzi realizzazione siti web — Pacchetti chiari | Amr Salem Studio",
+    "description": "Quanto costa un sito web? Tre pacchetti a prezzo fisso per un sito vetrina, un sito aziendale o un negozio online, con tempi di consegna, cosa è incluso e risposte alle domande frequenti.",
+    "ogTitle": "Prezzi siti web: tre pacchetti chiari",
+    "ogDescription": "Prezzi fissi e pubblicati per un sito vetrina, un sito aziendale con pannello di gestione o un negozio online completo.",
+    "breadcrumb": "Prezzi",
+    "catalogName": "Pacchetti per siti web"
+  },
+  "hero": {
+    "eyebrow": "Prezzi",
+    "title": "Quanto costa un sito web?",
+    "highlight": "Ecco i numeri veri",
+    "lead": "Tre pacchetti con prezzo fisso e pubblicato, tempi di consegna chiari e l'elenco scritto di cosa è incluso. Scegli quello adatto al tuo progetto, oppure scrivimi e ti dirò con onestà quale ti serve.",
+    "cta": "Quale pacchetto fa per me?",
+    "compare": "Vedi i pacchetti"
+  },
+  "choose": {
+    "title": "Quale pacchetto ti serve?",
+    "lead": "Il prezzo dipende da cosa deve fare il sito, non dalle dimensioni della tua azienda.",
+    "items": [
+      {
+        "pkg": "basic",
+        "title": "Farti trovare e contattare",
+        "text": "Un breve sito vetrina, una landing page per una campagna o un singolo servizio. Fino a tre pagine, con WhatsApp e modulo di contatto."
+      },
+      {
+        "pkg": "business",
+        "title": "Un sito completo che aggiorni da solo",
+        "text": "Più servizi, un blog o due lingue e un pannello di gestione per modificare testi e immagini senza uno sviluppatore."
+      },
+      {
+        "pkg": "advanced",
+        "title": "Vendere online",
+        "text": "Un negozio o una piattaforma con prodotti, gateway di pagamento, spedizioni, pixel di tracciamento e analytics, oltre alle pagine legali necessarie."
+      }
+    ]
+  },
+  "included": {
+    "title": "Incluso in ogni pacchetto",
+    "items": [
+      {
+        "title": "Tutto è tuo",
+        "text": "Dominio, hosting, account del negozio e tutto il codice sono intestati a te. Nulla viene trattenuto per legarti a rinnovi."
+      },
+      {
+        "title": "Pensato prima per lo smartphone",
+        "text": "Ogni pagina è progettata e testata su mobile, da cui arriva la maggior parte dei visitatori."
+      },
+      {
+        "title": "Formazione e consegna",
+        "text": "Ricevi tutti gli accessi e una spiegazione pratica per gestire il sito in autonomia."
+      },
+      {
+        "title": "Assistenza dopo il lancio",
+        "text": "Un periodo di assistenza gratuita dopo la pubblicazione, per risolvere qualsiasi problema senza costi aggiuntivi."
+      }
+    ]
+  },
+  "proof": {
+    "title": "Guarda com'è un sito veloce",
+    "text": "Il sito del centro diving The Light House ha ottenuto 100 su desktop e 97 su mobile in PageSpeed Insights. Il caso studio spiega come.",
+    "link": "Leggi il caso studio"
+  },
+  "faq": {
+    "title": "Domande sui prezzi",
+    "items": [
+      {
+        "q": "Il prezzo è fisso?",
+        "a": "Sì. Ogni pacchetto ha un prezzo fisso e pubblicato per il perimetro descritto. Se il progetto richiede di più, concordiamo il prezzo per iscritto prima di iniziare."
+      },
+      {
+        "q": "Quali sono i tempi di consegna?",
+        "a": "Base 3–5 giorni, Business 7–10 giorni e Avanzato / E-commerce 12–18 giorni, a partire da quando contenuti e requisiti sono pronti."
+      },
+      {
+        "q": "A chi appartengono dominio, hosting e codice?",
+        "a": "A te. Tutto è intestato a te dal primo giorno e alla consegna ricevi tutti gli accessi."
+      },
+      {
+        "q": "C'è assistenza dopo il lancio?",
+        "a": "Sì. Il pacchetto Business include 30 giorni di assistenza tecnica e l'Avanzato 60 giorni di assistenza e formazione."
+      },
+      {
+        "q": "Quali gateway di pagamento puoi integrare?",
+        "a": "Stripe, PayTabs, Telr, Paymob, Apple Pay, Tabby, Tamara e altri in base al paese, insieme ai corrieri locali."
+      },
+      {
+        "q": "Non so quale pacchetto scegliere. Cosa faccio?",
+        "a": "Mandami un breve messaggio su WhatsApp con la tua attività e cosa deve fare il sito. Ti consiglierò il pacchetto più piccolo che fa il lavoro."
+      }
+    ]
+  },
+  "cta": {
+    "title": "Raccontami il tuo progetto,",
+    "highlight": "avrai una risposta chiara",
+    "lead": "Basta un messaggio per sapere quale pacchetto è adatto e quando può essere consegnato.",
+    "primary": "Scrivi su WhatsApp",
+    "message": "Ciao Amr, ho visto la tua pagina prezzi e vorrei sapere quale pacchetto è adatto al mio progetto."
+  }
+}

@@ -6,6 +6,7 @@ import type { Locale } from "@/i18n/routing";
 import { contentMetadata, contentStaticParams, serviceJsonLd } from "@/lib/content-page";
 import { loadPageContent } from "@/lib/page-content";
 import NextjsServiceClient from "./NextjsServiceClient";
+import FeaturedCaseStudy from "@/components/case-study/FeaturedCaseStudy";
 
 const PAGE = "nextjs";
 const HREF = "/services/nextjs";
@@ -32,6 +33,7 @@ export default async function NextjsServicePage({ params }: PageProps<"/[locale]
         contactHref={localizedPath(locale, "/contact")}
         portraitAlt={content.meta.portraitAlt ?? th("portraitAlt")}
       />
+      <FeaturedCaseStudy locale={locale} />
     </>
   );
 }

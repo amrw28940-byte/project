@@ -12,7 +12,7 @@ import { AREAS, AREAS_UPDATED, areaPath } from "@/content/areas";
 
 export const revalidate = 3600;
 
-const PAGES_UPDATED = "2026-12-14";
+const PAGES_UPDATED = "2026-12-18";
 
 type Freq = NonNullable<MetadataRoute.Sitemap[number]["changeFrequency"]>;
 
@@ -22,6 +22,7 @@ const STATIC_ROUTES: { path: AppPathname; priority: number; changeFrequency: Fre
   { path: "/contact", priority: 0.7, changeFrequency: "monthly" },
   { path: "/projects", priority: 0.8, changeFrequency: "monthly" },
   { path: "/blog", priority: 0.8, changeFrequency: "daily" },
+  { path: "/case-studies/the-light-house-hurghada", priority: 0.8, changeFrequency: "monthly" },
 
   { path: "/services/nextjs", priority: 0.9, changeFrequency: "monthly" },
   { path: "/services/seo", priority: 0.9, changeFrequency: "monthly" },

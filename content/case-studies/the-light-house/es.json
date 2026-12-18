@@ -1,0 +1,137 @@
+{
+  "meta": {
+    "title": "Caso de éxito: la web del centro de buceo The Light House, Hurghada",
+    "description": "Cómo creé la web del centro de buceo The Light House en Hurghada con Next.js, Sanity y cuatro idiomas: 97 en móvil y 100 en ordenador en PageSpeed.",
+    "ogTitle": "Caso de éxito The Light House: una web de buceo en cuatro idiomas con 100/100",
+    "ogDescription": "Del análisis de la competencia a la identidad visual, Next.js y el SEO técnico: la historia completa de la web del centro de buceo The Light House en Hurghada.",
+    "breadcrumb": "Caso de éxito The Light House",
+    "casesLabel": "Casos de éxito",
+    "imageAlt": "Página de inicio de la web del centro de buceo The Light House en Hurghada",
+    "mobileShotAlt": "Resultado de Google PageSpeed Insights de The Light House en móvil",
+    "desktopShotAlt": "Resultado de Google PageSpeed Insights de The Light House en ordenador"
+  },
+  "hero": {
+    "eyebrow": "Caso de éxito",
+    "title": "The Light House:",
+    "highlight": "una web de buceo que refleja el mar Rojo y llega a los turistas en cuatro idiomas",
+    "lead": "Un centro de buceo en Hurghada con cursos PADI, inmersiones diarias, excursiones en barco, snorkel y safaris. Le creé una web rápida en cuatro idiomas que el propio equipo gestiona, pensada para posicionarse en Google y convertir visitas en reservas.",
+    "visit": "Visitar la web",
+    "cta": "Pedir una web similar",
+    "facts": [
+      { "label": "Cliente", "value": "The Light House Diving Center" },
+      { "label": "Ubicación", "value": "Hurghada, Egipto" },
+      { "label": "Sector", "value": "Buceo y turismo marino" },
+      { "label": "Idiomas", "value": "Inglés, alemán, francés, polaco" },
+      { "label": "Tecnologías", "value": "Next.js · Sanity CMS · next-intl" }
+    ]
+  },
+  "scores": {
+    "title": "Resultados en Google PageSpeed Insights",
+    "source": "Medido con Google PageSpeed Insights el 18 de diciembre de 2026 en la página de inicio.",
+    "mobile": "Móvil",
+    "desktop": "Ordenador",
+    "performance": "Rendimiento",
+    "accessibility": "Accesibilidad",
+    "bestPractices": "Prácticas recomendadas",
+    "seo": "SEO",
+    "agentic": "Navegación agéntica",
+    "metricsTitle": "Métricas de velocidad",
+    "fcp": "First Contentful Paint",
+    "lcp": "Largest Contentful Paint",
+    "tbt": "Total Blocking Time",
+    "cls": "Cumulative Layout Shift",
+    "seconds": "s",
+    "ms": "ms"
+  },
+  "challenge": {
+    "title": "El reto",
+    "body": [
+      "En Hurghada hay muchos centros de buceo, y la mayoría de los turistas los comparan desde el móvil antes del viaje o desde el hotel. El cliente necesitaba una web que destacara visualmente y que convenciera al visitante de reservar en lugar de solo mirar.",
+      "Los clientes del centro llegan de muchos países, así que la web tenía que funcionar en cuatro idiomas, cargar rápido en el móvil y en el wifi del hotel, y estar preparada para los buscadores desde el primer día."
+    ],
+    "points": [
+      "Una identidad que refleje el mar Rojo y diferencie al centro",
+      "Cuatro idiomas para llegar a turistas de distintos mercados",
+      "Máxima velocidad en el móvil, de donde llegan la mayoría de las visitas",
+      "Páginas de cursos y excursiones claras que lleven a la reserva"
+    ]
+  },
+  "research": {
+    "title": "Investigación y análisis de la competencia",
+    "body": [
+      "Antes de diseñar, estudié las webs de los centros de buceo y turismo marino de Hurghada: cómo presentan cursos y precios, lo fácil que es reservar, su velocidad en móvil y su visibilidad en búsquedas en los idiomas de los turistas.",
+      "Anoté los puntos fuertes que había que superar y las debilidades que podíamos aprovechar, y sobre eso construí la estructura y el contenido de la web."
+    ],
+    "points": [
+      "Muchas webs son lentas en móvil por imágenes y vídeos pesados",
+      "Pocos idiomas o traducciones incompletas que no sirven al turista europeo",
+      "Páginas de servicios genéricas que no responden a lo que el turista busca de verdad",
+      "Un camino largo desde ver una excursión hasta contactar y reservar"
+    ]
+  },
+  "nextjs": {
+    "title": "Por qué elegí Next.js",
+    "body": [
+      "Comparé varias opciones antes de empezar y elegí Next.js porque combina carga rápida, rendimiento estable y un SEO sólido en un proyecto basado en fotos y vídeo.",
+      "Conecté la web a Sanity como gestor de contenidos y a next-intl para los idiomas, de modo que el equipo del centro añade y edita cursos y excursiones en cada idioma sin depender de un desarrollador."
+    ],
+    "points": [
+      { "title": "Páginas pregeneradas", "text": "Las páginas se generan de antemano y se sirven desde una CDN, así que abren al instante incluso en la red del hotel." },
+      { "title": "Imágenes optimizadas automáticamente", "text": "Cada pantalla recibe imágenes con el tamaño y el formato adecuados, sin perder la calidad de las escenas submarinas." },
+      { "title": "Contenido gestionado por el cliente", "text": "Con Sanity, el equipo actualiza cursos, excursiones y fotos en cada idioma desde un panel sencillo." },
+      { "title": "Cuatro idiomas, URL propias", "text": "Cada idioma tiene sus URL y metadatos, con etiquetas hreflang para que Google muestre a cada turista la versión correcta." }
+    ]
+  },
+  "identity": {
+    "title": "Identidad visual y experiencia de usuario",
+    "body": [
+      "La identidad se inspira en el logo del centro: tonos azules tranquilos que transmiten la profundidad y la claridad del mar, con fotos submarinas reales que permiten ver la experiencia antes de reservarla.",
+      "Diseñé la experiencia en torno a la decisión de reservar: un botón «Plan & Pay» visible desde la primera pantalla, un camino corto desde cada servicio hasta el contacto y opiniones reales que generan confianza."
+    ],
+    "points": [
+      "Una paleta azul inspirada en el logo y el mar Rojo",
+      "Una primera pantalla con una foto de buceo real y un botón de reserva destacado",
+      "Un carrusel continuo de opiniones y cursos con fotos y vídeo que se pausa al pasar el cursor",
+      "Enlaces a TripAdvisor en la cabecera y el pie como prueba de reputación"
+    ]
+  },
+  "seo": {
+    "title": "Estrategia de SEO y rendimiento",
+    "body": [
+      "El SEO técnico estuvo presente desde la primera línea: títulos y descripciones para cada página en cada idioma, datos estructurados, mapa del sitio y enlazado interno entre las páginas de cursos, buceo diario, safari y especialidades.",
+      "Cada página de servicio apunta a lo que el turista busca de verdad, como cursos PADI para principiantes o excursiones de snorkel en Hurghada, y lo lleva a las páginas relacionadas.",
+      "El resultado en Google PageSpeed Insights: 100 en rendimiento en ordenador y 97 en móvil, y 100 en accesibilidad, prácticas recomendadas y SEO en ambos."
+    ]
+  },
+  "features": {
+    "title": "Funciones técnicas destacadas",
+    "items": [
+      { "title": "Next.js App Router", "text": "Páginas rápidas y estables, preparadas para los buscadores." },
+      { "title": "Sanity CMS", "text": "Cursos, excursiones y medios gestionados desde un panel flexible." },
+      { "title": "Cuatro idiomas con next-intl", "text": "Inglés, alemán, francés y polaco con URL propias." },
+      { "title": "Carrusel de opiniones y cursos", "text": "Movimiento continuo con fotos y vídeo que se pausa al pasar el cursor." },
+      { "title": "Integración con TripAdvisor", "text": "Enlaces a opiniones en la cabecera y el pie para generar confianza." },
+      { "title": "Enlazado interno planificado", "text": "Páginas de cursos, buceo diario, safari y especialidades conectadas entre sí." }
+    ]
+  },
+  "cta": {
+    "title": "¿Quieres una web de este nivel",
+    "highlight": "para tu negocio?",
+    "lead": "Ya sea un centro de buceo, una agencia de viajes o cualquier negocio que viva de las reservas, puedo crearte una web rápida y multilingüe que aparezca en Google y convierta visitas en clientes.",
+    "primary": "Reservar una consulta gratuita",
+    "secondary": "Ver más proyectos",
+    "message": "Hola Amr, he leído el caso de éxito de The Light House y quiero una web similar para mi negocio."
+  },
+  "feature": {
+    "eyebrow": "Caso de éxito",
+    "title": "The Light House:",
+    "highlight": "una web de buceo en cuatro idiomas con 100/100",
+    "challengeLabel": "El reto",
+    "challenge": "Un centro de buceo en Hurghada necesitaba una web que reflejara el mar Rojo, llegara a los turistas en cuatro idiomas y convirtiera visitas en reservas.",
+    "solutionLabel": "La solución",
+    "solution": "Análisis de la competencia, una identidad azul inspirada en el logo, una web Next.js con Sanity y next-intl, y SEO técnico completo para cada página de cursos y excursiones.",
+    "read": "Leer el caso completo",
+    "visit": "Visitar la web",
+    "scoresLabel": "Google PageSpeed en ordenador"
+  }
+}

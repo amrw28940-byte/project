@@ -132,6 +132,7 @@ export const PATHNAMES = {
     it: "/realizzazione-siti-web/[market]",
     ru: "/razrabotka-sajtov/[market]",
   },
+  "/case-studies/the-light-house-hurghada": "/case-studies/the-light-house-hurghada",
   "/privacy": {
     ar: "/privacy",
     en: "/privacy-policy",
@@ -166,6 +167,7 @@ export const TRANSLATED: Partial<Record<AppPathname, readonly Locale[]>> = {
   "/services/landing-pages": LOCALES,
   "/services/ai-video": LOCALES,
   "/blog": LOCALES,
+  "/case-studies/the-light-house-hurghada": LOCALES,
 };
 
 export const AVAILABLE: Record<AppPathname, readonly Locale[]> = Object.fromEntries(

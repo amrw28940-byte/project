@@ -1,0 +1,137 @@
+{
+  "meta": {
+    "title": "Étude de cas : le site du centre de plongée The Light House, Hurghada",
+    "description": "Comment j'ai créé le site du centre de plongée The Light House à Hurghada avec Next.js, Sanity et quatre langues : 97 sur mobile et 100 sur ordinateur.",
+    "ogTitle": "Étude de cas The Light House : un site de plongée en quatre langues noté 100/100",
+    "ogDescription": "De l'analyse des concurrents à l'identité visuelle, Next.js et le SEO technique : l'histoire complète du site du centre de plongée The Light House à Hurghada.",
+    "breadcrumb": "Étude de cas The Light House",
+    "casesLabel": "Études de cas",
+    "imageAlt": "Page d'accueil du site du centre de plongée The Light House à Hurghada",
+    "mobileShotAlt": "Résultat Google PageSpeed Insights de The Light House sur mobile",
+    "desktopShotAlt": "Résultat Google PageSpeed Insights de The Light House sur ordinateur"
+  },
+  "hero": {
+    "eyebrow": "Étude de cas",
+    "title": "The Light House :",
+    "highlight": "un site de plongée qui capture la mer Rouge et parle aux touristes en quatre langues",
+    "lead": "Un centre de plongée à Hurghada qui propose des cours PADI, des plongées quotidiennes, des sorties en bateau, du snorkeling et des safaris. Je lui ai créé un site rapide en quatre langues, géré par l'équipe elle-même, conçu pour se positionner dans les recherches et transformer les visiteurs en réservations.",
+    "visit": "Visiter le site",
+    "cta": "Demander un site similaire",
+    "facts": [
+      { "label": "Client", "value": "The Light House Diving Center" },
+      { "label": "Lieu", "value": "Hurghada, Égypte" },
+      { "label": "Secteur", "value": "Plongée et tourisme marin" },
+      { "label": "Langues", "value": "Anglais, allemand, français, polonais" },
+      { "label": "Technologies", "value": "Next.js · Sanity CMS · next-intl" }
+    ]
+  },
+  "scores": {
+    "title": "Résultats dans Google PageSpeed Insights",
+    "source": "Mesuré avec Google PageSpeed Insights le 18 décembre 2026 sur la page d'accueil.",
+    "mobile": "Mobile",
+    "desktop": "Ordinateur",
+    "performance": "Performances",
+    "accessibility": "Accessibilité",
+    "bestPractices": "Bonnes pratiques",
+    "seo": "SEO",
+    "agentic": "Navigation agentique",
+    "metricsTitle": "Indicateurs de vitesse",
+    "fcp": "First Contentful Paint",
+    "lcp": "Largest Contentful Paint",
+    "tbt": "Total Blocking Time",
+    "cls": "Cumulative Layout Shift",
+    "seconds": "s",
+    "ms": "ms"
+  },
+  "challenge": {
+    "title": "Le défi",
+    "body": [
+      "Hurghada compte de nombreux centres de plongée, et la plupart des touristes les comparent sur leur téléphone avant le voyage ou depuis l'hôtel. Le client avait besoin d'un site qui se démarque visuellement et qui pousse les visiteurs à réserver au lieu de simplement naviguer.",
+      "Les clients du centre viennent de nombreux pays : le site devait fonctionner en quatre langues, se charger vite sur mobile et sur le Wi-Fi des hôtels, et être pensé pour les moteurs de recherche dès le départ."
+    ],
+    "points": [
+      "Une identité qui reflète la mer Rouge et distingue le centre",
+      "Quatre langues pour toucher des touristes de différents marchés",
+      "Une grande rapidité sur mobile, d'où viennent la plupart des visites",
+      "Des pages de cours et d'excursions claires qui mènent à la réservation"
+    ]
+  },
+  "research": {
+    "title": "Recherche et analyse des concurrents",
+    "body": [
+      "Avant de dessiner quoi que ce soit, j'ai étudié les sites des centres de plongée et de tourisme marin de Hurghada : présentation des cours et des prix, facilité de réservation, vitesse sur mobile et visibilité dans les recherches dans les langues des touristes.",
+      "J'ai listé les points forts à dépasser et les faiblesses à exploiter, et j'ai construit la structure et le contenu du site à partir de là."
+    ],
+    "points": [
+      "Beaucoup de sites sont lents sur mobile à cause d'images et de vidéos lourdes",
+      "Peu de langues, ou des traductions incomplètes qui ne servent pas les touristes européens",
+      "Des pages de services génériques qui ne ciblent pas ce que les touristes recherchent vraiment",
+      "Un long chemin entre la consultation d'une excursion et le contact ou la réservation"
+    ]
+  },
+  "nextjs": {
+    "title": "Pourquoi j'ai choisi Next.js",
+    "body": [
+      "J'ai comparé plusieurs options avant de commencer et j'ai choisi Next.js, car il allie chargement rapide, performances stables et SEO solide pour un projet construit autour de photos et de vidéos.",
+      "J'ai connecté le site à Sanity pour la gestion de contenu et à next-intl pour les langues : l'équipe du centre ajoute et modifie cours et excursions dans chaque langue sans développeur."
+    ],
+    "points": [
+      { "title": "Pages pré-générées", "text": "Les pages sont générées à l'avance et servies par un CDN : elles s'ouvrent instantanément, même sur les réseaux des hôtels." },
+      { "title": "Images optimisées automatiquement", "text": "Chaque écran reçoit des images à la bonne taille et au bon format, sans perdre la qualité des scènes sous-marines." },
+      { "title": "Un contenu géré par le client", "text": "Sanity permet de mettre à jour cours, excursions et photos dans chaque langue depuis un tableau de bord simple." },
+      { "title": "Quatre langues, URL distinctes", "text": "Chaque langue a ses URL et ses métadonnées, avec des balises hreflang pour que Google montre la bonne version à chaque touriste." }
+    ]
+  },
+  "identity": {
+    "title": "Identité visuelle et expérience utilisateur",
+    "body": [
+      "L'identité s'inspire du logo du centre : des bleus apaisants qui évoquent la profondeur et la clarté de la mer, avec de vraies photos sous-marines qui font vivre l'expérience avant la réservation.",
+      "J'ai conçu l'expérience autour de la décision de réserver : un bouton « Plan & Pay » visible dès le premier écran, un chemin court de chaque service vers le contact, et de vrais avis qui inspirent confiance."
+    ],
+    "points": [
+      "Une palette bleue inspirée du logo et de la mer Rouge",
+      "Un premier écran avec une vraie photo de plongée et un bouton de réservation bien visible",
+      "Un défilement continu d'avis et de cours en photos et vidéos qui se met en pause au survol",
+      "Des liens TripAdvisor dans l'en-tête et le pied de page comme preuve de réputation"
+    ]
+  },
+  "seo": {
+    "title": "Stratégie SEO et performances",
+    "body": [
+      "Le SEO technique a été intégré dès la première ligne : titres et descriptions pour chaque page dans chaque langue, données structurées, plan du site et maillage interne entre les pages de cours, de plongée quotidienne, de safari et de spécialités.",
+      "Chaque page de service cible ce que les touristes recherchent réellement, comme les cours PADI pour débutants ou les sorties snorkeling à Hurghada, et les oriente vers les pages liées.",
+      "Résultat dans Google PageSpeed Insights : 100 en performances sur ordinateur et 97 sur mobile, et 100 en accessibilité, bonnes pratiques et SEO sur les deux."
+    ]
+  },
+  "features": {
+    "title": "Principales fonctionnalités techniques",
+    "items": [
+      { "title": "Next.js App Router", "text": "Des pages rapides et stables, pensées pour les moteurs de recherche." },
+      { "title": "Sanity CMS", "text": "Cours, excursions et médias gérés depuis un tableau de bord flexible." },
+      { "title": "Quatre langues avec next-intl", "text": "Anglais, allemand, français et polonais avec des URL distinctes." },
+      { "title": "Défilement d'avis et de cours", "text": "Un mouvement continu en photos et vidéos, avec pause au survol." },
+      { "title": "Intégration TripAdvisor", "text": "Des liens vers les avis dans l'en-tête et le pied de page pour inspirer confiance." },
+      { "title": "Maillage interne réfléchi", "text": "Pages de cours, de plongée quotidienne, de safari et de spécialités reliées entre elles." }
+    ]
+  },
+  "cta": {
+    "title": "Vous voulez un site de ce niveau",
+    "highlight": "pour votre activité ?",
+    "lead": "Centre de plongée, agence de voyage ou toute activité qui vit de réservations : je peux vous créer un site rapide et multilingue, visible sur Google, qui transforme les visiteurs en clients.",
+    "primary": "Réserver une consultation gratuite",
+    "secondary": "Voir d'autres réalisations",
+    "message": "Bonjour Amr, j'ai lu l'étude de cas The Light House et je souhaite un site similaire pour mon activité."
+  },
+  "feature": {
+    "eyebrow": "Étude de cas",
+    "title": "The Light House :",
+    "highlight": "un site de plongée en quatre langues noté 100/100",
+    "challengeLabel": "Le défi",
+    "challenge": "Un centre de plongée à Hurghada avait besoin d'un site qui capture la mer Rouge, parle aux touristes en quatre langues et transforme les visites en réservations.",
+    "solutionLabel": "La solution",
+    "solution": "Une analyse des concurrents, une identité bleue inspirée du logo, un site Next.js avec Sanity et next-intl, et un SEO technique complet pour chaque page de cours et d'excursion.",
+    "read": "Lire l'étude de cas complète",
+    "visit": "Visiter le site",
+    "scoresLabel": "Google PageSpeed sur ordinateur"
+  }
+}

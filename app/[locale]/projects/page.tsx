@@ -8,6 +8,7 @@ import { loadPageContent } from "@/lib/page-content";
 import { ORG_ID, WEBSITE_ID, breadcrumbNode, organizationNode } from "@/lib/schema";
 import { absoluteUrl } from "@/lib/site";
 import ProjectsShowcaseClient from "./ProjectsShowcaseClient";
+import FeaturedCaseStudy from "@/components/case-study/FeaturedCaseStudy";
 
 const PAGE = "projects";
 const HREF = "/projects";
@@ -50,6 +51,7 @@ export default async function ProjectsPage({ params }: PageProps<"/[locale]/proj
     <>
       <JsonLd data={jsonLd} />
       <ProjectsShowcaseClient c={content.t} faq={content.faq} contactHref={localizedPath(locale, "/contact")} portraitAlt={tm("imageAlt")} />
+      <FeaturedCaseStudy locale={locale} className="relative bg-night-900 pb-24 text-white sm:pb-32" />
     </>
   );
 }

@@ -1,0 +1,137 @@
+{
+  "meta": {
+    "title": "Case study: The Light House diving center website, Hurghada",
+    "description": "How I built The Light House diving center website in Hurghada with Next.js, Sanity and four languages, scoring 97 on mobile and 100 on desktop in PageSpeed.",
+    "ogTitle": "The Light House case study: a four-language diving site scoring 100/100",
+    "ogDescription": "From competitor research to visual identity, Next.js and technical SEO: the full story of The Light House diving center website in Hurghada.",
+    "breadcrumb": "The Light House case study",
+    "casesLabel": "Case studies",
+    "imageAlt": "Home page of The Light House diving center website in Hurghada",
+    "mobileShotAlt": "Google PageSpeed Insights result for The Light House on mobile",
+    "desktopShotAlt": "Google PageSpeed Insights result for The Light House on desktop"
+  },
+  "hero": {
+    "eyebrow": "Case study",
+    "title": "The Light House:",
+    "highlight": "a diving website that captures the Red Sea and reaches tourists in four languages",
+    "lead": "A Hurghada diving center offering PADI courses, daily diving, boat trips, snorkeling and safaris. I built it a fast website in four languages that the team manages themselves, designed to rank in search and turn visitors into bookings.",
+    "visit": "Visit the website",
+    "cta": "Request a similar website",
+    "facts": [
+      { "label": "Client", "value": "The Light House Diving Center" },
+      { "label": "Location", "value": "Hurghada, Egypt" },
+      { "label": "Industry", "value": "Diving & marine tourism" },
+      { "label": "Languages", "value": "English, German, French, Polish" },
+      { "label": "Stack", "value": "Next.js · Sanity CMS · next-intl" }
+    ]
+  },
+  "scores": {
+    "title": "Results in Google PageSpeed Insights",
+    "source": "Measured with Google PageSpeed Insights on 18 December 2026 for the home page.",
+    "mobile": "Mobile",
+    "desktop": "Desktop",
+    "performance": "Performance",
+    "accessibility": "Accessibility",
+    "bestPractices": "Best practices",
+    "seo": "SEO",
+    "agentic": "Agentic browsing",
+    "metricsTitle": "Speed metrics",
+    "fcp": "First Contentful Paint",
+    "lcp": "Largest Contentful Paint",
+    "tbt": "Total Blocking Time",
+    "cls": "Cumulative Layout Shift",
+    "seconds": "s",
+    "ms": "ms"
+  },
+  "challenge": {
+    "title": "The challenge",
+    "body": [
+      "Hurghada has many diving centers, and most tourists compare them on their phones before the trip or from the hotel. The client needed a website that stands out visually and convinces visitors to book instead of just browsing.",
+      "The center's guests come from many countries, so the site had to work in four languages, load fast on phones and hotel Wi-Fi, and be built for search engines from day one."
+    ],
+    "points": [
+      "An identity that reflects the Red Sea and sets the center apart",
+      "Four languages to reach tourists from different markets",
+      "High speed on mobile, where most visits happen",
+      "Clear course and trip pages that lead to a booking"
+    ]
+  },
+  "research": {
+    "title": "Research & competitor analysis",
+    "body": [
+      "Before designing anything, I studied the websites of diving and marine tourism centers in Hurghada: how they present courses and prices, how easy booking is, how fast they load on mobile and how visible they are in search in the tourists' languages.",
+      "I listed the strengths we had to beat and the weaknesses we could use, and built the site structure and content on them."
+    ],
+    "points": [
+      "Many sites are slow on mobile because of heavy images and video",
+      "Few languages, or incomplete translations that fail European tourists",
+      "Generic service pages that don't target what tourists actually search for",
+      "A long path from browsing a trip to contacting and booking"
+    ]
+  },
+  "nextjs": {
+    "title": "Why I chose Next.js",
+    "body": [
+      "I compared several options before starting and chose Next.js because it combines fast loading, stable performance and strong SEO in a project built around photos and video.",
+      "I connected the site to Sanity as the content management system and next-intl for languages, so the center's team adds and edits courses and trips in every language without a developer."
+    ],
+    "points": [
+      { "title": "Pre-rendered pages", "text": "Pages are built ahead of time and served from a CDN, so they open instantly even on hotel networks." },
+      { "title": "Automatically optimized images", "text": "Every screen gets images in the right size and format, without losing the quality of the underwater scenes." },
+      { "title": "Content the client manages", "text": "Sanity lets the team update courses, trips and photos in every language from a simple dashboard." },
+      { "title": "Four languages, separate URLs", "text": "Each language has its own URLs and metadata, with hreflang tags so Google shows every tourist the right version." }
+    ]
+  },
+  "identity": {
+    "title": "Visual identity & user experience",
+    "body": [
+      "The identity is inspired by the center's logo: calm shades of blue that reflect the depth and clarity of the sea, with real underwater photos that let visitors see the experience before they book it.",
+      "I designed the experience around the booking decision: a clear \"Plan & Pay\" button on the first screen, a short path from any service to contact, and real reviews that build trust."
+    ],
+    "points": [
+      "A blue palette inspired by the logo and the Red Sea",
+      "A first screen with a real dive photo and a prominent booking button",
+      "A continuous ticker of reviews and courses with photos and video that pauses on hover",
+      "TripAdvisor links in the header and footer as proof of reputation"
+    ]
+  },
+  "seo": {
+    "title": "SEO & performance strategy",
+    "body": [
+      "Technical SEO was built in from the first line: titles and descriptions for every page in every language, structured data, a sitemap, and internal links between the courses, daily diving, safari and specialty pages.",
+      "Each service page targets what tourists really search for, such as PADI courses for beginners or snorkeling trips in Hurghada, and leads them to the related pages.",
+      "The result in Google PageSpeed Insights: 100 for performance on desktop and 97 on mobile, and 100 for accessibility, best practices and SEO on both."
+    ]
+  },
+  "features": {
+    "title": "Key technical features",
+    "items": [
+      { "title": "Next.js App Router", "text": "Fast, stable pages built for search engines." },
+      { "title": "Sanity CMS", "text": "Courses, trips and media managed from a flexible dashboard." },
+      { "title": "Four languages with next-intl", "text": "English, German, French and Polish with separate URLs." },
+      { "title": "Reviews & courses ticker", "text": "Continuous motion with photos and video that pauses on hover." },
+      { "title": "TripAdvisor integration", "text": "Review links in the header and footer to build trust." },
+      { "title": "Planned internal linking", "text": "Courses, daily diving, safari and specialty pages linked together." }
+    ]
+  },
+  "cta": {
+    "title": "Want a website at this level",
+    "highlight": "for your business?",
+    "lead": "Whether you run a diving center, a travel company or any business that depends on bookings, I can build you a fast multilingual website that ranks on Google and turns visitors into customers.",
+    "primary": "Book a free consultation",
+    "secondary": "See more work",
+    "message": "Hi Amr, I read The Light House case study and I'd like a similar website for my business."
+  },
+  "feature": {
+    "eyebrow": "Case study",
+    "title": "The Light House:",
+    "highlight": "a four-language diving site scoring 100/100",
+    "challengeLabel": "Challenge",
+    "challenge": "A Hurghada diving center needed a website that captures the Red Sea, reaches tourists in four languages and turns visits into bookings.",
+    "solutionLabel": "Solution",
+    "solution": "Competitor research, a blue identity inspired by the logo, a Next.js site with Sanity and next-intl, and full technical SEO for every course and trip page.",
+    "read": "Read the full case study",
+    "visit": "Visit the website",
+    "scoresLabel": "Google PageSpeed on desktop"
+  }
+}

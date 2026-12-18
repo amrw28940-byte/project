@@ -20,6 +20,7 @@ import LatestPosts from "@/components/home/LatestPosts";
 import FinalCta from "@/components/home/FinalCta";
 import Pricing from "@/components/home/Pricing";
 import Contact from "@/components/Contact";
+import FeaturedCaseStudy from "@/components/case-study/FeaturedCaseStudy";
 import { offerCatalogNode } from "@/lib/schema";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]">): Promise<Metadata> {
@@ -79,6 +80,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       <ClientStrip />
       <Services />
       <Work />
+      <FeaturedCaseStudy locale={locale} />
       <Stats />
       <Pricing />
       <Process />

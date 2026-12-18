@@ -19,6 +19,8 @@ type Item = { title: string; text: string };
 export type Area = {
   slug: string;
   name: string;
+  /** Optional page title override, used instead of the generated district title. */
+  metaTitle?: string;
   nameEn: string;
   region: RegionKey;
   lead: string;

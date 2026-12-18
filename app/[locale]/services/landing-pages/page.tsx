@@ -30,6 +30,7 @@ export default async function Page({ params }: PageProps<"/[locale]/services/lan
         c={content.t}
         faq={content.faq}
         contactHref={localizedPath(locale, "/contact")}
+        chatgptAdsArticleHref={`/${locale}/blog/chatgpt-ads`}
         portraitAlt={content.meta.portraitAlt ?? th("imageAlt")}
       />
     </>

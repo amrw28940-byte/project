@@ -270,7 +270,7 @@
     "back": "Back to home"
   },
   "BlogPage": {
-    "metaTitle": "Web Development & SEO Blog",
+    "metaTitle": "Blog: Next.js, Shopify and SEO guides from Amr Salem",
     "metaDescription": "Practical guides on building websites with Next.js and WordPress, Shopify stores, and ranking on the first page of Google (SEO), by developer Amr Salem.",
     "ogDescription": "Practical guides on Next.js and WordPress development, Shopify stores and ranking on the first page of Google (SEO).",
     "badge": "Tech & marketing blog — Amr Salem Studio",
@@ -430,8 +430,8 @@
     "privacy": "Privacy policy"
   },
   "Legal": {
-    "title": "Imprint",
-    "metaDescription": "Legal notice for Amr Salem Studio: who runs this website, the studio's location in Alexandria, Egypt, how to contact us and the terms for using our content.",
+    "title": "Imprint | Amr Salem Studio, web design and SEO in Egypt",
+    "metaDescription": "Legal notice for Amr Salem Studio: who runs this website, the studio's base in Alexandria, Egypt, how to reach us and the terms for using our content.",
     "provider": "Website owner",
     "contact": "Contact",
     "phone": "Phone / WhatsApp",
@@ -442,7 +442,7 @@
     "extra": []
   },
   "Privacy": {
-    "title": "Privacy Policy",
+    "title": "Privacy policy | Amr Salem Studio, Web Design & SEO",
     "metaDescription": "Privacy policy of Amr Salem Studio: what data we collect through contact forms and cookies, why we use it, who processes it and how to request deletion.",
     "intro": "This policy explains which personal data is processed when you visit this website or contact us, and which rights you have.",
     "controllerTitle": "Controller",

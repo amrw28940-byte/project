@@ -43,7 +43,7 @@ export const IT_CITIES: City[] = [
     name: "Roma",
     nameEn: "Rome",
     metaTitle: "Realizzazione siti web Roma – Web agency a Roma",
-    metaDescription: "Realizzazione siti web a Roma per turismo, ristorazione, studi professionali, enti e negozi: siti multilingue veloci, prenotazioni online, e-commerce e SEO.",
+    metaDescription: "Realizzazione siti web a Roma per turismo, ristorazione, studi professionali e negozi: siti multilingue veloci, prenotazioni online, e-commerce e SEO.",
     eyebrow: "Web agency per Roma",
     h1: "Realizzazione siti web",
     h1Highlight: "a Roma",

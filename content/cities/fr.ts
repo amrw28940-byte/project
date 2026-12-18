@@ -253,7 +253,7 @@ export const FR_CITIES: City[] = [
     name: "Casablanca",
     nameEn: "Casablanca",
     metaTitle: "Création site internet Casablanca – Agence web",
-    metaDescription: "Création de site internet à Casablanca pour entreprises, e-commerce, cliniques et immobilier : sites bilingues français-arabe, paiement à la livraison et SEO.",
+    metaDescription: "Création de site internet à Casablanca pour entreprises, e-commerce et cliniques : sites bilingues français-arabe, paiement à la livraison et SEO.",
     eyebrow: "Agence web pour Casablanca",
     h1: "Création de site internet",
     h1Highlight: "à Casablanca",

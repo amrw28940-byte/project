@@ -30,9 +30,9 @@ export const MARKETS: Market[] = [
     countryCode: "US",
     countryName: "United States",
     navLabel: "Web design for the USA",
-    metaTitle: "Web Design & SEO for US Businesses – Next.js, Shopify, WordPress",
+    metaTitle: "Web design for US businesses: Next.js, Shopify, WordPress",
     metaDescription:
-      "Fast websites, Shopify stores and SEO for businesses in the United States. Fixed-price packages from $160, accessibility-minded builds, remote collaboration.",
+      "Fast websites, Shopify stores and SEO for businesses in the United States. Fixed-price packages from $160, accessibility-minded builds, remote work.",
     eyebrow: "Web design for the United States",
     h1: "Fast websites and online stores",
     h1Highlight: "for US businesses",
@@ -67,7 +67,7 @@ export const MARKETS: Market[] = [
     countryCode: "GB",
     countryName: "United Kingdom",
     navLabel: "Web design for the UK",
-    metaTitle: "Web Design & SEO for UK Businesses – Fast, GDPR-ready Websites",
+    metaTitle: "Web design for UK businesses: fast, GDPR-ready sites",
     metaDescription:
       "Web design, Shopify stores and SEO for small businesses in the UK. Fixed-price packages, UK GDPR and PECR-ready cookie consent, remote collaboration.",
     eyebrow: "Web design for the United Kingdom",
@@ -104,9 +104,9 @@ export const MARKETS: Market[] = [
     countryCode: "DE",
     countryName: "Germany",
     navLabel: "Webdesign für Deutschland, Österreich & Schweiz",
-    metaTitle: "Webdesign Agentur für Deutschland, Österreich & Schweiz – SEO & Onlineshops",
+    metaTitle: "Webdesign für Deutschland, Österreich und die Schweiz",
     metaDescription:
-      "Webdesign, Onlineshops und Suchmaschinenoptimierung für Unternehmen in Deutschland, Österreich und der Schweiz. Festpreise ab 165 €, DSGVO-konform umgesetzt.",
+      "Webdesign, Onlineshops und Suchmaschinenoptimierung für Unternehmen in Deutschland, Österreich und der Schweiz. Festpreise ab 165 €, DSGVO-konform.",
     eyebrow: "Webdesign für Deutschland, Österreich & Schweiz",
     h1: "Schnelle Websites und Onlineshops",
     h1Highlight: "für den DACH-Markt",
@@ -141,7 +141,7 @@ export const MARKETS: Market[] = [
     countryCode: "FR",
     countryName: "France",
     navLabel: "Création de site web en France",
-    metaTitle: "Création de site web et référencement SEO pour les entreprises en France",
+    metaTitle: "Création de site web et SEO pour les entreprises en France",
     metaDescription:
       "Agence web pour les entreprises en France : sites Next.js et WordPress, boutiques Shopify et SEO. Offres à prix fixe dès 155 €, conformes au RGPD.",
     eyebrow: "Création de site web pour la France",
@@ -178,7 +178,7 @@ export const MARKETS: Market[] = [
     countryCode: "MA",
     countryName: "Morocco",
     navLabel: "Création de site web au Maroc",
-    metaTitle: "Création de site web et e-commerce au Maroc – sites bilingues français-arabe",
+    metaTitle: "Création de site web au Maroc : sites bilingues FR-AR",
     metaDescription:
       "Création de sites web et boutiques en ligne au Maroc : sites bilingues français-arabe, paiement à la livraison et SEO. Prix fixes dès 155 €.",
     eyebrow: "Création de site web pour le Maroc",
@@ -252,7 +252,7 @@ export const MARKETS: Market[] = [
     countryCode: "MX",
     countryName: "Mexico",
     navLabel: "Diseño de páginas web en México",
-    metaTitle: "Diseño de páginas web y tiendas en línea para negocios en México",
+    metaTitle: "Diseño web para negocios en México: tiendas y webs",
     metaDescription:
       "Diseño de páginas web, tiendas en línea y SEO para negocios en México. Pagos con Mercado Pago y OXXO, aviso de privacidad y precios fijos.",
     eyebrow: "Diseño web para México",
@@ -289,7 +289,7 @@ export const MARKETS: Market[] = [
     countryCode: "IT",
     countryName: "Italy",
     navLabel: "Realizzazione siti web in Italia",
-    metaTitle: "Realizzazione siti web e posizionamento SEO per aziende in Italia",
+    metaTitle: "Realizzazione siti web e SEO per aziende in Italia",
     metaDescription:
       "Web agency per aziende in Italia: siti Next.js e WordPress, negozi Shopify e posizionamento SEO. Pacchetti a prezzo fisso da 150 €, conformi al GDPR.",
     eyebrow: "Siti web per l'Italia",

@@ -6,6 +6,7 @@ import PagePortrait from "@/components/PagePortrait";
 
 import React, { useState } from "react";
 import Link from "next/link";
+import ServiceTextLink from "@/components/ServiceTextLink";
 import FloatingSocials from "@/components/FloatingSocials";
 import {
   FaWhatsapp,
@@ -51,11 +52,15 @@ export default function NextjsServiceClient({
   faq,
   contactHref,
   portraitAlt,
+  jsArticleHref,
+  releaseArticleHref,
 }: {
   c: Record<string, string>;
   faq: { q: string; a: string }[];
   contactHref: string;
   portraitAlt: string;
+  jsArticleHref: string;
+  releaseArticleHref: string;
 }) {
   const [activeFeatureTab, setActiveFeatureTab] = useState<number>(0);
   const [activeStackTab, setActiveStackTab] = useState<number>(0);
@@ -110,7 +115,7 @@ export default function NextjsServiceClient({
       desc: c.t011,
       points: [
         c.t012,
-        c.t013,
+        <ServiceTextLink text={c.t013} anchor="Google Core Web Vitals" href={jsArticleHref} />,
         c.t014,
         c.t015
       ]
@@ -176,7 +181,7 @@ export default function NextjsServiceClient({
     {
       name: "Next.js 15 (App Router)",
       role: c.t051,
-      desc: c.t052
+      desc: <ServiceTextLink text={c.t052} anchor="أحدث إصدارات Next.js" href={releaseArticleHref} />
     },
     {
       name: "React 19 & TypeScript",

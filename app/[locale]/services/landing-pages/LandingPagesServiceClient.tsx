@@ -6,6 +6,7 @@ import PagePortrait from "@/components/PagePortrait";
 
 import React, { useState } from "react";
 import Link from "next/link";
+import ServiceTextLink from "@/components/ServiceTextLink";
 import FloatingSocials from "@/components/FloatingSocials";
 import LazyVideo from "@/components/LazyVideo";
 import {
@@ -57,11 +58,13 @@ export default function LandingPagesServiceClient({
   faq,
   contactHref,
   portraitAlt,
+  chatgptAdsArticleHref,
 }: {
   c: Record<string, string>;
   faq: { q: string; a: string }[];
   contactHref: string;
   portraitAlt: string;
+  chatgptAdsArticleHref: string;
 }) {
   const [activePlatformTab, setActivePlatformTab] = useState<number>(0);
   const [activeAnatomyTab, setActiveAnatomyTab] = useState<number>(0);
@@ -616,7 +619,7 @@ export default function LandingPagesServiceClient({
               </h1>
 
               <p className="text-base md:text-xl text-white/75 font-bold leading-relaxed mb-8">
-                {c.t280}{" "}<strong className="text-white">{c.t281}</strong>{" "}{c.t282}{" "}<strong className="text-brand-300">Copywriting</strong>{c.t283}{" "}<strong className="text-white">(Meta, TikTok, Snap, Google Ads)</strong>{" "}{c.t284}
+                <ServiceTextLink text={c.t280} anchor="حرق ميزانيتك الإعلانية" href={chatgptAdsArticleHref} />{" "}<strong className="text-white">{c.t281}</strong>{" "}{c.t282}{" "}<strong className="text-brand-300">Copywriting</strong>{c.t283}{" "}<strong className="text-white">(Meta, TikTok, Snap, Google Ads)</strong>{" "}{c.t284}
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full mb-8">

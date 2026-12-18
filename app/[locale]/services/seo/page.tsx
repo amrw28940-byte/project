@@ -30,6 +30,9 @@ export default async function Page({ params }: PageProps<"/[locale]/services/seo
         c={content.t}
         faq={content.faq}
         contactHref={localizedPath(locale, "/contact")}
+        geoArticleHref={`/${locale}/blog/geo-vs-seo-aeo-llmo`}
+        localSeoArticleHref={`/${locale}/blog/local-seo-google-maps-egypt`}
+        jsArticleHref={`/${locale}/blog/nextjs-js-optimization`}
         portraitAlt={content.meta.portraitAlt ?? th("imageAlt")}
       />
     </>

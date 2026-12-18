@@ -271,7 +271,7 @@
   },
   "BlogPage": {
     "metaTitle": "Blog su sviluppo web e posizionamento SEO",
-    "metaDescription": "Guide pratiche su siti con Next.js e WordPress, negozi Shopify e posizionamento SEO per arrivare in prima pagina su Google, a cura dello sviluppatore Amr Salem.",
+    "metaDescription": "Guide pratiche su siti con Next.js e WordPress, negozi Shopify e SEO per arrivare in prima pagina su Google, a cura dello sviluppatore Amr Salem.",
     "ogDescription": "Guide pratiche su Next.js, WordPress, Shopify e posizionamento SEO.",
     "badge": "Blog tech e marketing — Amr Salem Studio",
     "h1Start": "Ultimi articoli su",
@@ -430,7 +430,7 @@
     "privacy": "Privacy policy"
   },
   "Legal": {
-    "title": "Note legali",
+    "title": "Note legali | Amr Salem Studio, realizzazione siti web",
     "metaDescription": "Note legali di Amr Salem Studio: responsabile del sito, sede ad Alessandria d'Egitto, recapiti per contattarci e condizioni d'uso dei contenuti.",
     "provider": "Titolare del sito",
     "contact": "Contatti",
@@ -442,7 +442,7 @@
     "extra": []
   },
   "Privacy": {
-    "title": "Privacy policy",
+    "title": "Privacy policy | Amr Salem Studio, realizzazione siti web",
     "metaDescription": "Privacy policy di Amr Salem Studio: quali dati raccogliamo con moduli e cookie, perché li usiamo, chi li tratta e come esercitare i tuoi diritti.",
     "intro": "Questa informativa spiega quali dati personali vengono trattati quando visiti questo sito o ci contatti, e quali diritti hai.",
     "controllerTitle": "Titolare del trattamento",

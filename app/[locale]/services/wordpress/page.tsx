@@ -30,6 +30,8 @@ export default async function Page({ params }: PageProps<"/[locale]/services/wor
         c={content.t}
         faq={content.faq}
         contactHref={localizedPath(locale, "/contact")}
+        releaseArticleHref={`/${locale}/blog/wordpress-7-2-release-candidate-1-features-guide`}
+        webmcpArticleHref={`/${locale}/blog/webmcp`}
         portraitAlt={content.meta.portraitAlt ?? th("imageAlt")}
       />
     </>

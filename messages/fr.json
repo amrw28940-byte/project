@@ -1,6 +1,6 @@
 {
   "Meta": {
-    "homeTitle": "Agence web : création de sites et référencement SEO | Amr Salem Studio",
+    "homeTitle": "Agence web : sites rapides et SEO | Amr Salem Studio",
     "homeDescription": "Agence web : création de sites Next.js ultra-rapides, de sites WordPress et de boutiques Shopify, avec un SEO intégré dès le départ pour Google.",
     "ogDescription": "Nous transformons votre vision digitale en un site rapide et soigné, conçu pour se hisser en tête des résultats de recherche.",
     "ogTitle": "Création de sites web qui se positionnent sur Google",
@@ -184,7 +184,7 @@
       "Solutions sur mesure adaptées aux marchés égyptien et du Golfe"
     ],
     "stack": "Technologies",
-    "more": "En savoir plus",
+    "more": "Découvrir le parcours d’Amr Salem",
     "badge": "Développeur Full-Stack & expert SEO",
     "imageAlt": "Amr Salem à son bureau devant son ordinateur portable"
   },
@@ -271,7 +271,7 @@
   },
   "BlogPage": {
     "metaTitle": "Blog développement web et référencement SEO",
-    "metaDescription": "Guides pratiques sur la création de sites avec Next.js et WordPress, les boutiques Shopify et le référencement naturel (SEO) pour atteindre la première page de Google, par le développeur Amr Salem.",
+    "metaDescription": "Guides pratiques sur les sites Next.js et WordPress, les boutiques Shopify et le SEO pour atteindre la première page de Google, par Amr Salem.",
     "ogDescription": "Guides pratiques : développement Next.js et WordPress, boutiques Shopify et référencement naturel (SEO).",
     "badge": "Blog tech & marketing — Amr Salem Studio",
     "h1Start": "Derniers articles sur",
@@ -430,7 +430,7 @@
     "privacy": "Politique de confidentialité"
   },
   "Legal": {
-    "title": "Mentions légales",
+    "title": "Mentions légales | Amr Salem Studio, création de sites web",
     "metaDescription": "Mentions légales d'Amr Salem Studio : responsable du site, adresse à Alexandrie (Égypte), moyens de contact et conditions d'utilisation du contenu.",
     "provider": "Éditeur du site",
     "contact": "Contact",
@@ -447,7 +447,7 @@
     ]
   },
   "Privacy": {
-    "title": "Politique de confidentialité",
+    "title": "Politique de confidentialité | Amr Salem Studio, agence web",
     "metaDescription": "Politique de confidentialité d'Amr Salem Studio : données collectées via les formulaires et cookies, finalités, sous-traitants et exercice de vos droits.",
     "intro": "Cette politique explique quelles données personnelles sont traitées lorsque vous visitez ce site ou nous contactez, et quels sont vos droits.",
     "controllerTitle": "Responsable du traitement",

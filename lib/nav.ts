@@ -69,4 +69,10 @@ export const PROJECTS = [
   { slug: "elsubaie", name: "El Subaie", domain: "elsubaie.com", url: "https://elsubaie.com/", stack: "Corporate" },
   { slug: "halaselim", name: "Hala Selim", domain: "halaselim.com", url: "https://www.halaselim.com/", stack: "Personal Brand" },
   { slug: "travelfriend-ag", name: "Travel Friend AG", domain: "travelfriend-ag.com", url: "https://www.travelfriend-ag.com/", stack: "Tourism" },
+  { slug: "kaiaabaya", name: "KAiA Abaya", domain: "kaiaabaya.com", url: "https://kaiaabaya.com/", stack: "E-commerce" },
+  { slug: "magic-herbal", name: "Magic Partners", domain: "magic-herbal.com", url: "https://magic-herbal.com/", stack: "E-commerce" },
+  { slug: "wajiharealestate", name: "Wajiha Real Estate", domain: "wajiharealestate.com", url: "https://wajiharealestate.com/", stack: "Real Estate" },
+  { slug: "baytekforrealestate", name: "Baytek Real Estate", domain: "baytekforrealestate.com", url: "https://baytekforrealestate.com/", stack: "WordPress" },
+  { slug: "language-albayt", name: "Language Al-Bayt", domain: "language-albayt.com", url: "https://www.language-albayt.com/", stack: "Next.js" },
+  { slug: "tasli7shasht", name: "Tasli7 Shasht", domain: "tasli7shasht.com", url: "https://tasli7shasht.com/", stack: "Next.js" },
 ] as const;

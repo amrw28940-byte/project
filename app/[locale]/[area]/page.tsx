@@ -55,7 +55,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/[area]">
   const a = locale === "ar" ? findArea(segment) : undefined;
   if (!a) return {};
   const path = areaPath(a);
-  const title = titleOf(a).length <= 46 ? `${titleOf(a)} | عمرو سالم` : titleOf(a);
+  const title = a.metaTitle ?? (titleOf(a).length <= 46 ? `${titleOf(a)} | عمرو سالم` : titleOf(a));
   return {
     title: { absolute: title },
     description: a.lead,

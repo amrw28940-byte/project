@@ -31,6 +31,8 @@ export default async function NextjsServicePage({ params }: PageProps<"/[locale]
         c={content.t}
         faq={content.faq}
         contactHref={localizedPath(locale, "/contact")}
+        jsArticleHref={`/${locale}/blog/nextjs-js-optimization`}
+        releaseArticleHref={`/${locale}/blog/nextjs-16-5-build-speed-ar`}
         portraitAlt={content.meta.portraitAlt ?? th("portraitAlt")}
       />
       <FeaturedCaseStudy locale={locale} />

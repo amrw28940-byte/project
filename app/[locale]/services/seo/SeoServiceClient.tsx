@@ -6,6 +6,7 @@ import PagePortrait from "@/components/PagePortrait";
 
 import React, { useState } from "react";
 import Link from "next/link";
+import ServiceTextLink from "@/components/ServiceTextLink";
 import FloatingSocials from "@/components/FloatingSocials";
 import {
   FaWhatsapp,
@@ -65,11 +66,17 @@ export default function SeoServiceClient({
   faq,
   contactHref,
   portraitAlt,
+  geoArticleHref,
+  localSeoArticleHref,
+  jsArticleHref,
 }: {
   c: Record<string, string>;
   faq: { q: string; a: string }[];
   contactHref: string;
   portraitAlt: string;
+  geoArticleHref: string;
+  localSeoArticleHref: string;
+  jsArticleHref: string;
 }) {
   const [activePillarTab, setActivePillarTab] = useState<number>(0);
   const [activePlatformSeoTab, setActivePlatformSeoTab] = useState<number>(0);
@@ -692,7 +699,7 @@ export default function SeoServiceClient({
               </h1>
 
               <p className="text-base md:text-xl text-white/75 font-bold leading-relaxed mb-8">
-                {c.t308}{" "}<strong className="text-white">{c.t309}</strong>{" "}{c.t310}{" "}<strong className="text-brand-300">{c.t311}</strong>{c.t312}{" "}<strong className="text-white">{c.t313}</strong>{" "}{c.t314}
+                {c.t308}{" "}<strong className="text-white">{c.t309}</strong>{" "}{c.t310}{" "}<strong className="text-brand-300"><ServiceTextLink text={c.t311} anchor="السيو الدلالي والمحلي" href={localSeoArticleHref} /></strong>{c.t312}{" "}<strong className="text-white">{c.t313}</strong>{" "}{c.t314}
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full mb-8">
@@ -853,7 +860,7 @@ export default function SeoServiceClient({
               {c.t335}{" "}<span className="text-brand-300">{c.t336}</span>{c.t337}
             </h2>
             <p className="text-muted font-bold text-base md:text-lg leading-relaxed">
-              {c.t338}{" "}<strong className="text-white">{c.t339}</strong>{c.t340}
+              {c.t338}{" "}<strong className="text-white"><ServiceTextLink text={c.t339} anchor="سرعة الكود البرمجي" href={jsArticleHref} /></strong>{c.t340}
             </p>
           </div>
 
@@ -869,7 +876,7 @@ export default function SeoServiceClient({
                     </h3>
                   </div>
                   <p className="text-white/70 font-bold text-sm leading-relaxed mb-5">
-                    {c.t342}
+                    <ServiceTextLink text={c.t342} anchor="قنوات البحث الحديثة" href={geoArticleHref} />
                   </p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     {[

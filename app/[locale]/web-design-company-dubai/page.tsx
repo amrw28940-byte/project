@@ -9,7 +9,7 @@ import AreaLinks from "@/components/AreaLinks";
 
 import { FAQS } from "./faqs";
 export const metadata: Metadata = {
-  title: 'شركة تصميم مواقع الكترونية في دبي | برمجة مواقع ومتاجر متصدرة',
+  title: 'شركة تصميم مواقع في دبي: مواقع ومتاجر سريعة بـ Next.js',
   description: 'شركة تصميم مواقع الكترونية في دبي: مواقع عقارية وسياحية وشركات ومتاجر سريعة ثنائية اللغة بـ Next.js وووردبريس، مع ربط Stripe وتابي وتمارا وتصدر جوجل.',
   keywords: [
     'شركة تصميم مواقع الكترونية في دبي',

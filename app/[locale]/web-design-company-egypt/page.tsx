@@ -9,7 +9,7 @@ import { AREA_LINKS } from "@/content/areas";
 
 import { FAQS } from "./faqs";
 export const metadata: Metadata = {
-  title: 'شركة تصميم مواقع الكترونية في مصر | برمجة مواقع ومتاجر متصدرة',
+  title: 'شركة تصميم مواقع في مصر: مواقع ومتاجر سريعة بـ Next.js',
   description: 'شركة تصميم مواقع الكترونية في مصر: مواقع شركات وعقارات وسياحة ومتاجر سريعة بـ Next.js وووردبريس، مع ربط Paymob وفوري وفاليو وبوسطة وتصدر نتائج جوجل.',
   keywords: [
     'شركة تصميم مواقع الكترونية في مصر',

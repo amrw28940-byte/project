@@ -6,6 +6,7 @@ import PagePortrait from "@/components/PagePortrait";
 
 import React, { useState } from "react";
 import Link from "next/link";
+import ServiceTextLink from "@/components/ServiceTextLink";
 import FloatingSocials from "@/components/FloatingSocials";
 import {
   FaWhatsapp,
@@ -64,11 +65,15 @@ export default function WordpressServiceClient({
   faq,
   contactHref,
   portraitAlt,
+  releaseArticleHref,
+  webmcpArticleHref,
 }: {
   c: Record<string, string>;
   faq: { q: string; a: string }[];
   contactHref: string;
   portraitAlt: string;
+  releaseArticleHref: string;
+  webmcpArticleHref: string;
 }) {
   const [activeArchTab, setActiveArchTab] = useState<number>(0);
   const [activeEcosystemTab, setActiveEcosystemTab] = useState<number>(0);
@@ -171,7 +176,7 @@ export default function WordpressServiceClient({
       description:
         c.t029,
       features: [
-        c.t030,
+        <ServiceTextLink text={c.t030} anchor="قابلة للتحديث بأمان" href={releaseArticleHref} />,
         c.t031,
         c.t032,
         c.t033
@@ -877,7 +882,7 @@ add_shortcode('amr_custom_grid', function($atts) {
                 {
                   icon: <FaSlidersH className="w-6 h-6 text-brand-300" />,
                   title: c.t312,
-                  desc: c.t313
+                  desc: <ServiceTextLink text={c.t313} anchor="قابلية توسيع الموقع مستقبلاً" href={webmcpArticleHref} />
                 }
               ].map((item, idx) => (
                 <div

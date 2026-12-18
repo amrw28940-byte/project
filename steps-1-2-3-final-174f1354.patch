@@ -1,0 +1,2018 @@
+From b97b5ab8d69acf69ed13e2ef4a7b296e8c3ea1ee Mon Sep 17 00:00:00 2001
+From: Amr Salem Studio <amrw28940@gmail.com>
+Date: Fri, 18 Dec 2026 05:25:14 +0200
+Subject: [PATCH 1/3] Bring 86 page titles and 50 page descriptions into range
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Titles from the sheet tab عناوين 1أ and descriptions from أوصاف 2أ, applied
+exactly as listed: 86 titles and 50 descriptions across messages, content
+pages, pricing, markets, cities, areas and the ten city landing pages.
+Nothing else in those files changed.
+---
+ .../web-design-company-alexandria/page.tsx     |  2 +-
+ app/[locale]/web-design-company-cairo/page.tsx |  2 +-
+ app/[locale]/web-design-company-dubai/page.tsx |  2 +-
+ app/[locale]/web-design-company-egypt/page.tsx |  2 +-
+ .../web-design-company-jeddah/page.tsx         |  2 +-
+ .../web-design-company-kuwait/page.tsx         |  2 +-
+ .../web-design-company-riyadh/page.tsx         |  2 +-
+ .../web-design-company-saudi-arabia/page.tsx   |  2 +-
+ .../web-design-company-sharjah/page.tsx        |  2 +-
+ app/[locale]/web-design-company-uae/page.tsx   |  2 +-
+ content/areas/alex.ts                          |  2 +-
+ content/areas/cairo.ts                         |  6 +++---
+ content/areas/delta.ts                         |  2 +-
+ content/areas/dubai.ts                         |  2 +-
+ content/areas/jeddah.ts                        |  4 ++--
+ content/areas/kuwait.ts                        |  2 +-
+ content/areas/riyadh.ts                        |  8 ++++----
+ content/areas/saudi.ts                         |  2 +-
+ content/areas/sharjah.ts                       |  8 ++++----
+ content/areas/uae.ts                           |  2 +-
+ content/case-studies/the-light-house/de.json   |  4 ++--
+ content/case-studies/the-light-house/en.json   |  2 +-
+ content/case-studies/the-light-house/es.json   |  2 +-
+ content/case-studies/the-light-house/fr.json   |  2 +-
+ content/case-studies/the-light-house/it.json   |  2 +-
+ content/cities/de.ts                           |  6 +++---
+ content/cities/en.ts                           |  8 ++++----
+ content/cities/es.ts                           |  4 ++--
+ content/cities/fr.ts                           |  2 +-
+ content/cities/it.ts                           |  2 +-
+ content/markets.ts                             | 18 +++++++++---------
+ content/pages/about/de.json                    |  2 +-
+ content/pages/about/en.json                    |  4 ++--
+ content/pages/about/es.json                    |  4 ++--
+ content/pages/about/fr.json                    |  2 +-
+ content/pages/about/it.json                    |  2 +-
+ content/pages/about/ru.json                    |  2 +-
+ content/pages/ai-video/ar.json                 |  2 +-
+ content/pages/ai-video/es.json                 |  2 +-
+ content/pages/ai-video/it.json                 |  2 +-
+ content/pages/contact/de.json                  |  2 +-
+ content/pages/contact/en.json                  |  2 +-
+ content/pages/contact/es.json                  |  2 +-
+ content/pages/contact/fr.json                  |  2 +-
+ content/pages/contact/it.json                  |  2 +-
+ content/pages/contact/ru.json                  |  2 +-
+ content/pages/landing-pages/ar.json            |  2 +-
+ content/pages/landing-pages/de.json            |  2 +-
+ content/pages/landing-pages/es.json            |  2 +-
+ content/pages/landing-pages/fr.json            |  2 +-
+ content/pages/landing-pages/it.json            |  2 +-
+ content/pages/nextjs/ar.json                   |  2 +-
+ content/pages/nextjs/es.json                   |  2 +-
+ content/pages/nextjs/fr.json                   |  2 +-
+ content/pages/nextjs/ru.json                   |  2 +-
+ content/pages/projects/ar.json                 |  2 +-
+ content/pages/projects/de.json                 |  2 +-
+ content/pages/projects/en.json                 |  2 +-
+ content/pages/projects/es.json                 |  2 +-
+ content/pages/projects/it.json                 |  2 +-
+ content/pages/projects/ru.json                 |  2 +-
+ content/pages/seo/ar.json                      |  2 +-
+ content/pages/seo/en.json                      |  2 +-
+ content/pages/shopify/de.json                  |  2 +-
+ content/pages/shopify/en.json                  |  4 ++--
+ content/pages/shopify/es.json                  |  2 +-
+ content/pages/shopify/fr.json                  |  2 +-
+ content/pages/shopify/it.json                  |  2 +-
+ content/pages/shopify/ru.json                  |  2 +-
+ content/pages/wordpress/ar.json                |  2 +-
+ content/pages/wordpress/de.json                |  2 +-
+ content/pages/wordpress/en.json                |  2 +-
+ content/pages/wordpress/es.json                |  2 +-
+ content/pages/wordpress/fr.json                |  2 +-
+ content/pages/wordpress/it.json                |  2 +-
+ content/pages/wordpress/ru.json                |  2 +-
+ content/pricing/ar.json                        |  2 +-
+ content/pricing/de.json                        |  2 +-
+ content/pricing/en.json                        |  4 ++--
+ content/pricing/es.json                        |  2 +-
+ content/pricing/fr.json                        |  4 ++--
+ content/pricing/it.json                        |  4 ++--
+ messages/ar.json                               |  4 ++--
+ messages/de.json                               |  8 ++++----
+ messages/en.json                               |  8 ++++----
+ messages/es.json                               |  8 ++++----
+ messages/fr.json                               |  8 ++++----
+ messages/it.json                               |  6 +++---
+ messages/ru.json                               |  6 +++---
+ 89 files changed, 136 insertions(+), 136 deletions(-)
+
+diff --git a/app/[locale]/web-design-company-alexandria/page.tsx b/app/[locale]/web-design-company-alexandria/page.tsx
+index 7ce512f..7d1405e 100644
+--- a/app/[locale]/web-design-company-alexandria/page.tsx
++++ b/app/[locale]/web-design-company-alexandria/page.tsx
+@@ -9,7 +9,7 @@ import AreaLinks from "@/components/AreaLinks";
+ 
+ import { FAQS } from "./faqs";
+ export const metadata: Metadata = {
+-  title: 'شركة تصميم مواقع الكترونية في الإسكندرية | برمجة مواقع ومتاجر متصدرة',
++  title: 'شركة تصميم مواقع في الإسكندرية: مواقع ومتاجر إلكترونية سريعة',
+   description: 'شركة تصميم مواقع الكترونية في الإسكندرية: مواقع شركات ومتاجر سريعة لسموحة وسيدي جابر ورشدي والساحل الشمالي، مع ربط Paymob وفوري وبوسطة وتصدر جوجل.',
+   keywords: [
+     'شركة تصميم مواقع الكترونية في الإسكندرية',
+diff --git a/app/[locale]/web-design-company-cairo/page.tsx b/app/[locale]/web-design-company-cairo/page.tsx
+index e284f17..d2d96da 100644
+--- a/app/[locale]/web-design-company-cairo/page.tsx
++++ b/app/[locale]/web-design-company-cairo/page.tsx
+@@ -9,7 +9,7 @@ import { AREA_LINKS } from "@/content/areas";
+ 
+ import { FAQS } from "./faqs";
+ export const metadata: Metadata = {
+-  title: 'شركة تصميم مواقع الكترونية في القاهرة | برمجة مواقع ومتاجر متصدرة',
++  title: 'شركة تصميم مواقع في القاهرة: مواقع ومتاجر سريعة بـ Next.js',
+   description: 'شركة تصميم مواقع الكترونية في القاهرة: مواقع شركات وعقارات ومتاجر سريعة لمدينة نصر والتجمع والمعادي والعاصمة الإدارية، مع ربط Paymob وفوري وتصدر جوجل.',
+   keywords: [
+     'شركة تصميم مواقع الكترونية في القاهرة',
+diff --git a/app/[locale]/web-design-company-dubai/page.tsx b/app/[locale]/web-design-company-dubai/page.tsx
+index 484f9bd..4f685c9 100644
+--- a/app/[locale]/web-design-company-dubai/page.tsx
++++ b/app/[locale]/web-design-company-dubai/page.tsx
+@@ -9,7 +9,7 @@ import AreaLinks from "@/components/AreaLinks";
+ 
+ import { FAQS } from "./faqs";
+ export const metadata: Metadata = {
+-  title: 'شركة تصميم مواقع الكترونية في دبي | برمجة مواقع ومتاجر متصدرة',
++  title: 'شركة تصميم مواقع في دبي: مواقع ومتاجر سريعة بـ Next.js',
+   description: 'شركة تصميم مواقع الكترونية في دبي: مواقع عقارية وسياحية وشركات ومتاجر سريعة ثنائية اللغة بـ Next.js وووردبريس، مع ربط Stripe وتابي وتمارا وتصدر جوجل.',
+   keywords: [
+     'شركة تصميم مواقع الكترونية في دبي',
+diff --git a/app/[locale]/web-design-company-egypt/page.tsx b/app/[locale]/web-design-company-egypt/page.tsx
+index eb51342..46ccec8 100644
+--- a/app/[locale]/web-design-company-egypt/page.tsx
++++ b/app/[locale]/web-design-company-egypt/page.tsx
+@@ -9,7 +9,7 @@ import { AREA_LINKS } from "@/content/areas";
+ 
+ import { FAQS } from "./faqs";
+ export const metadata: Metadata = {
+-  title: 'شركة تصميم مواقع الكترونية في مصر | برمجة مواقع ومتاجر متصدرة',
++  title: 'شركة تصميم مواقع في مصر: مواقع ومتاجر سريعة بـ Next.js',
+   description: 'شركة تصميم مواقع الكترونية في مصر: مواقع شركات وعقارات وسياحة ومتاجر سريعة بـ Next.js وووردبريس، مع ربط Paymob وفوري وفاليو وبوسطة وتصدر نتائج جوجل.',
+   keywords: [
+     'شركة تصميم مواقع الكترونية في مصر',
+diff --git a/app/[locale]/web-design-company-jeddah/page.tsx b/app/[locale]/web-design-company-jeddah/page.tsx
+index f4f3749..471d723 100644
+--- a/app/[locale]/web-design-company-jeddah/page.tsx
++++ b/app/[locale]/web-design-company-jeddah/page.tsx
+@@ -9,7 +9,7 @@ import AreaLinks from "@/components/AreaLinks";
+ 
+ import { FAQS } from "./faqs";
+ export const metadata: Metadata = {
+-  title: 'شركة تصميم مواقع الكترونية في جدة | برمجة مواقع ومتاجر متصدرة',
++  title: 'شركة تصميم مواقع في جدة: مواقع ومتاجر سريعة بـ Next.js',
+   description: 'شركة تصميم مواقع الكترونية في جدة: مواقع شركات وسياحة واستيراد ومتاجر سريعة لأحياء جدة من البلد إلى أبحر، مع ربط مدى وتابي وتمارا وتصدر نتائج جوجل.',
+   keywords: [
+     'شركة تصميم مواقع الكترونية في جدة',
+diff --git a/app/[locale]/web-design-company-kuwait/page.tsx b/app/[locale]/web-design-company-kuwait/page.tsx
+index b7956bf..a6fa154 100644
+--- a/app/[locale]/web-design-company-kuwait/page.tsx
++++ b/app/[locale]/web-design-company-kuwait/page.tsx
+@@ -9,7 +9,7 @@ import AreaLinks from "@/components/AreaLinks";
+ 
+ import { FAQS } from "./faqs";
+ export const metadata: Metadata = {
+-  title: 'شركة تصميم مواقع الكترونية في الكويت | برمجة مواقع ومتاجر كي نت',
++  title: 'شركة تصميم مواقع في الكويت: مواقع ومتاجر سريعة بـ Next.js',
+   description: 'شركة تصميم مواقع الكترونية في الكويت: مواقع شركات ومتاجر سريعة للعاصمة وحولي والسالمية والفروانية، مع ربط كي نت وماي فاتورة وتصدر نتائج جوجل.',
+   keywords: [
+     'شركة تصميم مواقع الكترونية في الكويت',
+diff --git a/app/[locale]/web-design-company-riyadh/page.tsx b/app/[locale]/web-design-company-riyadh/page.tsx
+index 385bc8d..64b0fd6 100644
+--- a/app/[locale]/web-design-company-riyadh/page.tsx
++++ b/app/[locale]/web-design-company-riyadh/page.tsx
+@@ -9,7 +9,7 @@ import AreaLinks from "@/components/AreaLinks";
+ 
+ import { FAQS } from "./faqs";
+ export const metadata: Metadata = {
+-  title: 'شركة تصميم مواقع الكترونية في الرياض | برمجة مواقع ومتاجر متصدرة',
++  title: 'شركة تصميم مواقع في الرياض: مواقع ومتاجر سريعة بـ Next.js',
+   description: 'شركة تصميم مواقع الكترونية في الرياض: مواقع شركات ومتاجر سريعة لأحياء العليا والملقا والياسمين والنرجس، مع ربط مدى وتابي وتمارا وتصدر نتائج جوجل.',
+   keywords: [
+     'شركة تصميم مواقع الكترونية في الرياض',
+diff --git a/app/[locale]/web-design-company-saudi-arabia/page.tsx b/app/[locale]/web-design-company-saudi-arabia/page.tsx
+index 223aec2..e1c7f72 100644
+--- a/app/[locale]/web-design-company-saudi-arabia/page.tsx
++++ b/app/[locale]/web-design-company-saudi-arabia/page.tsx
+@@ -9,7 +9,7 @@ import AreaLinks from "@/components/AreaLinks";
+ 
+ import { FAQS } from "./faqs";
+ export const metadata: Metadata = {
+-  title: 'شركة تصميم مواقع الكترونية في السعودية | حلول رقمية بمعايير عالمية',
++  title: 'شركة تصميم مواقع في السعودية: مواقع ومتاجر سريعة بـ Next.js',
+   description: 'شركة تصميم مواقع الكترونية في السعودية: مواقع شركات ومتاجر سريعة للرياض وجدة والدمام وكل المدن، مع ربط مدى وتابي وتمارا وتصدر نتائج جوجل.',
+   keywords: [
+     'شركة تصميم مواقع الكترونية في السعودية',
+diff --git a/app/[locale]/web-design-company-sharjah/page.tsx b/app/[locale]/web-design-company-sharjah/page.tsx
+index a2fb50b..850de0f 100644
+--- a/app/[locale]/web-design-company-sharjah/page.tsx
++++ b/app/[locale]/web-design-company-sharjah/page.tsx
+@@ -9,7 +9,7 @@ import AreaLinks from "@/components/AreaLinks";
+ 
+ import { FAQS } from "./faqs";
+ export const metadata: Metadata = {
+-  title: 'شركة تصميم مواقع الكترونية في الشارقة | برمجة مواقع ومتاجر متصدرة',
++  title: 'شركة تصميم مواقع في الشارقة: مواقع ومتاجر سريعة بـ Next.js',
+   description: 'شركة تصميم مواقع الكترونية في الشارقة: مواقع شركات ومصانع وعقارات ومتاجر سريعة ثنائية اللغة بـ Next.js وووردبريس، مع ربط تابي وتمارا وتصدر جوجل.',
+   keywords: [
+     'شركة تصميم مواقع الكترونية في الشارقة',
+diff --git a/app/[locale]/web-design-company-uae/page.tsx b/app/[locale]/web-design-company-uae/page.tsx
+index 4553cbb..a629631 100644
+--- a/app/[locale]/web-design-company-uae/page.tsx
++++ b/app/[locale]/web-design-company-uae/page.tsx
+@@ -9,7 +9,7 @@ import AreaLinks from "@/components/AreaLinks";
+ 
+ import { FAQS } from "./faqs";
+ export const metadata: Metadata = {
+-  title: 'شركة تصميم مواقع الكترونية في الامارات | برمجة مواقع ومتاجر متصدرة',
++  title: 'شركة تصميم مواقع في الإمارات: مواقع ومتاجر سريعة بـ Next.js',
+   description: 'شركة تصميم مواقع الكترونية في الإمارات: مواقع شركات وعقارات ومتاجر سريعة في دبي وأبوظبي والشارقة وعجمان، ثنائية اللغة مع ربط Stripe وتابي وتصدر جوجل.',
+   keywords: [
+     'شركة تصميم مواقع الكترونية في الامارات',
+diff --git a/content/areas/alex.ts b/content/areas/alex.ts
+index c3093f9..a2829b4 100644
+--- a/content/areas/alex.ts
++++ b/content/areas/alex.ts
+@@ -102,7 +102,7 @@ export const ALEX_AREAS: Area[] = [
+     name: "لوران",
+     nameEn: "Loran, Alexandria",
+     region: "alex",
+-    lead: "تصميم مواقع الكترونية في لوران بالإسكندرية للمحلات والعيادات والمدارس ومراكز الدروس، مواقع بسيطة وسريعة تظهر في بحث جوجل لسكان لوران وسان ستيفانو وسيدي بشر.",
++    lead: "تصميم مواقع في لوران بالإسكندرية للمحلات والعيادات والمدارس ومراكز الدروس، مواقع بسيطة وسريعة تظهر في بحث جوجل لسكان لوران وسان ستيفانو وسيدي بشر.",
+     intro: [
+       "لوران حي سكني تجاري حيوي في شرق الإسكندرية، بين سان ستيفانو وسيدي بشر، على خط الترام وقريب من الكورنيش. السوق هنا قايم على خدمة سكان الحي: محلات البقالة والسوبر ماركت، الصيدليات، العيادات، مراكز الدروس، صالات الجيم، ومحلات الأدوات المنزلية.",
+       "عملاء لوران بيدوروا على خدمات قريبة منهم، وجوجل بيقدم لهم النتائج الأقرب والأكثر ثقة. بنصمم لك موقع سريع ومحدد الهدف، مربوط بخرائط جوجل، فيه زرار طلب واتساب وتوصيل للمنازل، عشان تبقى الاختيار الأول لسكان الحي. وكمان قريبين منك في الإسكندرية لأي متابعة.",
+diff --git a/content/areas/cairo.ts b/content/areas/cairo.ts
+index 0241079..1aa12ca 100644
+--- a/content/areas/cairo.ts
++++ b/content/areas/cairo.ts
+@@ -54,7 +54,7 @@ export const CAIRO_AREAS: Area[] = [
+     name: "التجمع الخامس",
+     nameEn: "Fifth Settlement, New Cairo",
+     region: "cairo",
+-    lead: "شركة تصميم مواقع الكترونية في التجمع الخامس للشركات والمطورين العقاريين والمدارس الدولية والعيادات والمطاعم حول شارع التسعين، مواقع فاخرة سريعة تتصدر بحث جوجل.",
++    lead: "شركة تصميم مواقع في التجمع الخامس للشركات والمطورين العقاريين والمدارس الدولية والعيادات والمطاعم حول شارع التسعين، مواقع فاخرة سريعة تتصدر بحث جوجل.",
+     intro: [
+       "التجمع الخامس بقى مركز الأعمال الجديد في القاهرة: مقرات الشركات على شارع التسعين، المطورين العقاريين، المولات زي كايرو فستيفال سيتي وداون تاون، الجامعة الأمريكية، المدارس الدولية، والمراكز الطبية والمطاعم الراقية. الجمهور هنا قوته الشرائية عالية ومتعود على تجربة رقمية بمستوى عالمي.",
+       "ده بيرفع سقف التوقعات: الموقع لازم يكون فاخر وسريع وبلغتين، وتجربة الحجز أو الشراء سلسة. المنافسة على كلمات البحث في التجمع من الأعلى في مصر، فبنشتغل على SEO تقني قوي ومحتوى مستهدف لكل خدمة، مع تحسين لبحث \"في التجمع الخامس\" و\"شارع التسعين\".",
+@@ -222,7 +222,7 @@ export const CAIRO_AREAS: Area[] = [
+     name: "الشروق",
+     nameEn: "El Shorouk City, Cairo",
+     region: "cairo",
+-    lead: "شركة تصميم مواقع الكترونية في مدينة الشروق للمدارس والسكن الطلابي والعيادات والمحلات ومكاتب العقارات، مواقع سريعة تخدم سكان الشروق وطلاب الجامعة البريطانية.",
++    lead: "شركة تصميم مواقع في مدينة الشروق للمدارس والسكن الطلابي والعيادات والمحلات ومكاتب العقارات، مواقع سريعة تخدم سكان الشروق وطلاب الجامعة البريطانية.",
+     intro: [
+       "مدينة الشروق مدينة سكنية هادية شرق القاهرة، فيها الجامعة البريطانية في مصر، ومدارس خاصة كتير، وكمبوندات وأحياء سكنية بتكبر، ومنطقة صناعية صغيرة. ده بيخلق سوق لخدمات الطلاب، المدارس، العيادات، العقارات، والمحلات اللي بتخدم السكان.",
+       "الطالب الجديد بيدور على سكن قريب من الجامعة، والأسرة الجديدة بتدور على مدرسة وطبيب ومحل، والكل بيبدأ من جوجل. بنصمم مواقع سريعة محسّنة لبحث \"في الشروق\" و\"قريب من الجامعة البريطانية\"، مع حجز وطلب أونلاين وربط بالخرائط.",
+@@ -294,7 +294,7 @@ export const CAIRO_AREAS: Area[] = [
+     name: "وسط البلد",
+     nameEn: "Downtown Cairo",
+     region: "cairo",
+-    lead: "شركة تصميم مواقع الكترونية في وسط البلد بالقاهرة للفنادق والهوستلات وشركات السياحة ومكاتب المحاماة والمحلات حول طلعت حرب والتحرير، مواقع بلغتين تتصدر بحث جوجل.",
++    lead: "شركة تصميم مواقع في وسط البلد بالقاهرة للفنادق والهوستلات وشركات السياحة ومكاتب المحاماة والمحلات حول طلعت حرب والتحرير، مواقع بلغتين تتصدر بحث جوجل.",
+     intro: [
+       "وسط البلد قلب القاهرة التاريخي والتجاري: ميدان التحرير، شوارع طلعت حرب وقصر النيل وعماد الدين، عمارات الطراز الأوروبي، المتحف المصري، والعتبة. السوق هنا متنوع جداً: هوستلات وفنادق للسياح، شركات سياحة، مكاتب محاماة ومحاسبة، دور نشر، ومحلات ملابس وأحذية.",
+       "جزء كبير من عملاء وسط البلد سياح أو زوار من المحافظات، بيبحثوا بالعربي والإنجليزي من الموبايل. بنصمم مواقع بلغتين فيها حجز مباشر ودفع بالكروت الدولية للفنادق والرحلات، ومواقع رسمية للمكاتب، مع تحسين لبحث \"Downtown Cairo\" و\"وسط البلد\" والمعالم القريبة.",
+diff --git a/content/areas/delta.ts b/content/areas/delta.ts
+index 8daaf48..4633c8d 100644
+--- a/content/areas/delta.ts
++++ b/content/areas/delta.ts
+@@ -390,7 +390,7 @@ export const DELTA_AREAS: Area[] = [
+     name: "العين السخنة",
+     nameEn: "Ain Sokhna, Egypt",
+     region: "delta",
+-    lead: "شركة تصميم مواقع الكترونية في العين السخنة للقرى السياحية والشاليهات والفنادق والمطورين العقاريين والشركات في المنطقة الاقتصادية، مواقع حجز وبيع تتصدر بحث جوجل.",
++    lead: "شركة تصميم مواقع في العين السخنة للقرى السياحية والشاليهات والفنادق والمطورين العقاريين والشركات في المنطقة الاقتصادية، مواقع حجز وبيع تتصدر بحث جوجل.",
+     intro: [
+       "العين السخنة أقرب شاطئ على البحر الأحمر للقاهرة، وفيها قرى سياحية وشاليهات وفنادق بيقصدها سكان القاهرة في الويك إند طول السنة، ومشروعات عقارية كتير، بالإضافة لميناء السخنة والمنطقة الاقتصادية لقناة السويس بمصانعها ومناطقها الصناعية.",
+       "سوق السخنة بيجمع بين سياحة الويك إند والعقارات والصناعة. بنصمم مواقع حجز للشاليهات والفنادق بالتواريخ والأسعار، ومواقع للمطورين العقاريين بنماذج Leads، ومواقع صناعية للشركات في المنطقة الاقتصادية، محسّنة لبحث \"العين السخنة\" و\"شاليه في السخنة\".",
+diff --git a/content/areas/dubai.ts b/content/areas/dubai.ts
+index f737541..28b3288 100644
+--- a/content/areas/dubai.ts
++++ b/content/areas/dubai.ts
+@@ -102,7 +102,7 @@ export const DUBAI_AREAS: Area[] = [
+     name: "مركز دبي المالي العالمي",
+     nameEn: "DIFC, Dubai",
+     region: "dubai",
+-    lead: "شركة تصميم مواقع الكترونية في مركز دبي المالي العالمي (DIFC) لشركات الاستثمار والمحاماة والتقنية المالية والمطاعم الراقية والمعارض الفنية، مواقع بمعايير عالمية.",
++    lead: "شركة تصميم مواقع في مركز دبي المالي العالمي (DIFC) لشركات الاستثمار والمحاماة والتقنية المالية والمطاعم الراقية والمعارض الفنية، مواقع بمعايير عالمية.",
+     intro: [
+       "مركز دبي المالي العالمي (DIFC) هو المركز المالي الأبرز في المنطقة، ويضم البنوك وشركات إدارة الأصول والاستثمار ومكاتب المحاماة الدولية وشركات التقنية المالية، إلى جانب المطاعم الراقية والمعارض الفنية حول مبنى البوابة.",
+       "المؤسسات في DIFC تتعامل مع عملاء ومستثمرين دوليين، والثقة والدقة في موقعها أساسيتان. نبني مواقع مؤسسية بتصميم راقٍ وأداء وأمان عاليين، بالإنجليزية والعربية، مع صفحات للفرق والخدمات والرؤى، ومحسّنة لبحث \"DIFC\".",
+diff --git a/content/areas/jeddah.ts b/content/areas/jeddah.ts
+index 01b1e3f..d282517 100644
+--- a/content/areas/jeddah.ts
++++ b/content/areas/jeddah.ts
+@@ -6,7 +6,7 @@ export const JEDDAH_AREAS: Area[] = [
+     name: "البلد (جدة التاريخية)",
+     nameEn: "Al Balad, Historic Jeddah",
+     region: "jeddah",
+-    lead: "شركة تصميم مواقع الكترونية في البلد بجدة التاريخية لمحلات العطور والأقمشة والتجارب التراثية والمطاعم والفنادق، مواقع ثنائية اللغة تجلب الزوار وتبيع أونلاين.",
++    lead: "شركة تصميم مواقع في البلد بجدة التاريخية لمحلات العطور والأقمشة والتجارب التراثية والمطاعم والفنادق، مواقع ثنائية اللغة تجلب الزوار وتبيع أونلاين.",
+     intro: [
+       "منطقة البلد قلب جدة التاريخي المسجل في قائمة التراث العالمي لليونسكو، ببيوتها الحجازية ورواشينها، وبيت نصيف، وسوق العلوي، وباب مكة. أسواقها مليئة بمحلات العطور والبخور والأقمشة والتوابل والهدايا، ومع مشاريع إحياء المنطقة زادت المطاعم والمقاهي والتجارب التراثية والفنادق البوتيك.",
+       "زوار البلد سياح ومعتمرون وسكان من كل جدة، يبحثون أونلاين عن المكان والتجربة قبل الزيارة. نصمم مواقع ثنائية اللغة تحكي قصة المكان بالصور، مع حجز تجارب ومتاجر لمنتجات البلد تشحن لكل المملكة والخليج، ومحسّنة لبحث \"جدة التاريخية\" و\"Al Balad Jeddah\".",
+@@ -126,7 +126,7 @@ export const JEDDAH_AREAS: Area[] = [
+     name: "الشاطئ",
+     nameEn: "Al Shati, Jeddah",
+     region: "jeddah",
+-    lead: "تصميم مواقع الكترونية في حي الشاطئ بجدة للمطاعم الفاخرة والفنادق ونوادي اليخوت والعقارات الراقية على الكورنيش، مواقع فاخرة ثنائية اللغة تجلب حجوزات ومشترين.",
++    lead: "تصميم مواقع في حي الشاطئ بجدة للمطاعم الفاخرة والفنادق ونوادي اليخوت والعقارات الراقية على الكورنيش، مواقع فاخرة ثنائية اللغة تجلب حجوزات ومشترين.",
+     intro: [
+       "حي الشاطئ يمتد على الكورنيش الشمالي لجدة، ويضم مطاعم ومقاهي فاخرة بإطلالات بحرية، وفنادق ومنتجعات، ونادي جدة لليخوت والمارينا، ومسجد الرحمة الشهير، إلى جانب عقارات سكنية فاخرة.",
+       "الزائر والمشتري في الشاطئ يتوقع تجربة فاخرة من أول نقرة. نصمم مواقع بصور وفيديو عالية الجودة لا تبطئ الموقع، مع حجز مباشر ثنائي اللغة ودفع آمن، ومحسّنة لبحث \"كورنيش جدة\" و\"مطاعم بإطلالة بحرية في جدة\".",
+diff --git a/content/areas/kuwait.ts b/content/areas/kuwait.ts
+index 089486b..0b32736 100644
+--- a/content/areas/kuwait.ts
++++ b/content/areas/kuwait.ts
+@@ -54,7 +54,7 @@ export const KUWAIT_AREAS: Area[] = [
+     name: "السالمية",
+     nameEn: "Salmiya, Kuwait",
+     region: "kuwait",
+-    lead: "شركة تصميم مواقع الكترونية في السالمية للمطاعم والمقاهي ومحلات الأزياء والصالونات والعيادات على شارع سالم المبارك والخليج العربي، مواقع ومتاجر تتصدر بحث جوجل.",
++    lead: "شركة تصميم مواقع في السالمية للمطاعم والمقاهي ومحلات الأزياء والصالونات والعيادات على شارع سالم المبارك والخليج العربي، مواقع ومتاجر تتصدر بحث جوجل.",
+     intro: [
+       "السالمية من أكثر مناطق الكويت حيوية وتجارة، يمتد فيها شارع سالم المبارك بمحلاته ومطاعمه، وشارع الخليج العربي بمقاهيه المطلة على البحر، ومارينا مول، والمركز العلمي، وعيادات وصالونات ومراكز تجميل كثيرة.",
+       "المنافسة في السالمية عالية، والعميل يختار من جواله في ثوانٍ. نصمم مواقع ومتاجر سريعة بحجز وطلب ودفع كي نت، ومحسّنة لبحث \"السالمية\" ليظهر نشاطك قبل منافسيك في الشارع نفسه.",
+diff --git a/content/areas/riyadh.ts b/content/areas/riyadh.ts
+index cc2e4f0..5daf7ac 100644
+--- a/content/areas/riyadh.ts
++++ b/content/areas/riyadh.ts
+@@ -102,7 +102,7 @@ export const RIYADH_AREAS: Area[] = [
+     name: "النرجس",
+     nameEn: "Al Narjis, Riyadh",
+     region: "riyadh",
+-    lead: "شركة تصميم مواقع الكترونية في حي النرجس بالرياض للمطورين العقاريين وشركات المقاولات والتشطيبات والخدمات المنزلية والمحلات الجديدة، مواقع تجلب عملاء من جوجل.",
++    lead: "شركة تصميم مواقع في حي النرجس بالرياض للمطورين العقاريين وشركات المقاولات والتشطيبات والخدمات المنزلية والمحلات الجديدة، مواقع تجلب عملاء من جوجل.",
+     intro: [
+       "حي النرجس من أحدث أحياء شمال الرياض وأسرعها عمراناً، ويشهد بناء فلل ومشاريع سكنية جديدة باستمرار، مما خلق طلباً كبيراً على شركات المقاولات والتشطيبات والتصميم الداخلي والخدمات المنزلية، إلى جانب المحلات والمطاعم الجديدة التي تخدم السكان.",
+       "الساكن الجديد في النرجس يبحث عبر جوجل عن مقاول موثوق أو مصمم داخلي أو خدمة قريبة. نصمم مواقع تعرض الأعمال الحقيقية بالصور قبل وبعد، وتستقبل طلبات المعاينة بسهولة، ومحسّنة لبحث \"تشطيب فلل النرجس\" و\"شمال الرياض\".",
+@@ -126,7 +126,7 @@ export const RIYADH_AREAS: Area[] = [
+     name: "الصحافة",
+     nameEn: "Al Sahafa, Riyadh",
+     region: "riyadh",
+-    lead: "تصميم مواقع الكترونية في حي الصحافة بالرياض للشركات الناشئة والمكاتب ومعارض السيارات والأثاث والمطاعم على طريق الملك فهد والعليا، مواقع حديثة تتصدر بحث جوجل.",
++    lead: "تصميم مواقع في حي الصحافة بالرياض للشركات الناشئة والمكاتب ومعارض السيارات والأثاث والمطاعم على طريق الملك فهد والعليا، مواقع حديثة تتصدر بحث جوجل.",
+     intro: [
+       "حي الصحافة في شمال الرياض يقع على امتداد طريق الملك فهد وشارع العليا، ويضم مكاتب شركات وشركات ناشئة، ومعارض سيارات وأثاث وإلكترونيات، ومطاعم ومقاهي، بالقرب من الدائري الشمالي الذي يربطه بكل المدينة.",
+       "الشركات الناشئة والمعارض هنا تحتاج حضوراً رقمياً قوياً لتنافس. نبني مواقع حديثة بـ Next.js لصفحات المنتجات والخدمات، وكتالوجات للمعارض، ومحسّنة لبحث \"في الصحافة\" و\"شمال الرياض\".",
+@@ -150,7 +150,7 @@ export const RIYADH_AREAS: Area[] = [
+     name: "السليمانية",
+     nameEn: "Al Sulimaniyah, Riyadh",
+     region: "riyadh",
+-    lead: "شركة تصميم مواقع الكترونية في حي السليمانية بالرياض للمطاعم والمقاهي وبوتيكات الأزياء والعيادات وصالونات التجميل حول شارع التحلية، مواقع تبيع وتحجز أونلاين.",
++    lead: "شركة تصميم مواقع في حي السليمانية بالرياض للمطاعم والمقاهي وبوتيكات الأزياء والعيادات وصالونات التجميل حول شارع التحلية، مواقع تبيع وتحجز أونلاين.",
+     intro: [
+       "السليمانية من أحياء الرياض المركزية الحيوية، ويشتهر شارع التحلية وما حوله بالمطاعم والمقاهي ومحلات الأزياء والعطور، إلى جانب العيادات وصالونات التجميل والمكاتب، مع قربه من طريق الملك فهد والعليا.",
+       "في السليمانية يختار العميل بين عشرات الخيارات في نفس الشارع. نصمم مواقع تمنحك ميزة واضحة: سرعة وتصميم راقٍ وصور حقيقية وحجز أو شراء بخطوات قليلة، مع تحسين لبحث \"في السليمانية\" و\"شارع التحلية\".",
+@@ -198,7 +198,7 @@ export const RIYADH_AREAS: Area[] = [
+     name: "النسيم",
+     nameEn: "Al Naseem, Riyadh",
+     region: "riyadh",
+-    lead: "شركة تصميم مواقع الكترونية في حي النسيم بشرق الرياض للمحلات والورش ومراكز الصيانة والعيادات والمطاعم العائلية، مواقع عملية بأسعار مناسبة تجلب عملاء من جوجل.",
++    lead: "شركة تصميم مواقع في حي النسيم بشرق الرياض للمحلات والورش ومراكز الصيانة والعيادات والمطاعم العائلية، مواقع عملية بأسعار مناسبة تجلب عملاء من جوجل.",
+     intro: [
+       "حي النسيم من أكبر أحياء شرق الرياض وأكثرها كثافة سكانية، ويضم أسواقاً ومحلات وورش صيانة سيارات ومراكز خدمات وعيادات ومطاعم عائلية، مع قربه من طريق خريص والدائري الشرقي اللذين يربطانه ببقية المدينة.",
+       "سكان شرق الرياض يبحثون عن الخدمة القريبة بسعر مناسب. نصمم مواقع عملية سريعة بطلب واتساب وحجز مواعيد وربط بخرائط جوجل، ومحسّنة لبحث \"في النسيم\" و\"شرق الرياض\"، لتصلك الطلبات من الأحياء المجاورة.",
+diff --git a/content/areas/saudi.ts b/content/areas/saudi.ts
+index be3f443..df91910 100644
+--- a/content/areas/saudi.ts
++++ b/content/areas/saudi.ts
+@@ -102,7 +102,7 @@ export const SAUDI_AREAS: Area[] = [
+     name: "الجبيل",
+     nameEn: "Jubail, Saudi Arabia",
+     region: "saudi",
+-    lead: "شركة تصميم مواقع الكترونية في الجبيل للمقاولين الصناعيين والموردين وشركات الصيانة والتوظيف والفنادق، مواقع مؤسسية ثنائية اللغة تدعم التأهيل لدى الشركات الكبرى.",
++    lead: "شركة تصميم مواقع في الجبيل للمقاولين الصناعيين والموردين وشركات الصيانة والتوظيف والفنادق، مواقع مؤسسية ثنائية اللغة تدعم التأهيل لدى الشركات الكبرى.",
+     intro: [
+       "مدينة الجبيل الصناعية من أكبر المدن الصناعية في العالم، وتضم مجمعات البتروكيماويات والمصانع الكبرى، ويخدمها عدد ضخم من المقاولين والموردين وشركات الصيانة والفحص والتوظيف والإسكان، إلى جانب الفنادق والمطاعم وشاطئ الفناتير.",
+       "المقاول أو المورد في الجبيل يُقيَّم من موقعه قبل أي اجتماع. نصمم مواقع مؤسسية ثنائية اللغة تعرض الخبرات والمعدات وشهادات الجودة والسلامة وسابقة الأعمال، ومحسّنة لبحث الشركات عن موردين ومقاولين في الجبيل.",
+diff --git a/content/areas/sharjah.ts b/content/areas/sharjah.ts
+index 1b45565..cd93b58 100644
+--- a/content/areas/sharjah.ts
++++ b/content/areas/sharjah.ts
+@@ -54,7 +54,7 @@ export const SHARJAH_AREAS: Area[] = [
+     name: "التعاون",
+     nameEn: "Al Taawun, Sharjah",
+     region: "sharjah",
+-    lead: "شركة تصميم مواقع الكترونية في التعاون بالشارقة لمنظمي الفعاليات والمعارض والمطاعم والمكاتب العقارية حول مركز إكسبو الشارقة، مواقع ثنائية اللغة تتصدر بحث جوجل.",
++    lead: "شركة تصميم مواقع في التعاون بالشارقة لمنظمي الفعاليات والمعارض والمطاعم والمكاتب العقارية حول مركز إكسبو الشارقة، مواقع ثنائية اللغة تتصدر بحث جوجل.",
+     intro: [
+       "منطقة التعاون من المناطق الراقية في الشارقة، تضم مركز إكسبو الشارقة الذي يستضيف المعارض والفعاليات الكبرى طوال العام، وأبراجاً سكنية حديثة، ومطاعم ومقاهي، ومكاتب عقارية، مع قربها من الكورنيش والحدود مع دبي.",
+       "المعارض والفعاليات في إكسبو تجلب زواراً وعارضين باستمرار، والسكان يبحثون عن خدمات راقية. نصمم مواقع لمنظمي الفعاليات وشركات تجهيز المعارض والمطاعم والعقارات، ثنائية اللغة ومحسّنة لبحث \"التعاون الشارقة\" و\"قرب إكسبو الشارقة\".",
+@@ -78,7 +78,7 @@ export const SHARJAH_AREAS: Area[] = [
+     name: "الخان",
+     nameEn: "Al Khan, Sharjah",
+     region: "sharjah",
+-    lead: "تصميم مواقع الكترونية في الخان بالشارقة للمطاعم البحرية والفنادق والتجارب السياحية والأبراج السكنية حول أكواريوم الشارقة وشاطئ الخان، مواقع حجز ثنائية اللغة.",
++    lead: "تصميم مواقع في الخان بالشارقة للمطاعم البحرية والفنادق والتجارب السياحية والأبراج السكنية حول أكواريوم الشارقة وشاطئ الخان، مواقع حجز ثنائية اللغة.",
+     intro: [
+       "منطقة الخان تجمع بين التراث والبحر: قرية الخان التراثية، وأكواريوم الشارقة، ومتحف الشارقة البحري، وشاطئ الخان، إلى جانب أبراج سكنية وفنادق ومطاعم بحرية، بالقرب من القصباء والتعاون.",
+       "زوار الخان من عائلات وسياح يبحثون عن تجربة ومطعم وإقامة. نصمم مواقع حجز للفنادق والمطاعم والتجارب، ومواقع للخدمات السكنية، ثنائية اللغة ومحسّنة لبحث \"الخان الشارقة\" و\"شاطئ الخان\".",
+@@ -150,7 +150,7 @@ export const SHARJAH_AREAS: Area[] = [
+     name: "المنطقة الصناعية بالشارقة",
+     nameEn: "Sharjah Industrial Area, Sharjah",
+     region: "sharjah",
+-    lead: "شركة تصميم مواقع الكترونية في المنطقة الصناعية بالشارقة للورش وقطع غيار السيارات والمصانع والمستودعات والموردين، مواقع وكتالوجات تجلب طلبات من الإمارات والخليج.",
++    lead: "شركة تصميم مواقع في المنطقة الصناعية بالشارقة للورش وقطع غيار السيارات والمصانع والمستودعات والموردين، مواقع وكتالوجات تجلب طلبات من الإمارات والخليج.",
+     intro: [
+       "المناطق الصناعية في الشارقة من أكبر التجمعات الصناعية في الإمارات، وتضم آلاف الورش ومحلات قطع غيار السيارات وورش الصيانة، والمصانع الخفيفة، والمستودعات، وشركات التوريد ومواد البناء، بالقرب من سوق السيارات وحدود دبي.",
+       "العميل الباحث عن قطعة غيار أو ورشة أو مورد يبدأ من جوجل، والمشترون من الخليج وأفريقيا يبحثون عن موردين في الشارقة. نصمم كتالوجات ومواقع صناعية ثنائية اللغة بطلب عروض أسعار وواتساب، ومحسّنة لبحث \"Sharjah Industrial Area\".",
+@@ -174,7 +174,7 @@ export const SHARJAH_AREAS: Area[] = [
+     name: "المدينة الجامعية بالشارقة",
+     nameEn: "University City, Sharjah",
+     region: "sharjah",
+-    lead: "تصميم مواقع الكترونية في المدينة الجامعية بالشارقة للسكن الطلابي ومراكز التدريب والمكتبات والشركات الناشئة في مجمع البحوث والابتكار، مواقع حديثة ثنائية اللغة.",
++    lead: "تصميم مواقع في المدينة الجامعية بالشارقة للسكن الطلابي ومراكز التدريب والمكتبات والشركات الناشئة في مجمع البحوث والابتكار، مواقع حديثة ثنائية اللغة.",
+     intro: [
+       "المدينة الجامعية في الشارقة تضم الجامعة الأمريكية في الشارقة وجامعة الشارقة وعدداً من الكليات، ومجمع الشارقة للبحوث والتكنولوجيا والابتكار بشركاته الناشئة، وعشرات الآلاف من الطلاب من الإمارات وخارجها.",
+       "الطالب يبحث عن السكن والدروس والخدمات أونلاين، والشركات الناشئة تحتاج مواقع بمستوى عالمي. نصمم مواقع للسكن الطلابي ومراكز التدريب، ومواقع حديثة للشركات الناشئة، ثنائية اللغة ومحسّنة لبحث \"University City Sharjah\".",
+diff --git a/content/areas/uae.ts b/content/areas/uae.ts
+index 982f1dc..6a85795 100644
+--- a/content/areas/uae.ts
++++ b/content/areas/uae.ts
+@@ -6,7 +6,7 @@ export const UAE_AREAS: Area[] = [
+     name: "أبوظبي",
+     nameEn: "Abu Dhabi",
+     region: "uae",
+-    lead: "شركة تصميم مواقع الكترونية في أبوظبي للشركات في سوق أبوظبي العالمي والفنادق والمطاعم والعيادات والمتاجر الإلكترونية، مواقع ثنائية اللغة سريعة تتصدر بحث جوجل.",
++    lead: "شركة تصميم مواقع في أبوظبي للشركات في سوق أبوظبي العالمي والفنادق والمطاعم والعيادات والمتاجر الإلكترونية، مواقع ثنائية اللغة سريعة تتصدر بحث جوجل.",
+     intro: [
+       "أبوظبي عاصمة الإمارات ومركز الحكومة والطاقة والاستثمار، تضم سوق أبوظبي العالمي في جزيرة المارية، والكورنيش، وجزيرة ياس بوجهاتها الترفيهية، والسعديات بمتحف اللوفر أبوظبي، ومصفح الصناعية بمصانعها وورشها.",
+       "العميل في أبوظبي يتوقع موقعاً احترافياً يليق بالعاصمة: سريعاً وثنائي اللغة وواضحاً. نصمم مواقع للشركات والفنادق والعيادات والمتاجر، محسّنة لبحث \"أبوظبي\" وأحيائها، مع دفع إلكتروني وواتساب.",
+diff --git a/content/case-studies/the-light-house/de.json b/content/case-studies/the-light-house/de.json
+index 87d807e..72a70d0 100644
+--- a/content/case-studies/the-light-house/de.json
++++ b/content/case-studies/the-light-house/de.json
+@@ -1,7 +1,7 @@
+ {
+   "meta": {
+-    "title": "Fallstudie: Website des Tauchcenters The Light House, Hurghada",
+-    "description": "Wie ich die Website des Tauchcenters The Light House in Hurghada mit Next.js, Sanity und vier Sprachen gebaut habe: 97 mobil und 100 am Desktop in PageSpeed.",
++    "title": "Fallstudie: Website des Tauchcenters The Light House",
++    "description": "Wie ich die Website des Tauchcenters The Light House in Hurghada mit Next.js, Sanity und vier Sprachen gebaut habe: 97 mobil und 100 in PageSpeed.",
+     "ogTitle": "Fallstudie The Light House: viersprachige Tauch-Website mit 100/100",
+     "ogDescription": "Von der Wettbewerbsanalyse über die visuelle Identität bis zu Next.js und technischem SEO: die ganze Geschichte der Website des Tauchcenters The Light House in Hurghada.",
+     "breadcrumb": "Fallstudie The Light House",
+diff --git a/content/case-studies/the-light-house/en.json b/content/case-studies/the-light-house/en.json
+index d5f06f7..bc40150 100644
+--- a/content/case-studies/the-light-house/en.json
++++ b/content/case-studies/the-light-house/en.json
+@@ -1,7 +1,7 @@
+ {
+   "meta": {
+     "title": "Case study: The Light House diving center website, Hurghada",
+-    "description": "How I built The Light House diving center website in Hurghada with Next.js, Sanity and four languages, scoring 97 on mobile and 100 on desktop in PageSpeed.",
++    "description": "How I built The Light House diving center site in Hurghada with Next.js, Sanity and four languages, scoring 97 mobile and 100 desktop in PageSpeed.",
+     "ogTitle": "The Light House case study: a four-language diving site scoring 100/100",
+     "ogDescription": "From competitor research to visual identity, Next.js and technical SEO: the full story of The Light House diving center website in Hurghada.",
+     "breadcrumb": "The Light House case study",
+diff --git a/content/case-studies/the-light-house/es.json b/content/case-studies/the-light-house/es.json
+index 4e92900..40d3bd0 100644
+--- a/content/case-studies/the-light-house/es.json
++++ b/content/case-studies/the-light-house/es.json
+@@ -1,6 +1,6 @@
+ {
+   "meta": {
+-    "title": "Caso de éxito: la web del centro de buceo The Light House, Hurghada",
++    "title": "Caso de éxito: web del centro de buceo The Light House",
+     "description": "Cómo creé la web del centro de buceo The Light House en Hurghada con Next.js, Sanity y cuatro idiomas: 97 en móvil y 100 en ordenador en PageSpeed.",
+     "ogTitle": "Caso de éxito The Light House: una web de buceo en cuatro idiomas con 100/100",
+     "ogDescription": "Del análisis de la competencia a la identidad visual, Next.js y el SEO técnico: la historia completa de la web del centro de buceo The Light House en Hurghada.",
+diff --git a/content/case-studies/the-light-house/fr.json b/content/case-studies/the-light-house/fr.json
+index 2815933..ccba618 100644
+--- a/content/case-studies/the-light-house/fr.json
++++ b/content/case-studies/the-light-house/fr.json
+@@ -1,6 +1,6 @@
+ {
+   "meta": {
+-    "title": "Étude de cas : le site du centre de plongée The Light House, Hurghada",
++    "title": "Étude de cas : site du centre de plongée The Light House",
+     "description": "Comment j'ai créé le site du centre de plongée The Light House à Hurghada avec Next.js, Sanity et quatre langues : 97 sur mobile et 100 sur ordinateur.",
+     "ogTitle": "Étude de cas The Light House : un site de plongée en quatre langues noté 100/100",
+     "ogDescription": "De l'analyse des concurrents à l'identité visuelle, Next.js et le SEO technique : l'histoire complète du site du centre de plongée The Light House à Hurghada.",
+diff --git a/content/case-studies/the-light-house/it.json b/content/case-studies/the-light-house/it.json
+index e9b6e69..1e1a8e7 100644
+--- a/content/case-studies/the-light-house/it.json
++++ b/content/case-studies/the-light-house/it.json
+@@ -1,6 +1,6 @@
+ {
+   "meta": {
+-    "title": "Caso studio: il sito del diving center The Light House, Hurghada",
++    "title": "Caso studio: il sito del diving center The Light House",
+     "description": "Come ho realizzato il sito del diving center The Light House a Hurghada con Next.js, Sanity e quattro lingue: 97 da mobile e 100 da desktop su PageSpeed.",
+     "ogTitle": "Caso studio The Light House: un sito diving in quattro lingue da 100/100",
+     "ogDescription": "Dall'analisi dei concorrenti all'identità visiva, Next.js e SEO tecnica: la storia completa del sito del diving center The Light House a Hurghada.",
+diff --git a/content/cities/de.ts b/content/cities/de.ts
+index 182cd8a..a4c0d94 100644
+--- a/content/cities/de.ts
++++ b/content/cities/de.ts
+@@ -13,7 +13,7 @@ export const DE_CITIES: City[] = [
+     name: "Berlin",
+     nameEn: "Berlin",
+     metaTitle: "Webdesign Berlin – Webdesign Agentur für Berlin",
+-    metaDescription: "Webdesign in Berlin für Startups, Gastronomie, Kreative und Mittelstand: schnelle Next.js- und WordPress-Websites, Shopify-Shops und lokales SEO zum Festpreis.",
++    metaDescription: "Webdesign in Berlin für Startups, Gastronomie, Kreative und Mittelstand: schnelle Next.js- und WordPress-Websites, Shopify-Shops und lokales SEO.",
+     eyebrow: "Webdesign Agentur für Berlin",
+     h1: "Webdesign",
+     h1Highlight: "für Berlin",
+@@ -43,7 +43,7 @@ export const DE_CITIES: City[] = [
+     name: "München",
+     nameEn: "Munich",
+     metaTitle: "Webdesign München – Webdesign Agentur für München",
+-    metaDescription: "Webdesign in München für Mittelstand, Praxen, Kanzleien, Gastronomie und Tech: Homepage erstellen lassen mit Next.js oder WordPress, Shopify und lokalem SEO.",
++    metaDescription: "Webdesign in München für Mittelstand, Praxen, Kanzleien, Gastronomie und Tech: Website mit Next.js oder WordPress, Shopify-Shop und lokales SEO.",
+     eyebrow: "Webdesign Agentur für München",
+     h1: "Webdesign",
+     h1Highlight: "für München",
+@@ -223,7 +223,7 @@ export const DE_CITIES: City[] = [
+     name: "Wien",
+     nameEn: "Vienna",
+     metaTitle: "Webdesign Wien – Webdesign Agentur für Wien",
+-    metaDescription: "Webdesign in Wien für Gastronomie, Hotellerie, Kultur, Startups und Dienstleister: schnelle Websites, Shops und SEO, mit Impressum nach österreichischem Recht.",
++    metaDescription: "Webdesign in Wien für Gastronomie, Hotellerie, Kultur, Startups und Dienstleister: schnelle Websites, Shops und SEO, mit Impressum nach AT-Recht.",
+     eyebrow: "Webdesign Agentur für Wien",
+     h1: "Webdesign",
+     h1Highlight: "für Wien",
+diff --git a/content/cities/en.ts b/content/cities/en.ts
+index 1912380..e01ca9c 100644
+--- a/content/cities/en.ts
++++ b/content/cities/en.ts
+@@ -13,7 +13,7 @@ export const EN_CITIES: City[] = [
+     name: "London",
+     nameEn: "London",
+     metaTitle: "Web Design London – Web Design Agency for London",
+-    metaDescription: "Web design in London for startups, restaurants, clinics, law firms and retailers: fast Next.js and WordPress sites, Shopify stores and local SEO, fixed prices.",
++    metaDescription: "Web design in London for startups, restaurants, clinics and law firms: fast Next.js and WordPress sites, Shopify stores and local SEO, fixed prices.",
+     eyebrow: "Web design agency for London",
+     h1: "Web design",
+     h1Highlight: "for London businesses",
+@@ -73,7 +73,7 @@ export const EN_CITIES: City[] = [
+     name: "Birmingham",
+     nameEn: "Birmingham",
+     metaTitle: "Web Design Birmingham – Web Design Agency",
+-    metaDescription: "Web design in Birmingham for manufacturers, jewellers, professional services, events and retail: B2B websites, Shopify stores and local SEO at fixed prices.",
++    metaDescription: "Web design in Birmingham for manufacturers, jewellers, professional services and retail: B2B websites, Shopify stores and local SEO at fixed prices.",
+     eyebrow: "Web design agency for Birmingham",
+     h1: "Web design",
+     h1Highlight: "for Birmingham businesses",
+@@ -133,7 +133,7 @@ export const EN_CITIES: City[] = [
+     name: "Los Angeles",
+     nameEn: "Los Angeles",
+     metaTitle: "Web Design Company Los Angeles – LA Web Design",
+-    metaDescription: "Web design in Los Angeles for entertainment, creators, DTC brands, wellness and real estate: fast websites, Shopify stores and local SEO at fixed USD prices.",
++    metaDescription: "Web design in Los Angeles for entertainment, creators, DTC brands, wellness and real estate: fast sites, Shopify stores and local SEO at fixed prices.",
+     eyebrow: "Web design for Los Angeles",
+     h1: "Web design company",
+     h1Highlight: "for Los Angeles businesses",
+@@ -223,7 +223,7 @@ export const EN_CITIES: City[] = [
+     name: "Miami",
+     nameEn: "Miami",
+     metaTitle: "Web Design Company Miami – Miami Web Design",
+-    metaDescription: "Web design in Miami for real estate, hospitality, finance, trade and retail: bilingual English-Spanish websites, Shopify stores and local SEO at fixed prices.",
++    metaDescription: "Web design in Miami for real estate, hospitality, finance and trade: bilingual English-Spanish websites, Shopify stores and local SEO at fixed prices.",
+     eyebrow: "Web design for Miami",
+     h1: "Web design company",
+     h1Highlight: "for Miami businesses",
+diff --git a/content/cities/es.ts b/content/cities/es.ts
+index fe7eccb..23bce94 100644
+--- a/content/cities/es.ts
++++ b/content/cities/es.ts
+@@ -18,7 +18,7 @@ export const ES_CITIES: City[] = [
+     name: "Madrid",
+     nameEn: "Madrid",
+     metaTitle: "Diseño web Madrid – Empresa de diseño de páginas web",
+-    metaDescription: "Diseño web en Madrid para empresas, despachos, clínicas, restaurantes y tiendas: webs rápidas con Next.js y WordPress, Shopify y SEO local a precio cerrado.",
++    metaDescription: "Diseño web en Madrid para empresas, despachos, clínicas y restaurantes: webs rápidas con Next.js y WordPress, Shopify y SEO local a precio cerrado.",
+     eyebrow: "Diseño web para Madrid",
+     h1: "Diseño de páginas web",
+     h1Highlight: "en Madrid",
+@@ -168,7 +168,7 @@ export const ES_CITIES: City[] = [
+     name: "Ciudad de México",
+     nameEn: "Mexico City",
+     metaTitle: "Diseño de páginas web en CDMX – Diseño web",
+-    metaDescription: "Diseño de páginas web en Ciudad de México para empresas, consultorios, restaurantes y tiendas en línea: pagos con Mercado Pago y OXXO, SEO local y precio fijo.",
++    metaDescription: "Diseño de páginas web en Ciudad de México para empresas, consultorios, restaurantes y tiendas en línea: pagos con Mercado Pago y OXXO, SEO local.",
+     eyebrow: "Diseño web para la CDMX",
+     h1: "Diseño de páginas web",
+     h1Highlight: "en la Ciudad de México",
+diff --git a/content/cities/fr.ts b/content/cities/fr.ts
+index 6562150..c27db96 100644
+--- a/content/cities/fr.ts
++++ b/content/cities/fr.ts
+@@ -253,7 +253,7 @@ export const FR_CITIES: City[] = [
+     name: "Casablanca",
+     nameEn: "Casablanca",
+     metaTitle: "Création site internet Casablanca – Agence web",
+-    metaDescription: "Création de site internet à Casablanca pour entreprises, e-commerce, cliniques et immobilier : sites bilingues français-arabe, paiement à la livraison et SEO.",
++    metaDescription: "Création de site internet à Casablanca pour entreprises, e-commerce et cliniques : sites bilingues français-arabe, paiement à la livraison et SEO.",
+     eyebrow: "Agence web pour Casablanca",
+     h1: "Création de site internet",
+     h1Highlight: "à Casablanca",
+diff --git a/content/cities/it.ts b/content/cities/it.ts
+index 72deda8..4d37705 100644
+--- a/content/cities/it.ts
++++ b/content/cities/it.ts
+@@ -43,7 +43,7 @@ export const IT_CITIES: City[] = [
+     name: "Roma",
+     nameEn: "Rome",
+     metaTitle: "Realizzazione siti web Roma – Web agency a Roma",
+-    metaDescription: "Realizzazione siti web a Roma per turismo, ristorazione, studi professionali, enti e negozi: siti multilingue veloci, prenotazioni online, e-commerce e SEO.",
++    metaDescription: "Realizzazione siti web a Roma per turismo, ristorazione, studi professionali e negozi: siti multilingue veloci, prenotazioni online, e-commerce e SEO.",
+     eyebrow: "Web agency per Roma",
+     h1: "Realizzazione siti web",
+     h1Highlight: "a Roma",
+diff --git a/content/markets.ts b/content/markets.ts
+index 9f69210..978d36e 100644
+--- a/content/markets.ts
++++ b/content/markets.ts
+@@ -30,9 +30,9 @@ export const MARKETS: Market[] = [
+     countryCode: "US",
+     countryName: "United States",
+     navLabel: "Web design for the USA",
+-    metaTitle: "Web Design & SEO for US Businesses – Next.js, Shopify, WordPress",
++    metaTitle: "Web design for US businesses: Next.js, Shopify, WordPress",
+     metaDescription:
+-      "Fast websites, Shopify stores and SEO for businesses in the United States. Fixed-price packages from $160, accessibility-minded builds, remote collaboration.",
++      "Fast websites, Shopify stores and SEO for businesses in the United States. Fixed-price packages from $160, accessibility-minded builds, remote work.",
+     eyebrow: "Web design for the United States",
+     h1: "Fast websites and online stores",
+     h1Highlight: "for US businesses",
+@@ -67,7 +67,7 @@ export const MARKETS: Market[] = [
+     countryCode: "GB",
+     countryName: "United Kingdom",
+     navLabel: "Web design for the UK",
+-    metaTitle: "Web Design & SEO for UK Businesses – Fast, GDPR-ready Websites",
++    metaTitle: "Web design for UK businesses: fast, GDPR-ready sites",
+     metaDescription:
+       "Web design, Shopify stores and SEO for small businesses in the UK. Fixed-price packages, UK GDPR and PECR-ready cookie consent, remote collaboration.",
+     eyebrow: "Web design for the United Kingdom",
+@@ -104,9 +104,9 @@ export const MARKETS: Market[] = [
+     countryCode: "DE",
+     countryName: "Germany",
+     navLabel: "Webdesign für Deutschland, Österreich & Schweiz",
+-    metaTitle: "Webdesign Agentur für Deutschland, Österreich & Schweiz – SEO & Onlineshops",
++    metaTitle: "Webdesign für Deutschland, Österreich und die Schweiz",
+     metaDescription:
+-      "Webdesign, Onlineshops und Suchmaschinenoptimierung für Unternehmen in Deutschland, Österreich und der Schweiz. Festpreise ab 165 €, DSGVO-konform umgesetzt.",
++      "Webdesign, Onlineshops und Suchmaschinenoptimierung für Unternehmen in Deutschland, Österreich und der Schweiz. Festpreise ab 165 €, DSGVO-konform.",
+     eyebrow: "Webdesign für Deutschland, Österreich & Schweiz",
+     h1: "Schnelle Websites und Onlineshops",
+     h1Highlight: "für den DACH-Markt",
+@@ -141,7 +141,7 @@ export const MARKETS: Market[] = [
+     countryCode: "FR",
+     countryName: "France",
+     navLabel: "Création de site web en France",
+-    metaTitle: "Création de site web et référencement SEO pour les entreprises en France",
++    metaTitle: "Création de site web et SEO pour les entreprises en France",
+     metaDescription:
+       "Agence web pour les entreprises en France : sites Next.js et WordPress, boutiques Shopify et SEO. Offres à prix fixe dès 155 €, conformes au RGPD.",
+     eyebrow: "Création de site web pour la France",
+@@ -178,7 +178,7 @@ export const MARKETS: Market[] = [
+     countryCode: "MA",
+     countryName: "Morocco",
+     navLabel: "Création de site web au Maroc",
+-    metaTitle: "Création de site web et e-commerce au Maroc – sites bilingues français-arabe",
++    metaTitle: "Création de site web au Maroc : sites bilingues FR-AR",
+     metaDescription:
+       "Création de sites web et boutiques en ligne au Maroc : sites bilingues français-arabe, paiement à la livraison et SEO. Prix fixes dès 155 €.",
+     eyebrow: "Création de site web pour le Maroc",
+@@ -252,7 +252,7 @@ export const MARKETS: Market[] = [
+     countryCode: "MX",
+     countryName: "Mexico",
+     navLabel: "Diseño de páginas web en México",
+-    metaTitle: "Diseño de páginas web y tiendas en línea para negocios en México",
++    metaTitle: "Diseño web para negocios en México: tiendas y webs",
+     metaDescription:
+       "Diseño de páginas web, tiendas en línea y SEO para negocios en México. Pagos con Mercado Pago y OXXO, aviso de privacidad y precios fijos.",
+     eyebrow: "Diseño web para México",
+@@ -289,7 +289,7 @@ export const MARKETS: Market[] = [
+     countryCode: "IT",
+     countryName: "Italy",
+     navLabel: "Realizzazione siti web in Italia",
+-    metaTitle: "Realizzazione siti web e posizionamento SEO per aziende in Italia",
++    metaTitle: "Realizzazione siti web e SEO per aziende in Italia",
+     metaDescription:
+       "Web agency per aziende in Italia: siti Next.js e WordPress, negozi Shopify e posizionamento SEO. Pacchetti a prezzo fisso da 150 €, conformi al GDPR.",
+     eyebrow: "Siti web per l'Italia",
+diff --git a/content/pages/about/de.json b/content/pages/about/de.json
+index d28a3e5..e90fbd5 100644
+--- a/content/pages/about/de.json
++++ b/content/pages/about/de.json
+@@ -1,6 +1,6 @@
+ {
+   "meta": {
+-    "title": "Über mich | Amr Mohamed El-Sayed (Amr Salem) | 11 Jahre Web-Engineering & SEO",
++    "title": "Über mich: Amr Salem, 11 Jahre Web-Engineering & SEO",
+     "description": "Amr Salem: Full-Stack-Entwickler und SEO-Experte mit über 11 Jahren Erfahrung. Next.js- und WordPress-Websites sowie Shopify-Shops für Kunden weltweit.",
+     "keywords": [
+       "Amr Mohamed El-Sayed",
+diff --git a/content/pages/about/en.json b/content/pages/about/en.json
+index d87c10a..2f30bf5 100644
+--- a/content/pages/about/en.json
++++ b/content/pages/about/en.json
+@@ -1,7 +1,7 @@
+ {
+   "meta": {
+-    "title": "About | Amr Mohamed El-Sayed (Amr Salem) | 11 Years in Web Engineering & SEO",
+-    "description": "Amr Salem is a full-stack developer and SEO expert with 11+ years of experience, building Next.js and WordPress sites and Shopify stores for clients worldwide.",
++    "title": "Amr Salem: 11 years building Next.js and Shopify sites",
++    "description": "Amr Salem is a full-stack developer and SEO expert with 11+ years of experience, building Next.js, WordPress and Shopify sites for clients worldwide.",
+     "keywords": [
+       "Amr Mohamed El-Sayed",
+       "Amr Salem",
+diff --git a/content/pages/about/es.json b/content/pages/about/es.json
+index 129f151..e586b51 100644
+--- a/content/pages/about/es.json
++++ b/content/pages/about/es.json
+@@ -1,7 +1,7 @@
+ {
+   "meta": {
+-    "title": "Sobre mí | Amr Mohamed El-Sayed (Amr Salem) | 11 años en ingeniería web y SEO",
+-    "description": "Amr Salem, desarrollador full-stack y experto SEO con más de 11 años de experiencia: webs Next.js y WordPress y tiendas Shopify para clientes de todo el mundo.",
++    "title": "Sobre mí: Amr Salem, 11 años en ingeniería web y SEO",
++    "description": "Amr Salem, desarrollador full-stack y experto SEO con más de 11 años de experiencia: webs Next.js y tiendas Shopify para clientes de todo el mundo.",
+     "keywords": [
+       "Amr Mohamed El-Sayed",
+       "Amr Salem",
+diff --git a/content/pages/about/fr.json b/content/pages/about/fr.json
+index 9032dee..810979f 100644
+--- a/content/pages/about/fr.json
++++ b/content/pages/about/fr.json
+@@ -1,6 +1,6 @@
+ {
+   "meta": {
+-    "title": "À propos | Amr Mohamed El-Sayed (Amr Salem) | 11 ans d'ingénierie web et de SEO",
++    "title": "À propos : Amr Salem, 11 ans d'ingénierie web et SEO",
+     "description": "Amr Salem, développeur full-stack et expert SEO depuis plus de 11 ans, crée des sites Next.js et WordPress et des boutiques Shopify pour ses clients.",
+     "keywords": [
+       "Amr Mohamed El-Sayed",
+diff --git a/content/pages/about/it.json b/content/pages/about/it.json
+index 8e88052..be68aeb 100644
+--- a/content/pages/about/it.json
++++ b/content/pages/about/it.json
+@@ -1,6 +1,6 @@
+ {
+   "meta": {
+-    "title": "Chi sono | Amr Mohamed El-Sayed (Amr Salem) | 11 anni di ingegneria web e SEO",
++    "title": "Chi sono: Amr Salem, 11 anni tra sviluppo web e SEO",
+     "description": "Amr Salem, sviluppatore full-stack ed esperto SEO con oltre 11 anni di esperienza: siti Next.js e WordPress e negozi Shopify per clienti in tutto il mondo.",
+     "keywords": [
+       "Amr Mohamed El-Sayed",
+diff --git a/content/pages/about/ru.json b/content/pages/about/ru.json
+index 4885510..ef4ecf1 100644
+--- a/content/pages/about/ru.json
++++ b/content/pages/about/ru.json
+@@ -1,6 +1,6 @@
+ {
+   "meta": {
+-    "title": "Обо мне | Амр Мохамед Эль-Сайед (Амр Салем) | 11 лет в веб-разработке и SEO",
++    "title": "Обо мне: Амр Салем, более 11 лет в веб-разработке и SEO",
+     "description": "Амр Салем — full-stack разработчик и SEO-эксперт с опытом более 11 лет: сайты на Next.js и WordPress и магазины Shopify для клиентов по всему миру.",
+     "keywords": [
+       "Амр Мохамед Эль-Сайед",
+diff --git a/content/pages/ai-video/ar.json b/content/pages/ai-video/ar.json
+index 431facd..c285b65 100644
+--- a/content/pages/ai-video/ar.json
++++ b/content/pages/ai-video/ar.json
+@@ -1,6 +1,6 @@
+ {
+   "meta": {
+-    "title": "تصميم فيديوهات الذكاء الاصطناعي AI | إنتاج إعلانات وريلز احترافية",
++    "title": "إعلانات فيديو بالذكاء الاصطناعي: ريلز وإعلانات جاهزة",
+     "description": "إنتاج فيديوهات إعلانية بالذكاء الاصطناعي للشركات والمتاجر والعقارات: إعلانات سينمائية ومتحدثين افتراضيين وريلز وتيك توك بتكلفة أقل وسرعة أكبر.",
+     "keywords": [
+       "تصميم فيديوهات بالذكاء الاصطناعي",
+diff --git a/content/pages/ai-video/es.json b/content/pages/ai-video/es.json
+index a0af33a..a14d266 100644
+--- a/content/pages/ai-video/es.json
++++ b/content/pages/ai-video/es.json
+@@ -1,6 +1,6 @@
+ {
+   "meta": {
+-    "title": "Producción de vídeos con IA | Anuncios cinematográficos y Reels",
++    "title": "Vídeos con IA para tu marca: anuncios, Reels y TikTok",
+     "description": "Vídeos publicitarios con IA para marcas, tiendas online e inmobiliarias: anuncios de cine, avatares IA, Reels y TikTok, más baratos y en menos tiempo.",
+     "keywords": [
+       "producción de vídeos con IA",
+diff --git a/content/pages/ai-video/it.json b/content/pages/ai-video/it.json
+index e70953d..ca9148d 100644
+--- a/content/pages/ai-video/it.json
++++ b/content/pages/ai-video/it.json
+@@ -1,6 +1,6 @@
+ {
+   "meta": {
+-    "title": "Produzione video con IA | Spot cinematografici, Reels e TikTok",
++    "title": "Video con IA per il tuo brand: spot, Reels e TikTok",
+     "description": "Video pubblicitari con IA per brand, e-commerce e immobiliare: spot cinematografici, avatar IA, Reels e TikTok a costi più bassi e consegna più rapida.",
+     "keywords": [
+       "produzione video con IA",
+diff --git a/content/pages/contact/de.json b/content/pages/contact/de.json
+index f28d1e4..e88e918 100644
+--- a/content/pages/contact/de.json
++++ b/content/pages/contact/de.json
+@@ -1,6 +1,6 @@
+ {
+   "meta": {
+-    "title": "Kontakt | Kostenlose Beratung und Angebot für Ihr Projekt anfragen",
++    "title": "Kontakt: kostenlose Erstberatung für Ihr Webprojekt",
+     "description": "Kontaktieren Sie Amr Salem für Website, Onlineshop, Landingpage oder SEO. Kostenlose Erstberatung per WhatsApp und ein klares Festpreisangebot.",
+     "keywords": ["kontakt webdesign agentur", "webentwickler kontaktieren", "angebot website erstellen", "kostenlose beratung onlineshop", "webdesigner whatsapp", "amr salem webdesign", "seo beratung buchen"],
+     "ogTitle": "Kontakt | Starten Sie Ihr digitales Projekt noch heute mit Amr Salem",
+diff --git a/content/pages/contact/en.json b/content/pages/contact/en.json
+index 6dea7a7..18c57e1 100644
+--- a/content/pages/contact/en.json
++++ b/content/pages/contact/en.json
+@@ -1,6 +1,6 @@
+ {
+   "meta": {
+-    "title": "Contact | Request a Free Consultation and Quote for Your Project",
++    "title": "Contact Amr Salem: a free consultation before you commit",
+     "description": "Contact Amr Salem about your website, online store, landing page or SEO project. Get a free consultation on WhatsApp and a clear, fixed-price quote.",
+     "keywords": ["contact web design agency", "contact a web developer", "website design quote", "free consultation online store design", "web design agency phone number", "whatsapp web designer", "amr salem web design", "book an seo consultation"],
+     "ogTitle": "Contact Us | Start Your Digital Project Today with Amr Salem",
+diff --git a/content/pages/contact/es.json b/content/pages/contact/es.json
+index 9a2df71..9206962 100644
+--- a/content/pages/contact/es.json
++++ b/content/pages/contact/es.json
+@@ -1,6 +1,6 @@
+ {
+   "meta": {
+-    "title": "Contacto | Pide una consulta gratuita y presupuesto para tu proyecto",
++    "title": "Contacto: consulta gratuita antes de empezar tu web",
+     "description": "Contacta con Amr Salem para tu web, tienda online, landing page o proyecto SEO. Consulta gratuita por WhatsApp y un presupuesto claro a precio cerrado.",
+     "keywords": ["contacto agencia de diseño web", "contactar desarrollador web", "presupuesto diseño web", "consulta gratuita tienda online", "diseñador web whatsapp", "amr salem diseño web", "consulta seo"],
+     "ogTitle": "Contacto | Empieza hoy tu proyecto digital con Amr Salem",
+diff --git a/content/pages/contact/fr.json b/content/pages/contact/fr.json
+index 7682d46..26578f8 100644
+--- a/content/pages/contact/fr.json
++++ b/content/pages/contact/fr.json
+@@ -1,6 +1,6 @@
+ {
+   "meta": {
+-    "title": "Contact | Demandez une consultation gratuite et un devis pour votre projet",
++    "title": "Contact : consultation gratuite pour votre projet web",
+     "description": "Contactez Amr Salem pour votre site, boutique en ligne, landing page ou projet SEO. Consultation gratuite sur WhatsApp et devis clair à prix fixe.",
+     "keywords": ["contact agence web", "contacter un développeur web", "devis création site web", "consultation gratuite boutique en ligne", "agence web whatsapp", "amr salem création de sites", "consultation référencement seo"],
+     "ogTitle": "Contact | Lancez votre projet digital dès aujourd'hui avec Amr Salem",
+diff --git a/content/pages/contact/it.json b/content/pages/contact/it.json
+index 64240aa..9fda63a 100644
+--- a/content/pages/contact/it.json
++++ b/content/pages/contact/it.json
+@@ -1,6 +1,6 @@
+ {
+   "meta": {
+-    "title": "Contatti | Richiedi una consulenza gratuita e un preventivo per il tuo progetto",
++    "title": "Contatti: consulenza gratuita per il tuo progetto web",
+     "description": "Contatta Amr Salem per il tuo sito, negozio online, landing page o progetto SEO. Consulenza gratuita su WhatsApp e un preventivo chiaro a prezzo fisso.",
+     "keywords": ["contatti web agency", "contattare uno sviluppatore web", "preventivo realizzazione sito", "consulenza gratuita negozio online", "web designer whatsapp", "amr salem siti web", "consulenza seo"],
+     "ogTitle": "Contatti | Avvia oggi il tuo progetto digitale con Amr Salem",
+diff --git a/content/pages/contact/ru.json b/content/pages/contact/ru.json
+index 9ecaf4d..eb8db82 100644
+--- a/content/pages/contact/ru.json
++++ b/content/pages/contact/ru.json
+@@ -1,6 +1,6 @@
+ {
+   "meta": {
+-    "title": "Контакты | Бесплатная консультация и расчёт стоимости проекта",
++    "title": "Контакты: бесплатная консультация по вашему будущему сайту",
+     "description": "Свяжитесь с Амром Салемом по поводу сайта, интернет-магазина, лендинга или SEO. Бесплатная консультация в WhatsApp и понятная фиксированная цена.",
+     "keywords": ["контакты веб-студии", "связаться с веб-разработчиком", "стоимость разработки сайта", "бесплатная консультация интернет-магазин", "веб-разработчик whatsapp", "амр салем разработка сайтов", "консультация seo"],
+     "ogTitle": "Контакты | Начните свой цифровой проект сегодня с Амром Салемом",
+diff --git a/content/pages/landing-pages/ar.json b/content/pages/landing-pages/ar.json
+index e12bc60..a169d3f 100644
+--- a/content/pages/landing-pages/ar.json
++++ b/content/pages/landing-pages/ar.json
+@@ -1,6 +1,6 @@
+ {
+   "meta": {
+-    "title": "تصميم صفحات الهبوط التسويقية | مضاعفة التحويلات وعائد الإعلانات ROAS",
++    "title": "تصميم صفحة هبوط: لاندنج بيدج تحوّل الزيارة إلى طلب",
+     "description": "تصميم صفحات هبوط سريعة ومقنعة لحملات جوجل وميتا وتيك توك وسناب شات، مع ربط البكسل والتتبع من السيرفر وأنظمة الدفع والـ CRM لمضاعفة المبيعات.",
+     "keywords": [
+       "تصميم صفحات الهبوط",
+diff --git a/content/pages/landing-pages/de.json b/content/pages/landing-pages/de.json
+index c38605f..19bda95 100644
+--- a/content/pages/landing-pages/de.json
++++ b/content/pages/landing-pages/de.json
+@@ -1,6 +1,6 @@
+ {
+   "meta": {
+-    "title": "Landingpage erstellen lassen | Mehr Conversions und Werbe-ROAS",
++    "title": "Landingpage erstellen lassen: mehr Conversions, mehr ROAS",
+     "description": "Schnelle, überzeugende Landingpages für Google-, Meta-, TikTok- und Snapchat-Kampagnen, mit Pixel- und Server-Tracking, Zahlung und CRM für mehr Umsatz.",
+     "keywords": [
+       "Landingpage erstellen lassen",
+diff --git a/content/pages/landing-pages/es.json b/content/pages/landing-pages/es.json
+index dc227f2..aae4b7f 100644
+--- a/content/pages/landing-pages/es.json
++++ b/content/pages/landing-pages/es.json
+@@ -1,6 +1,6 @@
+ {
+   "meta": {
+-    "title": "Diseño de landing pages | Más conversiones y más ROAS publicitario",
++    "title": "Diseño de landing pages: más conversiones y más ROAS",
+     "description": "Landing pages rápidas y persuasivas para campañas de Google, Meta, TikTok y Snapchat, con píxeles, tracking en servidor, pagos y CRM para vender más.",
+     "keywords": [
+       "diseño de landing pages",
+diff --git a/content/pages/landing-pages/fr.json b/content/pages/landing-pages/fr.json
+index b8d73e4..884cfec 100644
+--- a/content/pages/landing-pages/fr.json
++++ b/content/pages/landing-pages/fr.json
+@@ -1,6 +1,6 @@
+ {
+   "meta": {
+-    "title": "Création de landing page | Plus de conversions et de ROAS publicitaire",
++    "title": "Création de landing page : plus de conversions et de ROAS",
+     "description": "Landing pages rapides et persuasives pour vos campagnes Google, Meta, TikTok et Snapchat, avec pixels, tracking serveur, paiement et CRM pour vendre plus.",
+     "keywords": [
+       "création landing page",
+diff --git a/content/pages/landing-pages/it.json b/content/pages/landing-pages/it.json
+index a0d7edd..0c5e711 100644
+--- a/content/pages/landing-pages/it.json
++++ b/content/pages/landing-pages/it.json
+@@ -1,6 +1,6 @@
+ {
+   "meta": {
+-    "title": "Realizzazione landing page | Più conversioni e più ROAS pubblicitario",
++    "title": "Realizzazione landing page: più conversioni e più ROAS",
+     "description": "Landing page veloci e persuasive per campagne Google, Meta, TikTok e Snapchat, con pixel, tracciamento lato server, pagamenti e CRM per vendere di più.",
+     "keywords": [
+       "realizzazione landing page",
+diff --git a/content/pages/nextjs/ar.json b/content/pages/nextjs/ar.json
+index 26e3741..da38e79 100644
+--- a/content/pages/nextjs/ar.json
++++ b/content/pages/nextjs/ar.json
+@@ -1,6 +1,6 @@
+ {
+   "meta": {
+-    "title": "تصميم مواقع الكترونية Next.js | برمجة وتطوير تطبيقات الويب السريعة",
++    "title": "تطوير مواقع Next.js: تطبيقات ويب ومواقع فائقة السرعة",
+     "description": "تصميم وبرمجة مواقع Next.js و React فائقة السرعة للشركات والعقارات والسياحة والمتاجر Headless، بأداء 99% في PageSpeed ومهيأة لتصدر جوجل.",
+     "keywords": [
+       "تصميم مواقع الكترونية next js",
+diff --git a/content/pages/nextjs/es.json b/content/pages/nextjs/es.json
+index 0fe216d..ec7ed18 100644
+--- a/content/pages/nextjs/es.json
++++ b/content/pages/nextjs/es.json
+@@ -1,6 +1,6 @@
+ {
+   "meta": {
+-    "title": "Desarrollo web con Next.js | Webs y aplicaciones ultrarrápidas",
++    "title": "Desarrollo web con Next.js: sitios y apps ultrarrápidas",
+     "description": "Desarrollo web con Next.js y React: webs corporativas, portales inmobiliarios y tiendas Headless con 99 % en PageSpeed, preparadas para posicionar.",
+     "keywords": ["desarrollo web next.js", "diseño web next.js", "agencia next.js", "desarrollador next.js", "aplicaciones web react next.js", "tienda headless commerce", "migrar wordpress a next.js", "desarrollo de webs rápidas a medida", "optimización core web vitals", "amr salem desarrollador next.js"],
+     "ogTitle": "Diseño y desarrollo web con Next.js | Velocidad extrema y primeras posiciones en Google",
+diff --git a/content/pages/nextjs/fr.json b/content/pages/nextjs/fr.json
+index a66d8c1..9fa7bc3 100644
+--- a/content/pages/nextjs/fr.json
++++ b/content/pages/nextjs/fr.json
+@@ -1,6 +1,6 @@
+ {
+   "meta": {
+-    "title": "Développement Next.js | Sites web et applications ultra-rapides",
++    "title": "Développement Next.js : sites et applications rapides",
+     "description": "Développement de sites Next.js et React : sites d'entreprise, plateformes immobilières et boutiques Headless à 99 % PageSpeed, pensés pour Google.",
+     "keywords": ["développement next.js", "création site next.js", "agence next.js", "développeur next.js", "application web react next.js", "boutique headless commerce", "migration wordpress vers next.js", "site web rapide sur mesure", "optimisation core web vitals", "amr salem développeur next.js"],
+     "ogTitle": "Création et développement de sites Next.js | Vitesse extrême et top Google",
+diff --git a/content/pages/nextjs/ru.json b/content/pages/nextjs/ru.json
+index 00c5d32..e0a224b 100644
+--- a/content/pages/nextjs/ru.json
++++ b/content/pages/nextjs/ru.json
+@@ -1,6 +1,6 @@
+ {
+   "meta": {
+-    "title": "Разработка сайтов на Next.js | Быстрые сайты и веб-приложения",
++    "title": "Разработка сайтов на Next.js: быстрые сайты и приложения",
+     "description": "Разработка сайтов на Next.js и React: корпоративные сайты, порталы недвижимости и Headless-магазины с 99% PageSpeed для топа Google и Яндекса.",
+     "keywords": ["разработка сайтов на next.js", "сайт на next.js", "next.js студия", "next.js разработчик", "веб-приложения на react next.js", "headless интернет-магазин", "перенос сайта с wordpress на next.js", "быстрый сайт под ключ", "оптимизация core web vitals", "амр салем next.js разработчик"],
+     "ogTitle": "Разработка сайтов на Next.js | Максимальная скорость и топ Google",
+diff --git a/content/pages/projects/ar.json b/content/pages/projects/ar.json
+index 9dc955a..6fb0e66 100644
+--- a/content/pages/projects/ar.json
++++ b/content/pages/projects/ar.json
+@@ -1,6 +1,6 @@
+ {
+   "meta": {
+-    "title": "سابقة الأعمال والمشاريع الحية",
++    "title": "سابقة الأعمال: 150+ موقعًا ومتجرًا إلكترونيًا حيًا",
+     "description": "تصفح معرض الأعمال التفاعلي لمهندس عمرو سالم: مواقع شركات، منصات Next.js فائقة السرعة، مواقع سياحية، مصانع، ومتاجر إلكترونية متصدرة لنتائج جوجل.",
+     "keywords": [],
+     "ogTitle": "معرض الأعمال التفاعلي | استوديو م. عمرو سالم الرقمي",
+diff --git a/content/pages/projects/de.json b/content/pages/projects/de.json
+index 2103d3b..78e8f51 100644
+--- a/content/pages/projects/de.json
++++ b/content/pages/projects/de.json
+@@ -1,6 +1,6 @@
+ {
+   "meta": {
+-    "title": "Referenzen und Live-Projekte",
++    "title": "Referenzen von Amr Salem: 150+ Live-Websites und Shops",
+     "description": "Portfolio von Amr Salem: Unternehmenswebsites, schnelle Next.js-Plattformen, Reise- und Industriewebsites sowie Onlineshops mit guten Google-Rankings.",
+     "keywords": ["webdesign referenzen", "next.js website beispiele", "onlineshop beispiele", "amr salem portfolio"],
+     "ogTitle": "Interaktives Portfolio | Amr Salem Digital Studio",
+diff --git a/content/pages/projects/en.json b/content/pages/projects/en.json
+index 793d4a7..39890d3 100644
+--- a/content/pages/projects/en.json
++++ b/content/pages/projects/en.json
+@@ -1,6 +1,6 @@
+ {
+   "meta": {
+-    "title": "Portfolio & Live Projects",
++    "title": "Portfolio: 150+ live websites and online stores built",
+     "description": "Browse Amr Salem's interactive portfolio: business websites, fast Next.js platforms, travel sites, factories and online stores that rank on Google.",
+     "keywords": ["web design portfolio", "next.js website examples", "online store examples", "amr salem portfolio"],
+     "ogTitle": "Interactive Portfolio | Amr Salem Digital Studio",
+diff --git a/content/pages/projects/es.json b/content/pages/projects/es.json
+index e4e2284..fef2b26 100644
+--- a/content/pages/projects/es.json
++++ b/content/pages/projects/es.json
+@@ -1,6 +1,6 @@
+ {
+   "meta": {
+-    "title": "Proyectos y webs en línea",
++    "title": "Proyectos de Amr Salem: más de 150 webs y tiendas online",
+     "description": "Portfolio de Amr Salem: webs corporativas, plataformas Next.js ultrarrápidas, webs de turismo e industria y tiendas online bien posicionadas en Google.",
+     "keywords": ["portfolio diseño web", "ejemplos de webs next.js", "ejemplos de tiendas online", "proyectos amr salem"],
+     "ogTitle": "Portfolio interactivo | Amr Salem Digital Studio",
+diff --git a/content/pages/projects/it.json b/content/pages/projects/it.json
+index 15de146..7b816d1 100644
+--- a/content/pages/projects/it.json
++++ b/content/pages/projects/it.json
+@@ -1,6 +1,6 @@
+ {
+   "meta": {
+-    "title": "Progetti e siti online",
++    "title": "Progetti: oltre 150 siti e negozi online | Amr Salem",
+     "description": "Portfolio di Amr Salem: siti aziendali, piattaforme Next.js velocissime, siti turistici e industriali e negozi online ben posizionati su Google.",
+     "keywords": ["portfolio realizzazione siti web", "esempi di siti next.js", "esempi di negozi online", "progetti amr salem"],
+     "ogTitle": "Portfolio interattivo | Amr Salem Digital Studio",
+diff --git a/content/pages/projects/ru.json b/content/pages/projects/ru.json
+index 9aba61c..241128f 100644
+--- a/content/pages/projects/ru.json
++++ b/content/pages/projects/ru.json
+@@ -1,7 +1,7 @@
+ {
+   "meta": {
+     "title": "Портфолио и работающие проекты",
+-    "description": "Интерактивное портфолио Амра Салема: корпоративные сайты, быстрые платформы на Next.js, туристические и промышленные сайты и интернет-магазины в топе Google.",
++    "description": "Интерактивное портфолио Амра Салема: корпоративные сайты, платформы на Next.js, туристические и промышленные сайты и магазины в топе Google.",
+     "keywords": ["портфолио разработки сайтов", "примеры сайтов на next.js", "примеры интернет-магазинов", "портфолио амр салем"],
+     "ogTitle": "Интерактивное портфолио | Amr Salem Digital Studio",
+     "ogDescription": "Реальные работающие примеры сайтов и интернет-магазинов, созданных и оптимизированных для поисковых систем.",
+diff --git a/content/pages/seo/ar.json b/content/pages/seo/ar.json
+index f55be66..a41a678 100644
+--- a/content/pages/seo/ar.json
++++ b/content/pages/seo/ar.json
+@@ -1,6 +1,6 @@
+ {
+   "meta": {
+-    "title": "شركة تحسين محركات البحث SEO | تصدر نتائج جوجل الأولى ومضاعفة المبيعات",
++    "title": "تحسين محركات البحث SEO: سيو تقني ومحتوى لمصر والخليج",
+     "description": "خدمة تحسين محركات البحث SEO في مصر والخليج: سيو تقني ومحلي وبناء روابط وتهيئة متاجر سلة وزد وشوبيفاي وووردبريس لتصدر الصفحة الأولى في جوجل.",
+     "keywords": [
+       "تحسين محركات البحث",
+diff --git a/content/pages/seo/en.json b/content/pages/seo/en.json
+index c1d356d..a2865b9 100644
+--- a/content/pages/seo/en.json
++++ b/content/pages/seo/en.json
+@@ -1,7 +1,7 @@
+ {
+   "meta": {
+     "title": "SEO Company | Rank on Google's First Page and Multiply Sales",
+-    "description": "SEO services that grow free traffic: technical SEO, local SEO, link building and optimization for Shopify, WordPress, Salla and Next.js sites to reach page one.",
++    "description": "SEO that grows free traffic: technical SEO, local SEO, link building and optimization for Shopify, WordPress, Salla and Next.js sites to reach page one.",
+     "keywords": [
+       "search engine optimization",
+       "seo company",
+diff --git a/content/pages/shopify/de.json b/content/pages/shopify/de.json
+index 834c630..f61d35d 100644
+--- a/content/pages/shopify/de.json
++++ b/content/pages/shopify/de.json
+@@ -1,6 +1,6 @@
+ {
+   "meta": {
+-    "title": "Professionelles Shopify-Shop-Design | Liquid-Themes & Headless Shopify",
++    "title": "Shopify-Shop erstellen: Liquid-Themes und Headless",
+     "description": "Shopify-Shop erstellen lassen: individuelle Liquid-Themes und Headless-Shops mit Next.js, inklusive Zahlungen, Versand und SEO – bereit zum Verkaufen.",
+     "keywords": [
+       "shopify shop erstellen",
+diff --git a/content/pages/shopify/en.json b/content/pages/shopify/en.json
+index 690d464..d235cda 100644
+--- a/content/pages/shopify/en.json
++++ b/content/pages/shopify/en.json
+@@ -1,7 +1,7 @@
+ {
+   "meta": {
+-    "title": "Professional Shopify Store Design | Liquid Theme Development & Headless Shopify",
+-    "description": "Shopify and Shopify Plus store design: fast custom Liquid themes and Headless stores, with payments, shipping and SEO set up so your store is ready to sell.",
++    "title": "Shopify store design: Liquid themes and headless builds",
++    "description": "Shopify and Shopify Plus store design: fast custom Liquid themes and Headless stores, with payments, shipping and SEO set up so the store can sell.",
+     "keywords": [
+       "shopify store design",
+       "shopify store designer",
+diff --git a/content/pages/shopify/es.json b/content/pages/shopify/es.json
+index 683d3c5..ee13c41 100644
+--- a/content/pages/shopify/es.json
++++ b/content/pages/shopify/es.json
+@@ -1,6 +1,6 @@
+ {
+   "meta": {
+-    "title": "Diseño de tiendas Shopify profesionales | Temas Liquid y Headless Shopify",
++    "title": "Diseño de tiendas Shopify: temas Liquid y Headless",
+     "description": "Diseño de tiendas Shopify y Shopify Plus: temas Liquid a medida y tiendas Headless, con pagos, envíos y SEO configurados para empezar a vender.",
+     "keywords": [
+       "diseño de tiendas shopify",
+diff --git a/content/pages/shopify/fr.json b/content/pages/shopify/fr.json
+index c47e079..d7ad3c3 100644
+--- a/content/pages/shopify/fr.json
++++ b/content/pages/shopify/fr.json
+@@ -1,6 +1,6 @@
+ {
+   "meta": {
+-    "title": "Création de boutiques Shopify professionnelles | Thèmes Liquid et Headless Shopify",
++    "title": "Création de boutique Shopify : thèmes Liquid et Headless",
+     "description": "Création de boutiques Shopify et Shopify Plus : thèmes Liquid sur mesure, boutiques Headless, paiements, livraison et SEO configurés pour vendre.",
+     "keywords": [
+       "création boutique shopify",
+diff --git a/content/pages/shopify/it.json b/content/pages/shopify/it.json
+index d3eb4f0..f9e5e35 100644
+--- a/content/pages/shopify/it.json
++++ b/content/pages/shopify/it.json
+@@ -1,6 +1,6 @@
+ {
+   "meta": {
+-    "title": "Creazione negozi Shopify professionali | Temi Liquid e Headless Shopify",
++    "title": "Creazione di negozi Shopify: temi Liquid e Headless",
+     "description": "Creazione negozi Shopify e Shopify Plus: temi Liquid su misura e negozi Headless, con pagamenti, spedizioni e SEO configurati per vendere subito.",
+     "keywords": [
+       "creazione negozio shopify",
+diff --git a/content/pages/shopify/ru.json b/content/pages/shopify/ru.json
+index 5d5e110..64ede3e 100644
+--- a/content/pages/shopify/ru.json
++++ b/content/pages/shopify/ru.json
+@@ -1,6 +1,6 @@
+ {
+   "meta": {
+-    "title": "Создание магазинов Shopify под ключ | Темы Liquid и Headless Shopify",
++    "title": "Создание магазинов Shopify: темы Liquid и Headless",
+     "description": "Создание магазинов Shopify и Shopify Plus: индивидуальные темы Liquid и Headless-магазины с настроенными оплатой, доставкой и SEO под продажи.",
+     "keywords": [
+       "создание магазина shopify",
+diff --git a/content/pages/wordpress/ar.json b/content/pages/wordpress/ar.json
+index 987fdcd..9852ed3 100644
+--- a/content/pages/wordpress/ar.json
++++ b/content/pages/wordpress/ar.json
+@@ -1,6 +1,6 @@
+ {
+   "meta": {
+-    "title": "تصميم مواقع ووردبريس احترافية | برمجة قوالب خاصة ومتاجر ووكومرس",
++    "title": "تصميم مواقع ووردبريس: قوالب خاصة ومتاجر WooCommerce",
+     "description": "تصميم مواقع ووردبريس ومتاجر ووكومرس احترافية في مصر والخليج: قوالب مخصصة سريعة وآمنة لمواقع الشركات والعيادات والعقارات، مهيأة لتصدر جوجل.",
+     "keywords": [
+       "تصميم مواقع ووردبريس",
+diff --git a/content/pages/wordpress/de.json b/content/pages/wordpress/de.json
+index 52597cb..5ee9225 100644
+--- a/content/pages/wordpress/de.json
++++ b/content/pages/wordpress/de.json
+@@ -1,6 +1,6 @@
+ {
+   "meta": {
+-    "title": "WordPress Website erstellen lassen | Individuelle Themes & WooCommerce Shops",
++    "title": "WordPress-Website erstellen: Themes und WooCommerce",
+     "description": "Professionelle WordPress-Websites und WooCommerce-Shops: schnelle, sichere Themes nach Maß für Unternehmen, Praxen und Immobilien, optimiert für Google.",
+     "keywords": [
+       "WordPress Website erstellen lassen",
+diff --git a/content/pages/wordpress/en.json b/content/pages/wordpress/en.json
+index 7da233d..8f9b458 100644
+--- a/content/pages/wordpress/en.json
++++ b/content/pages/wordpress/en.json
+@@ -1,6 +1,6 @@
+ {
+   "meta": {
+-    "title": "Professional WordPress Website Design | Custom Themes & WooCommerce Stores",
++    "title": "WordPress website design: custom themes and WooCommerce",
+     "description": "Professional WordPress websites and WooCommerce stores: fast, secure custom themes for companies, clinics and real estate, built to rank on Google.",
+     "keywords": [
+       "WordPress website design",
+diff --git a/content/pages/wordpress/es.json b/content/pages/wordpress/es.json
+index 64b715e..da80a0c 100644
+--- a/content/pages/wordpress/es.json
++++ b/content/pages/wordpress/es.json
+@@ -1,6 +1,6 @@
+ {
+   "meta": {
+-    "title": "Diseño de páginas web en WordPress | Temas a medida y tiendas WooCommerce",
++    "title": "Diseño web en WordPress: temas a medida y WooCommerce",
+     "description": "Diseño de páginas web en WordPress y tiendas WooCommerce: temas a medida rápidos y seguros para empresas, clínicas e inmobiliarias, listos para Google.",
+     "keywords": [
+       "diseño web WordPress",
+diff --git a/content/pages/wordpress/fr.json b/content/pages/wordpress/fr.json
+index 5b54d9d..6093e60 100644
+--- a/content/pages/wordpress/fr.json
++++ b/content/pages/wordpress/fr.json
+@@ -1,6 +1,6 @@
+ {
+   "meta": {
+-    "title": "Création de site WordPress professionnel | Thèmes sur mesure & WooCommerce",
++    "title": "Création de site WordPress sur mesure et WooCommerce",
+     "description": "Création de sites WordPress et boutiques WooCommerce : thèmes sur mesure rapides et sécurisés pour entreprises, cliniques et immobilier, prêts pour Google.",
+     "keywords": [
+       "création site WordPress",
+diff --git a/content/pages/wordpress/it.json b/content/pages/wordpress/it.json
+index 893d9a4..ee0cbd1 100644
+--- a/content/pages/wordpress/it.json
++++ b/content/pages/wordpress/it.json
+@@ -1,6 +1,6 @@
+ {
+   "meta": {
+-    "title": "Realizzazione siti WordPress professionali | Temi su misura e WooCommerce",
++    "title": "Realizzazione siti WordPress su misura e WooCommerce",
+     "description": "Realizzazione di siti WordPress e negozi WooCommerce: temi su misura veloci e sicuri per aziende, studi medici e immobiliari, pronti per Google.",
+     "keywords": [
+       "realizzazione siti WordPress",
+diff --git a/content/pages/wordpress/ru.json b/content/pages/wordpress/ru.json
+index 88fe9c0..f8465fb 100644
+--- a/content/pages/wordpress/ru.json
++++ b/content/pages/wordpress/ru.json
+@@ -1,6 +1,6 @@
+ {
+   "meta": {
+-    "title": "Разработка сайтов на WordPress | Индивидуальные темы и магазины WooCommerce",
++    "title": "Сайты на WordPress: индивидуальные темы и WooCommerce",
+     "description": "Разработка сайтов на WordPress и магазинов WooCommerce: быстрые и защищённые темы для компаний, клиник и недвижимости, готовые к продвижению в Google.",
+     "keywords": [
+       "разработка сайтов на WordPress",
+diff --git a/content/pricing/ar.json b/content/pricing/ar.json
+index 223bc87..2abce01 100644
+--- a/content/pricing/ar.json
++++ b/content/pricing/ar.json
+@@ -1,7 +1,7 @@
+ {
+   "meta": {
+     "title": "أسعار تصميم المواقع — باقات واضحة من استوديو عمرو سالم",
+-    "description": "كم تكلفة تصميم موقع؟ ثلاث باقات بأسعار ثابتة ومعلنة لموقع تعريفي أو موقع شركة متكامل أو متجر إلكتروني، مع مدة التسليم وما تشمله كل باقة وإجابات الأسئلة الشائعة.",
++    "description": "كم تكلفة تصميم موقع؟ ثلاث باقات بأسعار ثابتة ومعلنة لموقع تعريفي أو شركة أو متجر إلكتروني، مع مدة التسليم وما تشمله كل باقة والأسئلة الشائعة.",
+     "ogTitle": "أسعار تصميم المواقع: ثلاث باقات واضحة",
+     "ogDescription": "أسعار ثابتة ومعلنة لموقع تعريفي أو موقع أعمال بلوحة تحكم أو متجر إلكتروني متكامل.",
+     "breadcrumb": "الأسعار",
+diff --git a/content/pricing/de.json b/content/pricing/de.json
+index 278aa85..db215a7 100644
+--- a/content/pricing/de.json
++++ b/content/pricing/de.json
+@@ -1,7 +1,7 @@
+ {
+   "meta": {
+     "title": "Webdesign Preise — Klare Pakete von Amr Salem Studio",
+-    "description": "Was kostet eine Website? Drei Pakete zum Festpreis für Firmenwebsite, Business-Website oder Onlineshop, mit Lieferzeit, Leistungsumfang und Antworten auf häufige Fragen.",
++    "description": "Was kostet eine Website? Drei Pakete zum Festpreis für Firmenwebsite, Business-Website oder Onlineshop, mit Lieferzeit und Leistungsumfang im Detail.",
+     "ogTitle": "Webdesign Preise: drei klare Pakete",
+     "ogDescription": "Feste, veröffentlichte Preise für eine Firmenwebsite, eine Business-Website mit Verwaltung oder einen kompletten Onlineshop.",
+     "breadcrumb": "Preise",
+diff --git a/content/pricing/en.json b/content/pricing/en.json
+index db8636e..b387d6f 100644
+--- a/content/pricing/en.json
++++ b/content/pricing/en.json
+@@ -1,7 +1,7 @@
+ {
+   "meta": {
+-    "title": "Website Design Pricing — Clear Packages from Amr Salem Studio",
+-    "description": "How much does a website cost? Three fixed-price packages for company websites, business sites and online stores, with delivery times, what is included and answers to common questions.",
++    "title": "Website design pricing: three packages, fixed prices",
++    "description": "How much does a website cost? Three fixed-price packages for a company site, a business site or an online store, with delivery times and what is included.",
+     "ogTitle": "Website design pricing: three clear packages",
+     "ogDescription": "Fixed, published prices for a company website, a business site with a control panel, or a full online store.",
+     "breadcrumb": "Pricing",
+diff --git a/content/pricing/es.json b/content/pricing/es.json
+index ef0ca33..7cf0f5b 100644
+--- a/content/pricing/es.json
++++ b/content/pricing/es.json
+@@ -1,7 +1,7 @@
+ {
+   "meta": {
+     "title": "Precios de diseño web — Paquetes claros de Amr Salem Studio",
+-    "description": "¿Cuánto cuesta una página web? Tres paquetes de precio fijo para una web corporativa, una web de empresa o una tienda online, con plazos de entrega, qué incluyen y respuestas a las dudas frecuentes.",
++    "description": "¿Cuánto cuesta una página web? Tres paquetes de precio fijo para web corporativa o tienda, con plazos de entrega, qué incluyen y dudas frecuentes.",
+     "ogTitle": "Precios de diseño web: tres paquetes claros",
+     "ogDescription": "Precios fijos y publicados para una web corporativa, una web de empresa con panel de control o una tienda online completa.",
+     "breadcrumb": "Precios",
+diff --git a/content/pricing/fr.json b/content/pricing/fr.json
+index 070c871..d84eb17 100644
+--- a/content/pricing/fr.json
++++ b/content/pricing/fr.json
+@@ -1,7 +1,7 @@
+ {
+   "meta": {
+-    "title": "Tarifs création de site web — Formules claires | Amr Salem Studio",
+-    "description": "Combien coûte un site web ? Trois formules à prix fixe pour un site vitrine, un site d'entreprise ou une boutique en ligne, avec délais de livraison, contenu inclus et réponses aux questions fréquentes.",
++    "title": "Tarifs création de site web : trois formules à prix fixe",
++    "description": "Combien coûte un site web ? Trois formules à prix fixe, avec délais de livraison, ce qui est inclus et des réponses aux questions fréquentes.",
+     "ogTitle": "Tarifs création de site web : trois formules claires",
+     "ogDescription": "Des prix fixes et publiés pour un site vitrine, un site d'entreprise avec back-office ou une boutique en ligne complète.",
+     "breadcrumb": "Tarifs",
+diff --git a/content/pricing/it.json b/content/pricing/it.json
+index a277508..6ace0fa 100644
+--- a/content/pricing/it.json
++++ b/content/pricing/it.json
+@@ -1,7 +1,7 @@
+ {
+   "meta": {
+-    "title": "Prezzi realizzazione siti web — Pacchetti chiari | Amr Salem Studio",
+-    "description": "Quanto costa un sito web? Tre pacchetti a prezzo fisso per un sito vetrina, un sito aziendale o un negozio online, con tempi di consegna, cosa è incluso e risposte alle domande frequenti.",
++    "title": "Prezzi realizzazione siti web: tre pacchetti a prezzo fisso",
++    "description": "Quanto costa un sito web? Tre pacchetti a prezzo fisso per sito vetrina, aziendale o negozio online, con tempi di consegna e cosa è incluso.",
+     "ogTitle": "Prezzi siti web: tre pacchetti chiari",
+     "ogDescription": "Prezzi fissi e pubblicati per un sito vetrina, un sito aziendale con pannello di gestione o un negozio online completo.",
+     "breadcrumb": "Prezzi",
+diff --git a/messages/ar.json b/messages/ar.json
+index bd9bb8c..b6f4741 100644
+--- a/messages/ar.json
++++ b/messages/ar.json
+@@ -430,7 +430,7 @@
+     "privacy": "سياسة الخصوصية"
+   },
+   "Legal": {
+-    "title": "البيانات القانونية",
++    "title": "البيانات القانونية | استوديو عمرو سالم لتصميم المواقع",
+     "metaDescription": "البيانات القانونية لاستوديو عمرو سالم لتصميم المواقع: اسم المسؤول، العنوان في الإسكندرية بمصر، وسائل التواصل، وشروط استخدام محتوى هذا الموقع.",
+     "provider": "مالك الموقع",
+     "contact": "التواصل",
+@@ -442,7 +442,7 @@
+     "extra": []
+   },
+   "Privacy": {
+-    "title": "سياسة الخصوصية",
++    "title": "سياسة الخصوصية | استوديو عمرو سالم لتصميم المواقع في مصر",
+     "metaDescription": "سياسة الخصوصية لاستوديو عمرو سالم: ما البيانات التي نجمعها عبر نماذج التواصل وملفات تعريف الارتباط، ولماذا نستخدمها، وكيف تطلب حذفها أو تعديلها.",
+     "intro": "توضح هذه السياسة البيانات الشخصية التي تتم معالجتها عند زيارتك لهذا الموقع أو تواصلك معنا، والحقوق المكفولة لك.",
+     "controllerTitle": "المسؤول عن البيانات",
+diff --git a/messages/de.json b/messages/de.json
+index 8d8f22d..c3d5c21 100644
+--- a/messages/de.json
++++ b/messages/de.json
+@@ -1,6 +1,6 @@
+ {
+   "Meta": {
+-    "homeTitle": "Webdesign Agentur & SEO – schnelle Next.js Websites | Amr Salem Studio",
++    "homeTitle": "Webdesign & SEO: schnelle Next.js-Websites | Amr Salem",
+     "homeDescription": "Webdesign Agentur für schnelle Next.js Websites, WordPress-Webseiten und Shopify-Shops – mit technischem SEO ab der ersten Zeile für Top-Rankings.",
+     "ogDescription": "Wir verwandeln Ihre digitale Vision in eine schnelle, hochwertig gestaltete Website, die ganz oben in den Suchergebnissen steht.",
+     "ogTitle": "Webdesign, das bei Google rankt",
+@@ -271,7 +271,7 @@
+   },
+   "BlogPage": {
+     "metaTitle": "Blog zu Webentwicklung und SEO",
+-    "metaDescription": "Praxisnahe Anleitungen zu Websites mit Next.js und WordPress, Shopify-Shops und Suchmaschinenoptimierung (SEO) für Seite 1 bei Google – von Entwickler Amr Salem.",
++    "metaDescription": "Praxisnahe Anleitungen zu Websites mit Next.js und WordPress, Shopify-Shops und Suchmaschinenoptimierung für Seite 1 bei Google – vom Entwickler Amr Salem.",
+     "ogDescription": "Praxisnahe Anleitungen zu Next.js, WordPress, Shopify und Suchmaschinenoptimierung (SEO).",
+     "badge": "Tech- & Marketing-Blog – Amr Salem Studio",
+     "h1Start": "Neueste Artikel zu",
+@@ -430,7 +430,7 @@
+     "privacy": "Datenschutzerklärung"
+   },
+   "Legal": {
+-    "title": "Impressum",
++    "title": "Impressum | Amr Salem Studio – Webdesign & SEO Agentur",
+     "metaDescription": "Impressum von Amr Salem Studio: Verantwortlicher der Website, Sitz in Alexandria (Ägypten), Kontaktmöglichkeiten und Hinweise zur Nutzung der Inhalte.",
+     "provider": "Angaben gemäß § 5 DDG",
+     "contact": "Kontakt",
+@@ -451,7 +451,7 @@
+     ]
+   },
+   "Privacy": {
+-    "title": "Datenschutzerklärung",
++    "title": "Datenschutzerklärung | Amr Salem Studio, Webdesign & SEO",
+     "metaDescription": "Wie Amr Salem Studio personenbezogene Daten auf dieser Website verarbeitet.",
+     "intro": "Diese Erklärung informiert Sie darüber, welche personenbezogenen Daten beim Besuch dieser Website und bei einer Kontaktaufnahme verarbeitet werden und welche Rechte Sie haben.",
+     "controllerTitle": "Verantwortlicher",
+diff --git a/messages/en.json b/messages/en.json
+index 254795c..08ec0a3 100644
+--- a/messages/en.json
++++ b/messages/en.json
+@@ -270,7 +270,7 @@
+     "back": "Back to home"
+   },
+   "BlogPage": {
+-    "metaTitle": "Web Development & SEO Blog",
++    "metaTitle": "Blog: Next.js, Shopify and SEO guides from Amr Salem",
+     "metaDescription": "Practical guides on building websites with Next.js and WordPress, Shopify stores, and ranking on the first page of Google (SEO), by developer Amr Salem.",
+     "ogDescription": "Practical guides on Next.js and WordPress development, Shopify stores and ranking on the first page of Google (SEO).",
+     "badge": "Tech & marketing blog — Amr Salem Studio",
+@@ -430,8 +430,8 @@
+     "privacy": "Privacy policy"
+   },
+   "Legal": {
+-    "title": "Imprint",
+-    "metaDescription": "Legal notice for Amr Salem Studio: who runs this website, the studio's location in Alexandria, Egypt, how to contact us and the terms for using our content.",
++    "title": "Imprint | Amr Salem Studio, web design and SEO in Egypt",
++    "metaDescription": "Legal notice for Amr Salem Studio: who runs this website, the studio's base in Alexandria, Egypt, how to reach us and the terms for using our content.",
+     "provider": "Website owner",
+     "contact": "Contact",
+     "phone": "Phone / WhatsApp",
+@@ -442,7 +442,7 @@
+     "extra": []
+   },
+   "Privacy": {
+-    "title": "Privacy Policy",
++    "title": "Privacy policy | Amr Salem Studio, Web Design & SEO",
+     "metaDescription": "Privacy policy of Amr Salem Studio: what data we collect through contact forms and cookies, why we use it, who processes it and how to request deletion.",
+     "intro": "This policy explains which personal data is processed when you visit this website or contact us, and which rights you have.",
+     "controllerTitle": "Controller",
+diff --git a/messages/es.json b/messages/es.json
+index d7a070d..9d5c3d7 100644
+--- a/messages/es.json
++++ b/messages/es.json
+@@ -1,6 +1,6 @@
+ {
+   "Meta": {
+-    "homeTitle": "Agencia de diseño web y SEO – webs rápidas con Next.js | Amr Salem Studio",
++    "homeTitle": "Agencia de diseño web y SEO: webs rápidas en Next.js",
+     "homeDescription": "Agencia de diseño web: sitios Next.js ultrarrápidos, webs en WordPress y tiendas Shopify, con SEO integrado desde el primer día para posicionar en Google.",
+     "ogDescription": "Convertimos tu visión digital en una web rápida y cuidada, creada para posicionarse en lo más alto de los resultados de búsqueda.",
+     "ogTitle": "Diseño web que se posiciona en Google",
+@@ -271,7 +271,7 @@
+   },
+   "BlogPage": {
+     "metaTitle": "Blog de desarrollo web y posicionamiento SEO",
+-    "metaDescription": "Guías prácticas sobre webs con Next.js y WordPress, tiendas Shopify y posicionamiento SEO para llegar a la primera página de Google, por el desarrollador Amr Salem.",
++    "metaDescription": "Guías prácticas sobre webs con Next.js y WordPress, tiendas Shopify y SEO para llegar a la primera página de Google, por el desarrollador Amr Salem.",
+     "ogDescription": "Guías prácticas de Next.js, WordPress, Shopify y posicionamiento SEO.",
+     "badge": "Blog de tecnología y marketing — Amr Salem Studio",
+     "h1Start": "Últimos artículos sobre",
+@@ -430,7 +430,7 @@
+     "privacy": "Política de privacidad"
+   },
+   "Legal": {
+-    "title": "Aviso legal",
++    "title": "Aviso legal | Amr Salem Studio, diseño web y SEO en Egipto",
+     "metaDescription": "Aviso legal de Amr Salem Studio: responsable del sitio web, ubicación en Alejandría (Egipto), datos de contacto y condiciones de uso del contenido.",
+     "provider": "Titular del sitio web",
+     "contact": "Contacto",
+@@ -442,7 +442,7 @@
+     "extra": []
+   },
+   "Privacy": {
+-    "title": "Política de privacidad",
++    "title": "Política de privacidad | Amr Salem Studio, diseño web y SEO",
+     "metaDescription": "Política de privacidad de Amr Salem Studio: qué datos recogemos con formularios y cookies, para qué los usamos y cómo ejercer tus derechos sobre ellos.",
+     "intro": "Esta política explica qué datos personales se tratan cuando visitas esta web o nos contactas, y qué derechos tienes.",
+     "controllerTitle": "Responsable del tratamiento",
+diff --git a/messages/fr.json b/messages/fr.json
+index fa457a7..d5029b5 100644
+--- a/messages/fr.json
++++ b/messages/fr.json
+@@ -1,6 +1,6 @@
+ {
+   "Meta": {
+-    "homeTitle": "Agence web : création de sites et référencement SEO | Amr Salem Studio",
++    "homeTitle": "Agence web : sites rapides et SEO | Amr Salem Studio",
+     "homeDescription": "Agence web : création de sites Next.js ultra-rapides, de sites WordPress et de boutiques Shopify, avec un SEO intégré dès le départ pour Google.",
+     "ogDescription": "Nous transformons votre vision digitale en un site rapide et soigné, conçu pour se hisser en tête des résultats de recherche.",
+     "ogTitle": "Création de sites web qui se positionnent sur Google",
+@@ -271,7 +271,7 @@
+   },
+   "BlogPage": {
+     "metaTitle": "Blog développement web et référencement SEO",
+-    "metaDescription": "Guides pratiques sur la création de sites avec Next.js et WordPress, les boutiques Shopify et le référencement naturel (SEO) pour atteindre la première page de Google, par le développeur Amr Salem.",
++    "metaDescription": "Guides pratiques sur les sites Next.js et WordPress, les boutiques Shopify et le SEO pour atteindre la première page de Google, par Amr Salem.",
+     "ogDescription": "Guides pratiques : développement Next.js et WordPress, boutiques Shopify et référencement naturel (SEO).",
+     "badge": "Blog tech & marketing — Amr Salem Studio",
+     "h1Start": "Derniers articles sur",
+@@ -430,7 +430,7 @@
+     "privacy": "Politique de confidentialité"
+   },
+   "Legal": {
+-    "title": "Mentions légales",
++    "title": "Mentions légales | Amr Salem Studio, création de sites web",
+     "metaDescription": "Mentions légales d'Amr Salem Studio : responsable du site, adresse à Alexandrie (Égypte), moyens de contact et conditions d'utilisation du contenu.",
+     "provider": "Éditeur du site",
+     "contact": "Contact",
+@@ -447,7 +447,7 @@
+     ]
+   },
+   "Privacy": {
+-    "title": "Politique de confidentialité",
++    "title": "Politique de confidentialité | Amr Salem Studio, agence web",
+     "metaDescription": "Politique de confidentialité d'Amr Salem Studio : données collectées via les formulaires et cookies, finalités, sous-traitants et exercice de vos droits.",
+     "intro": "Cette politique explique quelles données personnelles sont traitées lorsque vous visitez ce site ou nous contactez, et quels sont vos droits.",
+     "controllerTitle": "Responsable du traitement",
+diff --git a/messages/it.json b/messages/it.json
+index bdd056c..2d0c2f2 100644
+--- a/messages/it.json
++++ b/messages/it.json
+@@ -271,7 +271,7 @@
+   },
+   "BlogPage": {
+     "metaTitle": "Blog su sviluppo web e posizionamento SEO",
+-    "metaDescription": "Guide pratiche su siti con Next.js e WordPress, negozi Shopify e posizionamento SEO per arrivare in prima pagina su Google, a cura dello sviluppatore Amr Salem.",
++    "metaDescription": "Guide pratiche su siti con Next.js e WordPress, negozi Shopify e SEO per arrivare in prima pagina su Google, a cura dello sviluppatore Amr Salem.",
+     "ogDescription": "Guide pratiche su Next.js, WordPress, Shopify e posizionamento SEO.",
+     "badge": "Blog tech e marketing — Amr Salem Studio",
+     "h1Start": "Ultimi articoli su",
+@@ -430,7 +430,7 @@
+     "privacy": "Privacy policy"
+   },
+   "Legal": {
+-    "title": "Note legali",
++    "title": "Note legali | Amr Salem Studio, realizzazione siti web",
+     "metaDescription": "Note legali di Amr Salem Studio: responsabile del sito, sede ad Alessandria d'Egitto, recapiti per contattarci e condizioni d'uso dei contenuti.",
+     "provider": "Titolare del sito",
+     "contact": "Contatti",
+@@ -442,7 +442,7 @@
+     "extra": []
+   },
+   "Privacy": {
+-    "title": "Privacy policy",
++    "title": "Privacy policy | Amr Salem Studio, realizzazione siti web",
+     "metaDescription": "Privacy policy di Amr Salem Studio: quali dati raccogliamo con moduli e cookie, perché li usiamo, chi li tratta e come esercitare i tuoi diritti.",
+     "intro": "Questa informativa spiega quali dati personali vengono trattati quando visiti questo sito o ci contatti, e quali diritti hai.",
+     "controllerTitle": "Titolare del trattamento",
+diff --git a/messages/ru.json b/messages/ru.json
+index dc119d6..22dfd4b 100644
+--- a/messages/ru.json
++++ b/messages/ru.json
+@@ -1,6 +1,6 @@
+ {
+   "Meta": {
+-    "homeTitle": "Веб-студия: разработка сайтов и SEO-продвижение | Amr Salem Studio",
++    "homeTitle": "Веб-студия: разработка сайтов на Next.js и SEO-продвижение",
+     "homeDescription": "Веб-студия: быстрые сайты на Next.js, сайты на WordPress и магазины Shopify с SEO-оптимизацией с первого дня для выхода в топ Google и Яндекса.",
+     "ogDescription": "Превращаем вашу цифровую идею в быстрый, продуманный сайт, созданный для первых позиций в поиске.",
+     "ogTitle": "Сайты, которые выходят в топ поиска",
+@@ -430,7 +430,7 @@
+     "privacy": "Политика конфиденциальности"
+   },
+   "Legal": {
+-    "title": "Правовая информация",
++    "title": "Правовая информация | Amr Salem Studio, веб-студия",
+     "metaDescription": "Правовая информация Amr Salem Studio: кто управляет сайтом, местонахождение студии в Александрии (Египет), контакты и условия использования материалов.",
+     "provider": "Владелец сайта",
+     "contact": "Контакты",
+@@ -442,7 +442,7 @@
+     "extra": []
+   },
+   "Privacy": {
+-    "title": "Политика конфиденциальности",
++    "title": "Политика конфиденциальности | Amr Salem Studio, веб-студия",
+     "metaDescription": "Политика конфиденциальности Amr Salem Studio: какие данные мы собираем через формы и cookie, зачем они нужны и как запросить их удаление.",
+     "intro": "Эта политика объясняет, какие персональные данные обрабатываются, когда вы посещаете сайт или связываетесь с нами, и какие у вас есть права.",
+     "controllerTitle": "Оператор данных",
+-- 
+2.34.1
+
+
+From 3e4754c94f6b8823d8b87bd0a79a06f984a7e075 Mon Sep 17 00:00:00 2001
+From: Amr Salem Studio <amrw28940@gmail.com>
+Date: Fri, 18 Dec 2026 05:29:31 +0200
+Subject: [PATCH 2/3] Give seven district pages their own titles and fix two
+ link labels
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Adds an optional metaTitle to the area entry, used by the [area] route when it
+is set, and sets it for the seven Dubai and Sharjah districts listed in the
+sheet tab عناوين 3. Every other district keeps its generated title.
+
+Also rewrites two generic link labels from روابط 3: Blog.all now reads عرض كل
+مقالات المدونة التقنية and About.more reads Découvrir le parcours d'Amr Salem.
+Each key is used once, in components/home/LatestPosts.tsx and
+components/home/About.tsx.
+---
+ app/[locale]/[area]/page.tsx | 2 +-
+ content/areas/dubai.ts       | 4 ++++
+ content/areas/jeddah.ts      | 1 +
+ content/areas/sharjah.ts     | 2 ++
+ content/areas/types.ts       | 2 ++
+ messages/ar.json             | 2 +-
+ messages/fr.json             | 2 +-
+ 7 files changed, 12 insertions(+), 3 deletions(-)
+
+diff --git a/app/[locale]/[area]/page.tsx b/app/[locale]/[area]/page.tsx
+index c5c22d5..6d98b41 100644
+--- a/app/[locale]/[area]/page.tsx
++++ b/app/[locale]/[area]/page.tsx
+@@ -55,7 +55,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/[area]">
+   const a = locale === "ar" ? findArea(segment) : undefined;
+   if (!a) return {};
+   const path = areaPath(a);
+-  const title = titleOf(a).length <= 46 ? `${titleOf(a)} | عمرو سالم` : titleOf(a);
++  const title = a.metaTitle ?? (titleOf(a).length <= 46 ? `${titleOf(a)} | عمرو سالم` : titleOf(a));
+   return {
+     title: { absolute: title },
+     description: a.lead,
+diff --git a/content/areas/dubai.ts b/content/areas/dubai.ts
+index 28b3288..fbe0b18 100644
+--- a/content/areas/dubai.ts
++++ b/content/areas/dubai.ts
+@@ -75,6 +75,7 @@ export const DUBAI_AREAS: Area[] = [
+   },
+   {
+     slug: "jlt",
++    metaTitle: "شركة تصميم مواقع في أبراج بحيرات جميرا: مكاتب وشركات",
+     name: "أبراج بحيرات جميرا",
+     nameEn: "Jumeirah Lake Towers (JLT), Dubai",
+     region: "dubai",
+@@ -99,6 +100,7 @@ export const DUBAI_AREAS: Area[] = [
+   },
+   {
+     slug: "difc",
++    metaTitle: "شركة تصميم مواقع في DIFC: مواقع للمصارف وشركات الاستثمار",
+     name: "مركز دبي المالي العالمي",
+     nameEn: "DIFC, Dubai",
+     region: "dubai",
+@@ -243,6 +245,7 @@ export const DUBAI_AREAS: Area[] = [
+   },
+   {
+     slug: "dubai-silicon-oasis",
++    metaTitle: "شركة تصميم مواقع في واحة دبي للسيليكون: شركات ناشئة",
+     name: "واحة دبي للسيليكون",
+     nameEn: "Dubai Silicon Oasis, Dubai",
+     region: "dubai",
+@@ -267,6 +270,7 @@ export const DUBAI_AREAS: Area[] = [
+   },
+   {
+     slug: "dubai-internet-city",
++    metaTitle: "شركة تصميم مواقع في مدينة دبي للإنترنت: شركات التقنية",
+     name: "مدينة دبي للإنترنت",
+     nameEn: "Dubai Internet City, Dubai",
+     region: "dubai",
+diff --git a/content/areas/jeddah.ts b/content/areas/jeddah.ts
+index d282517..a829c71 100644
+--- a/content/areas/jeddah.ts
++++ b/content/areas/jeddah.ts
+@@ -3,6 +3,7 @@ import type { Area } from "./types";
+ export const JEDDAH_AREAS: Area[] = [
+   {
+     slug: "al-balad-jeddah",
++    metaTitle: "شركة تصميم مواقع في البلد بجدة التاريخية: متاجر ومطاعم",
+     name: "البلد (جدة التاريخية)",
+     nameEn: "Al Balad, Historic Jeddah",
+     region: "jeddah",
+diff --git a/content/areas/sharjah.ts b/content/areas/sharjah.ts
+index cd93b58..e541bf6 100644
+--- a/content/areas/sharjah.ts
++++ b/content/areas/sharjah.ts
+@@ -147,6 +147,7 @@ export const SHARJAH_AREAS: Area[] = [
+   },
+   {
+     slug: "sharjah-industrial-area",
++    metaTitle: "شركة تصميم مواقع في المنطقة الصناعية بالشارقة: مصانع",
+     name: "المنطقة الصناعية بالشارقة",
+     nameEn: "Sharjah Industrial Area, Sharjah",
+     region: "sharjah",
+@@ -171,6 +172,7 @@ export const SHARJAH_AREAS: Area[] = [
+   },
+   {
+     slug: "university-city-sharjah",
++    metaTitle: "شركة تصميم مواقع في المدينة الجامعية بالشارقة: جامعات",
+     name: "المدينة الجامعية بالشارقة",
+     nameEn: "University City, Sharjah",
+     region: "sharjah",
+diff --git a/content/areas/types.ts b/content/areas/types.ts
+index 7051613..5697490 100644
+--- a/content/areas/types.ts
++++ b/content/areas/types.ts
+@@ -19,6 +19,8 @@ type Item = { title: string; text: string };
+ export type Area = {
+   slug: string;
+   name: string;
++  /** Optional page title override, used instead of the generated district title. */
++  metaTitle?: string;
+   nameEn: string;
+   region: RegionKey;
+   lead: string;
+diff --git a/messages/ar.json b/messages/ar.json
+index b6f4741..04515d9 100644
+--- a/messages/ar.json
++++ b/messages/ar.json
+@@ -229,7 +229,7 @@
+     "eyebrow": "المدونة",
+     "title": "أحدث المقالات في",
+     "titleHighlight": "التطوير والسيو",
+-    "all": "كل المقالات"
++    "all": "عرض كل مقالات المدونة التقنية"
+   },
+   "Cta": {
+     "title": "عندك مشروع؟",
+diff --git a/messages/fr.json b/messages/fr.json
+index d5029b5..2a760b1 100644
+--- a/messages/fr.json
++++ b/messages/fr.json
+@@ -184,7 +184,7 @@
+       "Solutions sur mesure adaptées aux marchés égyptien et du Golfe"
+     ],
+     "stack": "Technologies",
+-    "more": "En savoir plus",
++    "more": "Découvrir le parcours d’Amr Salem",
+     "badge": "Développeur Full-Stack & expert SEO",
+     "imageAlt": "Amr Salem à son bureau devant son ordinateur portable"
+   },
+-- 
+2.34.1
+
+
+From dfaeff638bebc1a25e9a4f8556af5126274ef1a1 Mon Sep 17 00:00:00 2001
+From: Amr Salem Studio <amrw28940@gmail.com>
+Date: Fri, 18 Dec 2026 05:30:14 +0200
+Subject: [PATCH 3/3] Link service pages to the articles behind them
+
+Adds a small ServiceTextLink component that turns one phrase already inside a
+string into an internal link, and renders the string unchanged when the phrase
+is absent, so the shared page components stay safe in all seven locales.
+
+Eight links, each on an existing sentence, from the map agreed on 18 December:
+seo to geo-vs-seo-aeo-llmo, local-seo-google-maps-egypt and
+nextjs-js-optimization; nextjs to nextjs-js-optimization and
+nextjs-16-5-build-speed-ar; wordpress to
+wordpress-7-2-release-candidate-1-features-guide and webmcp; landing-pages to
+chatgpt-ads. No sentence was rewritten and no new sentence was added.
+---
+ .../LandingPagesServiceClient.tsx             |  5 +++-
+ app/[locale]/services/landing-pages/page.tsx  |  1 +
+ .../services/nextjs/NextjsServiceClient.tsx   |  9 ++++--
+ app/[locale]/services/nextjs/page.tsx         |  2 ++
+ .../services/seo/SeoServiceClient.tsx         | 13 +++++++--
+ app/[locale]/services/seo/page.tsx            |  3 ++
+ .../wordpress/WordpressServiceClient.tsx      |  9 ++++--
+ app/[locale]/services/wordpress/page.tsx      |  2 ++
+ components/ServiceTextLink.tsx                | 28 +++++++++++++++++++
+ 9 files changed, 64 insertions(+), 8 deletions(-)
+ create mode 100644 components/ServiceTextLink.tsx
+
+diff --git a/app/[locale]/services/landing-pages/LandingPagesServiceClient.tsx b/app/[locale]/services/landing-pages/LandingPagesServiceClient.tsx
+index c8b3c16..478b899 100644
+--- a/app/[locale]/services/landing-pages/LandingPagesServiceClient.tsx
++++ b/app/[locale]/services/landing-pages/LandingPagesServiceClient.tsx
+@@ -6,6 +6,7 @@ import PagePortrait from "@/components/PagePortrait";
+ 
+ import React, { useState } from "react";
+ import Link from "next/link";
++import ServiceTextLink from "@/components/ServiceTextLink";
+ import FloatingSocials from "@/components/FloatingSocials";
+ import LazyVideo from "@/components/LazyVideo";
+ import {
+@@ -57,11 +58,13 @@ export default function LandingPagesServiceClient({
+   faq,
+   contactHref,
+   portraitAlt,
++  chatgptAdsArticleHref,
+ }: {
+   c: Record<string, string>;
+   faq: { q: string; a: string }[];
+   contactHref: string;
+   portraitAlt: string;
++  chatgptAdsArticleHref: string;
+ }) {
+   const [activePlatformTab, setActivePlatformTab] = useState<number>(0);
+   const [activeAnatomyTab, setActiveAnatomyTab] = useState<number>(0);
+@@ -616,7 +619,7 @@ export default function LandingPagesServiceClient({
+               </h1>
+ 
+               <p className="text-base md:text-xl text-white/75 font-bold leading-relaxed mb-8">
+-                {c.t280}{" "}<strong className="text-white">{c.t281}</strong>{" "}{c.t282}{" "}<strong className="text-brand-300">Copywriting</strong>{c.t283}{" "}<strong className="text-white">(Meta, TikTok, Snap, Google Ads)</strong>{" "}{c.t284}
++                <ServiceTextLink text={c.t280} anchor="حرق ميزانيتك الإعلانية" href={chatgptAdsArticleHref} />{" "}<strong className="text-white">{c.t281}</strong>{" "}{c.t282}{" "}<strong className="text-brand-300">Copywriting</strong>{c.t283}{" "}<strong className="text-white">(Meta, TikTok, Snap, Google Ads)</strong>{" "}{c.t284}
+               </p>
+ 
+               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full mb-8">
+diff --git a/app/[locale]/services/landing-pages/page.tsx b/app/[locale]/services/landing-pages/page.tsx
+index 82bae69..9f891a9 100644
+--- a/app/[locale]/services/landing-pages/page.tsx
++++ b/app/[locale]/services/landing-pages/page.tsx
+@@ -30,6 +30,7 @@ export default async function Page({ params }: PageProps<"/[locale]/services/lan
+         c={content.t}
+         faq={content.faq}
+         contactHref={localizedPath(locale, "/contact")}
++        chatgptAdsArticleHref={`/${locale}/blog/chatgpt-ads`}
+         portraitAlt={content.meta.portraitAlt ?? th("imageAlt")}
+       />
+     </>
+diff --git a/app/[locale]/services/nextjs/NextjsServiceClient.tsx b/app/[locale]/services/nextjs/NextjsServiceClient.tsx
+index ca725f1..dc76b6a 100644
+--- a/app/[locale]/services/nextjs/NextjsServiceClient.tsx
++++ b/app/[locale]/services/nextjs/NextjsServiceClient.tsx
+@@ -6,6 +6,7 @@ import PagePortrait from "@/components/PagePortrait";
+ 
+ import React, { useState } from "react";
+ import Link from "next/link";
++import ServiceTextLink from "@/components/ServiceTextLink";
+ import FloatingSocials from "@/components/FloatingSocials";
+ import {
+   FaWhatsapp,
+@@ -51,11 +52,15 @@ export default function NextjsServiceClient({
+   faq,
+   contactHref,
+   portraitAlt,
++  jsArticleHref,
++  releaseArticleHref,
+ }: {
+   c: Record<string, string>;
+   faq: { q: string; a: string }[];
+   contactHref: string;
+   portraitAlt: string;
++  jsArticleHref: string;
++  releaseArticleHref: string;
+ }) {
+   const [activeFeatureTab, setActiveFeatureTab] = useState<number>(0);
+   const [activeStackTab, setActiveStackTab] = useState<number>(0);
+@@ -110,7 +115,7 @@ export default function NextjsServiceClient({
+       desc: c.t011,
+       points: [
+         c.t012,
+-        c.t013,
++        <ServiceTextLink text={c.t013} anchor="Google Core Web Vitals" href={jsArticleHref} />,
+         c.t014,
+         c.t015
+       ]
+@@ -176,7 +181,7 @@ export default function NextjsServiceClient({
+     {
+       name: "Next.js 15 (App Router)",
+       role: c.t051,
+-      desc: c.t052
++      desc: <ServiceTextLink text={c.t052} anchor="أحدث إصدارات Next.js" href={releaseArticleHref} />
+     },
+     {
+       name: "React 19 & TypeScript",
+diff --git a/app/[locale]/services/nextjs/page.tsx b/app/[locale]/services/nextjs/page.tsx
+index 0c12416..b400b1f 100644
+--- a/app/[locale]/services/nextjs/page.tsx
++++ b/app/[locale]/services/nextjs/page.tsx
+@@ -31,6 +31,8 @@ export default async function NextjsServicePage({ params }: PageProps<"/[locale]
+         c={content.t}
+         faq={content.faq}
+         contactHref={localizedPath(locale, "/contact")}
++        jsArticleHref={`/${locale}/blog/nextjs-js-optimization`}
++        releaseArticleHref={`/${locale}/blog/nextjs-16-5-build-speed-ar`}
+         portraitAlt={content.meta.portraitAlt ?? th("portraitAlt")}
+       />
+       <FeaturedCaseStudy locale={locale} />
+diff --git a/app/[locale]/services/seo/SeoServiceClient.tsx b/app/[locale]/services/seo/SeoServiceClient.tsx
+index 9fb5086..9791804 100644
+--- a/app/[locale]/services/seo/SeoServiceClient.tsx
++++ b/app/[locale]/services/seo/SeoServiceClient.tsx
+@@ -6,6 +6,7 @@ import PagePortrait from "@/components/PagePortrait";
+ 
+ import React, { useState } from "react";
+ import Link from "next/link";
++import ServiceTextLink from "@/components/ServiceTextLink";
+ import FloatingSocials from "@/components/FloatingSocials";
+ import {
+   FaWhatsapp,
+@@ -65,11 +66,17 @@ export default function SeoServiceClient({
+   faq,
+   contactHref,
+   portraitAlt,
++  geoArticleHref,
++  localSeoArticleHref,
++  jsArticleHref,
+ }: {
+   c: Record<string, string>;
+   faq: { q: string; a: string }[];
+   contactHref: string;
+   portraitAlt: string;
++  geoArticleHref: string;
++  localSeoArticleHref: string;
++  jsArticleHref: string;
+ }) {
+   const [activePillarTab, setActivePillarTab] = useState<number>(0);
+   const [activePlatformSeoTab, setActivePlatformSeoTab] = useState<number>(0);
+@@ -692,7 +699,7 @@ export default function SeoServiceClient({
+               </h1>
+ 
+               <p className="text-base md:text-xl text-white/75 font-bold leading-relaxed mb-8">
+-                {c.t308}{" "}<strong className="text-white">{c.t309}</strong>{" "}{c.t310}{" "}<strong className="text-brand-300">{c.t311}</strong>{c.t312}{" "}<strong className="text-white">{c.t313}</strong>{" "}{c.t314}
++                {c.t308}{" "}<strong className="text-white">{c.t309}</strong>{" "}{c.t310}{" "}<strong className="text-brand-300"><ServiceTextLink text={c.t311} anchor="السيو الدلالي والمحلي" href={localSeoArticleHref} /></strong>{c.t312}{" "}<strong className="text-white">{c.t313}</strong>{" "}{c.t314}
+               </p>
+ 
+               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full mb-8">
+@@ -853,7 +860,7 @@ export default function SeoServiceClient({
+               {c.t335}{" "}<span className="text-brand-300">{c.t336}</span>{c.t337}
+             </h2>
+             <p className="text-muted font-bold text-base md:text-lg leading-relaxed">
+-              {c.t338}{" "}<strong className="text-white">{c.t339}</strong>{c.t340}
++              {c.t338}{" "}<strong className="text-white"><ServiceTextLink text={c.t339} anchor="سرعة الكود البرمجي" href={jsArticleHref} /></strong>{c.t340}
+             </p>
+           </div>
+ 
+@@ -869,7 +876,7 @@ export default function SeoServiceClient({
+                     </h3>
+                   </div>
+                   <p className="text-white/70 font-bold text-sm leading-relaxed mb-5">
+-                    {c.t342}
++                    <ServiceTextLink text={c.t342} anchor="قنوات البحث الحديثة" href={geoArticleHref} />
+                   </p>
+                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                     {[
+diff --git a/app/[locale]/services/seo/page.tsx b/app/[locale]/services/seo/page.tsx
+index 9eebf51..c307fcc 100644
+--- a/app/[locale]/services/seo/page.tsx
++++ b/app/[locale]/services/seo/page.tsx
+@@ -30,6 +30,9 @@ export default async function Page({ params }: PageProps<"/[locale]/services/seo
+         c={content.t}
+         faq={content.faq}
+         contactHref={localizedPath(locale, "/contact")}
++        geoArticleHref={`/${locale}/blog/geo-vs-seo-aeo-llmo`}
++        localSeoArticleHref={`/${locale}/blog/local-seo-google-maps-egypt`}
++        jsArticleHref={`/${locale}/blog/nextjs-js-optimization`}
+         portraitAlt={content.meta.portraitAlt ?? th("imageAlt")}
+       />
+     </>
+diff --git a/app/[locale]/services/wordpress/WordpressServiceClient.tsx b/app/[locale]/services/wordpress/WordpressServiceClient.tsx
+index 0791f77..582c1e1 100644
+--- a/app/[locale]/services/wordpress/WordpressServiceClient.tsx
++++ b/app/[locale]/services/wordpress/WordpressServiceClient.tsx
+@@ -6,6 +6,7 @@ import PagePortrait from "@/components/PagePortrait";
+ 
+ import React, { useState } from "react";
+ import Link from "next/link";
++import ServiceTextLink from "@/components/ServiceTextLink";
+ import FloatingSocials from "@/components/FloatingSocials";
+ import {
+   FaWhatsapp,
+@@ -64,11 +65,15 @@ export default function WordpressServiceClient({
+   faq,
+   contactHref,
+   portraitAlt,
++  releaseArticleHref,
++  webmcpArticleHref,
+ }: {
+   c: Record<string, string>;
+   faq: { q: string; a: string }[];
+   contactHref: string;
+   portraitAlt: string;
++  releaseArticleHref: string;
++  webmcpArticleHref: string;
+ }) {
+   const [activeArchTab, setActiveArchTab] = useState<number>(0);
+   const [activeEcosystemTab, setActiveEcosystemTab] = useState<number>(0);
+@@ -171,7 +176,7 @@ export default function WordpressServiceClient({
+       description:
+         c.t029,
+       features: [
+-        c.t030,
++        <ServiceTextLink text={c.t030} anchor="قابلة للتحديث بأمان" href={releaseArticleHref} />,
+         c.t031,
+         c.t032,
+         c.t033
+@@ -877,7 +882,7 @@ add_shortcode('amr_custom_grid', function($atts) {
+                 {
+                   icon: <FaSlidersH className="w-6 h-6 text-brand-300" />,
+                   title: c.t312,
+-                  desc: c.t313
++                  desc: <ServiceTextLink text={c.t313} anchor="قابلية توسيع الموقع مستقبلاً" href={webmcpArticleHref} />
+                 }
+               ].map((item, idx) => (
+                 <div
+diff --git a/app/[locale]/services/wordpress/page.tsx b/app/[locale]/services/wordpress/page.tsx
+index 3930feb..ca442fb 100644
+--- a/app/[locale]/services/wordpress/page.tsx
++++ b/app/[locale]/services/wordpress/page.tsx
+@@ -30,6 +30,8 @@ export default async function Page({ params }: PageProps<"/[locale]/services/wor
+         c={content.t}
+         faq={content.faq}
+         contactHref={localizedPath(locale, "/contact")}
++        releaseArticleHref={`/${locale}/blog/wordpress-7-2-release-candidate-1-features-guide`}
++        webmcpArticleHref={`/${locale}/blog/webmcp`}
+         portraitAlt={content.meta.portraitAlt ?? th("imageAlt")}
+       />
+     </>
+diff --git a/components/ServiceTextLink.tsx b/components/ServiceTextLink.tsx
+new file mode 100644
+index 0000000..a0f66f3
+--- /dev/null
++++ b/components/ServiceTextLink.tsx
+@@ -0,0 +1,28 @@
++import Link from "next/link";
++
++/**
++ * Renders a string with one phrase already inside it turned into an internal link.
++ * If the phrase is not in the text, the string renders unchanged, so the same
++ * shared component is safe on every locale that uses the page.
++ */
++export default function ServiceTextLink({
++  text,
++  anchor,
++  href,
++}: {
++  text: string;
++  anchor: string;
++  href?: string;
++}) {
++  const at = href ? text.indexOf(anchor) : -1;
++  if (!href || at === -1) return <>{text}</>;
++  return (
++    <>
++      {text.slice(0, at)}
++      <Link href={href} className="text-brand-300 underline underline-offset-4 hover:text-brand-200">
++        {anchor}
++      </Link>
++      {text.slice(at + anchor.length)}
++    </>
++  );
++}
+-- 
+2.34.1
+

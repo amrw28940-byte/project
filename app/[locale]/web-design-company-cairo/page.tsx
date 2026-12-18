@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { ORG_ID, organizationNode } from "@/lib/schema";
+import { ORG_ID, organizationNode, breadcrumbNode } from "@/lib/schema";
 import JsonLd from "@/components/JsonLd";
 import LocalShowcase from "@/components/LocalShowcase";
 import { setRequestLocale } from "next-intl/server";
@@ -46,6 +46,10 @@ export default function WebsiteDesignCairoPage() {
     "@context": "https://schema.org",
     "@graph": [
       organizationNode(),
+      breadcrumbNode([
+        { name: "الرئيسية", path: "/ar" },
+        { name: "القاهرة", path: "/ar/web-design-company-cairo" },
+      ]),
       {
         "@type": "Service",
         "provider": { "@id": ORG_ID },

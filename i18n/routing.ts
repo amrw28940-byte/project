@@ -58,6 +58,7 @@ export const PATHNAMES = {
     ru: "/portfolio",
   },
   "/blog": "/blog",
+  "/audit": "/audit",
   "/blog/[slug]": "/blog/[slug]",
   "/services/nextjs": {
     ar: "/services/nextjs",

@@ -1,0 +1,415 @@
+import type { AuditReport, CategoryScore, Issue, PageFacts, PageReport, SiteFacts } from "./types";
+import { assertPublicUrl, fetchPage, fetchText, normalizeUrl } from "./http";
+import { buildPageFacts } from "./facts";
+import { isAssetHref } from "./html";
+import { n, pageIssues, pl, siteIssues } from "./checks";
+
+const AI_BOTS = [
+  "gptbot", "oai-searchbot", "chatgpt-user", "claudeBot".toLowerCase(), "claude-web", "anthropic-ai",
+  "perplexitybot", "perplexity-user", "google-extended", "ccbot", "bingbot", "applebot-extended",
+  "meta-externalagent", "amazonbot", "youbot", "bytespider", "cohere-ai", "diffbot", "timpibot",
+];
+
+const PAGE_LIMIT = 6;
+const LINK_SAMPLE = 6;
+
+export type AuditOptions = { maxPages?: number; timeoutMs?: number };
+
+export async function runAudit(input: string, options: AuditOptions = {}): Promise<AuditReport> {
+  const started = Date.now();
+  const maxPages = Math.max(1, Math.min(options.maxPages ?? PAGE_LIMIT, 8));
+  const url = normalizeUrl(input);
+  if (!url) throw new Error("العنوان اللي كتبته مش شكل رابط صحيح. اكتب زي example.com");
+
+  const guard = await assertPublicUrl(url);
+  if (guard) throw new Error(guard);
+
+  const home = await fetchPage(url, { timeoutMs: options.timeoutMs ?? 12_000 });
+  if (!home.ok && !home.body) {
+    const reason = home.error ?? `السيرفر رد بكود ${home.status ?? "غير معروف"}`;
+    throw new Error(`${reason} اتأكد إن الموقع فاتح للزوار وإن الرابط صح.`);
+  }
+
+  const finalUrl = new URL(home.finalUrl);
+  const origin = `${finalUrl.protocol}//${finalUrl.host}`;
+  const siteHost = finalUrl.hostname.replace(/^www\./, "");
+
+  const homeFacts = buildPageFacts(url.toString(), home);
+
+  const [robots, llms] = await Promise.all([loadRobots(origin), loadLlms(origin)]);
+  const sitemap = await loadSitemap(origin, robots.sitemapLines);
+
+  const site: SiteFacts = {
+    origin,
+    homeUrl: home.finalUrl,
+    https: finalUrl.protocol === "https:",
+    robots,
+    sitemap,
+    llmsTxt: llms,
+    compression: home.encoding ?? null,
+    cacheControl: home.headers["cache-control"] ?? null,
+    server: home.headers["server"] ?? null,
+    hsts: Boolean(home.headers["strict-transport-security"]),
+    cdn: detectCdn(home.headers),
+    httpToHttps: home.redirects.some((hop) => hop.from.startsWith("http://") && hop.to.startsWith("https://")) ? true : null,
+    hreflang: homeFacts.hreflangLinks,
+  };
+
+  const targetUrls = pickPages(homeFacts, home.finalUrl, sitemap.urls ?? [], maxPages);
+  const pageFacts: PageFacts[] = [homeFacts];
+  const rest = await mapLimit(targetUrls, 3, async (target) => {
+    // Secondary pages get a tighter budget so a slow site cannot run past the function limit.
+    const result = await fetchPage(new URL(target), { timeoutMs: 9_000 });
+    return buildPageFacts(target, result);
+  });
+  pageFacts.push(...rest);
+
+  const linkSample = await checkLinks(homeFacts, home.finalUrl);
+  const titles = pageFacts.map((page) => ({ url: page.finalUrl, title: page.title?.trim() ?? null }));
+  const descriptions = pageFacts.map((page) => ({ url: page.finalUrl, description: page.metaDescription?.trim() ?? null }));
+
+  const pages: PageReport[] = pageFacts.map((facts, index) => {
+    const issues = pageIssues(facts, {
+      siteHost,
+      auditedTitles: titles,
+      auditedDescriptions: descriptions,
+      brokenLinks: index === 0 ? linkSample.broken : [],
+      linksChecked: index === 0 ? linkSample.checked : 0,
+    });
+    return {
+      url: facts.requestedUrl,
+      finalUrl: facts.finalUrl,
+      label: pageLabel(facts, index),
+      ok: facts.ok,
+      httpStatus: facts.httpStatus,
+      ttfbMs: facts.ttfbMs,
+      htmlBytes: facts.htmlBytes,
+      wordCount: facts.wordCount,
+      issues,
+      notes: pageNotes(facts),
+    };
+  });
+
+  const anyPageOk = pages.some((page) => page.ok);
+  const siteLevelIssues = siteIssues(site);
+  const allIssues = [...pages.flatMap((page) => page.issues), ...siteLevelIssues];
+  const empty: CategoryScore = { score: null, pass: 0, warn: 0, fail: 0, skip: 0, checked: 0 };
+  const seo = anyPageOk ? scoreOf(allIssues.filter((i) => i.category === "seo")) : empty;
+  const speed = anyPageOk ? scoreOf(allIssues.filter((i) => i.category === "speed")) : empty;
+  const ai = anyPageOk ? scoreOf(allIssues.filter((i) => i.category === "ai")) : empty;
+  const overall = weightedOverall({ seo, speed, ai });
+
+  const counts = {
+    fail: allIssues.filter((i) => i.status === "fail").length,
+    warn: allIssues.filter((i) => i.status === "warn").length,
+    pass: allIssues.filter((i) => i.status === "pass").length,
+    skip: allIssues.filter((i) => i.status === "skip").length,
+  };
+
+  const limits = buildLimits(pages, site, pageFacts);
+  if (!anyPageOk) limits.unshift(blockedNote(pages[0]));
+
+  return {
+    requestedUrl: url.toString(),
+    siteUrl: home.finalUrl,
+    host: siteHost,
+    fetchedAt: new Date().toISOString(),
+    durationMs: Date.now() - started,
+    scores: { overall, seo, speed, ai },
+    counts,
+    pages,
+    site,
+    siteIssues: siteLevelIssues,
+    priorities: prioritiesOf(allIssues),
+    limits,
+    headline: anyPageOk ? headlineOf(overall, counts) : "مقدرناش نفحص الموقع ده، والسبب مكتوب تحت.",
+  };
+}
+
+function blockedNote(page: PageReport): string {
+  const status = page.httpStatus;
+  if (status === 401 || status === 403) {
+    return `الموقع رفض طلب الفحص (كود ${status}). ده بيحصل لما يكون فيه حماية من البوتات زي Cloudflare. جرّب تفتح الموقع من متصفحك: لو فتح عادي، يبقى الحماية دي بتمنع كمان الزواحف والمساعدات الذكية اللي بتقرا الموقع، وده في حد ذاته حاجة تستاهل مراجعة.`;
+  }
+  if (status === 429) return "الموقع رد بكود 429 (طلبات كتير)، فمعرفناش نكمّل. جرّب تاني بعد شوية.";
+  if (status === 503) return "الموقع رد بكود 503 (الخدمة مش متاحة دلوقتي)، فمعرفناش نقرا الصفحة.";
+  return page.notes[0] ?? "مقدرناش نقرا الصفحة الرئيسية.";
+}
+
+function detectCdn(headers: Record<string, string>): string | null {
+  if (headers["cf-ray"]) return "Cloudflare";
+  if (headers["x-vercel-id"]) return "Vercel";
+  if (headers["x-amz-cf-id"]) return "Amazon CloudFront";
+  if (headers["x-fastly-request-id"]) return "Fastly";
+  if (headers["x-azure-ref"]) return "Azure";
+  if (headers["x-nf-request-id"]) return "Netlify";
+  return headers["server"] ?? null;
+}
+
+async function loadRobots(origin: string): Promise<SiteFacts["robots"]> {
+  const url = `${origin}/robots.txt`;
+  const result = await fetchText(new URL(url), 8_000);
+  const found = result.ok && /user-agent/i.test(result.body);
+  if (!found) {
+    return { found: false, url, status: result.status, sitemapLines: [], blockedBots: [], blocksEverything: false };
+  }
+  const lines = result.body.split(/\r?\n/).map((line) => line.replace(/#.*$/, "").trim()).filter(Boolean);
+  const sitemapLines = lines.filter((line) => /^sitemap:/i.test(line)).map((line) => line.replace(/^sitemap:\s*/i, ""));
+  const groups: { agents: string[]; rules: { type: string; path: string }[] }[] = [];
+  let current: { agents: string[]; rules: { type: string; path: string }[] } | null = null;
+  for (const line of lines) {
+    const [rawKey, ...rest] = line.split(":");
+    const key = rawKey.trim().toLowerCase();
+    const value = rest.join(":").trim();
+    if (key === "user-agent") {
+      if (!current || current.rules.length) {
+        current = { agents: [], rules: [] };
+        groups.push(current);
+      }
+      current.agents.push(value.toLowerCase());
+    } else if ((key === "disallow" || key === "allow") && current) {
+      current.rules.push({ type: key, path: value });
+    }
+  }
+  const blockedBots: { bot: string; rule: string }[] = [];
+  for (const group of groups) {
+    for (const agent of group.agents) {
+      const bot = AI_BOTS.find((name) => agent === name || agent.startsWith(name));
+      if (!bot) continue;
+      const blocksAll = group.rules.some((rule) => rule.type === "disallow" && (rule.path === "/" || rule.path === "/*"));
+      if (blocksAll) blockedBots.push({ bot: agent, rule: `Disallow: ${group.rules.find((r) => r.type === "disallow" && (r.path === "/" || r.path === "/*"))?.path}` });
+    }
+  }
+  const starGroup = groups.find((group) => group.agents.includes("*"));
+  const blocksEverything = Boolean(starGroup?.rules.some((rule) => rule.type === "disallow" && (rule.path === "/" || rule.path === "/*")));
+  return { found: true, url, status: result.status, sitemapLines, blockedBots, blocksEverything };
+}
+
+async function loadSitemap(origin: string, declared: string[]): Promise<SiteFacts["sitemap"]> {
+  const candidates = [...declared, `${origin}/sitemap.xml`, `${origin}/sitemap_index.xml`];
+  for (const candidate of candidates) {
+    let target: URL;
+    try {
+      target = new URL(candidate, origin);
+    } catch {
+      continue;
+    }
+    if (target.origin !== new URL(origin).origin) continue;
+    const result = await fetchText(target, 8_000);
+    if (!result.ok || !/<(?:urlset|sitemapindex)/i.test(result.body)) continue;
+    const isIndex = /<sitemapindex/i.test(result.body);
+    let urls = extractLocs(result.body);
+    if (isIndex && urls.length) {
+      const first = await fetchText(new URL(urls[0]), 8_000);
+      if (first.ok) urls = extractLocs(first.body);
+    }
+    return {
+      found: true,
+      url: target.toString(),
+      status: result.status,
+      isIndex,
+      urlCount: urls.length,
+      hasLastmod: /<lastmod>/i.test(result.body),
+      urls,
+    };
+  }
+  return { found: false, url: `${origin}/sitemap.xml`, status: null, isIndex: false, urlCount: 0, hasLastmod: false };
+}
+
+function extractLocs(xml: string): string[] {
+  const out: string[] = [];
+  const re = /<loc>\s*([^<\s]+)\s*<\/loc>/gi;
+  let match: RegExpExecArray | null;
+  while ((match = re.exec(xml))) out.push(match[1].replace(/&amp;/g, "&"));
+  return out;
+}
+
+async function loadLlms(origin: string): Promise<SiteFacts["llmsTxt"]> {
+  const url = `${origin}/llms.txt`;
+  const result = await fetchText(new URL(url), 8_000);
+  const found = result.ok && result.body.trim().length > 0 && !/^\s*<!doctype html/i.test(result.body);
+  if (!found) return { found: false, url, status: result.status, bytes: 0, hasTitle: false, linkCount: 0 };
+  const linkCount = (result.body.match(/\[[^\]]+\]\([^)]+\)/g) ?? []).length;
+  return { found: true, url, status: result.status, bytes: result.htmlBytes, hasTitle: /^#\s+\S/m.test(result.body), linkCount };
+}
+
+const IMPORTANT_HINTS = [
+  "about", "contact", "services", "service", "pricing", "price", "blog", "products", "product", "shop",
+  "portfolio", "work", "team", "faq", "اتصل", "تواصل", "خدمات", "من-نحن", "اسعار", "أسعار", "مدونة", "اعمال",
+];
+
+function pickPages(home: PageFacts, homeUrl: string, sitemapUrls: string[], limit: number): string[] {
+  const homeHost = new URL(homeUrl).hostname.replace(/^www\./, "");
+  const homePath = new URL(homeUrl).pathname.replace(/\/+$/, "");
+  const homeLocale = /^\/[a-z]{2}(?:\/|$)/.test(homePath) ? homePath.split("/")[1] : "";
+  const candidates = new Map<string, number>();
+  const seenPaths = new Set<string>();
+  const isLocale = (value: string) => /^[a-z]{2}$/.test(value);
+
+  const consider = (rawUrl: string, bonus: number) => {
+    let parsed: URL;
+    try {
+      parsed = new URL(rawUrl, homeUrl);
+    } catch {
+      return;
+    }
+    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return;
+    if (parsed.hostname.replace(/^www\./, "") !== homeHost) return;
+    if (isAssetHref(parsed.pathname)) return;
+    parsed.hash = "";
+    parsed.search = "";
+    const path = parsed.pathname.replace(/\/+$/, "") || "/";
+    if (path === (homePath || "/")) return;
+    if (/^\/(?:tag|tags|author|search|page)\b/i.test(path)) return;
+    if (/\/(?:tag|tags|author|page)\//i.test(path)) return;
+    const segments = path.split("/").filter(Boolean);
+    if (segments.length > 3) return;
+    const locale = isLocale(segments[0]) ? segments[0] : "";
+    const bare = (locale ? `/${segments.slice(1).join("/")}` : path).toLowerCase();
+    if (seenPaths.has(bare)) return;
+    let score = bonus - segments.length;
+    if (locale && locale === homeLocale) score += 3;
+    const lower = path.toLowerCase();
+    if (IMPORTANT_HINTS.some((hint) => lower.includes(hint))) score += 6;
+    const key = parsed.toString();
+    if (!candidates.has(key) || candidates.get(key)! < score) candidates.set(key, score);
+    seenPaths.add(bare);
+  };
+
+  for (const [index, url] of sitemapUrls.entries()) consider(url, 8 - Math.min(index, 6) * 0.1);
+  for (const link of home.internalLinkList) consider(link, 6);
+
+  const sorted = [...candidates.entries()].sort((a, b) => b[1] - a[1]);
+  const chosen: string[] = [];
+  const otherLocales = new Set<string>();
+  for (const [url] of sorted) {
+    if (chosen.length >= Math.max(0, limit - 1)) break;
+    const segments = new URL(url).pathname.split("/").filter(Boolean);
+    const locale = isLocale(segments[0] ?? "") ? segments[0] : "";
+    if (locale && locale !== homeLocale) {
+      if (otherLocales.has(locale)) continue;
+      otherLocales.add(locale);
+    }
+    chosen.push(url);
+  }
+  return chosen;
+}
+
+function pageNotes(facts: PageFacts): string[] {
+  const notes: string[] = [];
+  if (!facts.ok) notes.push(facts.error ?? `الصفحة ردّت بكود ${facts.httpStatus ?? "غير معروف"}.`);
+  if (facts.redirects.length) {
+    const first = facts.redirects[0];
+    notes.push(`الرابط بيحوّل: ${first.from} ← ${first.to} (${facts.redirects.length} تحويل).`);
+  }
+  return notes;
+}
+
+function pageLabel(facts: PageFacts, index: number): string {
+  if (index === 0) return "الصفحة الرئيسية";
+  try {
+    const path = new URL(facts.finalUrl).pathname.replace(/\/+$/, "");
+    return path === "" ? "صفحة" : path;
+  } catch {
+    return "صفحة";
+  }
+}
+
+async function checkLinks(home: PageFacts, homeUrl: string): Promise<{ checked: number; broken: { url: string; status: number | null }[] }> {
+  const host = new URL(homeUrl).hostname.replace(/^www\./, "");
+  const targets: string[] = [];
+  for (const anchor of home.internalLinkList) {
+    let parsed: URL;
+    try {
+      parsed = new URL(anchor, homeUrl);
+    } catch {
+      continue;
+    }
+    if (parsed.hostname.replace(/^www\./, "") !== host) continue;
+    if (isAssetHref(parsed.pathname)) continue;
+    const href = parsed.toString();
+    if (!targets.includes(href)) targets.push(href);
+    if (targets.length >= LINK_SAMPLE) break;
+  }
+  const broken: { url: string; status: number | null }[] = [];
+  await mapLimit(targets, 3, async (target) => {
+    const result = await fetchPage(new URL(target), { timeoutMs: 6_000 });
+    if (!result.ok) broken.push({ url: target, status: result.status });
+    return null;
+  });
+  return { checked: targets.length, broken };
+}
+
+async function mapLimit<T, R>(items: T[], limit: number, worker: (item: T) => Promise<R>): Promise<R[]> {
+  const out: R[] = new Array(items.length);
+  let cursor = 0;
+  const runners = Array.from({ length: Math.min(limit, items.length) }, async () => {
+    for (;;) {
+      const index = cursor++;
+      if (index >= items.length) return;
+      out[index] = await worker(items[index]);
+    }
+  });
+  await Promise.all(runners);
+  return out;
+}
+
+function scoreOf(issues: Issue[]): CategoryScore {
+  let pass = 0, warn = 0, fail = 0, skip = 0, earned = 0, possible = 0;
+  for (const issue of issues) {
+    if (issue.status === "skip" || issue.weight <= 0) { skip += 1; continue; }
+    possible += issue.weight;
+    if (issue.status === "pass") { pass += 1; earned += issue.weight; }
+    else if (issue.status === "warn") { warn += 1; earned += issue.weight * 0.5; }
+    else { fail += 1; }
+  }
+  return { score: possible ? Math.round((earned / possible) * 100) : null, pass, warn, fail, skip, checked: pass + warn + fail };
+}
+
+function weightedOverall(scores: { seo: CategoryScore; speed: CategoryScore; ai: CategoryScore }): number | null {
+  const parts: { score: number; weight: number }[] = [];
+  if (scores.seo.score !== null) parts.push({ score: scores.seo.score, weight: 0.35 });
+  if (scores.speed.score !== null) parts.push({ score: scores.speed.score, weight: 0.25 });
+  if (scores.ai.score !== null) parts.push({ score: scores.ai.score, weight: 0.4 });
+  if (!parts.length) return null;
+  const total = parts.reduce((sum, part) => sum + part.weight, 0);
+  return Math.round(parts.reduce((sum, part) => sum + part.score * part.weight, 0) / total);
+}
+
+function prioritiesOf(issues: Issue[]): AuditReport["priorities"] {
+  const seen = new Set<string>();
+  return issues
+    .filter((issue) => issue.status === "fail" || issue.status === "warn")
+    .sort((a, b) => (b.status === "fail" ? b.weight : b.weight * 0.5) - (a.status === "fail" ? a.weight : a.weight * 0.5))
+    .filter((issue) => {
+      if (seen.has(issue.id)) return false;
+      seen.add(issue.id);
+      return true;
+    })
+    .slice(0, 6)
+    .map((issue) => ({ title: issue.title, detail: issue.detail, fix: issue.fix, category: issue.category }));
+}
+
+function headlineOf(overall: number | null, counts: AuditReport["counts"]): string {
+  const problems = pl(counts.fail, { one: "مشكلة واحدة محتاجة شغل", two: "مشكلتين محتاجين شغل", few: "مشاكل محتاجة شغل", many: "مشكلة محتاجة شغل" });
+  const notes = pl(counts.warn, { one: "ملاحظة صغيرة", two: "ملاحظتين صغيرين", few: "ملاحظات صغيرة", many: "ملاحظة صغيرة" });
+  if (overall === null) return "معرفناش نكمّل الفحص على الموقع ده.";
+  if (overall >= 85) return `الموقع في حالة كويسة (${n(overall)} من 100). فاضل ${notes} بس.`;
+  if (overall >= 65) return `الأساسيات موجودة (${n(overall)} من 100)، بس فيه ${problems} و${notes}.`;
+  if (overall >= 40) return `الموقع محتاج شغل (${n(overall)} من 100). فيه ${problems} بتأثر على الظهور في البحث وفي إجابات الذكاء الاصطناعي.`;
+  return `الموقع بيخسر كتير (${n(overall)} من 100). فيه ${problems} أساسية لازم تتظبط الأول.`;
+}
+
+function buildLimits(pages: PageReport[], site: SiteFacts, facts: PageFacts[]): string[] {
+  const limits = [
+    "الفحص بيقرا الصفحة من غير ما ينفّذ جافاسكريبت، وده نفس اللي بيشوفه معظم زواحف الذكاء الاصطناعي. لو المحتوى بيظهر بعد التحميل، بنقول كده في التقرير.",
+    "قياسات السرعة من عند سيرفر الفحص، مش من جهاز زائر حقيقي. مفيش عندنا بيانات Core Web Vitals من مستخدمين فعليين.",
+    "بنفحص الصفحة الرئيسية وخمس صفحات مهمة بس، مش الموقع كله.",
+  ];
+  const blocked = pages.filter((page) => !page.ok);
+  if (blocked.length) limits.push(`${n(blocked.length)} صفحة مردّتش بشكل سليم، ودي مسجّلة في التقرير بدل ما نخمّن محتواها.`);
+  if (!site.sitemap.found) limits.push("مفيش sitemap، فاخترنا الصفحات من روابط الصفحة الرئيسية.");
+  const externalSkipped = facts.reduce((sum, fact) => sum + (fact.externalLinks ?? 0), 0);
+  void externalSkipped;
+  return limits;
+}

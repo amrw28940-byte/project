@@ -294,7 +294,7 @@ const makePortableText = (locale: Locale, t: T, categories: Record<string, { val
       return (
         <div
           className="my-8 w-full overflow-x-auto custom-html-content"
-          dangerouslySetInnerHTML={{ __html: demoteH1(value.html) }}
+          dangerouslySetInnerHTML={{ __html: forceWebp(localizeRootLinks(demoteH1(value.html), locale)) }}
         />
       );
     },

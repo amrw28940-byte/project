@@ -3,7 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { LOCALES, type Locale } from "@/i18n/routing";
 import { i18nAlternates, localizedPath } from "@/i18n/seo";
 import { CONTACT_EMAIL, INTL_PHONE, OWNER_CITY, OWNER_NAME } from "@/lib/nav";
-import { SITE_NAME, absoluteUrl, stripBrandSuffix } from "@/lib/site";
+import { SITE_NAME, absoluteUrl } from "@/lib/site";
 import LegalPage from "@/components/LegalPage";
 import JsonLd from "@/components/JsonLd";
 import { WEBSITE_ID, breadcrumbNode } from "@/lib/schema";
@@ -17,9 +17,9 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/legal">)
   const locale = (await params).locale as Locale;
   const t = await getTranslations({ locale, namespace: "Legal" });
   const { alternates, openGraph } = i18nAlternates(locale, "/legal");
-  // The H1 is the full branded string; the layout already appends the brand, so the tab
-  // title drops it instead of stacking it twice.
-  const metaTitle = stripBrandSuffix(t("title"));
+  // The H1 uses the full branded string and the layout appends the brand again, so the
+  // tab title keeps only the leading segment ("Privacy policy"), which is distinct and clean.
+  const metaTitle = t("title").split(" | ")[0];
   return { title: metaTitle, description: t("metaDescription"), alternates, openGraph: { ...openGraph, title: metaTitle } };
 }
 

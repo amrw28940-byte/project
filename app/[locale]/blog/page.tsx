@@ -5,7 +5,7 @@ import { shortAlt } from "@/lib/alt";
 import { client, urlFor } from "@/sanity/lib/client";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { SITE_NAME, SITE_URL, absoluteUrl } from "@/lib/site";
-import { LOCALES, OG_LOCALE, type Locale } from "@/i18n/routing";
+import { DEFAULT_LOCALE, LOCALES, OG_LOCALE, type Locale } from "@/i18n/routing";
 import { CATEGORY_FIELD, DATE_FIELD, LANG_FILTER, POST_DATE, blogLocales, categoryLabel, formatDate, postPath } from "@/lib/blog";
 import { ORG_ID, WEBSITE_ID, breadcrumbNode } from "@/lib/schema";
 import JsonLd from "@/components/JsonLd";
@@ -25,7 +25,9 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/blog">):
   const t = await getTranslations({ locale, namespace: "BlogPage" });
   const available = await blogLocales();
   const languages =
-    available.length > 1 ? Object.fromEntries(available.map((l) => [l, `/${l}/blog`])) : undefined;
+    available.length > 1
+      ? { ...Object.fromEntries(available.map((l) => [l, `/${l}/blog`])), "x-default": `/${DEFAULT_LOCALE}/blog` }
+      : undefined;
   return {
     title: t("metaTitle"),
     description: t("metaDescription"),

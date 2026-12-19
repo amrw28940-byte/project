@@ -116,7 +116,7 @@ export default function UAEDesignClient() {
       badge: "العاصمة الاتحادية ومركز الشركات الكبرى والصناعة",
       title: "تطوير مواقع المؤسسات، الشركات القابضة، والمصانع في أبوظبي والعين",
       description:
-        "تمثل العاصمة أبوظبي ومدينة العين الثقل الاقتصادي والمؤسسي والصناعي الأكبر في دولة الإمارات. تتمركز في جزيرة الماريه (سوق أبوظبي العالمي ADGM)، جزيرة الريم، شارع الكورنيش، والخالدية كبرى الشركات الاستثمارية والخدمية والطبية، بينما تضم منطقة مصفح ومدينة خليفة الصناعية (كيزاد KIZAD) القلاع الصناعية وشركات الطاقة والمقاولات. نبتكر لشركات أبوظبي منصات رقمية رصينة عالية الأمان تليق بالتعاملات الحكومية والمؤسسية.",
+        "تمثل العاصمة أبوظبي ومدينة العين الثقل الاقتصادي والمؤسسي والصناعي الأكبر في دولة الإمارات. تتمركز في جزيرة الماريه (سوق أبوظبي العالمي ADGM)، جزيرة الريم، شارع الكورنيش، والخالدية كبرى الشركات الاستثمارية والخدمية والطبية. بينما تضم منطقة مصفح ومدينة خليفة الصناعية (كيزاد KIZAD) القلاع الصناعية وشركات الطاقة والمقاولات. نبتكر لشركات أبوظبي منصات رقمية رصينة عالية الأمان تليق بالتعاملات الحكومية والمؤسسية.",
       areas: [
         "جزيرة الماريه ADGM",
         "جزيرة الريم والسعديات",
@@ -134,7 +134,7 @@ export default function UAEDesignClient() {
       badge: "عاصمة الثقافة والصناعة والتجارة النشطة",
       title: "تصميم مواقع الشركات، المصانع، والمتاجر الإلكترونية في الشارقة",
       description:
-        "تتميز إمارة الشارقة بتنوعها الاقتصادي الكبير؛ من المناطق التجارية والسكنية الراقية في المجاز، الخان، القاسمية، النهدة، والجادة في مويلح، إلى المناطق الصناعية الضخمة (الصناعية 1 إلى 18) والمنطقة الحرة في الحمرية ومطار الشارقة (SAIF Zone). نساعد المصانع، شركات الاستيراد والتصدير، المراكز التعليمية، والمتاجر في الشارقة على بناء مواقع إلكترونية قوية تجذب العملاء من كافة أنحاء الإمارات.",
+        "تتميز إمارة الشارقة بتنوعها الاقتصادي الكبير. من المناطق التجارية والسكنية الراقية في المجاز، الخان، القاسمية، النهدة، والجادة في مويلح، إلى المناطق الصناعية الضخمة (الصناعية 1 إلى 18) والمنطقة الحرة في الحمرية ومطار الشارقة (SAIF Zone). نساعد المصانع، شركات الاستيراد والتصدير، المراكز التعليمية، والمتاجر في الشارقة على بناء مواقع إلكترونية قوية تجذب العملاء من كافة أنحاء الإمارات.",
       areas: [
         "واجهة المجاز والخان",
         "منطقة مويلح والجادة",
@@ -152,7 +152,7 @@ export default function UAEDesignClient() {
       badge: "نمو تجاري وصناعي متسارع وبيئة جاذبة للأعمال",
       title: "تصميم مواقع الكترونية ومتاجر رقمية في عجمان وأم القيوين",
       description:
-        "تشهد إمارة عجمان وأم القيوين نمواً متسارعاً بفضل التسهيلات الاستثمارية في منطقة عجمان الحرة (AFZ)، والمناطق الصناعية والتجارية في الجرف، النعيمية، الراشدية، والروضة. نصمم للشركات الناشئة، مصانع الأزياء والعبايات، شركات المقاولات، والوسطاء العقاريين في عجمان وأم القيوين مواقع إلكترونية ومتاجر احترافية بتكلفة مدروسة وعائد استثماري مرتفع جداً.",
+        "تشهد إمارة عجمان وأم القيوين نمواً متسارعاً بفضل التسهيلات الاستثمارية في منطقة عجمان الحرة (AFZ). والمناطق الصناعية والتجارية في الجرف، النعيمية، الراشدية، والروضة. نصمم للشركات الناشئة، مصانع الأزياء والعبايات، شركات المقاولات، والوسطاء العقاريين في عجمان وأم القيوين مواقع إلكترونية ومتاجر احترافية بتكلفة مدروسة وعائد استثماري مرتفع جداً.",
       areas: [
         "كورنيش عجمان",
         "منطقة الجرف الصناعية والتجارية",
@@ -170,7 +170,7 @@ export default function UAEDesignClient() {
       badge: "السياحة الفاخرة، الصناعة، والخدمات البحرية",
       title: "تصميم مواقع الشركات والمنتجعات والمصانع في رأس الخيمة والفجيرة",
       description:
-        "تجمع رأس الخيمة والفجيرة بين النهضة السياحية والعقارية العالمية في جزيرة المرجان وقرية الحمرا والفقيت، وبين القوة الصناعية واللوجستية في هيئة مناطق رأس الخيمة الاقتصادية (RAKEZ) وميناء الفجيرة البحري. نطور للمنشآت السياحية، الشركات الصناعية، وشركات الشحن والخدمات البحرية في الإمارات الشمالية والساحل الشرقي مواقع إلكترونية عالمية المستوى.",
+        "تجمع رأس الخيمة والفجيرة بين النهضة السياحية والعقارية العالمية في جزيرة المرجان وقرية الحمرا والفقيت. وبين القوة الصناعية واللوجستية في هيئة مناطق رأس الخيمة الاقتصادية (RAKEZ) وميناء الفجيرة البحري. نطور للمنشآت السياحية، الشركات الصناعية، وشركات الشحن والخدمات البحرية في الإمارات الشمالية والساحل الشرقي مواقع إلكترونية عالمية المستوى.",
       areas: [
         "جزيرة المرجان برأس الخيمة",
         "قرية الحمرا وميناء العرب",
@@ -339,7 +339,7 @@ export default function UAEDesignClient() {
       goalTitle: "أريد جذب مستثمرين وعملاء لشركة عقارية أو خدمية في دبي وأبوظبي",
       recommendedSolution: "منصة مؤسسية/عقارية ثنائية اللغة بـ Next.js مع صفحات هبوط عالية التحويل",
       whyThisWorks:
-        "المستثمر في الإمارات يبحث باللغتين العربية والإنجليزية، ويقارن بين عدة شركات في ثوانٍ. هذا الحل يمنحك موقعاً يفتح فوراً، يعرض مشاريعك بفخامة، ويلتقط بيانات العملاء المحتملين (Leads) مباشرة إلى الواتساب والـ CRM.",
+        "المستثمر في الإمارات يبحث باللغتين العربية والإنجليزية. ويقارن بين عدة شركات في ثوانٍ. هذا الحل يمنحك موقعاً يفتح فوراً، يعرض مشاريعك بفخامة، ويلتقط بيانات العملاء المحتملين (Leads) مباشرة إلى الواتساب والـ CRM.",
       keyDeliverables: [
         "واجهة فاخرة ثنائية اللغة (عربي / إنجليزي) متوافقة 100% مع الجوال",
         "فلاتر بحث ذكية للمشاريع أو الخدمات مع نماذج تسجيل اهتمام سريعة",
@@ -363,7 +363,7 @@ export default function UAEDesignClient() {
       goalTitle: "لدي شركة تأجير سيارات / يخوت / سياحة / عيادة في الإمارات وأريد حجوزات يومية",
       recommendedSolution: "موقع حجز تفاعلي سريع مع كتالوج عروض وربط مباشر بالواتساب والدفع",
       whyThisWorks:
-        "السياح والمقيمون في الإمارات يتخذون قرار الحجز عبر الجوال بسرعة؛ لذا نصمم لك موقعاً يستعرض أسطول السيارات أو اليخوت أو خدمات العيادة بالأسعار والصور الحقيقية مع حجز فوري في خطوة واحدة.",
+        "السياح والمقيمون في الإمارات يتخذون قرار الحجز عبر الجوال بسرعة. لذا نصمم لك موقعاً يستعرض أسطول السيارات أو اليخوت أو خدمات العيادة بالأسعار والصور الحقيقية مع حجز فوري في خطوة واحدة.",
       keyDeliverables: [
         "كتالوج تفاعلي منظم مع إمكانية الحجز بالتاريخ أو التواصل الفوري",
         "دعم تعدد اللغات والعملات (درهم، دولار، يورو، ريال) للزوار الدوليين",
@@ -400,7 +400,7 @@ export default function UAEDesignClient() {
       title: "برمجة خاصة بتقنية Next.js & React",
       subtitle: "المعيار الذهبي للشركات والمنصات الطموحة في دبي والإمارات الباحثة عن السرعة والـ SEO",
       description:
-        "في سوق تنافسي عالمي مثل الإمارات، تمنحك تقنية Next.js تفوقاً تقنياً كاسحاً. يتم توليد الصفحات من السيرفر مباشرة (SSR) مما يضمن فتح الموقع في أجزاء من الثانية، ويمنح عناكب جوجل قراءة فورية لمحتواك العربي والإنجليزي لتتصدر نتائج البحث.",
+        "في سوق تنافسي عالمي مثل الإمارات، تمنحك تقنية Next.js تفوقاً تقنياً كاسحاً. يتم توليد الصفحات من السيرفر مباشرة (SSR) مما يضمن فتح الموقع في أجزاء من الثانية. ويمنح عناكب جوجل قراءة فورية لمحتواك العربي والإنجليزي لتتصدر نتائج البحث.",
       advantages: [
         "سرعة تحميل قياسية (99/100) على Google PageSpeed Insights",
         "أمان سيبراني مطلق ضد الثغرات الشائعة في المنصات التقليدية",
@@ -455,7 +455,7 @@ export default function UAEDesignClient() {
     {
       name: "السياحة وتأجير السيارات واليخوت",
       title: "تصميم مواقع تأجير السيارات، اليخوت، والفنادق والسياحة في الإمارات",
-      desc: "نبتكر لشركات تأجير السيارات الفارهة والاقتصادية، شركات تأجير اليخوت في دبي مارينا وأبوظبي، وشركات السياحة والسفاري منصات حجز عصرية سريعة تزيد من الحجوزات المباشرة وتوفر عمولات الوسطاء.",
+      desc: "نبتكر لشركات تأجير السيارات الفارهة والاقتصادية، شركات تأجير اليخوت في دبي مارينا وأبوظبي. وشركات السياحة والسفاري منصات حجز عصرية سريعة تزيد من الحجوزات المباشرة وتوفر عمولات الوسطاء.",
       deliverables: [
         "عرض أسطول السيارات أو اليخوت بالمواصفات والأسعار اليومية والأسبوعية",
         "نظام حجز سريع عبر الموقع أو طلب فوري عبر الواتساب مع تحديد الموقع",
@@ -546,7 +546,7 @@ export default function UAEDesignClient() {
     {
       num: "01",
       title: "تحليل المشروع ودراسة منافسيك في الإمارات",
-      desc: "ندرس نموذج عملك، الفئة المستهدفة في دبي أو أبوظبي أو الشارقة، ونحلل مواقع أبرز المنافسين لوضع استراتيجية تصميم وسيو تتفوق عليهم."
+      desc: "ندرس نموذج عملك، الفئة المستهدفة في دبي أو أبوظبي أو الشارقة. ونحلل مواقع أبرز المنافسين لوضع استراتيجية تصميم وسيو تتفوق عليهم."
     },
     {
       num: "02",
@@ -863,9 +863,7 @@ export default function UAEDesignClient() {
                       معمارية ثنائية ومتعددة اللغات (Arabic / English / Multi-Lang)
                     </h4>
                   </div>
-                  <p className="text-xs md:text-sm text-slate-600 font-bold leading-relaxed">
-                    نصمم واجهات مزدوجة متقنة تخاطب المواطنين والمقيمين العرب باللغة العربية (RTL)، وتخاطب الأجانب والمستثمرين الدوليين باللغة الإنجليزية (LTR) مع تهيئة سيو مستقلة لكل لغة.
-                  </p>
+                  <p className="text-xs md:text-sm text-slate-600 font-bold leading-relaxed">نصمم واجهات مزدوجة متقنة تخاطب المواطنين والمقيمين العرب باللغة العربية (RTL). وتخاطب الأجانب والمستثمرين الدوليين باللغة الإنجليزية (LTR) مع تهيئة سيو مستقلة لكل لغة.</p>
                 </div>
 
                 <div className="flex flex-col sm:flex-row items-center justify-between gap-4 bg-emerald-900 text-white p-5 rounded-2xl border-2 border-emerald-400">
@@ -877,16 +875,6 @@ export default function UAEDesignClient() {
                       تواصل معنا الآن لدراسة مشروعك وتقديم عرض فني ومالي دقيق.
                     </p>
                   </div>
-                  <a
-                    href={getWhatsappLink("مرحباً م. عمرو، أرغب في استشارة مجانية لتصميم موقع إلكتروني في الإمارات")}
-                    target="_blank"
-                    rel="noopener noreferrer nofollow"
-                    title="استشارة مجانية عبر واتساب"
-                    className="bg-white hover:bg-emerald-50 text-slate-900 font-black text-xs md:text-sm px-6 py-3.5 rounded-xl whitespace-nowrap transition-colors flex items-center gap-2 shadow-md"
-                  >
-                    <FaWhatsapp className="w-5 h-5 text-emerald-600" />
-                    <span>تواصل عبر واتساب</span>
-                  </a>
                 </div>
               </div>
             </motion.div>
@@ -896,7 +884,7 @@ export default function UAEDesignClient() {
                 {
                   icon: <FaBolt className="w-6 h-6 text-emerald-600" />,
                   title: "سرعة استثنائية تخفض تكلفة إعلانات جوجل وسوشيال ميديا",
-                  desc: "تكلفة النقرة الإعلانية (CPC) في الإمارات مرتفعة؛ لذلك نبني موقعك بتقنية Next.js ليفتح في أقل من ثانية واحدة، مما يمنع ارتداد الزوار ويضاعف العائد من ميزانيتك الإعلانية."
+                  desc: "تكلفة النقرة الإعلانية (CPC) في الإمارات مرتفعة. لذلك نبني موقعك بتقنية Next.js ليفتح في أقل من ثانية واحدة، مما يمنع ارتداد الزوار ويضاعف العائد من ميزانيتك الإعلانية."
                 },
                 {
                   icon: <FaSearchDollar className="w-6 h-6 text-emerald-600" />,
@@ -996,16 +984,6 @@ export default function UAEDesignClient() {
                   </ul>
                 </div>
 
-                <a
-                  href={getWhatsappLink(`مرحباً م. عمرو، أرغب في طلب خدمة (${srv.title}) في الإمارات`)}
-                  target="_blank"
-                  rel="noopener noreferrer nofollow"
-                  title={`اطلب خدمة ${srv.title}`}
-                  className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs md:text-sm py-3 px-4 rounded-xl flex items-center justify-center gap-2 shadow-md transition-colors"
-                >
-                  <FaWhatsapp className="w-4 h-4" />
-                  <span>اطلب الخدمة الآن</span>
-                </a>
               </motion.div>
             ))}
           </div>
@@ -1021,9 +999,7 @@ export default function UAEDesignClient() {
             <h2 className="text-3xl md:text-5xl font-black text-white mb-6">
               نخدم عملاءنا في <span className="text-emerald-400">دبي، أبوظبي، الشارقة، عجمان، ورأس الخيمة</span>
             </h2>
-            <p className="text-slate-300 font-bold text-base md:text-lg">
-              ندرك تماماً طبيعة الأنشطة التجارية والاستثمارية في كل إمارة ومنطقة حرة داخل دولة الإمارات، ونهيئ موقعك ليتصدر البحث في مناطقك المستهدفة:
-            </p>
+            <p className="text-slate-300 font-bold text-base md:text-lg">ندرك تماماً طبيعة الأنشطة التجارية والاستثمارية في كل إمارة ومنطقة حرة داخل دولة الإمارات. ونهيئ موقعك ليتصدر البحث في مناطقك المستهدفة:</p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 mb-10">
@@ -1098,16 +1074,6 @@ export default function UAEDesignClient() {
                   <p className="text-slate-300 text-sm font-bold mb-6 leading-relaxed">
                     احصل على خطة عمل مجانية وعرض سعر مخصص لتصميم موقعك وتصدر نتائج البحث بالعربية والإنجليزية في الإمارات.
                   </p>
-                  <a
-                    href={getWhatsappLink(`مرحباً م. عمرو، شركتي في (${uaeEmirates[activeEmirate].emirateName}) بالإمارات وأريد تصميم موقع إلكتروني`)}
-                    target="_blank"
-                    rel="noopener noreferrer nofollow"
-                    title="اطلب استشارة لإمارتك"
-                    className="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black py-3.5 px-6 rounded-xl flex items-center justify-center gap-2 transition-colors shadow-lg"
-                  >
-                    <FaWhatsapp className="w-5 h-5" />
-                    <span>تواصل معنا الآن</span>
-                  </a>
                 </div>
               </div>
             </motion.div>
@@ -1233,18 +1199,6 @@ export default function UAEDesignClient() {
                 </div>
               </div>
 
-              <a
-                href={getWhatsappLink(
-                  `مرحباً م. عمرو، قمت بتحديد مواصفات موقعي في الإمارات:\n- النوع: ${projectTypesCalc[calcProjectType].title}\n- اللغات: ${languageOptionsCalc[calcLanguage].label}\n- السيو: ${seoOptionsCalc[calcSeoLevel].label}\nأرغب في معرفة عرض السعر والتفاصيل.`
-                )}
-                target="_blank"
-                rel="noopener noreferrer nofollow"
-                title="احصل على تسعيرة هذه المواصفات عبر واتساب"
-                className="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black py-4 px-6 rounded-2xl flex items-center justify-center gap-2 transition-all shadow-lg text-sm md:text-base"
-              >
-                <FaWhatsapp className="w-6 h-6" />
-                <span>احصل على تسعيرة هذه الخطة الآن</span>
-              </a>
             </div>
           </div>
         </div>
@@ -1301,16 +1255,6 @@ export default function UAEDesignClient() {
               ))}
             </div>
 
-            <a
-              href={getWhatsappLink(`مرحباً م. عمرو، هدفي في الإمارات هو: (${uaeGoals[activeGoal].goalTitle}) وأرغب في البدء بتصميم الموقع`)}
-              target="_blank"
-              rel="noopener noreferrer nofollow"
-              title="اعتمد هذه الخطة لمشروعك"
-              className="inline-flex items-center gap-3 bg-emerald-600 hover:bg-emerald-700 text-white font-black px-8 py-4 rounded-2xl shadow-md transition-all"
-            >
-              <FaWhatsapp className="w-6 h-6" />
-              <span>ابدأ تنفيذ هذا الحل الآن عبر واتساب</span>
-            </a>
           </div>
         </div>
       </section>
@@ -1406,15 +1350,6 @@ export default function UAEDesignClient() {
                   {techStackDetails[activeTech].idealFor}
                 </p>
               </div>
-              <a
-                href={getWhatsappLink(`مرحباً م. عمرو، أريد تصميم موقع في الإمارات باستخدام (${techStackDetails[activeTech].title})`)}
-                target="_blank"
-                rel="noopener noreferrer nofollow"
-                title="اطلب هذه التقنية لموقعك"
-                className="bg-white text-slate-900 hover:bg-emerald-100 font-black px-6 py-3 rounded-xl text-sm whitespace-nowrap transition-colors"
-              >
-                اطلب هذه التقنية الآن ←
-              </a>
             </div>
           </div>
         </div>
@@ -1475,16 +1410,6 @@ export default function UAEDesignClient() {
                 ))}
               </div>
 
-              <a
-                href={getWhatsappLink(`مرحباً م. عمرو، أعمل في قطاع (${uaeSectors[activeSector].name}) بالإمارات وأريد تصميم موقع احترافي`)}
-                target="_blank"
-                rel="noopener noreferrer nofollow"
-                title="اطلب عرض سعر لقطاعك في الإمارات"
-                className="inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-black px-7 py-4 rounded-xl border-2 border-emerald-500 transition-all shadow-md"
-              >
-                <FaWhatsapp className="w-5 h-5 text-emerald-400" />
-                <span>اطلب نموذجاً وعرض سعر لقطاعك بالإمارات</span>
-              </a>
             </div>
           </div>
         </div>
@@ -1755,16 +1680,6 @@ export default function UAEDesignClient() {
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <a
-              href={getWhatsappLink("مرحباً م. عمرو، أريد البدء في تصميم موقعي الإلكتروني في الإمارات")}
-              target="_blank"
-              rel="noopener noreferrer nofollow"
-              title="تواصل عبر واتساب الآن"
-              className="w-full sm:w-auto bg-white hover:bg-emerald-50 text-slate-900 font-black text-lg md:text-xl px-10 py-5 rounded-2xl shadow-xl flex items-center justify-center gap-3 transition-transform hover:scale-105"
-            >
-              <FaWhatsapp className="w-7 h-7 text-emerald-600" />
-              <span>تواصل عبر واتساب: {displayPhone}</span>
-            </a>
 
             <Link
               href="/ar/contact"

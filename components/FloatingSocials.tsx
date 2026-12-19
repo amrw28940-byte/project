@@ -31,6 +31,8 @@ export default function FloatingSocials() {
     >
       <span aria-hidden className="absolute inset-0 animate-ping rounded-full bg-brand-400/40 [animation-duration:2.4s]" />
       <FaWhatsapp aria-hidden className="relative size-7" />
+      {/* The icon carries no anchor text, so name the link for crawlers and screen readers. */}
+      <span className="sr-only">{t("whatsapp")}</span>
     </a>
   );
 }

@@ -2,7 +2,15 @@
   "meta": {
     "title": "Contacto: consulta gratuita antes de empezar tu web",
     "description": "Contacta con Amr Salem para tu web, tienda online, landing page o proyecto SEO. Consulta gratuita por WhatsApp y un presupuesto claro a precio cerrado.",
-    "keywords": ["contacto agencia de diseño web", "contactar desarrollador web", "presupuesto diseño web", "consulta gratuita tienda online", "diseñador web whatsapp", "amr salem diseño web", "consulta seo"],
+    "keywords": [
+      "contacto agencia de diseño web",
+      "contactar desarrollador web",
+      "presupuesto diseño web",
+      "consulta gratuita tienda online",
+      "diseñador web whatsapp",
+      "amr salem diseño web",
+      "consulta seo"
+    ],
     "ogTitle": "Contacto | Empieza hoy tu proyecto digital con Amr Salem",
     "ogDescription": "Recibe una consulta técnica y de marketing gratuita y un presupuesto detallado para tu web o tienda online.",
     "schemaName": "Página de contacto – Amr Salem Digital Studio",
@@ -10,12 +18,30 @@
     "breadcrumb": "Contacto"
   },
   "faq": [
-    { "q": "¿La primera consulta y el presupuesto son totalmente gratuitos?", "a": "Sí, al 100 %. Puedes escribirnos por WhatsApp cuando quieras para hablar de tu idea o enviarnos tu web actual para revisarla. Te daremos una opinión técnica y de marketing honesta y un presupuesto detallado, gratis y sin compromiso." },
-    { "q": "¿Qué formas de pago hay cuando acordamos empezar?", "a": "Ofrecemos pagos flexibles por fases vinculados a los hitos del proyecto. Aceptamos transferencias bancarias nacionales e internacionales, InstaPay, monederos electrónicos y los medios de pago disponibles en Egipto, Arabia Saudí, Emiratos y Kuwait." },
-    { "q": "¿Seré propietario del dominio, la web y el código tras la entrega?", "a": "Por supuesto. Eres el único propietario, al 100 %, del dominio, el alojamiento, el panel y todo el código. No hay restricciones ni dependencias." },
-    { "q": "¿Y si no tengo contenido preparado ni una idea clara del diseño?", "a": "No te preocupes, ese es nuestro trabajo. En cuanto nos cuentas tu actividad, estudiamos a tu competencia, proponemos la estructura ideal y te ayudamos con los textos comerciales y la identidad visual." },
-    { "q": "¿Cumplís los plazos acordados? ¿Hay soporte después de la entrega?", "a": "Cumplir los plazos es la base de nuestro trabajo. Cada fase tiene un calendario claro y, tras el lanzamiento, ofrecemos un periodo de soporte gratuito con formación grabada y en directo para gestionar tu web fácilmente." },
-    { "q": "¿Puedo pedir artículos SEO o vídeos con IA junto con la web?", "a": "Sí. Somos un estudio digital completo: puedes pedir un paquete con diseño y desarrollo web, base SEO, landing pages y vídeos publicitarios con IA para salir al mercado con fuerza." }
+    {
+      "q": "¿La primera consulta y el presupuesto son totalmente gratuitos?",
+      "a": "Sí, al 100 %. Puedes escribirnos por WhatsApp cuando quieras para hablar de tu idea o enviarnos tu web actual para revisarla. Te daremos una opinión técnica y de marketing honesta y un presupuesto detallado, gratis y sin compromiso."
+    },
+    {
+      "q": "¿Qué formas de pago hay cuando acordamos empezar?",
+      "a": "Ofrecemos pagos flexibles por fases vinculados a los hitos del proyecto. Aceptamos transferencias bancarias nacionales e internacionales, InstaPay, monederos electrónicos y los medios de pago disponibles en Egipto, Arabia Saudí, Emiratos y Kuwait."
+    },
+    {
+      "q": "¿Seré propietario del dominio, la web y el código tras la entrega?",
+      "a": "Por supuesto. Eres el único propietario, al 100 %, del dominio, el alojamiento, el panel y todo el código. No hay restricciones ni dependencias."
+    },
+    {
+      "q": "¿Y si no tengo contenido preparado ni una idea clara del diseño?",
+      "a": "No te preocupes, ese es nuestro trabajo. En cuanto nos cuentas tu actividad, estudiamos a tu competencia, proponemos la estructura ideal y te ayudamos con los textos comerciales y la identidad visual."
+    },
+    {
+      "q": "¿Cumplís los plazos acordados? ¿Hay soporte después de la entrega?",
+      "a": "Cumplir los plazos es la base de nuestro trabajo. Cada fase tiene un calendario claro y, tras el lanzamiento, ofrecemos un periodo de soporte gratuito con formación grabada y en directo para gestionar tu web fácilmente."
+    },
+    {
+      "q": "¿Puedo pedir artículos SEO o vídeos con IA junto con la web?",
+      "a": "Sí. Somos un estudio digital completo: puedes pedir un paquete con diseño y desarrollo web, base SEO, landing pages y vídeos publicitarios con IA para salir al mercado con fuerza."
+    }
   ],
   "t": {
     "t001": "Egipto",
@@ -168,7 +194,7 @@
     "t148": "tu consulta",
     "t149": "También puedes pulsar el equipo con el que quieres hablar para abrir un chat al instante:",
     "t150": "Amplia experiencia local y regional",
-    "t151": "Trabajamos con empresas y tiendas en",
+    "t151": "Atendemos empresas y tiendas en",
     "t152": "Egipto, Arabia Saudí, Emiratos y Kuwait",
     "t153": "Elige tu país para ver las integraciones de pago y logística y las páginas dedicadas a tu mercado:",
     "t154": "Páginas dedicadas:",

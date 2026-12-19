@@ -2,7 +2,15 @@
   "meta": {
     "title": "Contact : consultation gratuite pour votre projet web",
     "description": "Contactez Amr Salem pour votre site, boutique en ligne, landing page ou projet SEO. Consultation gratuite sur WhatsApp et devis clair à prix fixe.",
-    "keywords": ["contact agence web", "contacter un développeur web", "devis création site web", "consultation gratuite boutique en ligne", "agence web whatsapp", "amr salem création de sites", "consultation référencement seo"],
+    "keywords": [
+      "contact agence web",
+      "contacter un développeur web",
+      "devis création site web",
+      "consultation gratuite boutique en ligne",
+      "agence web whatsapp",
+      "amr salem création de sites",
+      "consultation référencement seo"
+    ],
     "ogTitle": "Contact | Lancez votre projet digital dès aujourd'hui avec Amr Salem",
     "ogDescription": "Obtenez une consultation technique et marketing gratuite et un devis détaillé pour votre site ou votre boutique en ligne.",
     "schemaName": "Page contact – Amr Salem Digital Studio",
@@ -10,12 +18,30 @@
     "breadcrumb": "Contact"
   },
   "faq": [
-    { "q": "La première consultation et le devis sont-ils entièrement gratuits ?", "a": "Oui, à 100 %. Vous pouvez nous écrire sur WhatsApp à tout moment pour parler de votre projet ou nous envoyer votre site actuel pour analyse : nous vous donnons un avis technique et marketing honnête et un devis détaillé, gratuitement et sans engagement." },
-    { "q": "Quels moyens de paiement sont proposés une fois le projet validé ?", "a": "Nous proposons un paiement flexible en plusieurs fois, lié aux étapes du projet. Nous acceptons les virements bancaires locaux et internationaux, InstaPay, les portefeuilles électroniques et les moyens de paiement disponibles en Égypte, en Arabie saoudite, aux Émirats et au Koweït." },
-    { "q": "Suis-je pleinement propriétaire du nom de domaine, du site et du code après la livraison ?", "a": "Absolument. Vous êtes le seul propriétaire, à 100 %, du nom de domaine, de l'hébergement, de l'interface d'administration et de tout le code. Aucune restriction ni dépendance." },
-    { "q": "Et si je n'ai ni contenu prêt ni idée précise du site ?", "a": "Pas d'inquiétude, c'est notre rôle. Dès que vous nous présentez votre activité, nous étudions vos concurrents, proposons la structure idéale du site et vous aidons à rédiger les textes marketing et à définir l'identité visuelle." },
-    { "q": "Respectez-vous les délais convenus ? Y a-t-il un support après la livraison ?", "a": "Le respect des délais est la base de notre travail. Chaque étape a un calendrier clair et, après la mise en ligne, nous assurons une période de support gratuit avec une formation enregistrée et en direct pour gérer votre site facilement." },
-    { "q": "Puis-je commander des articles SEO ou des vidéos IA avec le site ?", "a": "Oui. Nous sommes un studio digital complet : vous pouvez commander une offre globale avec création du site, bases SEO, landing pages et vidéos publicitaires produites par IA pour un lancement à pleine puissance." }
+    {
+      "q": "La première consultation et le devis sont-ils entièrement gratuits ?",
+      "a": "Oui, à 100 %. Vous pouvez nous écrire sur WhatsApp à tout moment pour parler de votre projet ou nous envoyer votre site actuel pour analyse : nous vous donnons un avis technique et marketing honnête et un devis détaillé, gratuitement et sans engagement."
+    },
+    {
+      "q": "Quels moyens de paiement sont proposés une fois le projet validé ?",
+      "a": "Nous proposons un paiement flexible en plusieurs fois, lié aux étapes du projet. Nous acceptons les virements bancaires locaux et internationaux, InstaPay, les portefeuilles électroniques et les moyens de paiement disponibles en Égypte, en Arabie saoudite, aux Émirats et au Koweït."
+    },
+    {
+      "q": "Suis-je pleinement propriétaire du nom de domaine, du site et du code après la livraison ?",
+      "a": "Absolument. Vous êtes le seul propriétaire, à 100 %, du nom de domaine, de l'hébergement, de l'interface d'administration et de tout le code. Aucune restriction ni dépendance."
+    },
+    {
+      "q": "Et si je n'ai ni contenu prêt ni idée précise du site ?",
+      "a": "Pas d'inquiétude, c'est notre rôle. Dès que vous nous présentez votre activité, nous étudions vos concurrents, proposons la structure idéale du site et vous aidons à rédiger les textes marketing et à définir l'identité visuelle."
+    },
+    {
+      "q": "Respectez-vous les délais convenus ? Y a-t-il un support après la livraison ?",
+      "a": "Le respect des délais est la base de notre travail. Chaque étape a un calendrier clair et, après la mise en ligne, nous assurons une période de support gratuit avec une formation enregistrée et en direct pour gérer votre site facilement."
+    },
+    {
+      "q": "Puis-je commander des articles SEO ou des vidéos IA avec le site ?",
+      "a": "Oui. Nous sommes un studio digital complet : vous pouvez commander une offre globale avec création du site, bases SEO, landing pages et vidéos publicitaires produites par IA pour un lancement à pleine puissance."
+    }
   ],
   "t": {
     "t001": "Égypte",
@@ -168,8 +194,8 @@
     "t148": "votre demande",
     "t149": "Vous pouvez aussi cliquer sur le service souhaité pour ouvrir une conversation immédiate :",
     "t150": "Une large expérience locale et régionale",
-    "t151": "Nous accompagnons entreprises et boutiques en",
-    "t152": "Égypte, Arabie saoudite, aux Émirats et au Koweït",
+    "t151": "Nous servons les entreprises en",
+    "t152": "Égypte, Arabie saoudite, EAU et Koweït",
     "t153": "Choisissez votre pays pour découvrir les intégrations de paiement et de logistique et les pages dédiées à votre marché :",
     "t154": "Pages dédiées :",
     "t155": "Demander un devis pour votre projet",

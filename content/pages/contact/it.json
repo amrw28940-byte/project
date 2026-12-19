@@ -2,7 +2,15 @@
   "meta": {
     "title": "Contatti: consulenza gratuita per il tuo progetto web",
     "description": "Contatta Amr Salem per il tuo sito, negozio online, landing page o progetto SEO. Consulenza gratuita su WhatsApp e un preventivo chiaro a prezzo fisso.",
-    "keywords": ["contatti web agency", "contattare uno sviluppatore web", "preventivo realizzazione sito", "consulenza gratuita negozio online", "web designer whatsapp", "amr salem siti web", "consulenza seo"],
+    "keywords": [
+      "contatti web agency",
+      "contattare uno sviluppatore web",
+      "preventivo realizzazione sito",
+      "consulenza gratuita negozio online",
+      "web designer whatsapp",
+      "amr salem siti web",
+      "consulenza seo"
+    ],
     "ogTitle": "Contatti | Avvia oggi il tuo progetto digitale con Amr Salem",
     "ogDescription": "Ricevi una consulenza tecnica e di marketing gratuita e un preventivo dettagliato per il tuo sito o negozio online.",
     "schemaName": "Pagina contatti – Amr Salem Digital Studio",
@@ -10,12 +18,30 @@
     "breadcrumb": "Contatti"
   },
   "faq": [
-    { "q": "La prima consulenza e il preventivo sono completamente gratuiti?", "a": "Sì, al 100%. Puoi scriverci su WhatsApp in qualsiasi momento per parlare della tua idea o inviarci il tuo sito attuale da analizzare. Riceverai un parere tecnico e di marketing onesto e un preventivo dettagliato, gratis e senza impegno." },
-    { "q": "Quali metodi di pagamento sono disponibili una volta avviato il progetto?", "a": "Offriamo pagamenti flessibili a rate legati alle fasi del progetto. Accettiamo bonifici nazionali e internazionali, InstaPay, portafogli elettronici e i metodi di pagamento disponibili in Egitto, Arabia Saudita, Emirati e Kuwait." },
-    { "q": "Dopo la consegna sono proprietario di dominio, sito e codice?", "a": "Certamente. Sei l'unico proprietario, al 100%, di dominio, hosting, pannello e di tutto il codice. Nessun vincolo o dipendenza." },
-    { "q": "E se non ho contenuti pronti né un'idea chiara del sito?", "a": "Nessun problema, è il nostro lavoro. Appena ci racconti la tua attività, studiamo i concorrenti, proponiamo la struttura ideale e ti aiutiamo con i testi commerciali e l'identità visiva." },
-    { "q": "Rispettate i tempi concordati? C'è assistenza dopo la consegna?", "a": "Il rispetto delle scadenze è alla base del nostro lavoro. Ogni fase ha un calendario chiaro e, dopo il lancio, offriamo un periodo di assistenza gratuita con formazione registrata e dal vivo per gestire facilmente il sito." },
-    { "q": "Posso ordinare articoli SEO o video AI insieme al sito?", "a": "Sì. Siamo uno studio digitale completo: puoi ordinare un pacchetto con realizzazione del sito, basi SEO, landing page e video pubblicitari con l'AI per entrare nel mercato al massimo." }
+    {
+      "q": "La prima consulenza e il preventivo sono completamente gratuiti?",
+      "a": "Sì, al 100%. Puoi scriverci su WhatsApp in qualsiasi momento per parlare della tua idea o inviarci il tuo sito attuale da analizzare. Riceverai un parere tecnico e di marketing onesto e un preventivo dettagliato, gratis e senza impegno."
+    },
+    {
+      "q": "Quali metodi di pagamento sono disponibili una volta avviato il progetto?",
+      "a": "Offriamo pagamenti flessibili a rate legati alle fasi del progetto. Accettiamo bonifici nazionali e internazionali, InstaPay, portafogli elettronici e i metodi di pagamento disponibili in Egitto, Arabia Saudita, Emirati e Kuwait."
+    },
+    {
+      "q": "Dopo la consegna sono proprietario di dominio, sito e codice?",
+      "a": "Certamente. Sei l'unico proprietario, al 100%, di dominio, hosting, pannello e di tutto il codice. Nessun vincolo o dipendenza."
+    },
+    {
+      "q": "E se non ho contenuti pronti né un'idea chiara del sito?",
+      "a": "Nessun problema, è il nostro lavoro. Appena ci racconti la tua attività, studiamo i concorrenti, proponiamo la struttura ideale e ti aiutiamo con i testi commerciali e l'identità visiva."
+    },
+    {
+      "q": "Rispettate i tempi concordati? C'è assistenza dopo la consegna?",
+      "a": "Il rispetto delle scadenze è alla base del nostro lavoro. Ogni fase ha un calendario chiaro e, dopo il lancio, offriamo un periodo di assistenza gratuita con formazione registrata e dal vivo per gestire facilmente il sito."
+    },
+    {
+      "q": "Posso ordinare articoli SEO o video AI insieme al sito?",
+      "a": "Sì. Siamo uno studio digitale completo: puoi ordinare un pacchetto con realizzazione del sito, basi SEO, landing page e video pubblicitari con l'AI per entrare nel mercato al massimo."
+    }
   ],
   "t": {
     "t001": "Egitto",
@@ -168,7 +194,7 @@
     "t148": "la tua richiesta",
     "t149": "Puoi anche toccare il reparto con cui vuoi parlare per aprire subito una chat:",
     "t150": "Ampia esperienza locale e regionale",
-    "t151": "Lavoriamo con aziende e negozi in",
+    "t151": "Lavoriamo per aziende e negozi in",
     "t152": "Egitto, Arabia Saudita, Emirati e Kuwait",
     "t153": "Scegli il tuo paese per scoprire integrazioni di pagamento e logistica e le pagine dedicate al tuo mercato:",
     "t154": "Pagine dedicate:",

@@ -2,7 +2,15 @@
   "meta": {
     "title": "Kontakt: kostenlose Erstberatung für Ihr Webprojekt",
     "description": "Kontaktieren Sie Amr Salem für Website, Onlineshop, Landingpage oder SEO. Kostenlose Erstberatung per WhatsApp und ein klares Festpreisangebot.",
-    "keywords": ["kontakt webdesign agentur", "webentwickler kontaktieren", "angebot website erstellen", "kostenlose beratung onlineshop", "webdesigner whatsapp", "amr salem webdesign", "seo beratung buchen"],
+    "keywords": [
+      "kontakt webdesign agentur",
+      "webentwickler kontaktieren",
+      "angebot website erstellen",
+      "kostenlose beratung onlineshop",
+      "webdesigner whatsapp",
+      "amr salem webdesign",
+      "seo beratung buchen"
+    ],
     "ogTitle": "Kontakt | Starten Sie Ihr digitales Projekt noch heute mit Amr Salem",
     "ogDescription": "Erhalten Sie eine kostenlose technische und Marketing-Beratung sowie ein detailliertes Angebot für Ihre Website oder Ihren Onlineshop.",
     "schemaName": "Kontaktseite – Amr Salem Digital Studio",
@@ -10,12 +18,30 @@
     "breadcrumb": "Kontakt"
   },
   "faq": [
-    { "q": "Sind Erstberatung und Angebot komplett kostenlos?", "a": "Ja, zu 100 %. Sie können uns jederzeit per WhatsApp schreiben, um Ihre Projektidee zu besprechen oder Ihre aktuelle Website prüfen zu lassen. Sie erhalten eine ehrliche technische und Marketing-Beratung und ein detailliertes Angebot – kostenlos und unverbindlich." },
-    { "q": "Welche Zahlungsmöglichkeiten gibt es nach der Projektzusage?", "a": "Wir bieten flexible Teilzahlungen, die an Projektmeilensteine gekoppelt sind. Wir akzeptieren nationale und internationale Banküberweisungen, InstaPay, E-Wallets sowie die in Ägypten, Saudi-Arabien, den VAE und Kuwait üblichen Zahlungsmittel." },
-    { "q": "Gehören mir Domain, Website und Code nach der Übergabe vollständig?", "a": "Selbstverständlich. Sie sind zu 100 % alleiniger Eigentümer von Domain, Hosting, Verwaltungsbereich und gesamtem Code. Es gibt keine Einschränkungen oder Abhängigkeiten." },
-    { "q": "Was, wenn ich keine fertigen Inhalte oder kein klares Konzept habe?", "a": "Kein Problem – genau das ist unsere Aufgabe. Sobald Sie uns Ihr Geschäft vorstellen, analysieren wir Ihre Wettbewerber, schlagen die ideale Seitenstruktur vor und helfen Ihnen bei Texten und visueller Identität." },
-    { "q": "Halten Sie vereinbarte Termine ein? Gibt es Support nach der Übergabe?", "a": "Termintreue ist die Grundlage unserer Arbeit. Jede Phase hat einen klaren Zeitplan, und nach dem Launch erhalten Sie kostenlosen Support sowie aufgezeichnete und Live-Schulungen zur einfachen Pflege Ihrer Website." },
-    { "q": "Kann ich zusätzlich SEO-Artikel oder KI-Videos bestellen?", "a": "Ja. Als komplettes Digitalstudio bieten wir Paketlösungen mit Website-Entwicklung, SEO-Grundlagen, Landingpages und KI-Werbevideos – für einen starken Markteintritt." }
+    {
+      "q": "Sind Erstberatung und Angebot komplett kostenlos?",
+      "a": "Ja, zu 100 %. Sie können uns jederzeit per WhatsApp schreiben, um Ihre Projektidee zu besprechen oder Ihre aktuelle Website prüfen zu lassen. Sie erhalten eine ehrliche technische und Marketing-Beratung und ein detailliertes Angebot – kostenlos und unverbindlich."
+    },
+    {
+      "q": "Welche Zahlungsmöglichkeiten gibt es nach der Projektzusage?",
+      "a": "Wir bieten flexible Teilzahlungen, die an Projektmeilensteine gekoppelt sind. Wir akzeptieren nationale und internationale Banküberweisungen, InstaPay, E-Wallets sowie die in Ägypten, Saudi-Arabien, den VAE und Kuwait üblichen Zahlungsmittel."
+    },
+    {
+      "q": "Gehören mir Domain, Website und Code nach der Übergabe vollständig?",
+      "a": "Selbstverständlich. Sie sind zu 100 % alleiniger Eigentümer von Domain, Hosting, Verwaltungsbereich und gesamtem Code. Es gibt keine Einschränkungen oder Abhängigkeiten."
+    },
+    {
+      "q": "Was, wenn ich keine fertigen Inhalte oder kein klares Konzept habe?",
+      "a": "Kein Problem – genau das ist unsere Aufgabe. Sobald Sie uns Ihr Geschäft vorstellen, analysieren wir Ihre Wettbewerber, schlagen die ideale Seitenstruktur vor und helfen Ihnen bei Texten und visueller Identität."
+    },
+    {
+      "q": "Halten Sie vereinbarte Termine ein? Gibt es Support nach der Übergabe?",
+      "a": "Termintreue ist die Grundlage unserer Arbeit. Jede Phase hat einen klaren Zeitplan, und nach dem Launch erhalten Sie kostenlosen Support sowie aufgezeichnete und Live-Schulungen zur einfachen Pflege Ihrer Website."
+    },
+    {
+      "q": "Kann ich zusätzlich SEO-Artikel oder KI-Videos bestellen?",
+      "a": "Ja. Als komplettes Digitalstudio bieten wir Paketlösungen mit Website-Entwicklung, SEO-Grundlagen, Landingpages und KI-Werbevideos – für einen starken Markteintritt."
+    }
   ],
   "t": {
     "t001": "Ägypten",
@@ -168,8 +194,8 @@
     "t148": "Ihr Anliegen",
     "t149": "Tippen Sie einfach auf den gewünschten Bereich, um sofort einen Chat zu starten:",
     "t150": "Breite lokale und regionale Erfahrung",
-    "t151": "Wir betreuen Unternehmen und Shops in",
-    "t152": "Ägypten, Saudi-Arabien, den VAE und Kuwait",
+    "t151": "Wir arbeiten für Unternehmen in",
+    "t152": "Ägypten, Saudi-Arabien, VAE und Kuwait",
     "t153": "Wählen Sie Ihr Land, um Zahlungs- und Logistik-Integrationen sowie Seiten für Ihren Markt zu sehen:",
     "t154": "Eigene Leistungsseiten:",
     "t155": "Angebot für Ihr Projekt anfragen",

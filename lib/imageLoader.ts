@@ -24,6 +24,10 @@ export default function imageLoader({ src, width, quality = 75 }: LoaderProps) {
   if (src.startsWith("https://cdn.sanity.io/")) return sanityUrl(src, width, quality);
   if (!src.startsWith("/") || !/\.(webp|png|jpe?g)$/i.test(src)) return src;
   if (process.env.NODE_ENV !== "production") return `${src}?w=${width}`;
-  const size = IMAGE_WIDTHS.find((w) => w >= width) ?? IMAGE_WIDTHS[IMAGE_WIDTHS.length - 1];
+  // Nothing on the site shows a local image wider than 1200 CSS pixels, but the srcset still
+  // offered a 1920 variant of every portfolio shot and of the brand mark, and those files are
+  // the ones a crawl reports as over 100 KB. Cap the request rather than soften the picture.
+  const MAX_LOCAL_WIDTH = 1200;
+  const size = IMAGE_WIDTHS.find((w) => w >= Math.min(width, MAX_LOCAL_WIDTH)) ?? MAX_LOCAL_WIDTH;
   return `/_img/${size}${encodeURI(decodeURI(src))}.webp`;
 }

@@ -444,7 +444,8 @@
         "title": "Directeur de la publication",
         "body": "Amr Salem"
       }
-    ]
+    ],
+    "metaTitle": "Mentions légales et coordonnées — Amr Salem Studio"
   },
   "Privacy": {
     "title": "Politique de confidentialité | Amr Salem Studio, agence web",
@@ -495,7 +496,8 @@
     "rights": "Vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation du traitement, de portabilité de vos données et d'opposition aux traitements fondés sur l'intérêt légitime. Pour exercer ces droits, écrivez à {email}. Vous pouvez également introduire une réclamation auprès d'une autorité de contrôle, notamment la CNIL si vous résidez en France.",
     "retentionTitle": "Durée de conservation",
     "retention": "Nous supprimons les données personnelles dès qu'elles ne sont plus nécessaires à la finalité pour laquelle elles ont été collectées, sauf obligation légale de conservation.",
-    "updated": "Dernière mise à jour : décembre 2026"
+    "updated": "Dernière mise à jour : décembre 2026",
+    "metaTitle": "Confidentialité — quelles données nous collectons"
   },
   "Markets": {
     "title": "Marchés",

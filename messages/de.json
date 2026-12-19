@@ -448,7 +448,8 @@
         "title": "Verbraucherstreitbeilegung",
         "body": "Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen."
       }
-    ]
+    ],
+    "metaTitle": "Impressum und rechtliche Angaben — Amr Salem Studio"
   },
   "Privacy": {
     "title": "Datenschutzerklärung | Amr Salem Studio, Webdesign & SEO",
@@ -499,7 +500,8 @@
     "rights": "Sie haben das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung Ihrer Daten, auf Datenübertragbarkeit sowie auf Widerspruch gegen Verarbeitungen auf Grundlage berechtigter Interessen. Schreiben Sie uns dazu an {email}. Außerdem haben Sie das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren, insbesondere in dem Land, in dem Sie wohnen.",
     "retentionTitle": "Speicherdauer",
     "retention": "Wir löschen personenbezogene Daten, sobald sie für den Zweck ihrer Erhebung nicht mehr erforderlich sind, sofern keine gesetzlichen Aufbewahrungspflichten bestehen.",
-    "updated": "Stand: Dezember 2026"
+    "updated": "Stand: Dezember 2026",
+    "metaTitle": "Datenschutz — welche Daten wir erheben und warum"
   },
   "Markets": {
     "title": "Märkte",

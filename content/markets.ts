@@ -326,7 +326,7 @@ export const MARKETS: Market[] = [
     countryCode: "RU",
     countryName: "Russia",
     navLabel: "Разработка сайтов для России",
-    metaTitle: "Разработка сайтов и SEO-продвижение для бизнеса в России",
+    metaTitle: "Сайты и SEO для бизнеса в России",
     metaDescription:
       "Разработка сайтов и интернет-магазинов для бизнеса в России: WordPress и Next.js, продвижение в Яндексе и Google, оплата ЮKassa и СБП.",
     eyebrow: "Разработка сайтов для России",

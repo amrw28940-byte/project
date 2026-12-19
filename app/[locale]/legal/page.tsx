@@ -17,9 +17,10 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/legal">)
   const locale = (await params).locale as Locale;
   const t = await getTranslations({ locale, namespace: "Legal" });
   const { alternates, openGraph } = i18nAlternates(locale, "/legal");
-  // The H1 uses the full branded string and the layout appends the brand again, so the
-  // tab title keeps only the leading segment ("Privacy policy"), which is distinct and clean.
-  const metaTitle = t("title").split(" | ")[0];
+  // The H1 is the full branded string, so the tab needs its own line: the leading segment
+  // alone was under 30 characters and read as thin in a crawl. metaTitle says what the page
+  // is and whose it is, and stays different from the H1.
+  const metaTitle = t("metaTitle");
   return { title: metaTitle, description: t("metaDescription"), alternates, openGraph: { ...openGraph, title: metaTitle } };
 }
 

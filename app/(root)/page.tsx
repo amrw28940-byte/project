@@ -65,7 +65,7 @@ export default function LanguageSelectorPage() {
 
       <div className="flex w-full max-w-3xl flex-col items-center gap-10 text-center">
         <span className="block size-16 overflow-hidden rounded-full bg-white ring-2 ring-brand-400/50">
-          <Image src="/brand/mark.webp" alt="" width={64} height={64} sizes="64px" className="size-full object-cover" priority={false} />
+          <Image src="/brand/mark.webp" alt="Amr Salem Studio" width={64} height={64} sizes="64px" className="size-full object-cover" priority={false} />
         </span>
         <div className="flex flex-col gap-4">
           <h1 className="text-3xl font-bold tracking-tight text-balance sm:text-5xl">

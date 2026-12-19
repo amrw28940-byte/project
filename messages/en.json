@@ -439,7 +439,8 @@
     "country": "Egypt",
     "hosting": "Hosting",
     "hostingText": "Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA",
-    "extra": []
+    "extra": [],
+    "metaTitle": "Imprint and legal details — Amr Salem Studio, Egypt"
   },
   "Privacy": {
     "title": "Privacy policy | Amr Salem Studio, Web Design & SEO",
@@ -490,7 +491,8 @@
     "rights": "You have the right to access, rectify and erase your data, to restrict processing, to data portability, and to object to processing based on legitimate interest. To exercise these rights, write to {email}. You also have the right to lodge a complaint with a data protection supervisory authority, in particular in the country where you live.",
     "retentionTitle": "Storage period",
     "retention": "We delete personal data as soon as it is no longer needed for the purpose it was collected for, unless legal retention obligations apply.",
-    "updated": "Last updated: December 2026"
+    "updated": "Last updated: December 2026",
+    "metaTitle": "Privacy policy — what data we collect and why"
   },
   "Markets": {
     "title": "Markets",

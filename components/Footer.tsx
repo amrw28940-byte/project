@@ -42,7 +42,7 @@ export default function Footer() {
           <div className="lg:col-span-4">
             <Link href={home} className="inline-flex items-center gap-3">
               <span className="relative block size-12 overflow-hidden rounded-full bg-white ring-2 ring-brand-400/40">
-                <Image src="/brand/mark.webp" alt="" width={48} height={48} sizes="48px" className="size-full object-cover" />
+                <Image src="/brand/mark.webp" alt="Amr Salem Studio" width={48} height={48} sizes="48px" className="size-full object-cover" />
               </span>
               <span className="flex flex-col leading-tight">
                 <span className="text-lg font-bold">{tc("brandName")}</span>

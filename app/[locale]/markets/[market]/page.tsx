@@ -43,7 +43,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/markets/
   const m = findMarket(locale, slug);
   if (!m) return {};
   const siblings = MARKETS.filter((x) => x.locale === m.locale);
-  const languages = siblings.length > 1 ? Object.fromEntries(siblings.map((x) => [x.hreflang, marketPath(x)])) : undefined;
+  const languages = siblings.length > 1 ? { ...Object.fromEntries(siblings.map((x) => [x.hreflang, marketPath(x)])), "x-default": marketPath(siblings[0]) } : undefined;
   const path = marketPath(m);
   return {
     title: m.metaTitle,

@@ -10,6 +10,7 @@ import { LOCALES, OG_LOCALE, type Locale } from "@/i18n/routing";
 import { CATEGORY_FIELD, DATE_FIELD, LANG_FILTER, POST_DATE, TRANSLATIONS_PROJECTION, categoryLabel, formatDate, postAlternates, postPath, DATE_LOCALE, youtubeIdFrom, type PostTranslation } from "@/lib/blog";
 import { ORG_ID, PERSON_ID, organizationNode, personNode, breadcrumbNode } from "@/lib/schema";
 import JsonLd from "@/components/JsonLd";
+import { shortAlt } from "@/lib/alt";
 import InArticlePromo from "@/components/blog/InArticlePromo";
 import ArticleVideo from "@/components/blog/ArticleVideo";
 
@@ -257,7 +258,7 @@ const makePortableText = (locale: Locale, t: T, categories: Record<string, { val
           <div className="relative w-full h-[280px] sm:h-[460px]">
             <Image
               src={imgUrl}
-              alt={value.alt || t("imageAlt")}
+              alt={shortAlt(value.alt, t("imageAlt"))}
               title={value.caption || value.alt || t("imageTitle")}
               fill
               sizes="(max-width: 768px) 100vw, 900px"
@@ -398,7 +399,7 @@ export default async function SinglePostPage({
   const mainImageUrl = post.mainImage
     ? urlFor(post.mainImage).width(1200).height(675).url()
     : "/logo.webp";
-  const mainImageAlt = post.mainImage?.alt || post.title;
+  const mainImageAlt = shortAlt(post.mainImage?.alt, post.title);
   const mainImageTitle = post.mainImage?.title || post.title;
 
   const postUrl = absoluteUrl(postPath(locale, encodeURIComponent(post.slug)));
@@ -716,7 +717,7 @@ export default async function SinglePostPage({
                         <div className="relative w-24 h-20 rounded-xl overflow-hidden flex-shrink-0 border-2 border-emerald-400 bg-slate-900">
                           <Image
                             src={thumbUrl}
-                            alt={item.mainImage?.alt || item.title}
+                            alt={shortAlt(item.mainImage?.alt, item.title)}
                             title={item.title}
                             fill
                             sizes="96px"
@@ -783,7 +784,7 @@ export default async function SinglePostPage({
                         <div className="relative w-24 h-20 rounded-xl overflow-hidden flex-shrink-0 border-2 border-emerald-400 bg-slate-900">
                           <Image
                             src={thumbUrl}
-                            alt={item.mainImage?.alt || item.title}
+                            alt={shortAlt(item.mainImage?.alt, item.title)}
                             title={item.title}
                             fill
                             sizes="96px"
@@ -889,7 +890,7 @@ export default async function SinglePostPage({
                       <div className="relative h-36 w-full bg-slate-900 border-b-2 border-emerald-400 overflow-hidden">
                         <Image
                           src={cardImg}
-                          alt={item.mainImage?.alt || item.title}
+                          alt={shortAlt(item.mainImage?.alt, item.title)}
                           title={item.title}
                           fill
                           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 33vw, 240px"

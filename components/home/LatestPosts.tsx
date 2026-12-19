@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { shortAlt } from "@/lib/alt";
 import Link from "next/link";
 import { getMessages, getTranslations } from "next-intl/server";
 import { ButtonLink, Container, ForwardArrow, SectionHeading } from "@/components/ui";
@@ -68,7 +69,7 @@ export default async function LatestPosts({ locale }: { locale: Locale }) {
                   {post.mainImage?.asset ? (
                     <Image
                       src={urlFor(post.mainImage).width(720).height(450).auto("format").quality(75).url()}
-                      alt={post.mainImage.alt || post.title}
+                      alt={shortAlt(post.mainImage.alt, post.title)}
                       fill
                       sizes="(min-width: 768px) 33vw, 100vw"
                       className="object-cover transition-transform duration-[1.2s] ease-out-expo group-hover:scale-[1.04]"

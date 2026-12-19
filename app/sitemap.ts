@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { client } from "@/sanity/lib/client";
 import { absoluteUrl } from "@/lib/site";
-import { AVAILABLE, type StaticPathname as AppPathname } from "@/i18n/routing";
+import { AVAILABLE, DEFAULT_LOCALE, type StaticPathname as AppPathname } from "@/i18n/routing";
 import { localizedPath } from "@/i18n/seo";
 import { POST_DATE, PUBLISHED, blogLocales } from "@/lib/blog";
 import type { Locale } from "@/i18n/routing";
@@ -86,7 +86,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       locales.length > 1
         ? {
             ...Object.fromEntries(locales.map((l) => [l, absoluteUrl(localizedPath(l, r.path))])),
-            ...(r.path === "/" ? { "x-default": absoluteUrl("/ar") } : {}),
+            "x-default": absoluteUrl(localizedPath(DEFAULT_LOCALE, r.path)),
           }
         : undefined;
     return locales.map((l) => ({
@@ -107,7 +107,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly",
       priority: 0.6,
       ...(versions.size > 1
-        ? { alternates: { languages: Object.fromEntries([...versions].map(([l, s]) => [l, postUrl(l, s)])) } }
+        ? {
+            alternates: {
+              languages: {
+                ...Object.fromEntries([...versions].map(([l, s]) => [l, postUrl(l, s)])),
+                "x-default": postUrl(DEFAULT_LOCALE, versions.get(DEFAULT_LOCALE) ?? p.slug),
+              },
+            },
+          }
         : {}),
     };
   });
@@ -121,7 +128,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly",
       priority: 0.9,
       ...(siblings.length > 1
-        ? { alternates: { languages: Object.fromEntries(siblings.map((x) => [x.hreflang, marketUrl(x)])) } }
+        ? {
+            alternates: {
+              languages: {
+                ...Object.fromEntries(siblings.map((x) => [x.hreflang, marketUrl(x)])),
+                "x-default": marketUrl(siblings[0]),
+              },
+            },
+          }
         : {}),
     };
   });

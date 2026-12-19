@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
+import { shortAlt } from "@/lib/alt";
 import { client, urlFor } from "@/sanity/lib/client";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { SITE_NAME, SITE_URL, absoluteUrl } from "@/lib/site";
@@ -146,7 +147,7 @@ export default async function BlogPage({ params }: PageProps<"/[locale]/blog">) 
               const imageUrl = post.mainImage
                 ? urlFor(post.mainImage).width(800).height(500).url()
                 : "/logo.webp";
-              const imageAlt = post.mainImage?.alt || post.title;
+              const imageAlt = shortAlt(post.mainImage?.alt, post.title);
               const imageTitle = post.mainImage?.title || post.title;
 
               return (

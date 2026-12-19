@@ -36,7 +36,7 @@ export default function VideoTickerClient({ videos, labels, playlistUrl }: Props
         <span className="relative block aspect-video overflow-hidden rounded-xl border border-white/[0.08] bg-night-900">
           <Image
             src={v.thumbnail}
-            alt=""
+            alt={v.title}
             width={480}
             height={360}
             unoptimized

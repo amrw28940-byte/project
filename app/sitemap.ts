@@ -33,6 +33,7 @@ const STATIC_ROUTES: { path: AppPathname; priority: number; changeFrequency: Fre
   { path: "/blog", priority: 0.8, changeFrequency: "daily" },
   { path: "/case-studies/the-light-house-hurghada", priority: 0.8, changeFrequency: "monthly" },
   { path: "/pricing", priority: 0.9, changeFrequency: "monthly" },
+  { path: "/audit", priority: 0.7, changeFrequency: "monthly" },
 
   { path: "/services/nextjs", priority: 0.9, changeFrequency: "monthly" },
   { path: "/services/seo", priority: 0.9, changeFrequency: "monthly" },

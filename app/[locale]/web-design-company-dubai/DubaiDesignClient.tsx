@@ -155,7 +155,7 @@ export default function DubaiDesignClient() {
       badge: "بوابة التجارة العالمية، المصانع، وسلاسل الإمداد",
       title: "تصميم مواقع شركات الاستيراد، الشحن، المصانع، والتجارة في جبل علي والقوز وديرة",
       description:
-        "من المنطقة الحرة في جبل علي (JAFZA) ومجمع دبي للاستثمار (DIP) ودبي الجنوب (مطار آل مكتوم وإكسبو)، إلى منطقة القوز الصناعية والفنية وأسواق الجملة والذهب والتجارة التاريخية في ديرة وبر دبي؛ نقدم حلول ويب B2B و B2C متكاملة للمصانع، شركات الشحن الجوي والبحري، تجار الجملة وإعادة التصدير، وشركات المقاولات والديكور (Fit-Out) في القوز.",
+        "من المنطقة الحرة في جبل علي (JAFZA) ومجمع دبي للاستثمار (DIP) ودبي الجنوب (مطار آل مكتوم وإكسبو)، إلى منطقة القوز الصناعية والفنية وأسواق الجملة والذهب والتجارة التاريخية في ديرة وبر دبي. نقدم حلول ويب B2B و B2C متكاملة للمصانع، شركات الشحن الجوي والبحري، تجار الجملة وإعادة التصدير، وشركات المقاولات والديكور (Fit-Out) في القوز.",
       areas: [
         "منطقة جبل علي الحرة JAFZA",
         "دبي الجنوب Dubai South",
@@ -202,7 +202,7 @@ export default function DubaiDesignClient() {
       title: "تصميم مواقع تأجير السيارات الفارهة واليخوت والسياحة",
       badge: "حجوزات مباشرة بدون عمولات وسطاء",
       description:
-        "نطور لشركات تأجير السيارات الفارهة والرياضية (Luxury & Supercar Rental)، شركات تأجير اليخوت في دبي مارينا وهاربور، وشركات السياحة والسفاري منصات حجز تفاعلية تحول السياح إلى عملاء فوراً.",
+        "نطور لشركات تأجير السيارات الفارهة والرياضية (Luxury & Supercar Rental)، شركات تأجير اليخوت في دبي مارينا وهاربور. وشركات السياحة والسفاري منصات حجز تفاعلية تحول السياح إلى عملاء فوراً.",
       features: [
         "كتالوج سيارات أو يخوت بالأسعار اليومية والأسبوعية والمواصفات الدقيقة",
         "نظام حجز فوري عبر الموقع أو عبر الواتساب مع تحديد موقع التسليم في دبي",
@@ -339,7 +339,7 @@ export default function DubaiDesignClient() {
     {
       tabName: "منظومة الدفع والتقسيط في دبي (Stripe, Network, Tabby, Tamara)",
       title: "استقبل مدفوعاتك بالدرهم الإماراتي (AED) وعملات العالم في ثوانٍ",
-      desc: "سواء كنت تبيع منتجات فاخرة، باقات سياحية، استشارات، أو تستلم عربون حجز سيارة أو يخت في دبي؛ نربط موقعك بأقوى بوابات الدفع المعتمدة في الإمارات مع تفعيل الدفع بضغطة زر عبر Apple Pay وخيارات التقسيط التي تضاعف مبيعاتك.",
+      desc: "سواء كنت تبيع منتجات فاخرة، باقات سياحية، استشارات، أو تستلم عربون حجز سيارة أو يخت في دبي. نربط موقعك بأقوى بوابات الدفع المعتمدة في الإمارات مع تفعيل الدفع بضغطة زر عبر Apple Pay وخيارات التقسيط التي تضاعف مبيعاتك.",
       supportedSystems: [
         "Stripe UAE (دعم عالمي ومحلي فوري)",
         "Network International (N-Genius)",
@@ -366,21 +366,21 @@ export default function DubaiDesignClient() {
   const auditProblems = [
     {
       problemTitle: "ننفق آلاف الدراهم على إعلانات جوجل وميتا في دبي ولكن معدل التحويل ضعيف",
-      symptom: "الحملات الإعلانية تجلب زيارات للموقع، لكن الزوار يخرجون بسرعة دون تسجيل بياناتهم أو التواصل عبر الواتساب.",
+      symptom: "الحملات الإعلانية تجلب زيارات للموقع. لكن الزوار يخرجون بسرعة دون تسجيل بياناتهم أو التواصل عبر الواتساب.",
       ourEngineeringFix:
-        "المشكلة تكمن في بطء تحميل الموقع على الجوال وغياب الهندسة البيعية (CRO). نحن نبرمج موقعك أو صفحة الهبوط بتقنية Next.js لتفتح في أقل من ثانية، ونصمم واجهة فاخرة تبرز عناصر الثقة، مع أزرار واتساب ونماذج طلب مختصرة تلتقط العميل في 3 ثوانٍ.",
+        "المشكلة تكمن في بطء تحميل الموقع على الجوال وغياب الهندسة البيعية (CRO). نحن نبرمج موقعك أو صفحة الهبوط بتقنية Next.js لتفتح في أقل من ثانية. ونصمم واجهة فاخرة تبرز عناصر الثقة، مع أزرار واتساب ونماذج طلب مختصرة تلتقط العميل في 3 ثوانٍ.",
       metricImprovement: "مضاعفة معدل التحويل (Conversion Rate) من 1% إلى أكثر من 4.5%"
     },
     {
       problemTitle: "الموقع يظهر بشكل جيد بالعربية لكن النسخة الإنجليزية غير احترافية (أو العكس)",
-      symptom: "في دبي، أكثر من 70% من التعاملات التجارية والاستثمارية تتم باللغة الإنجليزية إلى جانب العربية، والموقع الحالي يعاني من ترجمة ركيكة أو تفكك في التصميم.",
+      symptom: "في دبي، أكثر من 70% من التعاملات التجارية والاستثمارية تتم باللغة الإنجليزية إلى جانب العربية. والموقع الحالي يعاني من ترجمة ركيكة أو تفكك في التصميم.",
       ourEngineeringFix:
-        "نبني معمارية ثنائية ومتعددة اللغات أصيلة (Native Bilingual Architecture)؛ حيث يتم تصميم اتجاهات الـ RTL للعربية والـ LTR للإنجليزية بدقة هندسية كاملة، مع صياغة محتوى تسويقي احترافي وتهيئة SEO مستقلة لكل لغة.",
+        "نبني معمارية ثنائية ومتعددة اللغات أصيلة (Native Bilingual Architecture). حيث يتم تصميم اتجاهات الـ RTL للعربية والـ LTR للإنجليزية بدقة هندسية كاملة، مع صياغة محتوى تسويقي احترافي وتهيئة SEO مستقلة لكل لغة.",
       metricImprovement: "استقطاب شريحتي العملاء (العرب والأجانب في دبي) بكفاءة 100%"
     },
     {
       problemTitle: "الموقع لا يظهر في الصفحة الأولى في جوجل عند البحث في دبي",
-      symptom: "المنافسون في دبي يستحوذون على كافة الزيارات المجانية من محرك بحث جوجل، بينما يعتمد موقعك على الإعلانات المدفوعة فقط.",
+      symptom: "المنافسون في دبي يستحوذون على كافة الزيارات المجانية من محرك بحث جوجل. بينما يعتمد موقعك على الإعلانات المدفوعة فقط.",
       ourEngineeringFix:
         "نطبق تأسيساً شاملاً للسيو التقني والمحلي (Dubai Technical & Local SEO) يشمل سرعة الأداء 99%، هيكلة الصفحات الخدمية، ضبط وسوم Hreflang، وزراعة أكواد JSON-LD Schema الجغرافية لإمارة دبي، ليبني موقعك سلطة رقمية ويتصدر نتائج البحث مجاناً.",
       metricImprovement: "نمو مستدام في الزيارات المجانية المستهدفة من محرك بحث جوجل"
@@ -434,7 +434,7 @@ export default function DubaiDesignClient() {
       goalTitle: "لدي شركة خدمات / تأسيس أعمال / عيادة طبية / مقاولات وديكور في دبي",
       recommendedSolution: "موقع مؤسسي احترافي ثنائي اللغة مع نظام حجز مواعيد وتأسيس Local SEO",
       whyThisWorks:
-        "لبناء الثقة مع الشركات والأفراد في دبي، تحتاج إلى واجهة رقمية تعكس خبرتك، تعرض سابقة أعمالك أو أطبائك، وتتصدر نتائج البحث المحلية عندما يبحث العميل عن خدمتك في دبي.",
+        "لبناء الثقة مع الشركات والأفراد في دبي، تحتاج إلى واجهة رقمية تعكس خبرتك، تعرض سابقة أعمالك أو أطبائك. وتتصدر نتائج البحث المحلية عندما يبحث العميل عن خدمتك في دبي.",
       keyDeliverables: [
         "تصميم مؤسسي راقٍ يبرز الهوية البصرية، التراخيص، وسابقة الأعمال",
         "أدوات تفاعلية (حاسبة تأسيس شركة / حجز موعد عيادة / طلب تسعير ديكور)",
@@ -486,7 +486,7 @@ export default function DubaiDesignClient() {
       title: "منصات التجارة الإلكترونية (Shopify / WooCommerce / Headless)",
       subtitle: "بنية تحتية متكاملة للبيع أونلاين في دبي والإمارات والأسواق العالمية",
       description:
-        "نصمم ونطور متجرك الإلكتروني ليعكس فخامة علامتك التجارية في دبي، مع إنجاز كافة عمليات الربط التقني مع بوابات الدفع بالدرهم الإماراتي والدولار، وتفعيل أنظمة التقسيط (تابي وتمارا) وشركات التوصيل السريع.",
+        "نصمم ونطور متجرك الإلكتروني ليعكس فخامة علامتك التجارية في دبي، مع إنجاز كافة عمليات الربط التقني مع بوابات الدفع بالدرهم الإماراتي والدولار. وتفعيل أنظمة التقسيط (تابي وتمارا) وشركات التوصيل السريع.",
       advantages: [
         "إدارة شاملة للمنتجات، المخزون، الطلبات، وضريبة القيمة المضافة (5% VAT)",
         "ربط جاهز ومباشر مع Stripe UAE, Network, PayTabs, Telr, Apple Pay",
@@ -512,7 +512,7 @@ export default function DubaiDesignClient() {
     {
       name: "تأجير السيارات واليخوت والسياحة",
       title: "تصميم مواقع تأجير السيارات الفارهة، اليخوت، والسياحة في دبي",
-      desc: "دبي هي عاصمة السياحة والرفاهية العالمية. نبرمج لشركات تأجير السيارات الرياضية والفارهة، شركات تأجير اليخوت في دبي مارينا وهاربور، وشركات السياحة والسفاري مواقع حجز مباشر سريعة جداً تضاعف الحجوزات اليومية.",
+      desc: "دبي هي عاصمة السياحة والرفاهية العالمية. نبرمج لشركات تأجير السيارات الرياضية والفارهة، شركات تأجير اليخوت في دبي مارينا وهاربور. وشركات السياحة والسفاري مواقع حجز مباشر سريعة جداً تضاعف الحجوزات اليومية.",
       deliverables: [
         "عرض تفاعلي للأسطول مع الأسعار اليومية/الأسبوعية والشروط والتأمين",
         "نظام حجز فوري عبر الموقع أو الواتساب مع إمكانية الدفع المسبق عبر Stripe",
@@ -616,7 +616,7 @@ export default function DubaiDesignClient() {
     {
       num: "04",
       title: "إعداد اللغات وتأسيس الـ SEO لإمارة دبي",
-      desc: "نضبط النسخ اللغوية (عربي/إنجليزي)، الكلمات المفتاحية الشرائية في دبي، وسوم الميتا، الصور المضغوطة WebP، وأكواد الـ Schema الجغرافية."
+      desc: "نضبط النسخ اللغوية (عربي/إنجليزي)، الكلمات المفتاحية الشرائية في دبي. وسوم الميتا، الصور المضغوطة WebP، وأكواد الـ Schema الجغرافية."
     },
     {
       num: "05",
@@ -861,9 +861,7 @@ export default function DubaiDesignClient() {
             <h2 className="text-3xl md:text-5xl font-black text-slate-900 mb-6 leading-tight">
               لماذا نحن الخيار الأول كأفضل <span className="text-emerald-600">شركة تصميم مواقع في دبي</span>؟
             </h2>
-            <p className="text-slate-600 font-bold text-base md:text-lg leading-relaxed">
-              تُعد دبي واحدة من أكثر المدن تنافسية ورقمنة في العالم؛ حيث يقارن العميل أو المستثمر بينك وبين عشرات المنافسين خلال ثوانٍ عبر هاتفه الذكي. لذلك نصمم موقعك ليكون الأسرع، الأفخم بصرياً، والأقدر على تحويل الزائر إلى صفقة ناجحة:
-            </p>
+            <p className="text-slate-600 font-bold text-base md:text-lg leading-relaxed">تُعد دبي واحدة من أكثر المدن تنافسية ورقمنة في العالم. حيث يقارن العميل أو المستثمر بينك وبين عشرات المنافسين خلال ثوانٍ عبر هاتفه الذكي. لذلك نصمم موقعك ليكون الأسرع، الأفخم بصرياً، والأقدر على تحويل الزائر إلى صفقة ناجحة:</p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -928,16 +926,6 @@ export default function DubaiDesignClient() {
                       تحدث معنا مباشرة لدراسة مشروعك وتقديم عرض فني ومالي شامل.
                     </p>
                   </div>
-                  <a
-                    href={getWhatsappLink("مرحباً م. عمرو، أرغب في استشارة مجانية لتصميم موقع إلكتروني في دبي")}
-                    target="_blank"
-                    rel="noopener noreferrer nofollow"
-                    title="استشارة مجانية عبر واتساب"
-                    className="bg-white hover:bg-emerald-50 text-slate-900 font-black text-xs md:text-sm px-6 py-3.5 rounded-xl whitespace-nowrap transition-colors flex items-center gap-2 shadow-md"
-                  >
-                    <FaWhatsapp className="w-5 h-5 text-emerald-600" />
-                    <span>تواصل عبر واتساب</span>
-                  </a>
                 </div>
               </div>
             </motion.div>
@@ -1046,16 +1034,6 @@ export default function DubaiDesignClient() {
                   </ul>
                 </div>
 
-                <a
-                  href={getWhatsappLink(`مرحباً م. عمرو، أرغب في طلب خدمة (${srv.title}) في دبي`)}
-                  target="_blank"
-                  rel="noopener noreferrer nofollow"
-                  title={`اطلب خدمة ${srv.title}`}
-                  className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs md:text-sm py-3 px-4 rounded-xl flex items-center justify-center gap-2 shadow-md transition-colors"
-                >
-                  <FaWhatsapp className="w-4 h-4" />
-                  <span>اطلب الخدمة الآن</span>
-                </a>
               </motion.div>
             ))}
           </div>
@@ -1070,9 +1048,7 @@ export default function DubaiDesignClient() {
             <h2 className="text-3xl md:text-5xl font-black text-white mb-6">
               نخدم عملاءنا في <span className="text-emerald-400">Business Bay، المارينا، DIFC، JLT، وجبل علي</span>
             </h2>
-            <p className="text-slate-300 font-bold text-base md:text-lg">
-              نفهم بدقة طبيعة الشركات والجمهور المستهدف في كل منطقة من مناطق إمارة دبي، ونهيئ موقعك ليتصدر البحث المحلي والدولي:
-            </p>
+            <p className="text-slate-300 font-bold text-base md:text-lg">نفهم بدقة طبيعة الشركات والجمهور المستهدف في كل منطقة من مناطق إمارة دبي. ونهيئ موقعك ليتصدر البحث المحلي والدولي:</p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-10">
             {dubaiBusinessHubs.map((hub, idx) => (
@@ -1144,16 +1120,6 @@ export default function DubaiDesignClient() {
                   <p className="text-slate-300 text-sm font-bold mb-6 leading-relaxed">
                     احصل على خطة عمل مجانية وعرض سعر مخصص لتصميم موقعك وتصدر نتائج البحث في دبي بالعربية والإنجليزية.
                   </p>
-                  <a
-                    href={getWhatsappLink(`مرحباً م. عمرو، شركتي في (${dubaiBusinessHubs[activeHub].hubName}) بدبي وأريد تصميم موقع إلكتروني`)}
-                    target="_blank"
-                    rel="noopener noreferrer nofollow"
-                    title="اطلب استشارة لمنطقتك في دبي"
-                    className="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black py-3.5 px-6 rounded-xl flex items-center justify-center gap-2 transition-colors shadow-lg"
-                  >
-                    <FaWhatsapp className="w-5 h-5" />
-                    <span>تواصل معنا الآن</span>
-                  </a>
                 </div>
               </div>
             </motion.div>
@@ -1304,18 +1270,6 @@ export default function DubaiDesignClient() {
                 </div>
               </div>
 
-              <a
-                href={getWhatsappLink(
-                  `مرحباً م. عمرو، قمت بتحديد مواصفات موقعي في دبي:\n- النوع: ${projectTypesCalc[calcProjectType].title}\n- اللغات: ${languageOptionsCalc[calcLanguage].label}\n- الربط: ${integrationOptionsCalc[calcIntegration].label}\n- المسار: ${urgencyOptionsCalc[calcUrgency].label}\nأرغب في معرفة عرض السعر والتفاصيل.`
-                )}
-                target="_blank"
-                rel="noopener noreferrer nofollow"
-                title="احصل على تسعيرة هذه المواصفات عبر واتساب"
-                className="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black py-4 px-6 rounded-2xl flex items-center justify-center gap-2 transition-all shadow-lg text-sm md:text-base"
-              >
-                <FaWhatsapp className="w-6 h-6" />
-                <span>احصل على تسعيرة هذه الخطة الآن</span>
-              </a>
             </div>
           </div>
         </div>
@@ -1370,16 +1324,6 @@ export default function DubaiDesignClient() {
               ))}
             </div>
 
-            <a
-              href={getWhatsappLink(`مرحباً م. عمرو، أريد تصميم موقع في دبي مع (${crmIntegrations[activeCrmTab].tabName})`)}
-              target="_blank"
-              rel="noopener noreferrer nofollow"
-              title="اطلب هذا الربط التقني لموقعك"
-              className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-black px-7 py-3.5 rounded-xl transition-colors shadow-md text-sm md:text-base"
-            >
-              <FaWhatsapp className="w-5 h-5" />
-              <span>اطلب تفعيل هذه المنظومة في موقعك بدبي</span>
-            </a>
           </div>
         </div>
       </section>
@@ -1434,16 +1378,6 @@ export default function DubaiDesignClient() {
                 <div className="text-lg font-black text-white mb-6">
                   {auditProblems[activeAuditTab].metricImprovement}
                 </div>
-                <a
-                  href={getWhatsappLink(`مرحباً م. عمرو، أعاني من مشكلة (${auditProblems[activeAuditTab].problemTitle}) وأريد تطوير موقعي في دبي`)}
-                  target="_blank"
-                  rel="noopener noreferrer nofollow"
-                  title="اطلب فحص وتطوير موقعك"
-                  className="w-full bg-white hover:bg-emerald-50 text-slate-900 font-black py-3 px-4 rounded-xl inline-flex items-center justify-center gap-2 text-xs md:text-sm transition-colors"
-                >
-                  <FaWhatsapp className="w-4 h-4 text-emerald-600" />
-                  <span>اطلب حل هذه المشكلة الآن</span>
-                </a>
               </div>
             </div>
           </div>
@@ -1500,16 +1434,6 @@ export default function DubaiDesignClient() {
               ))}
             </div>
 
-            <a
-              href={getWhatsappLink(`مرحباً م. عمرو، هدفي في دبي هو: (${dubaiGoals[activeGoal].goalTitle}) وأرغب في البدء بتصميم الموقع`)}
-              target="_blank"
-              rel="noopener noreferrer nofollow"
-              title="اعتمد هذه الخطة لمشروعك"
-              className="inline-flex items-center gap-3 bg-emerald-600 hover:bg-emerald-700 text-white font-black px-8 py-4 rounded-2xl shadow-md transition-all"
-            >
-              <FaWhatsapp className="w-6 h-6" />
-              <span>ابدأ تنفيذ هذا الحل الآن عبر واتساب</span>
-            </a>
           </div>
         </div>
       </section>
@@ -1603,15 +1527,6 @@ export default function DubaiDesignClient() {
                   {techStackDetails[activeTech].idealFor}
                 </p>
               </div>
-              <a
-                href={getWhatsappLink(`مرحباً م. عمرو، أريد تصميم موقع في دبي باستخدام (${techStackDetails[activeTech].title})`)}
-                target="_blank"
-                rel="noopener noreferrer nofollow"
-                title="اطلب هذه التقنية لموقعك"
-                className="bg-white text-slate-900 hover:bg-emerald-100 font-black px-6 py-3 rounded-xl text-sm whitespace-nowrap transition-colors"
-              >
-                اطلب هذه التقنية الآن ←
-              </a>
             </div>
           </div>
         </div>
@@ -1671,16 +1586,6 @@ export default function DubaiDesignClient() {
                 ))}
               </div>
 
-              <a
-                href={getWhatsappLink(`مرحباً م. عمرو، أعمل في قطاع (${dubaiSectors[activeSector].name}) بدبي وأريد تصميم موقع احترافي`)}
-                target="_blank"
-                rel="noopener noreferrer nofollow"
-                title="اطلب عرض سعر لقطاعك في دبي"
-                className="inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-black px-7 py-4 rounded-xl border-2 border-emerald-500 transition-all shadow-md"
-              >
-                <FaWhatsapp className="w-5 h-5 text-emerald-400" />
-                <span>اطلب نموذجاً وعرض سعر لقطاعك بدبي</span>
-              </a>
             </div>
           </div>
         </div>
@@ -1863,7 +1768,7 @@ export default function DubaiDesignClient() {
 
           <div className="space-y-6 text-slate-700 font-bold text-base leading-relaxed">
             <p>
-              تتربع <strong className="text-slate-900">إمارة دبي</strong> على عرش الاقتصاد الرقمي، العقاري، والسياحي في منطقة الشرق الأوسط والعالم. من الأبراج العالمية في الخليج التجاري (Business Bay) ووسط المدينة (Downtown) ومركز دبي المالي العالمي (DIFC)، إلى شركات المناطق الحرة في JLT و DMCC ومدينة دبي للإنترنت وجبل علي؛ يدرك كل رائد أعمال ومدير تنفيذي في دبي أن الموقع الإلكتروني هو الواجهة الأولى التي تحكم بها السوق على قوة ومصداقية شركتك. لذلك، فإن اختيار <strong className="text-emerald-700">شركة تصميم مواقع الكترونية في دبي</strong> تجمع بين الهندسة البرمجية الحديثة والـ SEO هو القرار الاستراتيجي الأهم لنمو مبيعاتك.
+              تتربع <strong className="text-slate-900">إمارة دبي</strong>على عرش الاقتصاد الرقمي، العقاري، والسياحي في منطقة الشرق الأوسط والعالم. من الأبراج العالمية في الخليج التجاري (Business Bay) ووسط المدينة (Downtown) ومركز دبي المالي العالمي (DIFC)، إلى شركات المناطق الحرة في JLT و DMCC ومدينة دبي للإنترنت وجبل علي. يدرك كل رائد أعمال ومدير تنفيذي في دبي أن الموقع الإلكتروني هو الواجهة الأولى التي تحكم بها السوق على قوة ومصداقية شركتك. لذلك، فإن اختيار<strong className="text-emerald-700">شركة تصميم مواقع الكترونية في دبي</strong> تجمع بين الهندسة البرمجية الحديثة والـ SEO هو القرار الاستراتيجي الأهم لنمو مبيعاتك.
             </p>
 
             <h3 className="text-xl md:text-2xl font-black text-emerald-700 pt-2">
@@ -1945,16 +1850,6 @@ export default function DubaiDesignClient() {
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <a
-              href={getWhatsappLink("مرحباً م. عمرو، أريد البدء في تصميم موقعي الإلكتروني في دبي")}
-              target="_blank"
-              rel="noopener noreferrer nofollow"
-              title="تواصل عبر واتساب الآن"
-              className="w-full sm:w-auto bg-white hover:bg-emerald-50 text-slate-900 font-black text-lg md:text-xl px-10 py-5 rounded-2xl shadow-xl flex items-center justify-center gap-3 transition-transform hover:scale-105"
-            >
-              <FaWhatsapp className="w-7 h-7 text-emerald-600" />
-              <span>تواصل عبر واتساب: {displayPhone}</span>
-            </a>
 
             <Link
               href="/ar/contact"

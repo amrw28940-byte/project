@@ -52,6 +52,7 @@ export default function FinalCta() {
               ) : null}
             </div>
             <a href={whatsappLink()} target="_blank" rel="noopener noreferrer nofollow" className="font-mono text-sm text-white/50 transition hover:text-brand-300" dir="ltr">
+              <span className="sr-only">WhatsApp: </span>
               {DISPLAY_PHONE}
             </a>
           </div>

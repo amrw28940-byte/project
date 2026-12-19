@@ -164,6 +164,7 @@ export default function Footer() {
                   className="font-mono text-sm text-muted transition hover:text-brand-300"
                   dir="ltr"
                 >
+                  <span className="sr-only">WhatsApp: </span>
                   {DISPLAY_PHONE}
                 </a>
               </li>

@@ -482,16 +482,6 @@ export default function NextjsServiceClient({
                 ))}
               </div>
 
-              <a
-                href={getWhatsappLink(fmt(c.t118, nextjsFeatures[activeFeatureTab].tabTitle))}
-                target="_blank"
-                rel="noopener noreferrer nofollow"
-                title={c.t119}
-                className="inline-flex items-center gap-2 bg-brand-400 hover:bg-brand-300 text-night-950 font-bold px-7 py-3.5 rounded-xl transition-colors shadow-md"
-              >
-                <FaWhatsapp className="w-5 h-5" />
-                <span>{c.t120}</span>
-              </a>
             </div>
           </>
         </div>
@@ -622,18 +612,6 @@ export default function NextjsServiceClient({
                 </div>
               </div>
 
-              <a
-                href={getWhatsappLink(
-                  c.t150
-                )}
-                target="_blank"
-                rel="noopener noreferrer nofollow"
-                title={c.t151}
-                className="w-full bg-brand-400 hover:bg-brand-300 text-night-950 font-bold py-4 px-6 rounded-2xl flex items-center justify-center gap-2 transition-all shadow-lg text-sm md:text-base"
-              >
-                <FaWhatsapp className="w-6 h-6" />
-                <span>{c.t152}</span>
-              </a>
             </div>
           </div>
         </div>
@@ -690,16 +668,6 @@ export default function NextjsServiceClient({
                 <div className="text-lg font-bold text-white mb-6">
                   {c.t160}
                 </div>
-                <a
-                  href={getWhatsappLink(c.t161)}
-                  target="_blank"
-                  rel="noopener noreferrer nofollow"
-                  title={c.t162}
-                  className="w-full bg-white/[0.03] hover:bg-brand-400/10 text-white font-bold py-3 px-4 rounded-xl inline-flex items-center justify-center gap-2 text-xs md:text-sm transition-colors"
-                >
-                  <FaWhatsapp className="w-4 h-4 text-brand-300" />
-                  <span>{c.t163}</span>
-                </a>
               </div>
             </div>
           </div>
@@ -746,15 +714,6 @@ export default function NextjsServiceClient({
                     ))}
                   </ul>
                 </div>
-                <a
-                  href={getWhatsappLink(fmt(c.t172, cs.clientType))}
-                  target="_blank"
-                  rel="noopener noreferrer nofollow"
-                  className="w-full bg-night-900 hover:bg-brand-300 text-white font-bold py-3 px-4 rounded-xl text-xs md:text-sm text-center flex items-center justify-center gap-2 transition-colors"
-                >
-                  <FaWhatsapp className="w-4 h-4 text-brand-300" />
-                  <span>{c.t173}</span>
-                </a>
               </div>
             ))}
           </div>
@@ -888,16 +847,6 @@ export default function NextjsServiceClient({
               ))}
             </div>
 
-            <a
-              href={getWhatsappLink(c.t210)}
-              target="_blank"
-              rel="noopener noreferrer nofollow"
-              title={c.t211}
-              className="inline-flex items-center gap-3 bg-brand-400 hover:bg-brand-300 text-night-950 font-bold px-8 py-4 rounded-2xl shadow-md transition-all"
-            >
-              <FaWhatsapp className="w-6 h-6" />
-              <span>{c.t212}</span>
-            </a>
           </div>
         </div>
       </section>
@@ -954,16 +903,6 @@ export default function NextjsServiceClient({
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <a
-              href={getWhatsappLink(c.t218)}
-              target="_blank"
-              rel="noopener noreferrer nofollow"
-              title={c.t219}
-              className="w-full sm:w-auto bg-white/[0.03] hover:bg-brand-400/10 text-white font-bold text-lg md:text-xl px-10 py-5 rounded-2xl shadow-xl flex items-center justify-center gap-3 transition-transform hover:scale-105"
-            >
-              <FaWhatsapp className="w-7 h-7 text-brand-300" />
-              <span>{c.t220}{" "}{displayPhone}</span>
-            </a>
 
             <Link
               href={contactHref}

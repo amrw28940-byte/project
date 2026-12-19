@@ -831,8 +831,6 @@ export default function NextjsServiceClient({
             <div className="inline-block bg-night-900 text-brand-300 px-4 py-1.5 rounded-full text-xs font-bold mb-4">
               {c.t205}
             </div>
-            <h3 className="text-xl md:text-2xl font-bold text-white mb-6">
-            </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
               {[
                 c.t206,

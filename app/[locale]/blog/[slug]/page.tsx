@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -222,6 +223,17 @@ export async function generateMetadata({
   };
 }
 
+// A heading block with no text renders an empty <h2></h2>, which a crawl reports as a
+// duplicate and which gives a screen reader a heading that says nothing. Skip it.
+const hasText = (node: ReactNode): boolean => {
+  if (node === null || node === undefined || node === false) return false;
+  if (typeof node === "string") return node.trim().length > 0;
+  if (typeof node === "number") return true;
+  if (Array.isArray(node)) return node.some(hasText);
+  const children = (node as { props?: { children?: ReactNode } }).props?.children;
+  return children === undefined ? true : hasText(children);
+};
+
 const makePortableText = (locale: Locale, t: T, categories: Record<string, { value: string; label: string }>): PortableTextComponents => ({
   block: {
     normal: ({ children }) => (
@@ -229,22 +241,25 @@ const makePortableText = (locale: Locale, t: T, categories: Record<string, { val
         {children}
       </p>
     ),
-    h2: ({ children }) => (
+    h2: ({ children }) =>
+      !hasText(children) ? null : (
       <h2 className="text-2xl sm:text-3xl font-black text-slate-900 mt-12 mb-5 pb-3 border-b-2 border-emerald-200 flex items-center gap-2">
         <span className="w-3 h-7 bg-emerald-600 rounded-full inline-block flex-shrink-0" />
         <span>{children}</span>
       </h2>
-    ),
-    h3: ({ children }) => (
+      ),
+    h3: ({ children }) =>
+      !hasText(children) ? null : (
       <h3 className="text-xl sm:text-2xl font-black text-emerald-900 mt-8 mb-4">
         {children}
       </h3>
-    ),
-    h4: ({ children }) => (
+      ),
+    h4: ({ children }) =>
+      !hasText(children) ? null : (
       <h4 className="text-lg sm:text-xl font-black text-slate-900 mt-6 mb-3">
         {children}
       </h4>
-    ),
+      ),
     blockquote: ({ children }) => (
       <blockquote className="bg-emerald-50/90 border-s-8 border-emerald-600 p-6 rounded-2xl my-8 text-slate-900 font-black text-base sm:text-lg shadow-sm">
         {children}

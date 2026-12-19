@@ -30,6 +30,11 @@ import {
   FaBolt,
 } from "react-icons/fa";
 
+// Article bodies carry a bare https://amrsalm.com link, which 302s to /en and reads as an
+// internal redirect to a crawler. Point it at the current locale's home instead.
+const localizeRootLinks = (html: string, locale: string) =>
+  html.replace(/href="https:\/\/amrsalm\.com\/?"/g, `href="/${locale}"`);
+
 const demoteH1 = (html?: string) => {
   let out = html || "";
   const body = out.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
@@ -536,7 +541,7 @@ export default async function SinglePostPage({
                 {post.fullHtmlCode && (
                   <div
                     className="mb-10 w-full overflow-x-auto custom-html-content text-slate-800 font-bold leading-loose"
-                    dangerouslySetInnerHTML={{ __html: demoteH1(post.fullHtmlCode) }}
+                    dangerouslySetInnerHTML={{ __html: localizeRootLinks(demoteH1(post.fullHtmlCode), locale) }}
                   />
                 )}
 

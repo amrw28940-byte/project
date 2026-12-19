@@ -106,7 +106,7 @@ export const MARKETS: Market[] = [
     navLabel: "Webdesign für Deutschland, Österreich & Schweiz",
     metaTitle: "Webdesign für Deutschland, Österreich und die Schweiz",
     metaDescription:
-      "Webdesign, Onlineshops und Suchmaschinenoptimierung für Unternehmen in Deutschland, Österreich und der Schweiz. Festpreise ab 165 €, DSGVO-konform.",
+      "Webdesign, Onlineshops und SEO für Unternehmen in Deutschland, Österreich und der Schweiz. Festpreise ab 165 €, DSGVO-konform.",
     eyebrow: "Webdesign für Deutschland, Österreich & Schweiz",
     h1: "Schnelle Websites und Onlineshops",
     h1Highlight: "für den DACH-Markt",

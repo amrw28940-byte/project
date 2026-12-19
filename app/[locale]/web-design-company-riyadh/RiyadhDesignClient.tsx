@@ -139,7 +139,7 @@ export default function RiyadhDesignClient() {
       badge: "المصانع، التوريدات، والمشاريع الكبرى",
       title: "تصميم مواقع المصانع وشركات التوريد والسياحة في الدرعية، لبن، والمدن الصناعية",
       description:
-        "من المشاريع التراثية والسياحية العالمية في الدرعية وغرب الرياض، إلى القلاع الصناعية والمستودعات الضخمة في المدينة الصناعية الثانية والسلي وجنوب الرياض؛ نقدم حلول ويب متكاملة للمصانع، شركات المقاولات، شركات الشحن والتخزين، والمنشآت السياحية مع كتالوجات منتجات رقمية وأنظمة طلب تسعير B2B.",
+        "من المشاريع التراثية والسياحية العالمية في الدرعية وغرب الرياض، إلى القلاع الصناعية والمستودعات الضخمة في المدينة الصناعية الثانية والسلي وجنوب الرياض. نقدم حلول ويب متكاملة للمصانع، شركات المقاولات، شركات الشحن والتخزين، والمنشآت السياحية مع كتالوجات منتجات رقمية وأنظمة طلب تسعير B2B.",
       districts: [
         "الدرعية التاريخية",
         "حي ظهرة لبن",
@@ -248,7 +248,7 @@ export default function RiyadhDesignClient() {
       title: "برمجة خاصة بتقنية Next.js & React",
       subtitle: "التقنية الأولى عالمياً للشركات الطموحة في الرياض الباحثة عن السرعة القصوى والـ SEO",
       description:
-        "تعتمد المنصات الكبرى والشركات الرائدة في الرياض على Next.js لأنها تقدم أداءً يفوق المواقع التقليدية بعشرات المرات. يتم توليد الصفحات من السيرفر مباشرة (SSR) مما يجعل جوجل يؤرشف موقعك بسرعة البرق، ويمنح المستخدم في الرياض تجربة تصفح فورية تشبه تطبيقات الهواتف الذكية.",
+        "تعتمد المنصات الكبرى والشركات الرائدة في الرياض على Next.js لأنها تقدم أداءً يفوق المواقع التقليدية بعشرات المرات. يتم توليد الصفحات من السيرفر مباشرة (SSR) مما يجعل جوجل يؤرشف موقعك بسرعة البرق. ويمنح المستخدم في الرياض تجربة تصفح فورية تشبه تطبيقات الهواتف الذكية.",
       advantages: [
         "سرعة تحميل قياسية (99/100) على Google PageSpeed Insights",
         "أمان سيبراني فائق لأنه مفصول عن قواعد البيانات التقليدية المعرضة للاختراق",
@@ -262,7 +262,7 @@ export default function RiyadhDesignClient() {
       title: "نظام WordPress المطور هندسياً",
       subtitle: "المرونة العالية وسهولة إدارة المحتوى والمقالات لفريق عملك",
       description:
-        "نقدم تجربة ووردبريس مختلفة تماماً عن السوق؛ حيث نقوم ببناء وتخصيص الموقع بكود نظيف ومسرع عبر شبكات CDN مع الاستغناء عن الإضافات الثقيلة، لتحصل على موقع سريع جداً مع لوحة تحكم عربية بديهية لإضافة الخدمات والأخبار والمقالات التسويقية.",
+        "نقدم تجربة ووردبريس مختلفة تماماً عن السوق. حيث نقوم ببناء وتخصيص الموقع بكود نظيف ومسرع عبر شبكات CDN مع الاستغناء عن الإضافات الثقيلة، لتحصل على موقع سريع جداً مع لوحة تحكم عربية بديهية لإضافة الخدمات والأخبار والمقالات التسويقية.",
       advantages: [
         "لوحة تحكم عربية سهلة لا تتطلب أي خبرة برمجية لإدارة الموقع",
         "بيئة ممتازة لإدارة المدونات والمحتوى التسويقي وتقوية الـ SEO",
@@ -324,7 +324,7 @@ export default function RiyadhDesignClient() {
     {
       name: "مكاتب المحاماة والاستشارات",
       title: "تصميم مواقع مكاتب المحاماة، المحاسبة، والاستشارات الإدارية والمالية",
-      desc: "نقدم للمكاتب الاستشارية والقانونية في الرياض واجهة رقمية رسمية رصينة تعكس الخبرة والاعتماد المهني، وتسهل على الشركات ورواد الأعمال طلب الاستشارات أو التعاقد السنوي.",
+      desc: "نقدم للمكاتب الاستشارية والقانونية في الرياض واجهة رقمية رسمية رصينة تعكس الخبرة والاعتماد المهني. وتسهل على الشركات ورواد الأعمال طلب الاستشارات أو التعاقد السنوي.",
       deliverables: [
         "تصميم رسمي فخم يبرز التراخيص والاعتمادات والخبرات القانونية والمالية",
         "نظام حجز استشارات (حضورية أو أونلاين) مع إمكانية الدفع المسبق",
@@ -395,7 +395,7 @@ export default function RiyadhDesignClient() {
     {
       num: "04",
       title: "كتابة المحتوى وتهيئة السيو المحلي للرياض",
-      desc: "نصيغ محتوى تسويقي مقنع غني بالكلمات المفتاحية المستهدفة في الرياض، ونضبط العناوين، الميتا ديسكربشن، وخرائط الموقع والـ Schema."
+      desc: "نصيغ محتوى تسويقي مقنع غني بالكلمات المفتاحية المستهدفة في الرياض. ونضبط العناوين، الميتا ديسكربشن، وخرائط الموقع والـ Schema."
     },
     {
       num: "05",
@@ -405,7 +405,7 @@ export default function RiyadhDesignClient() {
     {
       num: "06",
       title: "الاختبار الشامل، الإطلاق، والتدريب",
-      desc: "نفحص الموقع على كافة الأجهزة والمتصفحات، نطلقه رسمياً على الدومين الخاص بك، وندرب فريقك بالكامل مع تقديم دعم فني متواصل."
+      desc: "نفحص الموقع على كافة الأجهزة والمتصفحات، نطلقه رسمياً على الدومين الخاص بك. وندرب فريقك بالكامل مع تقديم دعم فني متواصل."
     }
   ];
   const riyadhPackages = [
@@ -642,9 +642,7 @@ export default function RiyadhDesignClient() {
             <h2 className="text-3xl md:text-5xl font-black text-slate-900 mb-6 leading-tight">
               لماذا نحن الخيار الأول كأفضل <span className="text-emerald-600">شركة تصميم مواقع في الرياض</span>؟
             </h2>
-            <p className="text-slate-600 font-bold text-base md:text-lg leading-relaxed">
-              الرياض هي المركز الاقتصادي الأسرع نمواً في المنطقة، والمنافسة فيها تتطلب موقعاً إلكترونياً لا يكتفي بالمظهر الجميل، بل يتفوق في السرعة، الأمان، وإقناع العميل باتخاذ قرار الشراء الفوري:
-            </p>
+            <p className="text-slate-600 font-bold text-base md:text-lg leading-relaxed">الرياض هي المركز الاقتصادي الأسرع نمواً في المنطقة. والمنافسة فيها تتطلب موقعاً إلكترونياً لا يكتفي بالمظهر الجميل، بل يتفوق في السرعة، الأمان، وإقناع العميل باتخاذ قرار الشراء الفوري:</p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -682,16 +680,6 @@ export default function RiyadhDesignClient() {
                       هندسة برمجية حديثة تحول زوار موقعك إلى عملاء دائمين.
                     </p>
                   </div>
-                  <a
-                    href={getWhatsappLink("مرحباً م. عمرو، أرغب في استشارة مجانية لتصميم موقع شركتي في الرياض")}
-                    target="_blank"
-                    rel="noopener noreferrer nofollow"
-                    title="استشارة مجانية عبر واتساب"
-                    className="bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs md:text-sm px-5 py-3 rounded-xl whitespace-nowrap transition-colors flex items-center gap-2"
-                  >
-                    <FaWhatsapp className="w-4 h-4" />
-                    <span>استشارة مجانية</span>
-                  </a>
                 </div>
               </div>
             </motion.div>
@@ -801,16 +789,6 @@ export default function RiyadhDesignClient() {
                   </ul>
                 </div>
 
-                <a
-                  href={getWhatsappLink(`مرحباً م. عمرو، أرغب في طلب خدمة (${srv.title}) لشركتي في الرياض`)}
-                  target="_blank"
-                  rel="noopener noreferrer nofollow"
-                  title={`اطلب خدمة ${srv.title}`}
-                  className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm md:text-base py-3.5 px-4 rounded-xl flex items-center justify-center gap-2 shadow-md transition-colors"
-                >
-                  <FaWhatsapp className="w-5 h-5" />
-                  <span>اطلب الخدمة الآن</span>
-                </a>
               </motion.div>
             ))}
           </div>
@@ -826,9 +804,7 @@ export default function RiyadhDesignClient() {
             <h2 className="text-3xl md:text-5xl font-black text-white mb-6">
               خدماتنا تغطي <span className="text-emerald-400">شمال، وسط، شرق، وغرب الرياض</span>
             </h2>
-            <p className="text-slate-300 font-bold text-base md:text-lg">
-              نعي تماماً طبيعة الأنشطة التجارية في كل منطقة من مناطق الرياض، ونهيئ موقعك ليتصدر البحث المحلي في الأحياء التي تستهدفها:
-            </p>
+            <p className="text-slate-300 font-bold text-base md:text-lg">نعي تماماً طبيعة الأنشطة التجارية في كل منطقة من مناطق الرياض. ونهيئ موقعك ليتصدر البحث المحلي في الأحياء التي تستهدفها:</p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-10">
@@ -903,16 +879,6 @@ export default function RiyadhDesignClient() {
                   <p className="text-slate-300 text-sm font-bold mb-6 leading-relaxed">
                     تواصل معنا الآن للحصول على خطة تصميم موقع وسيو محلي مخصصة لتصدر نتائج البحث في منطقتك بالرياض.
                   </p>
-                  <a
-                    href={getWhatsappLink(`مرحباً م. عمرو، شركتي في (${riyadhZones[activeZone].zoneName}) بالرياض وأريد تصميم موقع إلكتروني احترافي`)}
-                    target="_blank"
-                    rel="noopener noreferrer nofollow"
-                    title="اطلب استشارة لمنطقتك في الرياض"
-                    className="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black py-3.5 px-6 rounded-xl flex items-center justify-center gap-2 transition-colors shadow-lg"
-                  >
-                    <FaWhatsapp className="w-5 h-5" />
-                    <span>اطلب عرض سعر الآن</span>
-                  </a>
                 </div>
               </div>
             </motion.div>
@@ -1011,15 +977,6 @@ export default function RiyadhDesignClient() {
                   {techStackDetails[activeTech].idealFor}
                 </p>
               </div>
-              <a
-                href={getWhatsappLink(`مرحباً م. عمرو، أريد تصميم موقع في الرياض باستخدام (${techStackDetails[activeTech].title})`)}
-                target="_blank"
-                rel="noopener noreferrer nofollow"
-                title="اطلب هذه التقنية لموقعك"
-                className="bg-white text-slate-900 hover:bg-emerald-100 font-black px-6 py-3 rounded-xl text-sm whitespace-nowrap transition-colors"
-              >
-                اطلب هذه التقنية الآن ←
-              </a>
             </div>
           </div>
         </div>
@@ -1129,16 +1086,6 @@ export default function RiyadhDesignClient() {
                 ))}
               </div>
 
-              <a
-                href={getWhatsappLink(`مرحباً م. عمرو، أعمل في قطاع (${riyadhSectors[activeSector].name}) بالرياض وأريد تصميم موقع احترافي`)}
-                target="_blank"
-                rel="noopener noreferrer nofollow"
-                title="اطلب عرض سعر لقطاعك في الرياض"
-                className="inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-black px-7 py-4 rounded-xl border-2 border-emerald-500 transition-all shadow-md"
-              >
-                <FaWhatsapp className="w-5 h-5 text-emerald-400" />
-                <span>اطلب نموذجاً وعرض سعر لقطاعك بالرياض</span>
-              </a>
             </div>
           </div>
         </div>
@@ -1289,15 +1236,12 @@ export default function RiyadhDesignClient() {
             <h3 className="text-xl md:text-2xl font-black text-emerald-700 pt-2">
               2. دور السيو المحلي (Local SEO) في السيطرة على سوق الرياض
             </h3>
-            <p>
-              يبحث الآلاف من العملاء يومياً في جوجل بعبارات مثل (شركة مقاولات في الرياض، أفضل عيادة أسنان شمال الرياض، مكتب استشارات في العليا). من خلال تأسيس البنية التقنية للـ SEO، وضبط الـ Schema الجغرافية، وهيكلة الصفحات الخدمية، نضمن لموقعك الظهور في الصفوف الأولى أمام هؤلاء العملاء الباحثين عن خدماتك دون الحاجة لدفع تكاليف إعلانية مستمرة.
-            </p>
+            <p>يبحث الآلاف من العملاء يومياً في جوجل بعبارات مثل (شركة مقاولات في الرياض، أفضل عيادة أسنان شمال الرياض، مكتب استشارات في العليا). من خلال تأسيس البنية التقنية للـ SEO. وضبط الـ Schema الجغرافية، وهيكلة الصفحات الخدمية، نضمن لموقعك الظهور في الصفوف الأولى أمام هؤلاء العملاء الباحثين عن خدماتك دون الحاجة لدفع تكاليف إعلانية مستمرة.</p>
 
             <h3 className="text-xl md:text-2xl font-black text-emerald-700 pt-2">
               3. التكامل مع وسائل الدفع والتقسيط والشحن المعتمدة في المملكة
             </h3>
-            <p>
-              المستهلك في الرياض يفضل السرعة والموثوقية عند الدفع؛ لذلك نوفر ربطاً برمجياً متكاملاً مع بطاقات <strong className="text-slate-900">مدى، Apple Pay، STC Pay</strong>، بالإضافة إلى حلول الشراء الآن والدفع لاحقاً عبر <strong className="text-emerald-700">تابي (Tabby) وتمارا (Tamara)</strong>، مع الربط المباشر بشركات التوصيل والشحن مثل سمسا وأرامكس وسبل لضمان دورة مبيعات آلية وسلسة تماماً.
+            <p>المستهلك في الرياض يفضل السرعة والموثوقية عند الدفع. لذلك نوفر ربطاً برمجياً متكاملاً مع بطاقات<strong className="text-slate-900">مدى، Apple Pay، STC Pay</strong>، بالإضافة إلى حلول الشراء الآن والدفع لاحقاً عبر <strong className="text-emerald-700">تابي (Tabby) وتمارا (Tamara)</strong>، مع الربط المباشر بشركات التوصيل والشحن مثل سمسا وأرامكس وسبل لضمان دورة مبيعات آلية وسلسة تماماً.
             </p>
           </div>
         </div>
@@ -1360,16 +1304,6 @@ export default function RiyadhDesignClient() {
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <a
-              href={getWhatsappLink("مرحباً م. عمرو، أريد البدء في تصميم موقعي الإلكتروني في الرياض")}
-              target="_blank"
-              rel="noopener noreferrer nofollow"
-              title="تواصل عبر واتساب الآن"
-              className="w-full sm:w-auto bg-white hover:bg-emerald-50 text-slate-900 font-black text-lg md:text-xl px-10 py-5 rounded-2xl shadow-xl flex items-center justify-center gap-3 transition-transform hover:scale-105"
-            >
-              <FaWhatsapp className="w-7 h-7 text-emerald-600" />
-              <span>تواصل عبر واتساب: {displayPhone}</span>
-            </a>
 
             <Link
               href="/ar/contact"

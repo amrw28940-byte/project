@@ -90,6 +90,12 @@ const demoteH1 = (html?: string) => {
   return out.replace(/<(\/?)h1\b/gi, "<$1h2");
 };
 
+// Article HTML from the CMS carries headings whose text was never filled in. An empty
+// <h2></h2> is a heading a screen reader announces as nothing, and a crawl counts the
+// repeats as duplicates, so drop them.
+const stripEmptyHeadings = (html: string) =>
+  html.replace(/<h([2-6])\b[^>]*>(?:\s|&nbsp;|<br\s*\/?>)*<\/h\1>/gi, "");
+
 export const revalidate = 60;
 
 type T = Awaited<ReturnType<typeof getTranslations<"BlogPost">>>;
@@ -342,7 +348,7 @@ const makePortableText = (locale: Locale, t: T, categories: Record<string, { val
       return (
         <div
           className="my-8 w-full overflow-x-auto custom-html-content"
-          dangerouslySetInnerHTML={{ __html: addImageDimensions(forceWebp(localizeRootLinks(demoteH1(value.html), locale))) }}
+          dangerouslySetInnerHTML={{ __html: addImageDimensions(forceWebp(localizeRootLinks(stripEmptyHeadings(demoteH1(value.html)), locale))) }}
         />
       );
     },
@@ -599,7 +605,7 @@ export default async function SinglePostPage({
                 {post.fullHtmlCode && (
                   <div
                     className="mb-10 w-full overflow-x-auto custom-html-content text-slate-800 font-bold leading-loose"
-                    dangerouslySetInnerHTML={{ __html: addImageDimensions(forceWebp(localizeRootLinks(demoteH1(post.fullHtmlCode), locale))) }}
+                    dangerouslySetInnerHTML={{ __html: addImageDimensions(forceWebp(localizeRootLinks(stripEmptyHeadings(demoteH1(post.fullHtmlCode)), locale))) }}
                   />
                 )}
 

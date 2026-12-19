@@ -155,7 +155,7 @@ export default function SharjahDesignClient() {
       badge: "الاستيراد والتصدير، الموانئ، والسياحة الساحلية",
       title: "تصميم مواقع شركات المناطق الحرة واللوجستيات والسياحة في الحمرية وخورفكان وكلباء",
       description:
-        "من الشركات الدولية والمستودعات اللوجستية في المنطقة الحرة بمطار الشارقة الدولي (SAIF Zone) والمنطقة الحرة بالحمرية (HFZA)، إلى النهضة السياحية والبحرية والتجارية في مدن الساحل الشرقي التابعة للشارقة (خورفكان، كلباء، ودبا الحصن)؛ نصمم مواقع إلكترونية دولية المستوى تدعم تعدد اللغات وتخدم قطاعات الشحن البحري والجوي، التجارة الدولية، والمنتجعات والأنشطة السياحية.",
+        "من الشركات الدولية والمستودعات اللوجستية في المنطقة الحرة بمطار الشارقة الدولي (SAIF Zone) والمنطقة الحرة بالحمرية (HFZA)، إلى النهضة السياحية والبحرية والتجارية في مدن الساحل الشرقي التابعة للشارقة (خورفكان، كلباء، ودبا الحصن). نصمم مواقع إلكترونية دولية المستوى تدعم تعدد اللغات وتخدم قطاعات الشحن البحري والجوي، التجارة الدولية، والمنتجعات والأنشطة السياحية.",
       areas: [
         "حرة مطار الشارقة SAIF Zone",
         "المنطقة الحرة بالحمرية HFZA",
@@ -322,7 +322,7 @@ export default function SharjahDesignClient() {
   const auditProblems = [
     {
       problemTitle: "الموقع بطيء جداً على الجوال ويضيع ميزانية الإعلانات الممولة",
-      symptom: "تطلق إعلانات على إنستجرام أو سناب شات أو جوجل في الشارقة، وتلاحظ نقرات كثيرة ولكن بدون مبيعات أو رسائل واتساب كافية.",
+      symptom: "تطلق إعلانات على إنستجرام أو سناب شات أو جوجل في الشارقة. وتلاحظ نقرات كثيرة ولكن بدون مبيعات أو رسائل واتساب كافية.",
       ourEngineeringFix:
         "السبب هو استخدام قوالب جاهزة ثقيلة تستغرق 5 إلى 8 ثوانٍ للفتح فيغادر العميل فوراً. نحن نعالج ذلك ببرمجة موقعك بتقنية Next.js وضغط الصور بصيغة WebP وتوزيع المحتوى عبر Cloudflare CDN في الإمارات ليفتح الموقع في أقل من ثانية واحدة (0.8s)، مما يضاعف التحويلات فوراً.",
       metricImprovement: "رفع سرعة الموقع إلى 99% وخفض معدل الارتداد بنسبة 65%"
@@ -336,14 +336,14 @@ export default function SharjahDesignClient() {
     },
     {
       problemTitle: "العملاء يتركون سلة الشراء قبل إتمام الدفع في المتجر الإلكتروني",
-      symptom: "يدخل المتسوقون للمتجر ويضيفون المنتجات للسلة، لكن نسبة كبيرة منهم لا تكمل خطوة الدفع النهائية.",
+      symptom: "يدخل المتسوقون للمتجر ويضيفون المنتجات للسلة. لكن نسبة كبيرة منهم لا تكمل خطوة الدفع النهائية.",
       ourEngineeringFix:
         "المتسوق في الشارقة والإمارات يبحث عن الدفع السريع بضغطة زر أو خيارات التقسيط. نقوم بتبسيط صفحة الدفع (One-Page Checkout) وتفعيل Apple Pay وبطاقات الدفع عبر Stripe/Network، مع تفعيل تقسيط المشتريات عبر تابي (Tabby) وتمارا (Tamara) على 4 دفعات بدون فوائد.",
       metricImprovement: "زيادة مبيعات المتجر وإتمام الطلبات بنسبة تصل إلى 45%"
     },
     {
       problemTitle: "الموقع قديم التصميم ولا يعكس الحجم الحقيقي لشركتنا أو مصنعنا بالشارقة",
-      symptom: "تمتلك شركة قوية أو مصنعاً كبيراً في الشارقة، لكن الموقع الحالي يبدو قديماً أو غير متناسق على الهواتف الذكية والنسخة الإنجليزية.",
+      symptom: "تمتلك شركة قوية أو مصنعاً كبيراً في الشارقة. لكن الموقع الحالي يبدو قديماً أو غير متناسق على الهواتف الذكية والنسخة الإنجليزية.",
       ourEngineeringFix:
         "الانطباع الأول لدى الشركات والمستثمرين يتكون من واجهة موقعك. نعيد هندسة وتصميم الهوية الرقمية لشركتك بواجهة UI/UX عصرية فاخرة، متناغمة تماماً باللغتين العربية والإنجليزية، مع عرض تفاعلي لسابقة الأعمال والمنتجات وشهادات الجودة.",
       metricImprovement: "رفع ثقة العملاء والشركاء التجاريين (B2B & B2C) بنسبة 100%"
@@ -826,9 +826,7 @@ export default function SharjahDesignClient() {
             <h2 className="text-3xl md:text-5xl font-black text-slate-900 mb-6 leading-tight">
               لماذا نحن الخيار الأول كأفضل <span className="text-emerald-600">شركة تصميم مواقع في الشارقة</span>؟
             </h2>
-            <p className="text-slate-600 font-bold text-base md:text-lg leading-relaxed">
-              تتميز الشارقة بموقعها الاستراتيجي المتصل مباشرة بدبي وعجمان، وكونها المركز الصناعي والتعليمي والتجاري الأهم. لكي تسيطر على حصتك السوقية في الشارقة، نصمم لك موقعاً إلكترونياً يجمع بين القوة الهندسية والذكاء البيعي:
-            </p>
+            <p className="text-slate-600 font-bold text-base md:text-lg leading-relaxed">تتميز الشارقة بموقعها الاستراتيجي المتصل مباشرة بدبي وعجمان. وكونها المركز الصناعي والتعليمي والتجاري الأهم. لكي تسيطر على حصتك السوقية في الشارقة، نصمم لك موقعاً إلكترونياً يجمع بين القوة الهندسية والذكاء البيعي:</p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -893,16 +891,6 @@ export default function SharjahDesignClient() {
                       تحدث معنا الآن لنضع خطة تصميم وتصدر موقعك في جوجل.
                     </p>
                   </div>
-                  <a
-                    href={getWhatsappLink("مرحباً م. عمرو، أرغب في استشارة مجانية لتصميم موقع إلكتروني في الشارقة")}
-                    target="_blank"
-                    rel="noopener noreferrer nofollow"
-                    title="استشارة مجانية عبر واتساب"
-                    className="bg-white hover:bg-emerald-50 text-slate-900 font-black text-xs md:text-sm px-6 py-3.5 rounded-xl whitespace-nowrap transition-colors flex items-center gap-2 shadow-md"
-                  >
-                    <FaWhatsapp className="w-5 h-5 text-emerald-600" />
-                    <span>تواصل عبر واتساب</span>
-                  </a>
                 </div>
               </div>
             </motion.div>
@@ -922,12 +910,12 @@ export default function SharjahDesignClient() {
                 {
                   icon: <FaIndustry className="w-6 h-6 text-emerald-600" />,
                   title: "خبرة خاصة في مواقع المصانع، السيارات، والعقارات بالشارقة",
-                  desc: "سواء كنت في صناعية الشارقة، حرة المطار SAIF Zone، سوق الحراج، أو مويلح والمجاز؛ نبني لك الخصائص البرمجية الدقيقة التي يحتاجها قطاعك (كتالوجات، فلاتر بحث، ونماذج تسعير)."
+                  desc: "سواء كنت في صناعية الشارقة، حرة المطار SAIF Zone، سوق الحراج، أو مويلح والمجاز. نبني لك الخصائص البرمجية الدقيقة التي يحتاجها قطاعك (كتالوجات، فلاتر بحث، ونماذج تسعير)."
                 },
                 {
                   icon: <FaLock className="w-6 h-6 text-emerald-600" />,
                   title: "أمان سيبراني كامل وملكية حصرية 100% للموقع والدومين",
-                  desc: "نؤمن موقعك بشهادات التشفير وجدران الحماية المتقدمة، ونسلمك ملكية كاملة للدومين (.ae أو .com) والاستضافة ولوحة التحكم مع تدريب شامل لفريقك."
+                  desc: "نؤمن موقعك بشهادات التشفير وجدران الحماية المتقدمة. ونسلمك ملكية كاملة للدومين (.ae أو .com) والاستضافة ولوحة التحكم مع تدريب شامل لفريقك."
                 }
               ].map((item, idx) => (
                 <motion.div
@@ -1012,16 +1000,6 @@ export default function SharjahDesignClient() {
                   </ul>
                 </div>
 
-                <a
-                  href={getWhatsappLink(`مرحباً م. عمرو، أرغب في طلب خدمة (${srv.title}) في الشارقة`)}
-                  target="_blank"
-                  rel="noopener noreferrer nofollow"
-                  title={`اطلب خدمة ${srv.title}`}
-                  className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs md:text-sm py-3 px-4 rounded-xl flex items-center justify-center gap-2 shadow-md transition-colors"
-                >
-                  <FaWhatsapp className="w-4 h-4" />
-                  <span>اطلب الخدمة الآن</span>
-                </a>
               </motion.div>
             ))}
           </div>
@@ -1037,9 +1015,7 @@ export default function SharjahDesignClient() {
             <h2 className="text-3xl md:text-5xl font-black text-white mb-6">
               نخدم عملاءنا في <span className="text-emerald-400">المجاز، مويلح، الصناعية، SAIF Zone، والحمرية</span>
             </h2>
-            <p className="text-slate-300 font-bold text-base md:text-lg">
-              نمتلك دراية كاملة بطبيعة الأنشطة التجارية والصناعية في كل منطقة داخل إمارة الشارقة، ونهيئ موقعك ليتصدر البحث المحلي في مناطق عملك:
-            </p>
+            <p className="text-slate-300 font-bold text-base md:text-lg">نمتلك دراية كاملة بطبيعة الأنشطة التجارية والصناعية في كل منطقة داخل إمارة الشارقة. ونهيئ موقعك ليتصدر البحث المحلي في مناطق عملك:</p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-10">
@@ -1114,16 +1090,6 @@ export default function SharjahDesignClient() {
                   <p className="text-slate-300 text-sm font-bold mb-6 leading-relaxed">
                     احصل على خطة عمل مجانية وعرض سعر مخصص لتصميم موقعك وتصدر نتائج البحث في الشارقة والإمارات.
                   </p>
-                  <a
-                    href={getWhatsappLink(`مرحباً م. عمرو، نشاطي في (${sharjahZones[activeZone].zoneName}) بالشارقة وأريد تصميم موقع إلكتروني`)}
-                    target="_blank"
-                    rel="noopener noreferrer nofollow"
-                    title="اطلب استشارة لمنطقتك في الشارقة"
-                    className="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black py-3.5 px-6 rounded-xl flex items-center justify-center gap-2 transition-colors shadow-lg"
-                  >
-                    <FaWhatsapp className="w-5 h-5" />
-                    <span>تواصل معنا الآن</span>
-                  </a>
                 </div>
               </div>
             </motion.div>
@@ -1249,18 +1215,6 @@ export default function SharjahDesignClient() {
                 </div>
               </div>
 
-              <a
-                href={getWhatsappLink(
-                  `مرحباً م. عمرو، قمت بتحديد مواصفات موقعي في الشارقة:\n- النوع: ${projectTypesCalc[calcProjectType].title}\n- اللغات: ${languageOptionsCalc[calcLanguage].label}\n- الربط: ${integrationOptionsCalc[calcIntegration].label}\nأرغب في معرفة عرض السعر والتفاصيل.`
-                )}
-                target="_blank"
-                rel="noopener noreferrer nofollow"
-                title="احصل على تسعيرة هذه المواصفات عبر واتساب"
-                className="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black py-4 px-6 rounded-2xl flex items-center justify-center gap-2 transition-all shadow-lg text-sm md:text-base"
-              >
-                <FaWhatsapp className="w-6 h-6" />
-                <span>احصل على تسعيرة هذه الخطة الآن</span>
-              </a>
             </div>
           </div>
         </div>
@@ -1317,16 +1271,6 @@ export default function SharjahDesignClient() {
                 <div className="text-lg font-black text-white mb-6">
                   {auditProblems[activeAuditTab].metricImprovement}
                 </div>
-                <a
-                  href={getWhatsappLink(`مرحباً م. عمرو، أعاني من مشكلة (${auditProblems[activeAuditTab].problemTitle}) وأريد تطوير موقعي في الشارقة`)}
-                  target="_blank"
-                  rel="noopener noreferrer nofollow"
-                  title="اطلب فحص وتطوير موقعك"
-                  className="w-full bg-white hover:bg-emerald-50 text-slate-900 font-black py-3 px-4 rounded-xl inline-flex items-center justify-center gap-2 text-xs md:text-sm transition-colors"
-                >
-                  <FaWhatsapp className="w-4 h-4 text-emerald-600" />
-                  <span>اطلب حل هذه المشكلة الآن</span>
-                </a>
               </div>
             </div>
           </div>
@@ -1384,16 +1328,6 @@ export default function SharjahDesignClient() {
               ))}
             </div>
 
-            <a
-              href={getWhatsappLink(`مرحباً م. عمرو، هدفي في الشارقة هو: (${sharjahGoals[activeGoal].goalTitle}) وأرغب في البدء بتصميم الموقع`)}
-              target="_blank"
-              rel="noopener noreferrer nofollow"
-              title="اعتمد هذه الخطة لمشروعك"
-              className="inline-flex items-center gap-3 bg-emerald-600 hover:bg-emerald-700 text-white font-black px-8 py-4 rounded-2xl shadow-md transition-all"
-            >
-              <FaWhatsapp className="w-6 h-6" />
-              <span>ابدأ تنفيذ هذا الحل الآن عبر واتساب</span>
-            </a>
           </div>
         </div>
       </section>
@@ -1489,15 +1423,6 @@ export default function SharjahDesignClient() {
                   {techStackDetails[activeTech].idealFor}
                 </p>
               </div>
-              <a
-                href={getWhatsappLink(`مرحباً م. عمرو، أريد تصميم موقع في الشارقة باستخدام (${techStackDetails[activeTech].title})`)}
-                target="_blank"
-                rel="noopener noreferrer nofollow"
-                title="اطلب هذه التقنية لموقعك"
-                className="bg-white text-slate-900 hover:bg-emerald-100 font-black px-6 py-3 rounded-xl text-sm whitespace-nowrap transition-colors"
-              >
-                اطلب هذه التقنية الآن ←
-              </a>
             </div>
           </div>
         </div>
@@ -1558,16 +1483,6 @@ export default function SharjahDesignClient() {
                 ))}
               </div>
 
-              <a
-                href={getWhatsappLink(`مرحباً م. عمرو، أعمل في قطاع (${sharjahSectors[activeSector].name}) بالشارقة وأريد تصميم موقع احترافي`)}
-                target="_blank"
-                rel="noopener noreferrer nofollow"
-                title="اطلب عرض سعر لقطاعك في الشارقة"
-                className="inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-black px-7 py-4 rounded-xl border-2 border-emerald-500 transition-all shadow-md"
-              >
-                <FaWhatsapp className="w-5 h-5 text-emerald-400" />
-                <span>اطلب نموذجاً وعرض سعر لقطاعك بالشارقة</span>
-              </a>
             </div>
           </div>
         </div>
@@ -1754,7 +1669,7 @@ export default function SharjahDesignClient() {
 
           <div className="space-y-6 text-slate-700 font-bold text-base leading-relaxed">
             <p>
-              تمتلك <strong className="text-slate-900">إمارة الشارقة</strong> اقتصاداً متنوعاً وفريداً يجعلها ركيزة أساسية في دولة الإمارات العربية المتحدة؛ فهي تجمع بين القوة الصناعية الهائلة في مناطقها الصناعية (1-18) والمنطقة الحرة بالحمرية ومطار الشارقة (SAIF Zone)، وبين النهضة العقارية والتعليمية والتجارية في المجاز، الخان، النهدة، ومويلح (مشروع الجادة Aljada). في ظل هذا الزخم، فإن استعانتك بـ <strong className="text-emerald-700">شركة تصميم مواقع الكترونية في الشارقة</strong> تفهم طبيعة نشاطك هو الخطوة الحاسمة لتحويل تواجدك الرقمي إلى ماكينة مبيعات وعقود مستمرة.
+              تمتلك <strong className="text-slate-900">إمارة الشارقة</strong>اقتصاداً متنوعاً وفريداً يجعلها ركيزة أساسية في دولة الإمارات العربية المتحدة. فهي تجمع بين القوة الصناعية الهائلة في مناطقها الصناعية (1-18) والمنطقة الحرة بالحمرية ومطار الشارقة (SAIF Zone)، وبين النهضة العقارية والتعليمية والتجارية في المجاز، الخان، النهدة، ومويلح (مشروع الجادة Aljada). في ظل هذا الزخم، فإن استعانتك بـ<strong className="text-emerald-700">شركة تصميم مواقع الكترونية في الشارقة</strong> تفهم طبيعة نشاطك هو الخطوة الحاسمة لتحويل تواجدك الرقمي إلى ماكينة مبيعات وعقود مستمرة.
             </p>
 
             <h3 className="text-xl md:text-2xl font-black text-emerald-700 pt-2">
@@ -1838,16 +1753,6 @@ export default function SharjahDesignClient() {
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <a
-              href={getWhatsappLink("مرحباً م. عمرو، أريد البدء في تصميم موقعي الإلكتروني في الشارقة")}
-              target="_blank"
-              rel="noopener noreferrer nofollow"
-              title="تواصل عبر واتساب الآن"
-              className="w-full sm:w-auto bg-white hover:bg-emerald-50 text-slate-900 font-black text-lg md:text-xl px-10 py-5 rounded-2xl shadow-xl flex items-center justify-center gap-3 transition-transform hover:scale-105"
-            >
-              <FaWhatsapp className="w-7 h-7 text-emerald-600" />
-              <span>تواصل عبر واتساب: {displayPhone}</span>
-            </a>
 
             <Link
               href="/ar/contact"

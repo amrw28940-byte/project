@@ -160,7 +160,7 @@ export default function EgyptDesignClient({ locations }: { locations: AreaLink[]
       badge: "التجارة البحرية، السياحة، الصناعة، والنشاط التجاري",
       title: "تصميم مواقع الشركات والمصانع والمتاجر في الإسكندرية، المنصورة، طنطا، ودمياط",
       description:
-        "من العاصمة الثانية الإسكندرية (سموحة، رشدي، جليم، برج العرب، والميناء) والقرى السياحية في الساحل الشمالي والعلمين الجديدة، إلى القلاع الطبية والتجارية والصناعية في محافظات الدلتا (المنصورة، طنطا، المحلة الكبرى، دمياط والأثاث، الزقازيق، ودمنهور)؛ نقدم حلول ويب متكاملة لشركات الشحن والتخليص الجمركي، مصانع الأثاث والمنسوجات، المراكز الطبية، والمتاجر الإلكترونية.",
+        "من العاصمة الثانية الإسكندرية (سموحة، رشدي، جليم، برج العرب، والميناء) والقرى السياحية في الساحل الشمالي والعلمين الجديدة، إلى القلاع الطبية والتجارية والصناعية في محافظات الدلتا (المنصورة، طنطا، المحلة الكبرى، دمياط والأثاث، الزقازيق، ودمنهور). نقدم حلول ويب متكاملة لشركات الشحن والتخليص الجمركي، مصانع الأثاث والمنسوجات، المراكز الطبية، والمتاجر الإلكترونية.",
       areas: [
         "الإسكندرية (سموحة، سيدي جابر، برج العرب)",
         "العلمين الجديدة والساحل الشمالي",
@@ -196,7 +196,7 @@ export default function EgyptDesignClient({ locations }: { locations: AreaLink[]
       badge: "عاصمة السياحة العالمية والتنمية العمرانية بالصعيد",
       title: "تصميم مواقع السياحة والفنادق والشركات في الغردقة، شرم الشيخ، الأقصر، أسوان، والصعيد",
       description:
-        "تعد الغردقة، الجونة، مرسى علم، شرم الشيخ، دهب، والأقصر وأسوان من أهم الوجهات السياحية في العالم، إلى جانب النمو التجاري والعمراني الكبير في محافظات الصعيد (أسيوط، المنيا، سوهاج، بني سويف، الفيوم، وقنا). نبرمج لشركات السياحة والفنادق والنايل كروز ومراكز الغطس منصات حجز عالمية متعددة اللغات، ونصمم للشركات والمتاجر في الصعيد مواقع قوية تخدم عملاءها بكفاءة.",
+        "تعد الغردقة، الجونة، مرسى علم، شرم الشيخ، دهب، والأقصر وأسوان من أهم الوجهات السياحية في العالم، إلى جانب النمو التجاري والعمراني الكبير في محافظات الصعيد (أسيوط، المنيا، سوهاج، بني سويف، الفيوم، وقنا). نبرمج لشركات السياحة والفنادق والنايل كروز ومراكز الغطس منصات حجز عالمية متعددة اللغات. ونصمم للشركات والمتاجر في الصعيد مواقع قوية تخدم عملاءها بكفاءة.",
       areas: [
         "الغردقة والجونة وسهل حشيش",
         "شرم الشيخ ودهب وجنوب سيناء",
@@ -217,7 +217,7 @@ export default function EgyptDesignClient({ locations }: { locations: AreaLink[]
       title: "برمجة مواقع ومنصات خاصة بتقنية Next.js في مصر",
       badge: "الأقوى للسرعة والـ SEO",
       description:
-        "نبرمج للشركات والمنصات الطموحة في مصر مواقع إلكترونية خارقة السرعة باستخدام أحدث تقنيات العالم Next.js 15 و React. تفتح الصفحات في أجزاء من الثانية على شبكات الموبايل في مصر، وتمنحك تفوقاً مطلقاً في تصدر نتائج جوجل وأماناً لا يمكن اختراقه.",
+        "نبرمج للشركات والمنصات الطموحة في مصر مواقع إلكترونية خارقة السرعة باستخدام أحدث تقنيات العالم Next.js 15 و React. تفتح الصفحات في أجزاء من الثانية على شبكات الموبايل في مصر. وتمنحك تفوقاً مطلقاً في تصدر نتائج جوجل وأماناً لا يمكن اختراقه.",
       features: [
         "أداء قياسي 99% على اختبارات Google Core Web Vitals",
         "تقنية Server-Side Rendering لأرشفة فورية في جوجل مصر",
@@ -243,7 +243,7 @@ export default function EgyptDesignClient({ locations }: { locations: AreaLink[]
       title: "تصميم مواقع شركات السياحة والفنادق والرحلات في مصر",
       badge: "سياحة داخلية وخارجية Incoming & Outgoing",
       description:
-        "مصر هي قلب السياحة العالمية. نصمم ونبرمج لشركات السياحة، الفنادق، مراكز الغوص في الغردقة وشرم الشيخ، وشركات النايل كروز في الأقصر وأسوان، وشركات الحج والعمرة منصات عرض وحجز عالمية المستوى.",
+        "مصر هي قلب السياحة العالمية. نصمم ونبرمج لشركات السياحة، الفنادق، مراكز الغوص في الغردقة وشرم الشيخ. وشركات النايل كروز في الأقصر وأسوان. وشركات الحج والعمرة منصات عرض وحجز عالمية المستوى.",
       features: [
         "عرض جذاب للبرامج السياحية اليومية، الفنادق، والرحلات بالصور والفيديو",
         "دعم تعدد اللغات (إنجليزي، ألماني، روسي، فرنسي، إسباني، عربي) لجذب السياح",
@@ -410,9 +410,9 @@ export default function EgyptDesignClient({ locations }: { locations: AreaLink[]
   const auditProblems = [
     {
       problemTitle: "نعتمد على رسائل صفحة الفيسبوك وإنستجرام فقط ونفقد الكثير من العملاء",
-      symptom: "العملاء يسألون عن السعر في التعليقات والرسائل، وفريق الرد يتأخر أو يمل العميل من الانتظار فيشتري من منافس آخر.",
+      symptom: "العملاء يسألون عن السعر في التعليقات والرسائل. وفريق الرد يتأخر أو يمل العميل من الانتظار فيشتري من منافس آخر.",
       ourEngineeringFix:
-        "نبني لك موقعاً أو متجراً إلكترونياً يعمل كمندوب مبيعات آلي 24/7؛ يدخل العميل من إعلان الفيسبوك أو تيك توك ليجد الصور، الأسعار، المقاسات، ويتمم الطلب ويدفع (أو يختار الدفع عند الاستلام) في أقل من دقيقة دون انتظار رد يدوي.",
+        "نبني لك موقعاً أو متجراً إلكترونياً يعمل كمندوب مبيعات آلي 24/7. يدخل العميل من إعلان الفيسبوك أو تيك توك ليجد الصور، الأسعار، المقاسات، ويتمم الطلب ويدفع (أو يختار الدفع عند الاستلام) في أقل من دقيقة دون انتظار رد يدوي.",
       metricImprovement: "مضاعفة المبيعات اليومية وتوفير 75% من مجهود خدمة العملاء"
     },
     {
@@ -443,7 +443,7 @@ export default function EgyptDesignClient({ locations }: { locations: AreaLink[]
       goalTitle: "أريد إطلاق متجر إلكتروني لبراند مصري (Local Brand) ومضاعفة المبيعات أونلاين",
       recommendedSolution: "متجر إلكتروني سريع مربوط مع Paymob (فودافون كاش/فيزا)، فاليو، وشركة بوسطة للشحن",
       whyThisWorks:
-        "سوق الـ E-Commerce في مصر ينمو بسرعة هائلة. هذا الحل يمنح براندك مظهراً عالمياً، يسهل الشراء عبر الموبايل، يربط الطلبات آلياً بشركة الشحن، ويتتبع مبيعات إعلانات فيسبوك وتيك توك بدقة متناهية.",
+        "سوق الـ E-Commerce في مصر ينمو بسرعة هائلة. هذا الحل يمنح براندك مظهراً عالمياً، يسهل الشراء عبر الموبايل، يربط الطلبات آلياً بشركة الشحن. ويتتبع مبيعات إعلانات فيسبوك وتيك توك بدقة متناهية.",
       keyDeliverables: [
         "تصميم واجهة متجر عصرية ترفع معدل التحويل وقيمة سلة المشتريات",
         "تفعيل الدفع عند الاستلام (COD)، فودافون كاش، الفيزا، وتقسيط ValU",
@@ -455,7 +455,7 @@ export default function EgyptDesignClient({ locations }: { locations: AreaLink[]
       goalTitle: "لدي شركة / مصنع / مكتب مقاولات أو عقارات في مصر وأريد موقعاً قوياً يجلب عملاء",
       recommendedSolution: "موقع مؤسسي احترافي (Next.js أو WordPress مطور) مع تأسيس SEO قوي",
       whyThisWorks:
-        "العملاء والشركات في مصر والخارج يبحثون في جوجل ويتحققون من قوة شركتك عبر موقعك الإلكتروني. نبني لك واجهة فخمة تستعرض مشاريعك ومنتجاتك، وتتصدر نتائج البحث لتحول الزوار إلى اتصالات وعروض أسعار.",
+        "العملاء والشركات في مصر والخارج يبحثون في جوجل ويتحققون من قوة شركتك عبر موقعك الإلكتروني. نبني لك واجهة فخمة تستعرض مشاريعك ومنتجاتك. وتتصدر نتائج البحث لتحول الزوار إلى اتصالات وعروض أسعار.",
       keyDeliverables: [
         "تصميم UI/UX رسمي يعكس قوة ومكانة الشركة أو المصنع",
         "دعم اللغتين العربية والإنجليزية (مثالي للشركات والمصانع المصدرة)",
@@ -518,7 +518,7 @@ export default function EgyptDesignClient({ locations }: { locations: AreaLink[]
       title: "نظام WordPress المطور هندسياً",
       subtitle: "المرونة العالية وسهولة إدارة المحتوى والمقالات بتكلفة اقتصادية مدروسة",
       description:
-        "نقدم تجربة ووردبريس احترافية مختلفة تماماً عن السوق؛ حيث نبني واجهات نظيفة الكود ومسرعة عبر شبكات Cloudflare CDN بدون إضافات ثقيلة، مع لوحة تحكم عربية سهلة تمكن فريقك من إضافة الخدمات والمشاريع والمقالات في دقائق.",
+        "نقدم تجربة ووردبريس احترافية مختلفة تماماً عن السوق. حيث نبني واجهات نظيفة الكود ومسرعة عبر شبكات Cloudflare CDN بدون إضافات ثقيلة، مع لوحة تحكم عربية سهلة تمكن فريقك من إضافة الخدمات والمشاريع والمقالات في دقائق.",
       advantages: [
         "لوحة تحكم عربية سهلة وبديهية لا تتطلب أي خبرة برمجية",
         "بيئة ممتازة لإدارة المدونات والمحتوى التسويقي وتقوية الـ SEO",
@@ -548,7 +548,7 @@ export default function EgyptDesignClient({ locations }: { locations: AreaLink[]
     {
       name: "العقارات والمقاولات والتشطيبات",
       title: "تصميم مواقع شركات التطوير العقاري، التسويق العقاري، والتشطيبات في مصر",
-      desc: "من مشاريع العاصمة الإدارية الجديدة والتجمع الخامس والشيخ زايد إلى الساحل الشمالي والعلمين؛ نبتكر لشركات التطوير والوساطة العقارية وشركات المقاولات والديكور منصات رقمية فخمة تجذب المشترين والمستثمرين المصريين والعرب.",
+      desc: "من مشاريع العاصمة الإدارية الجديدة والتجمع الخامس والشيخ زايد إلى الساحل الشمالي والعلمين. نبتكر لشركات التطوير والوساطة العقارية وشركات المقاولات والديكور منصات رقمية فخمة تجذب المشترين والمستثمرين المصريين والعرب.",
       deliverables: [
         "دليل مشاريع وكمبوندات تفاعلي يعرض المساحات، الأسعار، وأنظمة السداد",
         "صفحات هبوط عقارية مخصصة لحملات توليد العملاء (Real Estate Leads)",
@@ -581,7 +581,7 @@ export default function EgyptDesignClient({ locations }: { locations: AreaLink[]
     {
       name: "المصانع وشركات التصدير والتوريدات",
       title: "تصميم مواقع المصانع المصرية وشركات التصدير والاستيراد (B2B)",
-      desc: "في العاشر من رمضان، 6 أكتوبر، السادات، برج العرب، ودمياط؛ نطور للمصانع المصرية وشركات التصدير مواقع دولية قوية تفتح لها أسواق التصدير في الخليج وأفريقيا وأوروبا وتجلب عقود التوريد المحلي.",
+      desc: "في العاشر من رمضان، 6 أكتوبر، السادات، برج العرب، ودمياط. نطور للمصانع المصرية وشركات التصدير مواقع دولية قوية تفتح لها أسواق التصدير في الخليج وأفريقيا وأوروبا وتجلب عقود التوريد المحلي.",
       deliverables: [
         "تصميم مؤسسي ثنائي أو متعدد اللغات يعكس ضخامة المصنع وشهادات الجودة",
         "كتالوج منتجات رقمي منظم مع إمكانية تحميل ملفات المواصفات الفنية PDF",
@@ -981,16 +981,6 @@ export default function EgyptDesignClient({ locations }: { locations: AreaLink[]
                       تواصل معنا الآن لدراسة مشروعك وتقديم عرض فني ومالي مناسب.
                     </p>
                   </div>
-                  <a
-                    href={getWhatsappLink("مرحباً م. عمرو، أرغب في استشارة مجانية لتصميم موقع إلكتروني في مصر")}
-                    target="_blank"
-                    rel="noopener noreferrer nofollow"
-                    title="استشارة مجانية عبر واتساب"
-                    className="bg-white hover:bg-emerald-50 text-slate-900 font-black text-xs md:text-sm px-6 py-3.5 rounded-xl whitespace-nowrap transition-colors flex items-center gap-2 shadow-md"
-                  >
-                    <FaWhatsapp className="w-5 h-5 text-emerald-600" />
-                    <span>تواصل عبر واتساب</span>
-                  </a>
                 </div>
               </div>
             </motion.div>
@@ -1100,16 +1090,6 @@ export default function EgyptDesignClient({ locations }: { locations: AreaLink[]
                   </ul>
                 </div>
 
-                <a
-                  href={getWhatsappLink(`مرحباً م. عمرو، أرغب في طلب خدمة (${srv.title}) في مصر`)}
-                  target="_blank"
-                  rel="noopener noreferrer nofollow"
-                  title={`اطلب خدمة ${srv.title}`}
-                  className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs md:text-sm py-3 px-4 rounded-xl flex items-center justify-center gap-2 shadow-md transition-colors"
-                >
-                  <FaWhatsapp className="w-4 h-4" />
-                  <span>اطلب الخدمة الآن</span>
-                </a>
               </motion.div>
             ))}
           </div>
@@ -1125,9 +1105,7 @@ export default function EgyptDesignClient({ locations }: { locations: AreaLink[]
             <h2 className="text-3xl md:text-5xl font-black text-white mb-6">
               نخدم عملاءنا في <span className="text-emerald-400">القاهرة، الجيزة، الإسكندرية، الدلتا، والصعيد</span>
             </h2>
-            <p className="text-slate-300 font-bold text-base md:text-lg">
-              نمتلك خبرة واسعة في الأنشطة التجارية والصناعية والسياحية في كل إقليم ومحافظة داخل مصر، ونهيئ موقعك ليتصدر البحث في مناطقك المستهدفة:
-            </p>
+            <p className="text-slate-300 font-bold text-base md:text-lg">نمتلك خبرة واسعة في الأنشطة التجارية والصناعية والسياحية في كل إقليم ومحافظة داخل مصر. ونهيئ موقعك ليتصدر البحث في مناطقك المستهدفة:</p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 mb-10">
@@ -1202,16 +1180,6 @@ export default function EgyptDesignClient({ locations }: { locations: AreaLink[]
                   <p className="text-slate-300 text-sm font-bold mb-6 leading-relaxed">
                     احصل على خطة عمل مجانية وعرض سعر مخصص لتصميم موقعك وتصدر نتائج البحث في محافظتك ومناطقك المستهدفة.
                   </p>
-                  <a
-                    href={getWhatsappLink(`مرحباً م. عمرو، نشاطي في (${egyptRegions[activeRegion].regionName}) بمصر وأريد تصميم موقع إلكتروني`)}
-                    target="_blank"
-                    rel="noopener noreferrer nofollow"
-                    title="اطلب استشارة لمنطقتك في مصر"
-                    className="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black py-3.5 px-6 rounded-xl flex items-center justify-center gap-2 transition-colors shadow-lg"
-                  >
-                    <FaWhatsapp className="w-5 h-5" />
-                    <span>تواصل معنا الآن</span>
-                  </a>
                 </div>
               </div>
             </motion.div>
@@ -1365,18 +1333,6 @@ export default function EgyptDesignClient({ locations }: { locations: AreaLink[]
                 </div>
               </div>
 
-              <a
-                href={getWhatsappLink(
-                  `مرحباً م. عمرو، قمت بتحديد مواصفات موقعي في مصر:\n- النوع: ${projectTypesCalc[calcProjectType].title}\n- اللغات: ${languageOptionsCalc[calcLanguage].label}\n- الربط: ${integrationOptionsCalc[calcIntegration].label}\n- المسار: ${urgencyOptionsCalc[calcUrgency].label}\nأرغب في معرفة عرض السعر والتفاصيل.`
-                )}
-                target="_blank"
-                rel="noopener noreferrer nofollow"
-                title="احصل على تسعيرة هذه المواصفات عبر واتساب"
-                className="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black py-4 px-6 rounded-2xl flex items-center justify-center gap-2 transition-all shadow-lg text-sm md:text-base"
-              >
-                <FaWhatsapp className="w-6 h-6" />
-                <span>احصل على تسعيرة هذه الخطة الآن</span>
-              </a>
             </div>
           </div>
         </div>
@@ -1432,16 +1388,6 @@ export default function EgyptDesignClient({ locations }: { locations: AreaLink[]
               ))}
             </div>
 
-            <a
-              href={getWhatsappLink(`مرحباً م. عمرو، أريد تصميم موقع في مصر مع (${egyptEcosystem[activeEcosystemTab].tabName})`)}
-              target="_blank"
-              rel="noopener noreferrer nofollow"
-              title="اطلب هذا الربط التقني لموقعك"
-              className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-black px-7 py-3.5 rounded-xl transition-colors shadow-md text-sm md:text-base"
-            >
-              <FaWhatsapp className="w-5 h-5" />
-              <span>اطلب تفعيل هذه المنظومة في موقعك بمصر</span>
-            </a>
           </div>
         </div>
       </section>
@@ -1497,16 +1443,6 @@ export default function EgyptDesignClient({ locations }: { locations: AreaLink[]
                 <div className="text-lg font-black text-white mb-6">
                   {auditProblems[activeAuditTab].metricImprovement}
                 </div>
-                <a
-                  href={getWhatsappLink(`مرحباً م. عمرو، أعاني من مشكلة (${auditProblems[activeAuditTab].problemTitle}) وأريد تصميم أو تطوير موقعي في مصر`)}
-                  target="_blank"
-                  rel="noopener noreferrer nofollow"
-                  title="اطلب فحص وتطوير موقعك"
-                  className="w-full bg-white hover:bg-emerald-50 text-slate-900 font-black py-3 px-4 rounded-xl inline-flex items-center justify-center gap-2 text-xs md:text-sm transition-colors"
-                >
-                  <FaWhatsapp className="w-4 h-4 text-emerald-600" />
-                  <span>اطلب حل هذه المشكلة الآن</span>
-                </a>
               </div>
             </div>
           </div>
@@ -1564,16 +1500,6 @@ export default function EgyptDesignClient({ locations }: { locations: AreaLink[]
               ))}
             </div>
 
-            <a
-              href={getWhatsappLink(`مرحباً م. عمرو، هدفي في مصر هو: (${egyptGoals[activeGoal].goalTitle}) وأرغب في البدء بتصميم الموقع`)}
-              target="_blank"
-              rel="noopener noreferrer nofollow"
-              title="اعتمد هذه الخطة لمشروعك"
-              className="inline-flex items-center gap-3 bg-emerald-600 hover:bg-emerald-700 text-white font-black px-8 py-4 rounded-2xl shadow-md transition-all"
-            >
-              <FaWhatsapp className="w-6 h-6" />
-              <span>ابدأ تنفيذ هذا الحل الآن عبر واتساب</span>
-            </a>
           </div>
         </div>
       </section>
@@ -1669,15 +1595,6 @@ export default function EgyptDesignClient({ locations }: { locations: AreaLink[]
                   {techStackDetails[activeTech].idealFor}
                 </p>
               </div>
-              <a
-                href={getWhatsappLink(`مرحباً م. عمرو، أريد تصميم موقع في مصر باستخدام (${techStackDetails[activeTech].title})`)}
-                target="_blank"
-                rel="noopener noreferrer nofollow"
-                title="اطلب هذه التقنية لموقعك"
-                className="bg-white text-slate-900 hover:bg-emerald-100 font-black px-6 py-3 rounded-xl text-sm whitespace-nowrap transition-colors"
-              >
-                اطلب هذه التقنية الآن ←
-              </a>
             </div>
           </div>
         </div>
@@ -1738,16 +1655,6 @@ export default function EgyptDesignClient({ locations }: { locations: AreaLink[]
                 ))}
               </div>
 
-              <a
-                href={getWhatsappLink(`مرحباً م. عمرو، أعمل في قطاع (${egyptSectors[activeSector].name}) بمصر وأريد تصميم موقع احترافي`)}
-                target="_blank"
-                rel="noopener noreferrer nofollow"
-                title="اطلب عرض سعر لقطاعك في مصر"
-                className="inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-black px-7 py-4 rounded-xl border-2 border-emerald-500 transition-all shadow-md"
-              >
-                <FaWhatsapp className="w-5 h-5 text-emerald-400" />
-                <span>اطلب نموذجاً وعرض سعر لقطاعك بمصر</span>
-              </a>
             </div>
           </div>
         </div>
@@ -1933,8 +1840,7 @@ export default function EgyptDesignClient({ locations }: { locations: AreaLink[]
           </h2>
 
           <div className="space-y-6 text-slate-700 font-bold text-base leading-relaxed">
-            <p>
-              يشهد السوق المصري تحولاً رقمياً متسارعاً غير مسبوق؛ حيث أصبحت التجارة الإلكترونية والمنصات الرقمية هي المحرك الرئيسي لنمو الشركات، المصانع، البراندات، والقطاع العقاري والسياحي في <strong className="text-slate-900">مصر</strong>. لم يعد كافياً أن تمتلك صفحة على مواقع التواصل الاجتماعي تتأثر بتقلبات الخوارزميات وتكاليف الإعلانات المرتفعة، بل أصبح التعاقد مع <strong className="text-emerald-700">شركة تصميم مواقع الكترونية في مصر</strong> لبناء منصتك الخاصة هو الضمان الوحيد لبناء علامة تجارية راسخة ومستدامة.
+            <p>يشهد السوق المصري تحولاً رقمياً متسارعاً غير مسبوق. حيث أصبحت التجارة الإلكترونية والمنصات الرقمية هي المحرك الرئيسي لنمو الشركات، المصانع، البراندات، والقطاع العقاري والسياحي في<strong className="text-slate-900">مصر</strong>. لم يعد كافياً أن تمتلك صفحة على مواقع التواصل الاجتماعي تتأثر بتقلبات الخوارزميات وتكاليف الإعلانات المرتفعة، بل أصبح التعاقد مع <strong className="text-emerald-700">شركة تصميم مواقع الكترونية في مصر</strong> لبناء منصتك الخاصة هو الضمان الوحيد لبناء علامة تجارية راسخة ومستدامة.
             </p>
 
             <h3 className="text-xl md:text-2xl font-black text-emerald-700 pt-2">
@@ -1954,9 +1860,7 @@ export default function EgyptDesignClient({ locations }: { locations: AreaLink[]
             <h3 className="text-xl md:text-2xl font-black text-emerald-700 pt-2">
               3. دور السيو (Egypt & International SEO) في جلب عملاء مجانيين وفتح أسواق التصدير
             </h3>
-            <p>
-              سواء كنت تستهدف العملاء داخل مصر (في القاهرة، الإسكندرية، الدلتا، أو الصعيد) أو كنت مصنعاً وشركة سياحة تستهدف التصدير واستقطاب العملاء من الخليج وأوروبا، فإن تأسيس موقعك ببنية سيو تقنية سليمة، وضبط الكلمات المفتاحية، وأكواد الـ Schema يضمن تصدرك للصفحة الأولى في جوجل، ليصبح موقعك أصلاً استثمارياً يجلب لك المبيعات والعقود مجاناً على مدار الساعة.
-            </p>
+            <p>سواء كنت تستهدف العملاء داخل مصر (في القاهرة، الإسكندرية، الدلتا، أو الصعيد) أو كنت مصنعاً وشركة سياحة تستهدف التصدير واستقطاب العملاء من الخليج وأوروبا، فإن تأسيس موقعك ببنية سيو تقنية سليمة. وضبط الكلمات المفتاحية، وأكواد الـ Schema يضمن تصدرك للصفحة الأولى في جوجل، ليصبح موقعك أصلاً استثمارياً يجلب لك المبيعات والعقود مجاناً على مدار الساعة.</p>
           </div>
         </div>
       </section>
@@ -2018,16 +1922,6 @@ export default function EgyptDesignClient({ locations }: { locations: AreaLink[]
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <a
-              href={getWhatsappLink("مرحباً م. عمرو، أريد البدء في تصميم موقعي الإلكتروني في مصر")}
-              target="_blank"
-              rel="noopener noreferrer nofollow"
-              title="تواصل عبر واتساب الآن"
-              className="w-full sm:w-auto bg-white hover:bg-emerald-50 text-slate-900 font-black text-lg md:text-xl px-10 py-5 rounded-2xl shadow-xl flex items-center justify-center gap-3 transition-transform hover:scale-105"
-            >
-              <FaWhatsapp className="w-7 h-7 text-emerald-600" />
-              <span>تواصل عبر واتساب: {displayPhone}</span>
-            </a>
 
             <Link
               href="/ar/contact"
@@ -2064,8 +1958,7 @@ export default function EgyptDesignClient({ locations }: { locations: AreaLink[]
             </h2>
 
             <p className="text-slate-600 font-bold text-base md:text-lg leading-relaxed">
-              أينما كان مقر شركتك أو نشاطك التجاري في <strong className="text-slate-900">مدينة نصر، مصر الجديدة، التجمع الخامس، المهندسين، الشيخ زايد، الإسكندرية، المنصورة، أو أي محافظة في مصر</strong>؛ اضغط على منطقتك للوصول المباشر لصفحة الخدمة المخصصة لها:
-            </p>
+              أينما كان مقر شركتك أو نشاطك التجاري في <strong className="text-slate-900">مدينة نصر، مصر الجديدة، التجمع الخامس، المهندسين، الشيخ زايد، الإسكندرية، المنصورة، أو أي محافظة في مصر</strong>. اضغط على منطقتك للوصول المباشر لصفحة الخدمة المخصصة لها:</p>
           </div>
 
           <div className="bg-white border-4 border-emerald-500 rounded-3xl p-6 mb-10 shadow-lg">

@@ -71,6 +71,41 @@ async function translateAll(client: SanityClient, id: string, toast: Toast) {
   }
 }
 
+// Google shows about 70 characters of an H1 and 155 of a meta description, and a
+// repeated H2 or an image with no alt is a defect a crawl reports on every page it
+// touches. The six articles published on 19 Dec went out in seven languages with all
+// four, so the check now sits in front of the publish button instead of after it.
+const TITLE_MAX = 70;
+const DESCRIPTION_MAX = 155;
+
+function findSeoIssues(doc: Record<string, any> | null): string[] {
+  if (!doc) return [];
+  const issues: string[] = [];
+  const title = String(doc.title ?? "").trim();
+  if (title.length > TITLE_MAX) issues.push(`عنوان المقال ${title.length} حرف، والحد ${TITLE_MAX}`);
+
+  const description = String(doc.seoDescription || doc.excerpt || "").trim();
+  if (description.length > DESCRIPTION_MAX)
+    issues.push(`وصف السيو ${description.length} حرف، والحد ${DESCRIPTION_MAX}`);
+
+  const seen = new Set<string>();
+  for (const block of Array.isArray(doc.body) ? doc.body : []) {
+    if (block?._type === "image" && !String(block.alt ?? "").trim()) issues.push("صورة داخل المقال بدون نص بديل");
+    if (block?._type !== "block" || block.style !== "h2") continue;
+    const text = (Array.isArray(block.children) ? block.children : [])
+      .map((child: any) => String(child?.text ?? ""))
+      .join(" ")
+      .replace(/\s+/g, " ")
+      .trim();
+    if (!text) continue;
+    if (text.length > TITLE_MAX) issues.push(`عنوان فرعي ${text.length} حرف: ${text.slice(0, 40)}…`);
+    const key = text.toLowerCase();
+    if (seen.has(key)) issues.push(`عنوان فرعي مكرر: ${text.slice(0, 40)}…`);
+    seen.add(key);
+  }
+  return issues;
+}
+
 export function createPublishAndTranslateAction(publishAction: DocumentActionComponent): DocumentActionComponent {
   const PublishAndTranslateAction: DocumentActionComponent = (props: DocumentActionProps) => {
     const client = useClient({ apiVersion });
@@ -82,6 +117,18 @@ export function createPublishAndTranslateAction(publishAction: DocumentActionCom
     return {
       ...original,
       onHandle: () => {
+        const issues = findSeoIssues(doc as Record<string, any> | null);
+        if (issues.length) {
+          toast.push({
+            id: `seo-block-${props.id}`,
+            status: "error",
+            title: "المقال مش هيتنشر: فيه حاجات لازم تتظبط الأول",
+            description: issues.join(" · "),
+            duration: 30000,
+            closable: true,
+          });
+          return;
+        }
         const id = publishedId(props.id);
         const previousRevision = props.published?._rev;
         original.onHandle?.();

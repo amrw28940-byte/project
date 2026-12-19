@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { PortableText, type PortableTextComponents } from "@portabletext/react";
 import { client, urlFor } from "@/sanity/lib/client";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
+import { clampDescription } from "@/lib/seoText";
 import { SITE_NAME, absoluteUrl, stripBrandSuffix } from "@/lib/site";
 import { LOCALES, OG_LOCALE, type Locale } from "@/i18n/routing";
 import { CATEGORY_FIELD, DATE_FIELD, LANG_FILTER, POST_DATE, TRANSLATIONS_PROJECTION, categoryLabel, formatDate, postAlternates, postPath, DATE_LOCALE, youtubeIdFrom, type PostTranslation } from "@/lib/blog";
@@ -166,7 +167,8 @@ export async function generateMetadata({
 
   const metaTitle = stripBrandSuffix(post.seoTitle || post.title);
   const { canonical: canonicalPath, languages, versions } = postAlternates(locale, post.slug, post.translations as PostTranslation[]);
-  const metaDescription = post.seoDescription || post.excerpt || "";
+  // Hard cap: the meta tag never exceeds what Google shows, whatever is stored.
+  const metaDescription = clampDescription(post.seoDescription || post.excerpt || "");
 
   return {
     title: metaTitle,

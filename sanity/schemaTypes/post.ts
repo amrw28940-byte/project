@@ -127,7 +127,11 @@ export const postType = defineType({
       name: 'title',
       title: 'عنوان المقال الرئيسي (H1)',
       type: 'string',
-      validation: (Rule) => Rule.required().error('عنوان المقال مطلوب'),
+      validation: (Rule) =>
+        Rule.required()
+          .error('عنوان المقال مطلوب')
+          .max(70)
+          .error('عنوان المقال لازم يكون 70 حرف أو أقل، لأنه هو الـ H1 اللي جوجل بتعرضه'),
     }),
     defineField({
       name: 'slug',
@@ -144,7 +148,10 @@ export const postType = defineType({
       title: 'ملخص قصير للمقال (يظهر في كارت المدونة)',
       type: 'text',
       rows: 3,
-      validation: (Rule) => Rule.required().max(250),
+      validation: (Rule) =>
+        Rule.required()
+          .max(250)
+          .warning('الملخص أطول من 155 حرف، فلو مفيش وصف سيو هيظهر مقطوع في جوجل'),
     }),
     defineField({
       name: 'mainImage',
@@ -380,9 +387,11 @@ export const postType = defineType({
     defineField({
       name: 'seoDescription',
       title: 'وصف السيو في جوجل (Meta Description)',
-      description: 'الوصف التسويقي الذي يظهر تحت اسم موقعك في نتائج بحث جوجل',
+      description: 'الوصف التسويقي الذي يظهر تحت اسم موقعك في نتائج بحث جوجل - 155 حرف كحد أقصى',
       type: 'text',
       rows: 3,
+      validation: (Rule) =>
+        Rule.max(155).error('وصف السيو لازم يكون 155 حرف أو أقل، وأطول من كده جوجل بتقطعه'),
     }),
     defineField({
       name: 'seoKeywords',

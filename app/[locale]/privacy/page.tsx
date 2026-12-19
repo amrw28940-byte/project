@@ -5,7 +5,7 @@ import { i18nAlternates, localizedPath } from "@/i18n/seo";
 import { CONTACT_EMAIL, INTL_PHONE, OWNER_CITY, OWNER_NAME } from "@/lib/nav";
 import LegalPage from "@/components/LegalPage";
 import JsonLd from "@/components/JsonLd";
-import { SITE_NAME, absoluteUrl } from "@/lib/site";
+import { SITE_NAME, absoluteUrl, stripBrandSuffix } from "@/lib/site";
 import { WEBSITE_ID, breadcrumbNode } from "@/lib/schema";
 import { GA_ID, GTM_ID } from "@/components/consent/state";
 
@@ -21,8 +21,9 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/privacy"
   const locale = (await params).locale as Locale;
   const t = await getTranslations({ locale, namespace: "Privacy" });
   const { alternates, openGraph } = i18nAlternates(locale, "/privacy");
-  // The page H1 is the same string, so the tab title carries the studio name to stay distinct.
-  const metaTitle = `${t("title")} | ${SITE_NAME}`;
+  // The H1 is the full branded string; the layout already appends the brand, so the tab
+  // title drops it instead of stacking it twice.
+  const metaTitle = stripBrandSuffix(t("title"));
   return { title: metaTitle, description: t("metaDescription"), alternates, openGraph: { ...openGraph, title: metaTitle } };
 }
 

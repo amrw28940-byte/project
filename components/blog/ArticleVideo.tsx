@@ -31,6 +31,8 @@ export default function ArticleVideo({ id, title }: Props) {
               <img
                 src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`}
                 alt={title}
+                width={480}
+                height={360}
                 loading="lazy"
                 onError={() => setThumbFailed(true)}
                 className="absolute inset-0 h-full w-full object-cover opacity-80 transition group-hover:opacity-100"

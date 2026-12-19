@@ -35,6 +35,14 @@ import {
 const localizeRootLinks = (html: string, locale: string) =>
   html.replace(/href="https:\/\/amrsalm\.com\/?"/g, `href="/${locale}"`);
 
+// Sanity's auto=format only negotiates WebP when the client asks for it, so crawlers and
+// plain fetches get the original PNG - 1.4 MB for a 1672x941 screenshot. Asking for WebP
+// explicitly serves the same picture to everyone at a fraction of the weight.
+const forceWebp = (html: string) =>
+  html.replace(/https:\/\/cdn\.sanity\.io\/images\/[^"'\s>]+/g, (url) =>
+    /[?&]fm=/.test(url) ? url : `${url}${url.includes("?") ? "&" : "?"}fm=webp`
+  );
+
 const demoteH1 = (html?: string) => {
   let out = html || "";
   const body = out.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
@@ -240,7 +248,9 @@ const makePortableText = (locale: Locale, t: T, categories: Record<string, { val
       </strong>
     ),
     link: ({ children, value }) => {
-      const href = value?.href || "#";
+      // A bare https://amrsalm.com href lands on the site root, which 302s to /en.
+      const raw = value?.href || "#";
+      const href = /^https:\/\/amrsalm\.com\/?$/.test(raw) ? `/${locale}` : raw;
       const isExternal = !href.startsWith("/");
       return (
         <a
@@ -541,7 +551,7 @@ export default async function SinglePostPage({
                 {post.fullHtmlCode && (
                   <div
                     className="mb-10 w-full overflow-x-auto custom-html-content text-slate-800 font-bold leading-loose"
-                    dangerouslySetInnerHTML={{ __html: localizeRootLinks(demoteH1(post.fullHtmlCode), locale) }}
+                    dangerouslySetInnerHTML={{ __html: forceWebp(localizeRootLinks(demoteH1(post.fullHtmlCode), locale)) }}
                   />
                 )}
 

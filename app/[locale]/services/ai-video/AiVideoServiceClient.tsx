@@ -861,16 +861,6 @@ export default function AiVideoServiceClient({
                       {c.t341}
                     </p>
                   </div>
-                  <a
-                    href={getWhatsappLink(c.t342)}
-                    target="_blank"
-                    rel="noopener noreferrer nofollow"
-                    title={c.t343}
-                    className="bg-white/[0.03] hover:bg-brand-400/10 text-white font-bold text-xs md:text-sm px-6 py-3.5 rounded-xl whitespace-nowrap transition-colors flex items-center gap-2 shadow-md"
-                  >
-                    <FaWhatsapp className="w-5 h-5 text-brand-300" />
-                    <span>{c.t343}</span>
-                  </a>
                 </div>
               </div>
             </div>
@@ -980,16 +970,6 @@ export default function AiVideoServiceClient({
                   </ul>
                 </div>
 
-                <a
-                  href={getWhatsappLink(fmt(c.t356, srv.title))}
-                  target="_blank"
-                  rel="noopener noreferrer nofollow"
-                  title={fmt(c.t357, srv.title)}
-                  className="w-full bg-brand-400 hover:bg-brand-300 text-night-950 font-bold text-xs md:text-sm py-3 px-4 rounded-xl flex items-center justify-center gap-2 shadow-md transition-colors"
-                >
-                  <FaWhatsapp className="w-4 h-4" />
-                  <span>{c.t358}</span>
-                </a>
               </div>
             ))}
           </div>
@@ -1075,16 +1055,6 @@ export default function AiVideoServiceClient({
                   <p className="text-white/70 text-sm font-bold mb-6 leading-relaxed">
                     {c.t365}
                   </p>
-                  <a
-                    href={getWhatsappLink(fmt(c.t366, videoPlatforms[activePlatformTab].platformName))}
-                    target="_blank"
-                    rel="noopener noreferrer nofollow"
-                    title={c.t367}
-                    className="w-full bg-brand-400 hover:bg-brand-300 text-night-950 font-bold py-3.5 px-6 rounded-xl flex items-center justify-center gap-2 transition-colors shadow-lg"
-                  >
-                    <FaWhatsapp className="w-5 h-5" />
-                    <span>{c.t368}</span>
-                  </a>
                 </div>
               </div>
             </div>
@@ -1238,18 +1208,6 @@ export default function AiVideoServiceClient({
                 </div>
               </div>
 
-              <a
-                href={getWhatsappLink(
-                  fmt(c.t384, videoStyleOptions[calcVideoStyle].title, durationOptions[calcDuration].label, voiceDialectOptions[calcVoiceDialect].label, aspectRatioOptions[calcAspectRatio].label)
-                )}
-                target="_blank"
-                rel="noopener noreferrer nofollow"
-                title={c.t385}
-                className="w-full bg-brand-400 hover:bg-brand-300 text-night-950 font-bold py-4 px-6 rounded-2xl flex items-center justify-center gap-2 transition-all shadow-lg text-sm md:text-base"
-              >
-                <FaWhatsapp className="w-6 h-6" />
-                <span>{c.t386}</span>
-              </a>
             </div>
           </div>
         </div>
@@ -1363,16 +1321,6 @@ export default function AiVideoServiceClient({
               ))}
             </div>
 
-            <a
-              href={getWhatsappLink(fmt(c.t396, aiEngines[activeEngineTab].tabName))}
-              target="_blank"
-              rel="noopener noreferrer nofollow"
-              title={c.t397}
-              className="inline-flex items-center gap-2 bg-brand-400 hover:bg-brand-300 text-night-950 font-bold px-7 py-3.5 rounded-xl transition-colors shadow-md text-sm md:text-base"
-            >
-              <FaWhatsapp className="w-5 h-5" />
-              <span>{c.t398}</span>
-            </a>
           </div>
         </div>
       </section>
@@ -1432,16 +1380,6 @@ export default function AiVideoServiceClient({
                 ))}
               </div>
 
-              <a
-                href={getWhatsappLink(fmt(c.t404, industryVideos[activeIndustryTab].sectorName))}
-                target="_blank"
-                rel="noopener noreferrer nofollow"
-                title={c.t405}
-                className="inline-flex items-center gap-2 bg-night-900 hover:bg-night-800 text-white font-bold px-7 py-4 rounded-xl border border-white/10 transition-all shadow-md"
-              >
-                <FaWhatsapp className="w-5 h-5 text-brand-300" />
-                <span>{c.t406}</span>
-              </a>
             </div>
           </div>
         </div>
@@ -1498,16 +1436,6 @@ export default function AiVideoServiceClient({
                 <div className="text-lg font-bold text-white mb-6">
                   {videoProblems[activeProblemTab].resultBadge}
                 </div>
-                <a
-                  href={getWhatsappLink(c.t414)}
-                  target="_blank"
-                  rel="noopener noreferrer nofollow"
-                  title={c.t415}
-                  className="w-full bg-white/[0.03] hover:bg-brand-400/10 text-white font-bold py-3 px-4 rounded-xl inline-flex items-center justify-center gap-2 text-xs md:text-sm transition-colors"
-                >
-                  <FaWhatsapp className="w-4 h-4 text-brand-300" />
-                  <span>{c.t416}</span>
-                </a>
               </div>
             </div>
           </div>
@@ -1780,16 +1708,6 @@ export default function AiVideoServiceClient({
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <a
-              href={getWhatsappLink(c.t453)}
-              target="_blank"
-              rel="noopener noreferrer nofollow"
-              title={c.t454}
-              className="w-full sm:w-auto bg-white/[0.03] hover:bg-brand-400/10 text-white font-bold text-lg md:text-xl px-10 py-5 rounded-2xl shadow-xl flex items-center justify-center gap-3 transition-transform hover:scale-105"
-            >
-              <FaWhatsapp className="w-7 h-7 text-brand-300" />
-              <span>{c.t455}{" "}{displayPhone}</span>
-            </a>
 
             <Link
               href={contactHref}

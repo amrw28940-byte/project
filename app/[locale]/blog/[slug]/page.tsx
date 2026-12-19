@@ -44,6 +44,19 @@ const forceWebp = (html: string) =>
     /[?&]fm=/.test(url) ? url : `${url}${url.includes("?") ? "&" : "?"}fm=webp`
   );
 
+// A crawl reports an <img> with no width and height as a missing-size image, because the
+// browser cannot reserve the space before it loads. Article bodies are raw HTML, so the
+// dimensions have to come from the image itself: a Sanity asset URL ends in -1672x941, the
+// original size, so the attributes are exact rather than guessed.
+const addImageDimensions = (html: string) =>
+  html.replace(/<img\b[^>]*>/gi, (tag) => {
+    if (/\bwidth=/i.test(tag) && /\bheight=/i.test(tag)) return tag;
+    const src = tag.match(/src="([^"]+)"/i)?.[1] ?? "";
+    const dims = src.match(/-(\d+)x(\d+)\.(?:jpe?g|png|webp|avif|gif)/i);
+    if (!dims) return tag;
+    return tag.replace(/\s*\/?>$/, (end) => ` width="${dims[1]}" height="${dims[2]}"${end}`);
+  });
+
 const demoteH1 = (html?: string) => {
   let out = html || "";
   const body = out.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
@@ -296,7 +309,7 @@ const makePortableText = (locale: Locale, t: T, categories: Record<string, { val
       return (
         <div
           className="my-8 w-full overflow-x-auto custom-html-content"
-          dangerouslySetInnerHTML={{ __html: forceWebp(localizeRootLinks(demoteH1(value.html), locale)) }}
+          dangerouslySetInnerHTML={{ __html: addImageDimensions(forceWebp(localizeRootLinks(demoteH1(value.html), locale))) }}
         />
       );
     },
@@ -553,7 +566,7 @@ export default async function SinglePostPage({
                 {post.fullHtmlCode && (
                   <div
                     className="mb-10 w-full overflow-x-auto custom-html-content text-slate-800 font-bold leading-loose"
-                    dangerouslySetInnerHTML={{ __html: forceWebp(localizeRootLinks(demoteH1(post.fullHtmlCode), locale)) }}
+                    dangerouslySetInnerHTML={{ __html: addImageDimensions(forceWebp(localizeRootLinks(demoteH1(post.fullHtmlCode), locale))) }}
                   />
                 )}
 

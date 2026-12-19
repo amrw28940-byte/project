@@ -196,9 +196,9 @@ export default async function BlogPage({ params }: PageProps<"/[locale]/blog">) 
                       </div>
 
                       <Link href={postPath(locale, post.slug)} title={post.title}>
-                        <h2 className="text-xl font-black text-slate-900 group-hover:text-emerald-700 transition-colors mb-3 leading-snug">
+                        <h3 className="text-xl font-black text-slate-900 group-hover:text-emerald-700 transition-colors mb-3 leading-snug">
                           {post.title}
-                        </h2>
+                        </h3>
                       </Link>
 
                       <p className="text-slate-700 font-bold text-sm leading-relaxed line-clamp-3">

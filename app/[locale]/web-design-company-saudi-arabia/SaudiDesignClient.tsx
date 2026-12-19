@@ -118,7 +118,7 @@ export default function SaudiDesignClient() {
       icon: <FaCode className="w-10 h-10" />,
       title: "برمجة وتطوير مواقع Next.js المخصصة",
       badge: "الأقوى للأداء والـ SEO",
-      description: "نستخدم تقنية Next.js و React لبناء مواقع إلكترونية خارقة السرعة تفتح في أجزاء من الثانية. هذا النوع من المواقع يمنحك أفضلية مطلقة في تصدر نتائج بحث جوجل في السعودية، وحماية برمجية يستحيل اختراقها مقارنة بالمنصات التقليدية.",
+      description: "نستخدم تقنية Next.js و React لبناء مواقع إلكترونية خارقة السرعة تفتح في أجزاء من الثانية. هذا النوع من المواقع يمنحك أفضلية مطلقة في تصدر نتائج بحث جوجل في السعودية. وحماية برمجية يستحيل اختراقها مقارنة بالمنصات التقليدية.",
       features: [
         "سرعة تحميل فائقة (أقل من ثانية واحدة)",
         "توافق 100% مع معايير Google Core Web Vitals",
@@ -142,7 +142,7 @@ export default function SaudiDesignClient() {
       icon: <FaShoppingCart className="w-10 h-10" />,
       title: "تصميم وتطوير المتاجر الإلكترونية المتكاملة",
       badge: "مبيعات وتحويل عالي",
-      description: "نبني متاجر إلكترونية احترافية (شوبيفاي، ووكومرس، أو برمجة خاصة Headless Commerce) مصممة خصيصاً للمستهلك السعودي. تجربة تسوق سلسة من لحظة دخول الزائر وحتى إتمام الدفع واستلام الفاتورة.",
+      description: "نبني متاجر إلكترونية احترافية (شوبيفاي. ووكومرس، أو برمجة خاصة Headless Commerce) مصممة خصيصاً للمستهلك السعودي. تجربة تسوق سلسة من لحظة دخول الزائر وحتى إتمام الدفع واستلام الفاتورة.",
       features: [
         "ربط مباشر مع مدى، Apple Pay، STC Pay، والبطاقات الائتمانية",
         "تفعيل أنظمة التقسيط (تابي Tabby وتمارا Tamara)",
@@ -232,7 +232,7 @@ export default function SaudiDesignClient() {
     wordpress: {
       title: "منصة WordPress الاحترافية المطورة",
       subtitle: "الحل العملي والمرن لإدارة المحتوى والمقالات بسهولة",
-      desc: "نقدم لك ووردبريس بمعايير خاصة؛ حيث نبني واجهات نظيفة الكود ومسرّعة بالكامل مع لوحة تحكم عربية سهلة تمكن فريقك من إضافة الخدمات والمقالات والصفحات في دقائق دون الحاجة لخبرة برمجية.",
+      desc: "نقدم لك ووردبريس بمعايير خاصة. حيث نبني واجهات نظيفة الكود ومسرّعة بالكامل مع لوحة تحكم عربية سهلة تمكن فريقك من إضافة الخدمات والمقالات والصفحات في دقائق دون الحاجة لخبرة برمجية.",
       pros: [
         "لوحة تحكم عربية سهلة ومرنة للغاية",
         "مثالي للمواقع التعريفية والمدونات الغنية بالمحتوى",
@@ -274,7 +274,7 @@ export default function SaudiDesignClient() {
     {
       step: "04",
       title: "تهيئة الـ SEO والربط التقني المتكامل",
-      desc: "نضبط كافة إعدادات السيو التقني والداخلي، ونربط بوابات الدفع، شركات الشحن، أزرار الواتساب، وأدوات التحليل والتتبع (GA4 & Pixels)."
+      desc: "نضبط كافة إعدادات السيو التقني والداخلي. ونربط بوابات الدفع، شركات الشحن، أزرار الواتساب، وأدوات التحليل والتتبع (GA4 & Pixels)."
     },
     {
       step: "05",
@@ -540,16 +540,6 @@ export default function SaudiDesignClient() {
                     <h3 className="font-black text-slate-900 text-base md:text-lg">هندسة برمجية تركز على المبيعات</h3>
                     <p className="text-xs md:text-sm text-slate-600 font-bold">نجمع بين جمال الواجهة وقوة الكود البرمجي وسهولة التصفح.</p>
                   </div>
-                  <a
-                    href={getWhatsappLink("مرحباً، أرغب في استشارة مجانية لتصميم موقع شركتي في السعودية")}
-                    target="_blank"
-                    rel="noopener noreferrer nofollow"
-                    title="استشارة مجانية عبر واتساب"
-                    className="bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs md:text-sm px-5 py-3 rounded-xl whitespace-nowrap transition-colors flex items-center gap-2"
-                  >
-                    <FaWhatsapp className="w-4 h-4" />
-                    <span>استشارة مجانية</span>
-                  </a>
                 </div>
               </div>
             </motion.div>
@@ -656,16 +646,6 @@ export default function SaudiDesignClient() {
                   </ul>
                 </div>
 
-                <a
-                  href={getWhatsappLink(`مرحباً م. عمرو، أرغب في طلب خدمة: ${srv.title} في السعودية`)}
-                  target="_blank"
-                  rel="noopener noreferrer nofollow"
-                  title={`اطلب خدمة ${srv.title}`}
-                  className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm md:text-base py-3.5 px-4 rounded-xl flex items-center justify-center gap-2 shadow-md transition-colors"
-                >
-                  <FaWhatsapp className="w-5 h-5" />
-                  <span>اطلب الخدمة الآن</span>
-                </a>
               </motion.div>
             ))}
           </div>
@@ -681,9 +661,7 @@ export default function SaudiDesignClient() {
             <h2 className="text-3xl md:text-5xl font-black text-white mb-6">
               نخدم عملاءنا في <span className="text-emerald-400">الرياض، جدة، الدمام</span> وكافة المدن
             </h2>
-            <p className="text-slate-300 font-bold text-base md:text-lg">
-              نمتلك خبرة واسعة في طبيعة الأنشطة التجارية في كل منطقة داخل المملكة العربية السعودية، ونصمم موقعك ليتصدر البحث المحلي في مدينتك:
-            </p>
+            <p className="text-slate-300 font-bold text-base md:text-lg">نمتلك خبرة واسعة في طبيعة الأنشطة التجارية في كل منطقة داخل المملكة العربية السعودية. ونصمم موقعك ليتصدر البحث المحلي في مدينتك:</p>
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-3 mb-10">
@@ -747,16 +725,6 @@ export default function SaudiDesignClient() {
                   <p className="text-slate-300 text-sm font-bold mb-6">
                     احصل على خطة عمل مجانية وعرض سعر مخصص لتصميم موقعك وتصدر المنافسين في {saudiCities[activeCity].name}.
                   </p>
-                  <a
-                    href={getWhatsappLink(`مرحباً م. عمرو، أريد تصميم موقع إلكتروني لنشاطي في ${saudiCities[activeCity].name}`)}
-                    target="_blank"
-                    rel="noopener noreferrer nofollow"
-                    title={`تصميم موقع في ${saudiCities[activeCity].name}`}
-                    className="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black py-3.5 px-6 rounded-xl flex items-center justify-center gap-2 transition-colors shadow-lg"
-                  >
-                    <FaWhatsapp className="w-5 h-5" />
-                    <span>تواصل معنا الآن</span>
-                  </a>
                 </div>
               </div>
             </motion.div>
@@ -829,15 +797,6 @@ export default function SaudiDesignClient() {
                 <span className="text-emerald-300 font-black text-xs uppercase block mb-1">أنسب استخدام لهذه التقنية:</span>
                 <p className="font-bold text-sm md:text-base">{techDetails[activeTab].bestFor}</p>
               </div>
-              <a
-                href={getWhatsappLink(`مرحباً م. عمرو، أريد استشارة حول تصميم موقع بتقنية ${techDetails[activeTab].title}`)}
-                target="_blank"
-                rel="noopener noreferrer nofollow"
-                title="استشرنا عبر واتساب"
-                className="bg-white text-slate-900 hover:bg-emerald-100 font-black px-6 py-3 rounded-xl text-sm whitespace-nowrap transition-colors"
-              >
-                اطلب هذه التقنية لموقعك ←
-              </a>
             </div>
           </div>
         </div>
@@ -915,9 +874,7 @@ export default function SaudiDesignClient() {
             <h2 className="text-3xl md:text-5xl font-black text-slate-900 mb-4">
               حلول مخصصة لكل <span className="text-emerald-600">قطاع تجاري في السعودية</span>
             </h2>
-            <p className="text-slate-600 font-bold text-base md:text-lg">
-              كل مجال عمل له طبيعة خاصة في العرض والإقناع؛ اختر قطاعك لتعرف كيف نصمم موقعك:
-            </p>
+            <p className="text-slate-600 font-bold text-base md:text-lg">كل مجال عمل له طبيعة خاصة في العرض والإقناع. اختر قطاعك لتعرف كيف نصمم موقعك:</p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -956,16 +913,6 @@ export default function SaudiDesignClient() {
                   </div>
                 ))}
               </div>
-              <a
-                href={getWhatsappLink(`مرحباً م. عمرو، أعمل في قطاع (${industries[selectedIndustry].title}) في السعودية وأريد تصميم موقع احترافي`)}
-                target="_blank"
-                rel="noopener noreferrer nofollow"
-                title="اطلب تصميم موقع لقطاعك"
-                className="inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-black px-7 py-3.5 rounded-xl border-2 border-emerald-500 transition-all"
-              >
-                <FaWhatsapp className="w-5 h-5 text-emerald-400" />
-                <span>احصل على نموذج وعرض سعر لقطاعك</span>
-              </a>
             </div>
           </div>
         </div>
@@ -1097,22 +1044,17 @@ export default function SaudiDesignClient() {
               1. أهمية السرعة وتجربة المستخدم (UX) في السوق السعودي
             </h3>
             <p>
-              تشير الإحصائيات إلى أن المستخدم في المملكة يتمتع باتصال إنترنت فائق السرعة ويتوقع استجابة لحظية من المواقع التي يزورها. لذلك، فإن الاعتماد على <strong className="text-slate-900">شركة تصميم مواقع الكترونية في السعودية</strong> تتقن تقنيات الجيل الحديث مثل <strong className="text-emerald-700">Next.js</strong> وتحسين الصور بصيغ WebP وضبط خوادم الـ CDN يضمن لك عدم خسارة أي عميل بسبب بطء التحميل، ويرفع من تقييم موقعك لدى خوارزميات جوجل.
-            </p>
+              تشير الإحصائيات إلى أن المستخدم في المملكة يتمتع باتصال إنترنت فائق السرعة ويتوقع استجابة لحظية من المواقع التي يزورها. لذلك، فإن الاعتماد على <strong className="text-slate-900">شركة تصميم مواقع الكترونية في السعودية</strong> تتقن تقنيات الجيل الحديث مثل <strong className="text-emerald-700">Next.js</strong>وتحسين الصور بصيغ WebP وضبط خوادم الـ CDN يضمن لك عدم خسارة أي عميل بسبب بطء التحميل. ويرفع من تقييم موقعك لدى خوارزميات جوجل.</p>
 
             <h3 className="text-xl md:text-2xl font-black text-emerald-700 pt-2">
               2. التكامل بين تصميم الموقع وتحسين محركات البحث (SEO)
             </h3>
-            <p>
-              الخطأ الشائع الذي تقع فيه الكثير من الشركات هو الفصل بين مرحلة تصميم الموقع ومرحلة الـ SEO. نحن نبني موقعك منذ اللحظة الأولى بهندسة معلومات (Information Architecture) مدروسة؛ حيث يتم توزيع الكلمات المفتاحية الاستهدافية، وضبط وسوم العناوين (H1, H2, H3)، وتوليد البيانات المنظمة (Schema Markup) بحيث يفهم محرك البحث جوجل تخصص موقعك ويرشحه في النتائج الأولى للباحثين في السعودية.
-            </p>
+            <p>الخطأ الشائع الذي تقع فيه الكثير من الشركات هو الفصل بين مرحلة تصميم الموقع ومرحلة الـ SEO. نحن نبني موقعك منذ اللحظة الأولى بهندسة معلومات (Information Architecture) مدروسة. حيث يتم توزيع الكلمات المفتاحية الاستهدافية. وضبط وسوم العناوين (H1, H2, H3)، وتوليد البيانات المنظمة (Schema Markup) بحيث يفهم محرك البحث جوجل تخصص موقعك ويرشحه في النتائج الأولى للباحثين في السعودية.</p>
 
             <h3 className="text-xl md:text-2xl font-black text-emerald-700 pt-2">
               3. معدل التحويل (CRO) وتحويل الزوار إلى مبيعات فعلية
             </h3>
-            <p>
-              الهدف النهائي من أي موقع إلكتروني ليس مجرد التواجد الشكلي، بل زيادة المبيعات وطلبات التواصل. من خلال توزيع أزرار الـ Call To Action بذكاء، وتسهيل التواصل المباشر عبر الواتساب، وإبراز عناصر الثقة كآراء العملاء وسابقة الأعمال وشهادات الأمان، نحول موقعك إلى مندوب مبيعات نشط يعمل لصالحك على مدار 24 ساعة طوال أيام الأسبوع.
-            </p>
+            <p>الهدف النهائي من أي موقع إلكتروني ليس مجرد التواجد الشكلي، بل زيادة المبيعات وطلبات التواصل. من خلال توزيع أزرار الـ Call To Action بذكاء. وتسهيل التواصل المباشر عبر الواتساب. وإبراز عناصر الثقة كآراء العملاء وسابقة الأعمال وشهادات الأمان، نحول موقعك إلى مندوب مبيعات نشط يعمل لصالحك على مدار 24 ساعة طوال أيام الأسبوع.</p>
           </div>
         </div>
       </section>
@@ -1174,16 +1116,6 @@ export default function SaudiDesignClient() {
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <a
-              href={getWhatsappLink("مرحباً م. عمرو، أريد البدء في تصميم موقعي الإلكتروني في السعودية")}
-              target="_blank"
-              rel="noopener noreferrer nofollow"
-              title="تواصل عبر واتساب الآن"
-              className="w-full sm:w-auto bg-white hover:bg-emerald-50 text-slate-900 font-black text-lg md:text-xl px-10 py-5 rounded-2xl shadow-xl flex items-center justify-center gap-3 transition-transform hover:scale-105"
-            >
-              <FaWhatsapp className="w-7 h-7 text-emerald-600" />
-              <span>تواصل عبر واتساب: {displayPhone}</span>
-            </a>
 
             <Link
               href="/ar/contact"

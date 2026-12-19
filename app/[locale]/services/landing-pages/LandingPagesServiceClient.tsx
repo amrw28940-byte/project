@@ -824,16 +824,6 @@ export default function LandingPagesServiceClient({
                       {c.t321}
                     </p>
                   </div>
-                  <a
-                    href={getWhatsappLink(c.t322)}
-                    target="_blank"
-                    rel="noopener noreferrer nofollow"
-                    title={c.t323}
-                    className="bg-white/[0.03] hover:bg-brand-400/10 text-white font-bold text-xs md:text-sm px-6 py-3.5 rounded-xl whitespace-nowrap transition-colors flex items-center gap-2 shadow-md"
-                  >
-                    <FaWhatsapp className="w-5 h-5 text-brand-300" />
-                    <span>{c.t324}</span>
-                  </a>
                 </div>
               </div>
             </div>
@@ -943,16 +933,6 @@ export default function LandingPagesServiceClient({
                   </ul>
                 </div>
 
-                <a
-                  href={getWhatsappLink(fmt(c.t338, lp.title))}
-                  target="_blank"
-                  rel="noopener noreferrer nofollow"
-                  title={fmt(c.t339, lp.title)}
-                  className="w-full bg-brand-400 hover:bg-brand-300 text-night-950 font-bold text-sm md:text-base py-3.5 px-4 rounded-xl flex items-center justify-center gap-2 shadow-md transition-colors"
-                >
-                  <FaWhatsapp className="w-5 h-5" />
-                  <span>{c.t340}</span>
-                </a>
               </div>
             ))}
           </div>
@@ -1038,16 +1018,6 @@ export default function LandingPagesServiceClient({
                   <p className="text-white/70 text-sm font-bold mb-6 leading-relaxed">
                     {c.t347}
                   </p>
-                  <a
-                    href={getWhatsappLink(fmt(c.t348, adPlatforms[activePlatformTab].platformName))}
-                    target="_blank"
-                    rel="noopener noreferrer nofollow"
-                    title={c.t349}
-                    className="w-full bg-brand-400 hover:bg-brand-300 text-night-950 font-bold py-3.5 px-6 rounded-xl flex items-center justify-center gap-2 transition-colors shadow-lg"
-                  >
-                    <FaWhatsapp className="w-5 h-5" />
-                    <span>{c.t350}</span>
-                  </a>
                 </div>
               </div>
             </div>
@@ -1257,18 +1227,6 @@ export default function LandingPagesServiceClient({
                 </div>
               </div>
 
-              <a
-                href={getWhatsappLink(
-                  fmt(c.t376, pageTypeOptions[calcPageType].label, visitorOptions[calcVisitors].label, techChoiceOptions[calcTechChoice].label)
-                )}
-                target="_blank"
-                rel="noopener noreferrer nofollow"
-                title={c.t377}
-                className="w-full bg-brand-400 hover:bg-brand-300 text-night-950 font-bold py-4 px-6 rounded-2xl flex items-center justify-center gap-2 transition-all shadow-lg text-sm md:text-base"
-              >
-                <FaWhatsapp className="w-6 h-6" />
-                <span>{c.t378}</span>
-              </a>
             </div>
           </div>
         </div>
@@ -1324,16 +1282,6 @@ export default function LandingPagesServiceClient({
               ))}
             </div>
 
-            <a
-              href={getWhatsappLink(fmt(c.t383, trackingEcosystem[activeTrackingTab].tabName))}
-              target="_blank"
-              rel="noopener noreferrer nofollow"
-              title={c.t384}
-              className="inline-flex items-center gap-2 bg-brand-400 hover:bg-brand-300 text-night-950 font-bold px-7 py-3.5 rounded-xl transition-colors shadow-md text-sm md:text-base"
-            >
-              <FaWhatsapp className="w-5 h-5" />
-              <span>{c.t385}</span>
-            </a>
           </div>
         </div>
       </section>
@@ -1389,16 +1337,6 @@ export default function LandingPagesServiceClient({
                 <div className="text-lg font-bold text-white mb-6">
                   {adLeaks[activeLeakTab].savedMetric}
                 </div>
-                <a
-                  href={getWhatsappLink(fmt(c.t394, adLeaks[activeLeakTab].leakTitle))}
-                  target="_blank"
-                  rel="noopener noreferrer nofollow"
-                  title={c.t395}
-                  className="w-full bg-white/[0.03] hover:bg-brand-400/10 text-white font-bold py-3 px-4 rounded-xl inline-flex items-center justify-center gap-2 text-xs md:text-sm transition-colors"
-                >
-                  <FaWhatsapp className="w-4 h-4 text-brand-300" />
-                  <span>{c.t396}</span>
-                </a>
               </div>
             </div>
           </div>
@@ -1460,16 +1398,6 @@ export default function LandingPagesServiceClient({
                 ))}
               </div>
 
-              <a
-                href={getWhatsappLink(fmt(c.t402, industrySolutions[activeIndustryTab].sectorName))}
-                target="_blank"
-                rel="noopener noreferrer nofollow"
-                title={c.t403}
-                className="inline-flex items-center gap-2 bg-night-900 hover:bg-night-800 text-white font-bold px-7 py-4 rounded-xl border border-white/10 transition-all shadow-md"
-              >
-                <FaWhatsapp className="w-5 h-5 text-brand-300" />
-                <span>{c.t404}</span>
-              </a>
             </div>
           </div>
         </div>
@@ -1741,16 +1669,6 @@ export default function LandingPagesServiceClient({
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <a
-              href={getWhatsappLink(c.t441)}
-              target="_blank"
-              rel="noopener noreferrer nofollow"
-              title={c.t442}
-              className="w-full sm:w-auto bg-white/[0.03] hover:bg-brand-400/10 text-white font-bold text-lg md:text-xl px-10 py-5 rounded-2xl shadow-xl flex items-center justify-center gap-3 transition-transform hover:scale-105"
-            >
-              <FaWhatsapp className="w-7 h-7 text-brand-300" />
-              <span>{c.t443}{" "}{displayPhone}</span>
-            </a>
 
             <Link
               href={contactHref}

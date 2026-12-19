@@ -193,7 +193,7 @@ export const DE_CITIES: City[] = [
     name: "Düsseldorf",
     nameEn: "Düsseldorf",
     metaTitle: "Webdesign Düsseldorf – Webdesign Agentur",
-    metaDescription: "Webdesign in Düsseldorf für Mode, Werbung, Beratung, Messe und Gastronomie: elegante, schnelle Websites, Shopify-Shops und lokales SEO.",
+    metaDescription: "Webdesign in Düsseldorf für Mode, Werbung, Beratung und Gastronomie: schnelle Websites, Shopify-Shops und lokales SEO.",
     eyebrow: "Webdesign Agentur für Düsseldorf",
     h1: "Webdesign",
     h1Highlight: "für Düsseldorf",

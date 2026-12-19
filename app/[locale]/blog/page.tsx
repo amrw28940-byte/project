@@ -145,6 +145,7 @@ export default async function BlogPage({ params }: PageProps<"/[locale]/blog">) 
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <h2 className="sr-only">{t("title")}</h2>
             {posts.map((post: any) => {
               const imageUrl = post.mainImage
                 ? urlFor(post.mainImage).width(800).height(500).url()

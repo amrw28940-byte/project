@@ -766,9 +766,9 @@ export default function SeoServiceClient({
                         https://your-company.com
                       </span>
                     </div>
-                    <h3 className="text-base md:text-lg font-bold text-blue-700 hover:underline cursor-pointer mb-1">
+                    <div className="text-base md:text-lg font-bold text-blue-700 hover:underline cursor-pointer mb-1">
                       {c.t324}
-                    </h3>
+                    </div>
                     <div className="flex items-center gap-1 text-amber-500 text-xs font-bold mb-1.5">
                       <FaStar /><FaStar /><FaStar /><FaStar /><FaStar />
                       <span className="text-muted text-[11px] ms-1">{c.t325}</span>

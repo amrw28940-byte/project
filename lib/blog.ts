@@ -1,5 +1,5 @@
 import { client } from "@/sanity/lib/client";
-import { LOCALES, type Locale } from "@/i18n/routing";
+import { DEFAULT_LOCALE, LOCALES, type Locale } from "@/i18n/routing";
 
 export const LANG_FILTER = `(($lang == "ar" && (!defined(language) || language == "ar")) || language == $lang)`;
 export const PUBLISHED = `!(_id in path("drafts.**"))`;
@@ -72,7 +72,14 @@ export function categoryLabel(value: unknown, categories: Record<string, { value
 export function postAlternates(locale: Locale, slug: string, translations?: PostTranslation[] | null) {
   const versions = new Map<string, string>([[locale, slug]]);
   for (const t of translations ?? []) if (t.language && t.slug && (LOCALES as readonly string[]).includes(t.language)) versions.set(t.language, t.slug);
+  // x-default tells Google which version to serve when no language matches. Mirror the
+  // sitemap route: it points at the default locale's version, falling back to this slug.
   const languages =
-    versions.size > 1 ? Object.fromEntries([...versions].map(([l, s]) => [l, postPath(l as Locale, encodeURIComponent(s))])) : undefined;
+    versions.size > 1
+      ? {
+          ...Object.fromEntries([...versions].map(([l, s]) => [l, postPath(l as Locale, encodeURIComponent(s))])),
+          "x-default": postPath(DEFAULT_LOCALE, encodeURIComponent(versions.get(DEFAULT_LOCALE) ?? slug)),
+        }
+      : undefined;
   return { canonical: postPath(locale, encodeURIComponent(slug)), languages, versions };
 }

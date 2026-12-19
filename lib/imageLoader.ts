@@ -13,7 +13,9 @@ function sanityUrl(src: string, width: number, quality: number) {
   p.set("w", String(target));
   if (baseWidth && baseHeight) p.set("h", String(Math.round((baseHeight * target) / baseWidth)));
   if (!p.has("fit")) p.set("fit", "max");
-  if (!p.has("fm")) p.set("auto", "format");
+  // auto=format only negotiates WebP when the client asks for it; a crawler gets the
+  // original PNG (up to 1.4 MB for a 1672x941 screenshot). Ask for WebP explicitly.
+  if (!p.has("fm")) p.set("fm", "webp");
   p.set("q", String(quality));
   return url.toString();
 }

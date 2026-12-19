@@ -2,7 +2,22 @@
   "meta": {
     "title": "Agencia SEO | Primera página de Google y más ventas",
     "description": "Posicionamiento SEO para más tráfico gratuito: SEO técnico y local, link building y optimización de Shopify, WordPress y Next.js para la primera página.",
-    "keywords": ["posicionamiento en buscadores", "agencia seo", "experto seo", "posicionamiento web seo", "primera página de google", "posicionar palabras clave en google", "agencia seo egipto arabia saudí emiratos", "seo técnico", "seo local", "seo para ecommerce", "backlinks de calidad", "auditoría seo gratis", "optimización core web vitals", "amr salem experto seo"],
+    "keywords": [
+      "posicionamiento en buscadores",
+      "agencia seo",
+      "experto seo",
+      "posicionamiento web seo",
+      "primera página de google",
+      "posicionar palabras clave en google",
+      "agencia seo egipto arabia saudí emiratos",
+      "seo técnico",
+      "seo local",
+      "seo para ecommerce",
+      "backlinks de calidad",
+      "auditoría seo gratis",
+      "optimización core web vitals",
+      "amr salem experto seo"
+    ],
     "ogTitle": "Servicio de posicionamiento en buscadores (SEO) | Domina la primera página de Google",
     "ogDescription": "Convierte tu web o tienda online en una máquina sostenible de tráfico gratuito y ventas con estrategias SEO técnicas y de marketing modernas, alineadas con los algoritmos de Google y la IA.",
     "schemaName": "Servicio de posicionamiento en buscadores y Google (SEO) - Amr Salem",
@@ -11,18 +26,54 @@
     "breadcrumb": "Posicionamiento SEO"
   },
   "faq": [
-    { "q": "¿Qué es el posicionamiento en buscadores (SEO) y por qué es la inversión más importante para mi empresa?", "a": "El posicionamiento en buscadores (Search Engine Optimization) es un proceso técnico y de marketing que mejora tu web para que aparezca en los primeros resultados naturales (gratuitos) de Google cuando los clientes buscan tus servicios o productos. Es la inversión más importante porque te da un flujo continuo de clientes objetivo listos para comprar las 24 horas, sin pagar a Google por cada clic como en los anuncios de pago." },
-    { "q": "¿Cuánto tarda el SEO en dar resultados y llegar a la primera página de Google?", "a": "El SEO es una inversión sólida y acumulativa. Las primeras señales positivas, una mejor indexación y visibilidad en palabras clave secundarias y locales llegan en las primeras 3 a 4 semanas tras las correcciones técnicas y estructurales (SEO técnico y on-page). Dominar las grandes palabras clave competitivas en la primera página suele llevar de 3 a 6 meses, según la antigüedad de tu web y la fuerza de la competencia en tu sector." },
-    { "q": "¿Qué diferencia hay entre vuestros servicios SEO y las agencias SEO tradicionales?", "a": "La diferencia clave es que combinamos la experiencia en programación (como desarrolladores de Next.js, WordPress y Shopify) con la experiencia de marketing en SEO y CRO. Las agencias tradicionales te dan informes teóricos con los problemas de tu web y te piden que busques un programador para resolverlos; nosotros hacemos todas las correcciones de código, aceleramos la web, implementamos el schema y redactamos el contenido comercial, centrándonos en palabras clave que traen ventas reales y no solo tráfico vacío." },
-    { "q": "¿Garantizáis métodos seguros (SEO white-hat) que no expongan mi web a penalizaciones de Google?", "a": "Sí, al 100 %. Seguimos estrictamente las directrices de Google para webmasters (Google Search Essentials) y los criterios de calidad (E-E-A-T). Nunca usamos métodos aleatorios ni enlaces spam baratos: construimos tu posicionamiento sobre una base técnica sólida, contenido semántico superior y enlaces naturales seguros que fortalecen tu web con cada actualización de Google." },
-    { "q": "Mi web está hecha con Next.js o React. ¿Podéis optimizarla para Google?", "a": "Por supuesto, ¡es nuestro terreno! Muchas webs React tienen problemas de indexación porque dependen del renderizado en el navegador (CSR). Configuramos la arquitectura de Next.js (SSR / SSG / ISR), programamos metadatos dinámicos, schema JSON-LD y sitemaps automáticos para que tu web supere a cualquier otra plataforma en velocidad de indexación y posicionamiento." },
-    { "q": "¿Ofrecéis SEO para tiendas Salla, Zid, Shopify y WooCommerce?", "a": "Sí, con total profesionalidad. Optimizamos tiendas online en todas las plataformas (Shopify, WooCommerce, Salla, Zid): estructuramos las categorías, corregimos URLs duplicadas, mejoramos títulos y descripciones de producto con palabras clave de compra y activamos el Product Schema para mostrar precios y valoraciones en los resultados de búsqueda." },
-    { "q": "¿Se puede dirigir un mismo plan SEO a varias ciudades o países?", "a": "Sí, sin duda. Con una estrategia de landing pages locales y regionales (SEO multi-ubicación) y una buena estructura de URLs, podemos posicionar tu web en varias ciudades (como Riad, Yeda, Dammam, Dubái, Sharjah, El Cairo, Alejandría) o varios países a la vez." },
-    { "q": "¿El servicio SEO incluye la redacción de contenidos y artículos optimizados?", "a": "Sí, el contenido es el combustible del posicionamiento. Redactamos y mejoramos el contenido de tus páginas de servicios y categorías, además de artículos especializados y profundos basados en SEO semántico que responden a las preguntas de tus clientes, posicionan y llevan al lector a tus páginas de venta y contacto." },
-    { "q": "¿Cómo me ayuda el SEO local a aumentar las llamadas y visitas de clientes?", "a": "Cuando un cliente de tu zona busca tu servicio (por ejemplo, una constructora en Riad, una clínica dental en Yeda o una agencia web en Dubái), Google muestra primero 3 resultados en el mapa (el Local 3-Pack). Optimizamos tu ficha de Google Maps y la vinculamos a tu web para que aparezcas en esos tres primeros puestos y recibas llamadas y visitas directas cada día." },
-    { "q": "¿Perderé mi posicionamiento en Google en cuanto termine mi paquete SEO?", "a": "¡No! Esa es la belleza de invertir en SEO frente a los anuncios de pago. Todas las mejoras técnicas, las páginas estructuradas, el contenido y los enlaces que construimos para tu web siguen siendo tuyos y continúan trayendo tráfico y clientes durante meses y años." },
-    { "q": "¿Cómo sigo los resultados y la evolución del posicionamiento de mi web en Google?", "a": "Creemos en la transparencia total con números: conectamos tu web a Google Search Console y Google Analytics 4 y te enviamos informes periódicos claros que muestran la subida de las palabras clave, el aumento de impresiones y clics y el crecimiento de consultas y ventas." },
-    { "q": "¿Cómo empiezo ahora y consigo una auditoría de mi web y un presupuesto?", "a": "¡Es muy fácil! Rellena el formulario de auditoría rápida de esta página o pulsa cualquier botón de WhatsApp (01020347946) y envíanos el enlace de tu web o tu sector; la revisaremos y te daremos una consulta gratuita y un presupuesto detallado adaptado a tus objetivos." }
+    {
+      "q": "¿Qué es el posicionamiento en buscadores (SEO) y por qué es la inversión más importante para mi empresa?",
+      "a": "El posicionamiento en buscadores (Search Engine Optimization) es un proceso técnico y de marketing que mejora tu web para que aparezca en los primeros resultados naturales (gratuitos) de Google cuando los clientes buscan tus servicios o productos. Es la inversión más importante porque te da un flujo continuo de clientes objetivo listos para comprar las 24 horas, sin pagar a Google por cada clic como en los anuncios de pago."
+    },
+    {
+      "q": "¿Cuánto tarda el SEO en dar resultados y llegar a la primera página de Google?",
+      "a": "El SEO es una inversión sólida y acumulativa. Las primeras señales positivas, una mejor indexación y visibilidad en palabras clave secundarias y locales llegan en las primeras 3 a 4 semanas tras las correcciones técnicas y estructurales (SEO técnico y on-page). Dominar las grandes palabras clave competitivas en la primera página suele llevar de 3 a 6 meses, según la antigüedad de tu web y la fuerza de la competencia en tu sector."
+    },
+    {
+      "q": "¿Qué diferencia hay entre vuestros servicios SEO y las agencias SEO tradicionales?",
+      "a": "La diferencia clave es que combinamos la experiencia en programación (como desarrolladores de Next.js, WordPress y Shopify) con la experiencia de marketing en SEO y CRO. Las agencias tradicionales te dan informes teóricos con los problemas de tu web y te piden que busques un programador para resolverlos; nosotros hacemos todas las correcciones de código, aceleramos la web, implementamos el schema y redactamos el contenido comercial, centrándonos en palabras clave que traen ventas reales y no solo tráfico vacío."
+    },
+    {
+      "q": "¿Garantizáis métodos seguros (SEO white-hat) que no expongan mi web a penalizaciones de Google?",
+      "a": "Sí, al 100 %. Seguimos estrictamente las directrices de Google para webmasters (Google Search Essentials) y los criterios de calidad (E-E-A-T). Nunca usamos métodos aleatorios ni enlaces spam baratos: construimos tu posicionamiento sobre una base técnica sólida, contenido semántico superior y enlaces naturales seguros que fortalecen tu web con cada actualización de Google."
+    },
+    {
+      "q": "Mi web está hecha con Next.js o React. ¿Podéis optimizarla para Google?",
+      "a": "Por supuesto, ¡es nuestro terreno! Muchas webs React tienen problemas de indexación porque dependen del renderizado en el navegador (CSR). Configuramos la arquitectura de Next.js (SSR / SSG / ISR), programamos metadatos dinámicos, schema JSON-LD y sitemaps automáticos para que tu web supere a cualquier otra plataforma en velocidad de indexación y posicionamiento."
+    },
+    {
+      "q": "¿Ofrecéis SEO para tiendas Salla, Zid, Shopify y WooCommerce?",
+      "a": "Sí, con total profesionalidad. Optimizamos tiendas online en todas las plataformas (Shopify, WooCommerce, Salla, Zid): estructuramos las categorías, corregimos URLs duplicadas, mejoramos títulos y descripciones de producto con palabras clave de compra y activamos el Product Schema para mostrar precios y valoraciones en los resultados de búsqueda."
+    },
+    {
+      "q": "¿Se puede dirigir un mismo plan SEO a varias ciudades o países?",
+      "a": "Sí, sin duda. Con una estrategia de landing pages locales y regionales (SEO multi-ubicación) y una buena estructura de URLs, podemos posicionar tu web en varias ciudades (como Riad, Yeda, Dammam, Dubái, Sharjah, El Cairo, Alejandría) o varios países a la vez."
+    },
+    {
+      "q": "¿El servicio SEO incluye la redacción de contenidos y artículos optimizados?",
+      "a": "Sí, el contenido es el combustible del posicionamiento. Redactamos y mejoramos el contenido de tus páginas de servicios y categorías, además de artículos especializados y profundos basados en SEO semántico que responden a las preguntas de tus clientes, posicionan y llevan al lector a tus páginas de venta y contacto."
+    },
+    {
+      "q": "¿Cómo me ayuda el SEO local a aumentar las llamadas y visitas de clientes?",
+      "a": "Cuando un cliente de tu zona busca tu servicio (por ejemplo, una constructora en Riad, una clínica dental en Yeda o una agencia web en Dubái), Google muestra primero 3 resultados en el mapa (el Local 3-Pack). Optimizamos tu ficha de Google Maps y la vinculamos a tu web para que aparezcas en esos tres primeros puestos y recibas llamadas y visitas directas cada día."
+    },
+    {
+      "q": "¿Perderé mi posicionamiento en Google en cuanto termine mi paquete SEO?",
+      "a": "¡No! Esa es la belleza de invertir en SEO frente a los anuncios de pago. Todas las mejoras técnicas, las páginas estructuradas, el contenido y los enlaces que construimos para tu web siguen siendo tuyos y continúan trayendo tráfico y clientes durante meses y años."
+    },
+    {
+      "q": "¿Cómo sigo los resultados y la evolución del posicionamiento de mi web en Google?",
+      "a": "Creemos en la transparencia total con números: conectamos tu web a Google Search Console y Google Analytics 4 y te enviamos informes periódicos claros que muestran la subida de las palabras clave, el aumento de impresiones y clics y el crecimiento de consultas y ventas."
+    },
+    {
+      "q": "¿Cómo empiezo ahora y consigo una auditoría de mi web y un presupuesto?",
+      "a": "¡Es muy fácil! Rellena el formulario de auditoría rápida de esta página o pulsa cualquier botón de WhatsApp (01020347946) y envíanos el enlace de tu web o tu sector; la revisaremos y te daremos una consulta gratuita y un presupuesto detallado adaptado a tus objetivos."
+    }
   ],
   "t": {
     "t001": "Mercado saudí y del Golfo",
@@ -481,7 +532,7 @@
     "t454": "Mercado egipcio",
     "t455": "Orientación internacional a varios países e idiomas",
     "t456": "Enviar la solicitud de auditoría gratuita por WhatsApp",
-    "t457": "La guía completa de posicionamiento en buscadores (SEO) y Google en 2026",
+    "t457": "La guía completa de SEO y posicionamiento en Google 2026",
     "t458": "Los algoritmos de Google han evolucionado radicalmente con la integración de la inteligencia artificial y la búsqueda semántica. Hoy, el",
     "t459": "ya no consiste en repetir palabras clave en un texto corto; se ha convertido en una ingeniería completa que combina",
     "t460": "un rendimiento técnico superior, autoridad temática y una experiencia de usuario convincente (User Experience & E-E-A-T)",

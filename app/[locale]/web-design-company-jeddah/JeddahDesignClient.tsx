@@ -179,7 +179,7 @@ export default function JeddahDesignClient() {
       title: "تصميم المتاجر الإلكترونية في جدة (E-Commerce)",
       badge: "مبيعات أونلاين متضاعفة",
       description:
-        "جدة هي عاصمة الموضة والتجارة والتسوق؛ لذا نبني للبراندات والتجار في جدة متاجر إلكترونية فاخرة (Shopify, WooCommerce, Headless) مصممة بعناية لتسهيل رحلة الشراء ومضاعفة قيمة سلة المشتريات.",
+        "جدة هي عاصمة الموضة والتجارة والتسوق. لذا نبني للبراندات والتجار في جدة متاجر إلكترونية فاخرة (Shopify, WooCommerce, Headless) مصممة بعناية لتسهيل رحلة الشراء ومضاعفة قيمة سلة المشتريات.",
       features: [
         "ربط مباشر مع مدى، Apple Pay، STC Pay، والبطاقات الائتمانية",
         "تفعيل فوري لخدمات التقسيط (تابي Tabby وتمارا Tamara)",
@@ -347,7 +347,7 @@ export default function JeddahDesignClient() {
       title: "نظام WordPress المطور هندسياً",
       subtitle: "مرونة فائقة ولوحة تحكم عربية سهلة لإدارة المحتوى والخدمات",
       description:
-        "لا نستخدم في ووردبريس القوالب الجاهزة المثقلة بالأكواد؛ بل نبرمج ونخصص واجهات نظيفة وسريعة جداً مدعومة بشبكات الكاش والـ CDN. تحصل على موقع أنيق وسريع مع لوحة تحكم عربية تمكن فريقك في جدة من تعديل وإضافة الصفحات والمقالات بسهولة.",
+        "لا نستخدم في ووردبريس القوالب الجاهزة المثقلة بالأكواد. بل نبرمج ونخصص واجهات نظيفة وسريعة جداً مدعومة بشبكات الكاش والـ CDN. تحصل على موقع أنيق وسريع مع لوحة تحكم عربية تمكن فريقك في جدة من تعديل وإضافة الصفحات والمقالات بسهولة.",
       advantages: [
         "لوحة تحكم عربية سهلة وبديهية لإدارة الموقع بالكامل",
         "مثالي للمواقع التعريفية والمدونات الغنية بالمحتوى التسويقي",
@@ -361,7 +361,7 @@ export default function JeddahDesignClient() {
       title: "منصات التجارة الإلكترونية (Shopify / WooCommerce)",
       subtitle: "حلول بيع أونلاين متكاملة للبراندات والمتاجر في جدة والمملكة",
       description:
-        "نبني متجرك الإلكتروني على المنصة الأنسب لنموذج عملك، مع تخصيص كامل لتصميم الواجهة (UI/UX) ليعكس فخامة علامتك التجارية في جدة، وإتمام كافة عمليات الربط التقني مع بوابات الدفع السعودية وشركات الشحن والتوصيل.",
+        "نبني متجرك الإلكتروني على المنصة الأنسب لنموذج عملك، مع تخصيص كامل لتصميم الواجهة (UI/UX) ليعكس فخامة علامتك التجارية في جدة. وإتمام كافة عمليات الربط التقني مع بوابات الدفع السعودية وشركات الشحن والتوصيل.",
       advantages: [
         "إدارة شاملة وسهلة للمنتجات، المخزون، الطلبات، والعملاء",
         "ربط جاهز مع مدى، Apple Pay، STC Pay، وتابي وتمارا",
@@ -410,7 +410,7 @@ export default function JeddahDesignClient() {
     {
       name: "المتاجر والبراندات السعودية",
       title: "تصميم متاجر العطور، الأزياء، العبايات، والمنتجات الفاخرة بجدة",
-      desc: "نحول شغف رواد الأعمال وأصحاب البراندات في جدة إلى متاجر إلكترونية تنافس أكبر المنصات في الخليج؛ بتصميم يبرز جمال المنتج، وسلة شراء سريعة تدعم التقسيط والتوصيل لكل مدن المملكة.",
+      desc: "نحول شغف رواد الأعمال وأصحاب البراندات في جدة إلى متاجر إلكترونية تنافس أكبر المنصات في الخليج. بتصميم يبرز جمال المنتج. وسلة شراء سريعة تدعم التقسيط والتوصيل لكل مدن المملكة.",
       deliverables: [
         "واجهة متجر مخصصة تعكس فخامة البراند وتزيد من معدل الشراء",
         "تفعيل الدفع عبر مدى، Apple Pay، وتقسيط المشتريات عبر تابي وتمارا",
@@ -740,9 +740,7 @@ export default function JeddahDesignClient() {
             <h2 className="text-3xl md:text-5xl font-black text-slate-900 mb-6 leading-tight">
               لماذا نحن الخيار الأول كأفضل <span className="text-emerald-600">شركة تصميم مواقع في جدة</span>؟
             </h2>
-            <p className="text-slate-600 font-bold text-base md:text-lg leading-relaxed">
-              تجمع جدة بين حيوية التجارة الدولية في الميناء، زخم السياحة البحرية والترفيهية على الكورنيش وأبحر، وحركة المتاجر والبراندات والعيادات في التحلية والروضة. موقعك الإلكتروني في جدة يجب أن يُبنى بهندسة ذكية تخطف انتباه العميل وتحوله لمشتري حقيقي:
-            </p>
+            <p className="text-slate-600 font-bold text-base md:text-lg leading-relaxed">تجمع جدة بين حيوية التجارة الدولية في الميناء، زخم السياحة البحرية والترفيهية على الكورنيش وأبحر. وحركة المتاجر والبراندات والعيادات في التحلية والروضة. موقعك الإلكتروني في جدة يجب أن يُبنى بهندسة ذكية تخطف انتباه العميل وتحوله لمشتري حقيقي:</p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -780,16 +778,6 @@ export default function JeddahDesignClient() {
                       بنية برمجية حديثة تضمن تصدرك على كافة المنافسين في جدة.
                     </p>
                   </div>
-                  <a
-                    href={getWhatsappLink("مرحباً م. عمرو، أرغب في استشارة مجانية لتصميم موقع شركتي في جدة")}
-                    target="_blank"
-                    rel="noopener noreferrer nofollow"
-                    title="استشارة مجانية عبر واتساب"
-                    className="bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs md:text-sm px-5 py-3 rounded-xl whitespace-nowrap transition-colors flex items-center gap-2"
-                  >
-                    <FaWhatsapp className="w-4 h-4" />
-                    <span>استشارة مجانية</span>
-                  </a>
                 </div>
               </div>
             </motion.div>
@@ -898,16 +886,6 @@ export default function JeddahDesignClient() {
                   </ul>
                 </div>
 
-                <a
-                  href={getWhatsappLink(`مرحباً م. عمرو، أرغب في طلب خدمة (${srv.title}) في جدة`)}
-                  target="_blank"
-                  rel="noopener noreferrer nofollow"
-                  title={`اطلب خدمة ${srv.title}`}
-                  className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs md:text-sm py-3 px-4 rounded-xl flex items-center justify-center gap-2 shadow-md transition-colors"
-                >
-                  <FaWhatsapp className="w-4 h-4" />
-                  <span>اطلب الخدمة الآن</span>
-                </a>
               </motion.div>
             ))}
           </div>
@@ -922,9 +900,7 @@ export default function JeddahDesignClient() {
             <h2 className="text-3xl md:text-5xl font-black text-white mb-6">
               نخدم كافة <span className="text-emerald-400">أحياء ومحاور الأعمال في جدة</span>
             </h2>
-            <p className="text-slate-300 font-bold text-base md:text-lg">
-              من أبحر والشاطئ وطريق الملك، مروراً بالتحلية والروضة والسلامة، وصولاً إلى البلد والميناء والمدينة الصناعية؛ نصمم موقعك ليتصدر منطقتك:
-            </p>
+            <p className="text-slate-300 font-bold text-base md:text-lg">من أبحر والشاطئ وطريق الملك، مروراً بالتحلية والروضة والسلامة، وصولاً إلى البلد والميناء والمدينة الصناعية. نصمم موقعك ليتصدر منطقتك:</p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-10">
@@ -999,16 +975,6 @@ export default function JeddahDesignClient() {
                   <p className="text-slate-300 text-sm font-bold mb-6 leading-relaxed">
                     احصل على خطة عمل مجانية وعرض سعر مخصص لتصميم موقعك وتصدر نتائج البحث في أحياء جدة المستهدفة.
                   </p>
-                  <a
-                    href={getWhatsappLink(`مرحباً م. عمرو، نشاطي في (${jeddahZones[activeZone].zoneName}) بجدة وأريد تصميم موقع إلكتروني`)}
-                    target="_blank"
-                    rel="noopener noreferrer nofollow"
-                    title="اطلب استشارة لمنطقتك في جدة"
-                    className="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black py-3.5 px-6 rounded-xl flex items-center justify-center gap-2 transition-colors shadow-lg"
-                  >
-                    <FaWhatsapp className="w-5 h-5" />
-                    <span>تواصل معنا الآن</span>
-                  </a>
                 </div>
               </div>
             </motion.div>
@@ -1066,16 +1032,6 @@ export default function JeddahDesignClient() {
               ))}
             </div>
 
-            <a
-              href={getWhatsappLink(`مرحباً م. عمرو، هدفي هو: (${projectGoals[activeGoal].goalTitle}) وأرغب في البدء بتصميم الموقع في جدة`)}
-              target="_blank"
-              rel="noopener noreferrer nofollow"
-              title="اعتمد هذه الخطة لمشروعك"
-              className="inline-flex items-center gap-3 bg-emerald-600 hover:bg-emerald-700 text-white font-black px-8 py-4 rounded-2xl shadow-md transition-all"
-            >
-              <FaWhatsapp className="w-6 h-6" />
-              <span>ابدأ تنفيذ هذا الحل الآن عبر واتساب</span>
-            </a>
           </div>
         </div>
       </section>
@@ -1170,15 +1126,6 @@ export default function JeddahDesignClient() {
                   {techStackDetails[activeTech].idealFor}
                 </p>
               </div>
-              <a
-                href={getWhatsappLink(`مرحباً م. عمرو، أريد تصميم موقع في جدة باستخدام (${techStackDetails[activeTech].title})`)}
-                target="_blank"
-                rel="noopener noreferrer nofollow"
-                title="اطلب هذه التقنية لموقعك"
-                className="bg-white text-slate-900 hover:bg-emerald-100 font-black px-6 py-3 rounded-xl text-sm whitespace-nowrap transition-colors"
-              >
-                اطلب هذه التقنية الآن ←
-              </a>
             </div>
           </div>
         </div>
@@ -1239,16 +1186,6 @@ export default function JeddahDesignClient() {
                 ))}
               </div>
 
-              <a
-                href={getWhatsappLink(`مرحباً م. عمرو، أعمل في قطاع (${jeddahSectors[activeSector].name}) بجدة وأريد تصميم موقع احترافي`)}
-                target="_blank"
-                rel="noopener noreferrer nofollow"
-                title="اطلب عرض سعر لقطاعك في جدة"
-                className="inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-black px-7 py-4 rounded-xl border-2 border-emerald-500 transition-all shadow-md"
-              >
-                <FaWhatsapp className="w-5 h-5 text-emerald-400" />
-                <span>اطلب نموذجاً وعرض سعر لقطاعك بجدة</span>
-              </a>
             </div>
           </div>
         </div>
@@ -1435,7 +1372,7 @@ export default function JeddahDesignClient() {
 
           <div className="space-y-6 text-slate-700 font-bold text-base leading-relaxed">
             <p>
-              تحتل مدينة <strong className="text-slate-900">جدة</strong> مكانة اقتصادية وتجارية وسياحية فريدة في المملكة العربية السعودية؛ فهي البوابة البحرية الأولى عبر ميناء جدة الإسلامي، والوجهة الساحلية الأبرز على البحر الأحمر، والمركز النابض للمتاجر، العيادات، شركات الحج والعمرة، والمشاريع العقارية الكبرى. في هذا السوق التنافسي الضخم، فإن استعانتك بـ <strong className="text-emerald-700">شركة تصميم مواقع الكترونية في جدة</strong> تمتلك خبرة هندسية وتسويقية هو الخطوة الأهم لمضاعفة حصتك السوقية.
+              تحتل مدينة <strong className="text-slate-900">جدة</strong>مكانة اقتصادية وتجارية وسياحية فريدة في المملكة العربية السعودية. فهي البوابة البحرية الأولى عبر ميناء جدة الإسلامي. والوجهة الساحلية الأبرز على البحر الأحمر. والمركز النابض للمتاجر، العيادات، شركات الحج والعمرة، والمشاريع العقارية الكبرى. في هذا السوق التنافسي الضخم، فإن استعانتك بـ<strong className="text-emerald-700">شركة تصميم مواقع الكترونية في جدة</strong> تمتلك خبرة هندسية وتسويقية هو الخطوة الأهم لمضاعفة حصتك السوقية.
             </p>
 
             <h3 className="text-xl md:text-2xl font-black text-emerald-700 pt-2">
@@ -1519,16 +1456,6 @@ export default function JeddahDesignClient() {
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <a
-              href={getWhatsappLink("مرحباً م. عمرو، أريد البدء في تصميم موقعي الإلكتروني في جدة")}
-              target="_blank"
-              rel="noopener noreferrer nofollow"
-              title="تواصل عبر واتساب الآن"
-              className="w-full sm:w-auto bg-white hover:bg-emerald-50 text-slate-900 font-black text-lg md:text-xl px-10 py-5 rounded-2xl shadow-xl flex items-center justify-center gap-3 transition-transform hover:scale-105"
-            >
-              <FaWhatsapp className="w-7 h-7 text-emerald-600" />
-              <span>تواصل عبر واتساب: {displayPhone}</span>
-            </a>
 
             <Link
               href="/ar/contact"

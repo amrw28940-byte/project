@@ -5,7 +5,7 @@ import { i18nAlternates, localizedPath } from "@/i18n/seo";
 import { CONTACT_EMAIL, INTL_PHONE, OWNER_CITY, OWNER_NAME } from "@/lib/nav";
 import LegalPage from "@/components/LegalPage";
 import JsonLd from "@/components/JsonLd";
-import { absoluteUrl } from "@/lib/site";
+import { SITE_NAME, absoluteUrl } from "@/lib/site";
 import { WEBSITE_ID, breadcrumbNode } from "@/lib/schema";
 import { GA_ID, GTM_ID } from "@/components/consent/state";
 
@@ -21,7 +21,9 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/privacy"
   const locale = (await params).locale as Locale;
   const t = await getTranslations({ locale, namespace: "Privacy" });
   const { alternates, openGraph } = i18nAlternates(locale, "/privacy");
-  return { title: t("title"), description: t("metaDescription"), alternates, openGraph: { ...openGraph, title: t("title") } };
+  // The page H1 is the same string, so the tab title carries the studio name to stay distinct.
+  const metaTitle = `${t("title")} | ${SITE_NAME}`;
+  return { title: metaTitle, description: t("metaDescription"), alternates, openGraph: { ...openGraph, title: metaTitle } };
 }
 
 export default async function PrivacyPage({ params }: PageProps<"/[locale]/privacy">) {

@@ -17,7 +17,9 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/legal">)
   const locale = (await params).locale as Locale;
   const t = await getTranslations({ locale, namespace: "Legal" });
   const { alternates, openGraph } = i18nAlternates(locale, "/legal");
-  return { title: t("title"), description: t("metaDescription"), alternates, openGraph: { ...openGraph, title: t("title") } };
+  // The page H1 is the same string, so the tab title carries the studio name to stay distinct.
+  const metaTitle = `${t("title")} | ${SITE_NAME}`;
+  return { title: metaTitle, description: t("metaDescription"), alternates, openGraph: { ...openGraph, title: metaTitle } };
 }
 
 export default async function LegalNoticePage({ params }: PageProps<"/[locale]/legal">) {

@@ -173,7 +173,7 @@ export default function AlexandriaDesignClient() {
       badge: "عاصمة المصايف، السياحة البحرية، والتطوير العقاري الساحلي",
       title: "تصميم مواقع الفنادق، المنتجعات، والشركات العقارية في ميامي، المنتزه، والساحل",
       description:
-        "من الشواطئ العريقة في ميامي، المنتزه، العجمي، وبلطيم، إلى مشاريع العلمين الجديدة والساحل الشمالي؛ تمثل الإسكندرية والساحل الوجهة السياحية والعقارية الأولى في الصيف. نبرمج للقرى السياحية، الفنادق، شركات تأجير الشاليهات، والمشاريع العقارية الساحلية منصات حجز وسيو تضمن تصدرهم الدائم.",
+        "من الشواطئ العريقة في ميامي، المنتزه، العجمي، وبلطيم، إلى مشاريع العلمين الجديدة والساحل الشمالي. تمثل الإسكندرية والساحل الوجهة السياحية والعقارية الأولى في الصيف. نبرمج للقرى السياحية، الفنادق، شركات تأجير الشاليهات، والمشاريع العقارية الساحلية منصات حجز وسيو تضمن تصدرهم الدائم.",
       areas: [
         "ميامي وبشرى وسيدي بشر",
         "المنتزه والمعمورة",
@@ -405,21 +405,21 @@ export default function AlexandriaDesignClient() {
   const auditProblems = [
     {
       problemTitle: "نعتمد على رسائل صفحة الفيسبوك وإنستجرام فقط ونفقد الكثير من العملاء",
-      symptom: "العملاء يسألون عن السعر في التعليقات والرسائل بالإسكندرية، وفريق الرد يتأخر أو يمل العميل فيشتري من منافس آخر.",
+      symptom: "العملاء يسألون عن السعر في التعليقات والرسائل بالإسكندرية. وفريق الرد يتأخر أو يمل العميل فيشتري من منافس آخر.",
       ourEngineeringFix:
-        "نبني لك موقعاً أو متجراً إلكترونياً يعمل كمندوب مبيعات آلي 24/7؛ يدخل العميل من إعلان الفيسبوك أو تيك توك ليجد الصور، الأسعار، المقاسات، ويتمم الطلب ويدفع في أقل من دقيقة دون انتظار رد يدوي.",
+        "نبني لك موقعاً أو متجراً إلكترونياً يعمل كمندوب مبيعات آلي 24/7. يدخل العميل من إعلان الفيسبوك أو تيك توك ليجد الصور، الأسعار، المقاسات، ويتمم الطلب ويدفع في أقل من دقيقة دون انتظار رد يدوي.",
       metricImprovement: "مضاعفة المبيعات اليومية وتوفير 75% من مجهود خدمة العملاء"
     },
     {
       problemTitle: "الموقع بطيء جداً على باقات الموبايل ويضيع ميزانية الإعلانات الممولة",
-      symptom: "تنفق مبالغ كبيرة على إعلانات الممول، ولكن الزوار بالإسكندرية يخرجون قبل أن تفتح صفحة الموقع.",
+      symptom: "تنفق مبالغ كبيرة على إعلانات الممول. ولكن الزوار بالإسكندرية يخرجون قبل أن تفتح صفحة الموقع.",
       ourEngineeringFix:
         "المواقع المصممة بقوالب ثقيلة تستهلك باقة الإنترنت وتفتح ببطء شديد. نحن نبرمج موقعك بتقنية Next.js ونضغط كافة الصور بصيغة WebP مع تفعيل Cloudflare CDN، ليفتح الموقع فوراً في أقل من ثانية واحدة.",
       metricImprovement: "رفع سرعة التحميل إلى 99% وزيادة التحويل من الإعلانات بـ 3 أضاعف"
     },
     {
       problemTitle: "الموقع لا يظهر في جوجل عندما يبحث العملاء عن خدماتنا في الإسكندرية",
-      symptom: "شركتك تقدم خدمة ممتازة بسموحة أو سيدي جابر، لكن عند البحث في جوجل تظهر شركات أخرى في الصفحة الأولى ولا يظهر موقعك.",
+      symptom: "شركتك تقدم خدمة ممتازة بسموحة أو سيدي جابر. لكن عند البحث في جوجل تظهر شركات أخرى في الصفحة الأولى ولا يظهر موقعك.",
       ourEngineeringFix:
         "نطبق تأسيساً هندسياً شاملاً للـ SEO (Technical & On-Page SEO) يشمل هيكلة العناوين، الكلمات المفتاحية السكندرية والمصرية، سرعة الأرشفة SSR، وزراعة أكواد JSON-LD Schema، ليتصدر موقعك نتائج البحث.",
       metricImprovement: "بناء مصدر مستدام للعملاء المجانيين من محرك بحث جوجل"
@@ -438,7 +438,7 @@ export default function AlexandriaDesignClient() {
       goalTitle: "أريد إطلاق متجر إلكتروني لبراند تجاري ومضاعفة المبيعات أونلاين في الإسكندرية ومصر",
       recommendedSolution: "متجر إلكتروني سريع مربوط مع Paymob (فودافون كاش/فيزا)، فاليو، وشركة بوسطة للشحن",
       whyThisWorks:
-        "سوق التجارة الإلكترونية ينمو بسرعة هائلة. هذا الحل يمنح براندك مظهراً عالمياً، يسهل الشراء عبر الموبايل، يربط الطلبات آلياً بشركة الشحن، ويتتبع مبيعات إعلانات فيسبوك وتيك توك بدقة متناهية.",
+        "سوق التجارة الإلكترونية ينمو بسرعة هائلة. هذا الحل يمنح براندك مظهراً عالمياً، يسهل الشراء عبر الموبايل، يربط الطلبات آلياً بشركة الشحن. ويتتبع مبيعات إعلانات فيسبوك وتيك توك بدقة متناهية.",
       keyDeliverables: [
         "تصميم واجهة متجر عصرية ترفع معدل التحويل وقيمة سلة المشتريات",
         "تفعيل الدفع عند الاستلام (COD)، فودافون كاش، الفيزا، وتقسيط ValU",
@@ -450,7 +450,7 @@ export default function AlexandriaDesignClient() {
       goalTitle: "لدي شركة شحن / توكيل ملاحي / مصنع ببرج العرب وأريد موقعاً قوياً يجلب عقوداً",
       recommendedSolution: "موقع مؤسسي احترافي (Next.js أو WordPress مطور) مع تأسيس SEO قوي",
       whyThisWorks:
-        "الشركات والمصانع في الإسكندرية وبرج العرب بحاجة لواجهة رقمية دولية تثبت قوتها. نبني لك واجهة فخمة تستعرض خدماتك أو خطوط الإنتاج، وتتصدر نتائج البحث لتحول الزوار إلى اتصالات وعروض أسعار.",
+        "الشركات والمصانع في الإسكندرية وبرج العرب بحاجة لواجهة رقمية دولية تثبت قوتها. نبني لك واجهة فخمة تستعرض خدماتك أو خطوط الإنتاج. وتتصدر نتائج البحث لتحول الزوار إلى اتصالات وعروض أسعار.",
       keyDeliverables: [
         "تصميم UI/UX رسمي يعكس قوة ومكانة الشركة أو المصنع أو شركة الشحن",
         "دعم اللغتين العربية والإنجليزية (مثالي للشركات والمصانع المصدرة)",
@@ -513,7 +513,7 @@ export default function AlexandriaDesignClient() {
       title: "نظام WordPress المطور هندسياً",
       subtitle: "المرونة العالية وسهولة إدارة المحتوى والمقالات بتكلفة اقتصادية مدروسة",
       description:
-        "نقدم تجربة ووردبريس احترافية مختلفة تماماً عن السوق؛ حيث نبني واجهات نظيفة الكود ومسرعة عبر شبكات Cloudflare CDN بدون إضافات ثقيلة، مع لوحة تحكم عربية سهلة تمكن فريقك من إضافة الخدمات والمشاريع والمقالات في دقائق.",
+        "نقدم تجربة ووردبريس احترافية مختلفة تماماً عن السوق. حيث نبني واجهات نظيفة الكود ومسرعة عبر شبكات Cloudflare CDN بدون إضافات ثقيلة، مع لوحة تحكم عربية سهلة تمكن فريقك من إضافة الخدمات والمشاريع والمقالات في دقائق.",
       advantages: [
         "لوحة تحكم عربية سهلة وبديهية لا تتطلب أي خبرة برمجية",
         "بيئة ممتازة لإدارة المدونات والمحتوى التسويقي وتقوية الـ SEO",
@@ -908,9 +908,7 @@ export default function AlexandriaDesignClient() {
             <h2 className="text-3xl md:text-5xl font-black text-slate-900 mb-6 leading-tight">
               لماذا نحن الخيار الأول كأفضل <span className="text-emerald-600">شركة تصميم مواقع في الإسكندرية</span>؟
             </h2>
-            <p className="text-slate-600 font-bold text-base md:text-lg leading-relaxed">
-              تتمتع الإسكندرية بطبيعة اقتصادية فريدة تجمع بين التجارة البحرية والملاحة بمينائها العريق، القلاع الصناعية في برج العرب، والنشاط السياحي والخدمي والتجاري في سموحة وسيدي جابر. لكي تسيطر على مجالك بالإسكندرية، نبني لك موقعاً يتفوق في السرعة والظهور في جوجل:
-            </p>
+            <p className="text-slate-600 font-bold text-base md:text-lg leading-relaxed">تتمتع الإسكندرية بطبيعة اقتصادية فريدة تجمع بين التجارة البحرية والملاحة بمينائها العريق، القلاع الصناعية في برج العرب. والنشاط السياحي والخدمي والتجاري في سموحة وسيدي جابر. لكي تسيطر على مجالك بالإسكندرية، نبني لك موقعاً يتفوق في السرعة والظهور في جوجل:</p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -963,16 +961,6 @@ export default function AlexandriaDesignClient() {
                       تواصل معنا الآن لدراسة مشروعك وتقديم عرض فني ومالي مناسب.
                     </p>
                   </div>
-                  <a
-                    href={getWhatsappLink("مرحباً م. عمرو، أرغب في استشارة مجانية لتصميم موقع إلكتروني في الإسكندرية")}
-                    target="_blank"
-                    rel="noopener noreferrer nofollow"
-                    title="استشارة مجانية عبر واتساب"
-                    className="bg-white hover:bg-emerald-50 text-slate-900 font-black text-xs md:text-sm px-6 py-3.5 rounded-xl whitespace-nowrap transition-colors flex items-center gap-2 shadow-md"
-                  >
-                    <FaWhatsapp className="w-5 h-5 text-emerald-600" />
-                    <span>تواصل عبر واتساب</span>
-                  </a>
                 </div>
               </div>
             </motion.div>
@@ -1082,16 +1070,6 @@ export default function AlexandriaDesignClient() {
                   </ul>
                 </div>
 
-                <a
-                  href={getWhatsappLink(`مرحباً م. عمرو، أرغب في طلب خدمة (${srv.title}) في الإسكندرية`)}
-                  target="_blank"
-                  rel="noopener noreferrer nofollow"
-                  title={`اطلب خدمة ${srv.title}`}
-                  className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs md:text-sm py-3 px-4 rounded-xl flex items-center justify-center gap-2 shadow-md transition-colors"
-                >
-                  <FaWhatsapp className="w-4 h-4" />
-                  <span>اطلب الخدمة الآن</span>
-                </a>
               </motion.div>
             ))}
           </div>
@@ -1107,9 +1085,7 @@ export default function AlexandriaDesignClient() {
             <h2 className="text-3xl md:text-5xl font-black text-white mb-6">
               نخدم عملاءنا في <span className="text-emerald-400">سموحة، سيدي جابر، رشدي، برج العرب، والميناء</span>
             </h2>
-            <p className="text-slate-300 font-bold text-base md:text-lg">
-              نمتلك خبرة واسعة في الأنشطة التجارية والبحرية والصناعية والسياحية في عروس المتوسط، ونهيئ موقعك ليتصدر البحث المحلي في مناطقك المستهدفة:
-            </p>
+            <p className="text-slate-300 font-bold text-base md:text-lg">نمتلك خبرة واسعة في الأنشطة التجارية والبحرية والصناعية والسياحية في عروس المتوسط. ونهيئ موقعك ليتصدر البحث المحلي في مناطقك المستهدفة:</p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-10">
@@ -1184,16 +1160,6 @@ export default function AlexandriaDesignClient() {
                   <p className="text-slate-300 text-sm font-bold mb-6 leading-relaxed">
                     احصل على خطة عمل مجانية وعرض سعر مخصص لتصميم موقعك وتصدر نتائج البحث في الإسكندرية.
                   </p>
-                  <a
-                    href={getWhatsappLink(`مرحباً م. عمرو، نشاطي في (${alexDistricts[activeDist].distName}) بالإسكندرية وأريد تصميم موقع إلكتروني`)}
-                    target="_blank"
-                    rel="noopener noreferrer nofollow"
-                    title="اطلب استشارة لمنطقتك في الإسكندرية"
-                    className="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black py-3.5 px-6 rounded-xl flex items-center justify-center gap-2 transition-colors shadow-lg"
-                  >
-                    <FaWhatsapp className="w-5 h-5" />
-                    <span>تواصل معنا الآن</span>
-                  </a>
                 </div>
               </div>
             </motion.div>
@@ -1347,18 +1313,6 @@ export default function AlexandriaDesignClient() {
                 </div>
               </div>
 
-              <a
-                href={getWhatsappLink(
-                  `مرحباً م. عمرو، قمت بتحديد مواصفات موقعي في الإسكندرية:\n- النوع: ${projectTypesCalc[calcProjectType].title}\n- اللغات: ${languageOptionsCalc[calcLanguage].label}\n- الربط: ${integrationOptionsCalc[calcIntegration].label}\n- المسار: ${urgencyOptionsCalc[calcUrgency].label}\nأرغب في معرفة عرض السعر والتفاصيل.`
-                )}
-                target="_blank"
-                rel="noopener noreferrer nofollow"
-                title="احصل على تسعيرة هذه المواصفات عبر واتساب"
-                className="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black py-4 px-6 rounded-2xl flex items-center justify-center gap-2 transition-all shadow-lg text-sm md:text-base"
-              >
-                <FaWhatsapp className="w-6 h-6" />
-                <span>احصل على تسعيرة هذه الخطة الآن</span>
-              </a>
             </div>
           </div>
         </div>
@@ -1414,16 +1368,6 @@ export default function AlexandriaDesignClient() {
               ))}
             </div>
 
-            <a
-              href={getWhatsappLink(`مرحباً م. عمرو، أريد تصميم موقع في الإسكندرية مع (${alexEcosystem[activeEcosystemTab].tabName})`)}
-              target="_blank"
-              rel="noopener noreferrer nofollow"
-              title="اطلب هذا الربط التقني لموقعك"
-              className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-black px-7 py-3.5 rounded-xl transition-colors shadow-md text-sm md:text-base"
-            >
-              <FaWhatsapp className="w-5 h-5" />
-              <span>اطلب تفعيل هذه المنظومة في موقعك بالإسكندرية</span>
-            </a>
           </div>
         </div>
       </section>
@@ -1479,16 +1423,6 @@ export default function AlexandriaDesignClient() {
                 <div className="text-lg font-black text-white mb-6">
                   {auditProblems[activeAuditTab].metricImprovement}
                 </div>
-                <a
-                  href={getWhatsappLink(`مرحباً م. عمرو، أعاني من مشكلة (${auditProblems[activeAuditTab].problemTitle}) وأريد تصميم أو تطوير موقعي في الإسكندرية`)}
-                  target="_blank"
-                  rel="noopener noreferrer nofollow"
-                  title="اطلب فحص وتطوير موقعك"
-                  className="w-full bg-white hover:bg-emerald-50 text-slate-900 font-black py-3 px-4 rounded-xl inline-flex items-center justify-center gap-2 text-xs md:text-sm transition-colors"
-                >
-                  <FaWhatsapp className="w-4 h-4 text-emerald-600" />
-                  <span>اطلب حل هذه المشكلة الآن</span>
-                </a>
               </div>
             </div>
           </div>
@@ -1546,16 +1480,6 @@ export default function AlexandriaDesignClient() {
               ))}
             </div>
 
-            <a
-              href={getWhatsappLink(`مرحباً م. عمرو، هدفي في الإسكندرية هو: (${alexGoals[activeGoal].goalTitle}) وأرغب في البدء بتصميم الموقع`)}
-              target="_blank"
-              rel="noopener noreferrer nofollow"
-              title="اعتمد هذه الخطة لمشروعك"
-              className="inline-flex items-center gap-3 bg-emerald-600 hover:bg-emerald-700 text-white font-black px-8 py-4 rounded-2xl shadow-md transition-all"
-            >
-              <FaWhatsapp className="w-6 h-6" />
-              <span>ابدأ تنفيذ هذا الحل الآن عبر واتساب</span>
-            </a>
           </div>
         </div>
       </section>
@@ -1651,15 +1575,6 @@ export default function AlexandriaDesignClient() {
                   {techStackDetails[activeTech].idealFor}
                 </p>
               </div>
-              <a
-                href={getWhatsappLink(`مرحباً م. عمرو، أريد تصميم موقع في الإسكندرية باستخدام (${techStackDetails[activeTech].title})`)}
-                target="_blank"
-                rel="noopener noreferrer nofollow"
-                title="اطلب هذه التقنية لموقعك"
-                className="bg-white text-slate-900 hover:bg-emerald-100 font-black px-6 py-3 rounded-xl text-sm whitespace-nowrap transition-colors"
-              >
-                اطلب هذه التقنية الآن ←
-              </a>
             </div>
           </div>
         </div>
@@ -1720,16 +1635,6 @@ export default function AlexandriaDesignClient() {
                 ))}
               </div>
 
-              <a
-                href={getWhatsappLink(`مرحباً م. عمرو، أعمل في قطاع (${alexSectors[activeSector].name}) بالإسكندرية وأريد تصميم موقع احترافي`)}
-                target="_blank"
-                rel="noopener noreferrer nofollow"
-                title="اطلب عرض سعر لقطاعك في الإسكندرية"
-                className="inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-black px-7 py-4 rounded-xl border-2 border-emerald-500 transition-all shadow-md"
-              >
-                <FaWhatsapp className="w-5 h-5 text-emerald-400" />
-                <span>اطلب نموذجاً وعرض سعر لقطاعك بالإسكندرية</span>
-              </a>
             </div>
           </div>
         </div>
@@ -1931,9 +1836,7 @@ export default function AlexandriaDesignClient() {
                 فروع وخدمات <span className="text-emerald-600">تصميم المواقع في كافة مناطق مصر</span>
               </h2>
 
-              <p className="text-slate-600 font-bold text-base md:text-lg leading-relaxed">
-                أينما كان مقر شركتك أو نشاطك التجاري في مصر؛ اضغط على منطقتك للوصول المباشر لصفحة الخدمة المخصصة لها:
-              </p>
+              <p className="text-slate-600 font-bold text-base md:text-lg leading-relaxed">أينما كان مقر شركتك أو نشاطك التجاري في مصر. اضغط على منطقتك للوصول المباشر لصفحة الخدمة المخصصة لها:</p>
             </div>
 
             <div className="bg-white border-4 border-emerald-500 rounded-3xl p-6 mb-10 shadow-lg">
@@ -2019,16 +1922,6 @@ export default function AlexandriaDesignClient() {
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <a
-              href={getWhatsappLink("مرحباً م. عمرو، أريد البدء في تصميم موقعي الإلكتروني في الإسكندرية")}
-              target="_blank"
-              rel="noopener noreferrer nofollow"
-              title="تواصل عبر واتساب الآن"
-              className="w-full sm:w-auto bg-white hover:bg-emerald-50 text-slate-900 font-black text-lg md:text-xl px-10 py-5 rounded-2xl shadow-xl flex items-center justify-center gap-3 transition-transform hover:scale-105"
-            >
-              <FaWhatsapp className="w-7 h-7 text-emerald-600" />
-              <span>تواصل عبر واتساب: {displayPhone}</span>
-            </a>
 
             <Link
               href="/ar/contact"

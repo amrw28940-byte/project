@@ -571,7 +571,7 @@ export default function AboutPageClient({
                 <a
                   href={getWhatsappLink(c.t170)}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="noopener noreferrer nofollow"
                   title={c.t171}
                   className="w-full sm:w-auto flex items-center justify-center gap-3 bg-brand-400 hover:bg-brand-300 text-night-950 font-bold text-base md:text-lg px-8 py-4 rounded-2xl shadow-[0_12px_25px_-5px_rgba(16,185,129,0.45)] border border-brand-400/40 transition-all transform hover:-translate-y-1"
                 >
@@ -772,7 +772,7 @@ export default function AboutPageClient({
                   <a
                     href={getWhatsappLink(c.t210)}
                     target="_blank"
-                    rel="noopener noreferrer"
+                    rel="noopener noreferrer nofollow"
                     className="w-full sm:w-auto flex-1 bg-brand-400 hover:bg-brand-300 text-night-950 font-bold py-3.5 px-6 rounded-xl flex items-center justify-center gap-2 transition-colors shadow-lg text-sm"
                   >
                     <FaWhatsapp className="w-5 h-5" />
@@ -954,7 +954,7 @@ export default function AboutPageClient({
               <a
                 href={getWhatsappLink(fmt(c.t225, engineeringDomains[activeTechDomain].domainTitle))}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="noopener noreferrer nofollow"
                 className="inline-flex items-center gap-2 bg-brand-400 hover:bg-brand-300 text-night-950 font-bold px-7 py-3.5 rounded-xl transition-colors shadow-lg text-sm"
               >
                 <FaWhatsapp className="w-5 h-5" />
@@ -1112,7 +1112,7 @@ export default function AboutPageClient({
                     fmt(c.t240, advisorBusinesses[advisorBusinessType].label, advisorBusinesses[advisorBusinessType].recService, advisorRegions[advisorTargetRegion])
                   )}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="noopener noreferrer nofollow"
                   className="w-full bg-brand-400 hover:bg-brand-300 text-night-950 font-bold py-4 px-6 rounded-2xl flex items-center justify-center gap-2 transition-all shadow-lg text-sm"
                 >
                   <FaWhatsapp className="w-5 h-5" />
@@ -1218,7 +1218,7 @@ export default function AboutPageClient({
                 key={idx}
                 href={proj.url}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="noopener noreferrer nofollow"
                 title={fmt(c.t252, proj.name)}
                 className="group bg-white/[0.03] hover:bg-night-800 border-3 border-white/10 rounded-2xl p-5 shadow-md hover:shadow-xl transition-all flex flex-col justify-between"
               >
@@ -1505,7 +1505,7 @@ export default function AboutPageClient({
             <a
               href={getWhatsappLink(c.t298)}
               target="_blank"
-              rel="noopener noreferrer"
+              rel="noopener noreferrer nofollow"
               title={c.t299}
               className="w-full sm:w-auto bg-white/[0.03] hover:bg-brand-400/10 text-white font-bold text-lg md:text-xl px-10 py-5 rounded-2xl shadow-xl flex items-center justify-center gap-3 transition-transform hover:scale-105"
             >

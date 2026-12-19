@@ -321,7 +321,7 @@ export default function NextjsServiceClient({
                 <a
                   href={getWhatsappLink(c.t103)}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="noopener noreferrer nofollow"
                   title={c.t104}
                   className="w-full sm:w-auto flex items-center justify-center gap-3 bg-brand-400 hover:bg-brand-300 text-night-950 font-bold text-base md:text-lg px-8 py-4 rounded-2xl shadow-[0_12px_25px_-5px_rgba(16,185,129,0.45)] border border-brand-400/40 transition-all transform hover:-translate-y-1"
                 >
@@ -382,7 +382,7 @@ export default function NextjsServiceClient({
                   <a
                     href={getWhatsappLink(c.t110)}
                     target="_blank"
-                    rel="noopener noreferrer"
+                    rel="noopener noreferrer nofollow"
                     title={c.t111}
                     className="text-xs font-bold text-white hover:text-brand-200 underline"
                   >
@@ -485,7 +485,7 @@ export default function NextjsServiceClient({
               <a
                 href={getWhatsappLink(fmt(c.t118, nextjsFeatures[activeFeatureTab].tabTitle))}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="noopener noreferrer nofollow"
                 title={c.t119}
                 className="inline-flex items-center gap-2 bg-brand-400 hover:bg-brand-300 text-night-950 font-bold px-7 py-3.5 rounded-xl transition-colors shadow-md"
               >
@@ -627,7 +627,7 @@ export default function NextjsServiceClient({
                   c.t150
                 )}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="noopener noreferrer nofollow"
                 title={c.t151}
                 className="w-full bg-brand-400 hover:bg-brand-300 text-night-950 font-bold py-4 px-6 rounded-2xl flex items-center justify-center gap-2 transition-all shadow-lg text-sm md:text-base"
               >
@@ -693,7 +693,7 @@ export default function NextjsServiceClient({
                 <a
                   href={getWhatsappLink(c.t161)}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="noopener noreferrer nofollow"
                   title={c.t162}
                   className="w-full bg-white/[0.03] hover:bg-brand-400/10 text-white font-bold py-3 px-4 rounded-xl inline-flex items-center justify-center gap-2 text-xs md:text-sm transition-colors"
                 >
@@ -749,7 +749,7 @@ export default function NextjsServiceClient({
                 <a
                   href={getWhatsappLink(fmt(c.t172, cs.clientType))}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="noopener noreferrer nofollow"
                   className="w-full bg-night-900 hover:bg-brand-300 text-white font-bold py-3 px-4 rounded-xl text-xs md:text-sm text-center flex items-center justify-center gap-2 transition-colors"
                 >
                   <FaWhatsapp className="w-4 h-4 text-brand-300" />
@@ -891,7 +891,7 @@ export default function NextjsServiceClient({
             <a
               href={getWhatsappLink(c.t210)}
               target="_blank"
-              rel="noopener noreferrer"
+              rel="noopener noreferrer nofollow"
               title={c.t211}
               className="inline-flex items-center gap-3 bg-brand-400 hover:bg-brand-300 text-night-950 font-bold px-8 py-4 rounded-2xl shadow-md transition-all"
             >
@@ -957,7 +957,7 @@ export default function NextjsServiceClient({
             <a
               href={getWhatsappLink(c.t218)}
               target="_blank"
-              rel="noopener noreferrer"
+              rel="noopener noreferrer nofollow"
               title={c.t219}
               className="w-full sm:w-auto bg-white/[0.03] hover:bg-brand-400/10 text-white font-bold text-lg md:text-xl px-10 py-5 rounded-2xl shadow-xl flex items-center justify-center gap-3 transition-transform hover:scale-105"
             >

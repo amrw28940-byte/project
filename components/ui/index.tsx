@@ -47,7 +47,7 @@ export function ButtonLink({
   const classes = cx(BUTTON_BASE, BUTTON_VARIANTS[variant], BUTTON_SIZES[size], className);
   if (external) {
     return (
-      <a href={href} target="_blank" rel="noopener noreferrer" className={classes} {...rest}>
+      <a href={href} target="_blank" rel="noopener noreferrer nofollow" className={classes} {...rest}>
         {children}
       </a>
     );

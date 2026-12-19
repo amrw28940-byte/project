@@ -73,7 +73,7 @@ export default function Pricing({
                 <a
                   href={whatsappLink(t("waMessage", { pkg: name, price }))}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="noopener noreferrer nofollow"
                   className={cx(
                     "inline-flex h-12 items-center justify-center gap-2 rounded-full text-sm font-semibold transition",
                     featured

@@ -165,7 +165,7 @@ export default function Header() {
                   <a
                     href={consult}
                     target="_blank"
-                    rel="noopener noreferrer"
+                    rel="noopener noreferrer nofollow"
                     className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-brand-300 hover:text-brand-200"
                   >
                     {tc("freeConsult")}
@@ -197,7 +197,7 @@ export default function Header() {
           <a
             href={consult}
             target="_blank"
-            rel="noopener noreferrer"
+            rel="noopener noreferrer nofollow"
             className="hidden h-10 items-center gap-2 rounded-full bg-brand-400 px-5 text-sm font-semibold text-night-950 shadow-[0_8px_30px_-8px_rgb(52_211_153/0.7)] transition hover:bg-brand-300 sm:inline-flex lg:hidden xl:inline-flex whitespace-nowrap"
           >
             {tc("bookConsult")}
@@ -257,7 +257,7 @@ export default function Header() {
           <a
             href={consult}
             target="_blank"
-            rel="noopener noreferrer"
+            rel="noopener noreferrer nofollow"
             className="flex h-13 items-center justify-center rounded-full bg-brand-400 text-base font-semibold text-night-950"
           >
             {tc("bookConsult")}

@@ -62,7 +62,7 @@ export default function VideoTickerClient({ videos, labels, playlistUrl }: Props
           <span aria-hidden className="size-2 animate-pulse rounded-full bg-red-500" />
           {labels.title}
         </h2>
-        <a href={playlistUrl} target="_blank" rel="noopener noreferrer" className="text-sm text-brand-300 hover:text-brand-200">
+        <a href={playlistUrl} target="_blank" rel="noopener noreferrer nofollow" className="text-sm text-brand-300 hover:text-brand-200">
           {labels.all} ↗
         </a>
       </div>

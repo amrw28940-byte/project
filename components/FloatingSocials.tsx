@@ -23,7 +23,7 @@ export default function FloatingSocials() {
     <a
       href={whatsappLink(t("consultMessage"))}
       target="_blank"
-      rel="noopener noreferrer"
+      rel="noopener noreferrer nofollow"
       aria-label={t("whatsapp")}
       className={`group fixed bottom-5 end-5 z-40 grid size-14 place-items-center rounded-full bg-brand-400 text-night-950 shadow-[0_12px_40px_-8px_rgb(52_211_153/0.8)] ring-4 ring-night-950/10 transition-[transform,opacity] duration-300 hover:scale-105 sm:bottom-7 sm:end-7 ${
         pastFirstScreen ? "" : "max-sm:pointer-events-none max-sm:opacity-0"

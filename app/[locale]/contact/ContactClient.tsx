@@ -298,7 +298,7 @@ export default function ContactClient({
               <a
                 href={getDirectWhatsappLink(c.t109)}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="noopener noreferrer nofollow"
                 className="bg-brand-400 hover:bg-brand-300 text-night-950 border border-brand-400/40 rounded-2xl p-4 flex items-center justify-center gap-3 shadow-lg transition-transform hover:-translate-y-1"
               >
                 <FaWhatsapp className="w-8 h-8 flex-shrink-0" />
@@ -695,7 +695,7 @@ export default function ContactClient({
                 <a
                   href={getDirectWhatsappLink(dept.waMessage)}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="noopener noreferrer nofollow"
                   className="w-full bg-brand-400 hover:bg-brand-300 text-night-950 font-bold text-xs md:text-sm py-3.5 px-4 rounded-xl flex items-center justify-center gap-2 transition-colors shadow-md"
                 >
                   <FaWhatsapp className="w-4 h-4" />
@@ -792,7 +792,7 @@ export default function ContactClient({
                   <a
                     href={getDirectWhatsappLink(fmt(c.t157, regionalHubs[activeRegionTab].countryName))}
                     target="_blank"
-                    rel="noopener noreferrer"
+                    rel="noopener noreferrer nofollow"
                     className="w-full bg-brand-400 hover:bg-brand-300 text-night-950 font-bold py-3.5 px-6 rounded-xl flex items-center justify-center gap-2 transition-colors shadow-lg text-sm"
                   >
                     <FaWhatsapp className="w-5 h-5" />
@@ -898,7 +898,7 @@ export default function ContactClient({
           <a
             href={getDirectWhatsappLink(c.t169)}
             target="_blank"
-            rel="noopener noreferrer"
+            rel="noopener noreferrer nofollow"
             title={c.t158}
             className="inline-flex items-center justify-center gap-3 bg-white/[0.03] hover:bg-brand-400/10 text-white font-bold text-lg md:text-2xl px-10 py-5 rounded-2xl shadow-xl transition-transform hover:scale-105"
           >

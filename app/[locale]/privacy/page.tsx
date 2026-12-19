@@ -89,9 +89,9 @@ export default async function PrivacyPage({ params }: PageProps<"/[locale]/priva
         ))}
         <p>
           {t("ads.optOut")}{" "}
-          <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">{t("ads.optOutLink")}</a>.{" "}
+          <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer nofollow">{t("ads.optOutLink")}</a>.{" "}
           {t("ads.learn")}{" "}
-          <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">{t("ads.learnLink")}</a>.
+          <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer nofollow">{t("ads.learnLink")}</a>.
         </p>
       </section>
       <section>

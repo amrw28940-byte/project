@@ -39,7 +39,7 @@ export default function Work() {
               <a
                 href={p.url}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="noopener noreferrer nofollow"
                 className="group relative block overflow-hidden rounded-card border border-white/[0.08] bg-surface transition-[border-color,box-shadow] duration-500 hover:border-brand-400/40 hover:shadow-[0_30px_80px_-30px_rgb(52_211_153/0.45)]"
               >
                 <div className="relative aspect-[4/5] overflow-hidden">

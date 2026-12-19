@@ -62,7 +62,7 @@ export default function Footer() {
                     <a
                       href={s.href}
                       target="_blank"
-                      rel="noopener noreferrer"
+                      rel="noopener noreferrer nofollow"
                       aria-label={t(`social.${s.key}`)}
                       className="grid size-10 place-items-center rounded-full border border-white/10 bg-white/[0.03] text-white/70 transition hover:border-brand-400/50 hover:text-brand-300"
                     >
@@ -160,7 +160,7 @@ export default function Footer() {
                 <a
                   href={whatsappLink()}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="noopener noreferrer nofollow"
                   className="font-mono text-sm text-muted transition hover:text-brand-300"
                   dir="ltr"
                 >

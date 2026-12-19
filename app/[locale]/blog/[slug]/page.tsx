@@ -847,7 +847,7 @@ export default async function SinglePostPage({
               <a
                 href={`https://wa.me/201020347946?text=${encodeURIComponent(waMessage)}`}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="noopener noreferrer nofollow"
                 title={t("waTitle")}
                 className="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black py-3 px-4 rounded-xl flex items-center justify-center gap-2 text-xs sm:text-sm transition-all shadow-md"
               >
@@ -951,7 +951,7 @@ export default async function SinglePostPage({
           <a
             href={`https://wa.me/201020347946?text=${encodeURIComponent(waMessage)}`}
             target="_blank"
-            rel="noopener noreferrer"
+            rel="noopener noreferrer nofollow"
             title={t("bottomWaTitle")}
             className="inline-flex items-center justify-center gap-3 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black px-8 py-4 rounded-2xl shadow-lg transition-transform hover:-translate-y-0.5 text-sm sm:text-base"
           >

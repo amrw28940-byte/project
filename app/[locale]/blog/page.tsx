@@ -235,7 +235,7 @@ export default async function BlogPage({ params }: PageProps<"/[locale]/blog">) 
           <a
             href="https://wa.me/201020347946"
             target="_blank"
-            rel="noopener noreferrer"
+            rel="noopener noreferrer nofollow"
             title={t("ctaButtonTitle")}
             className="w-full md:w-auto bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black px-8 py-4 rounded-2xl flex items-center justify-center gap-2.5 whitespace-nowrap transition-transform hover:-translate-y-0.5 shadow-lg"
           >

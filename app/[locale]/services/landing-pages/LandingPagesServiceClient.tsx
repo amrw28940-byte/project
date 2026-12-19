@@ -643,7 +643,7 @@ export default function LandingPagesServiceClient({
                 <a
                   href={getWhatsappLink(c.t289)}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="noopener noreferrer nofollow"
                   title={c.t290}
                   className="w-full sm:w-auto flex items-center justify-center gap-3 bg-brand-400 hover:bg-brand-300 text-night-950 font-bold text-base md:text-lg px-8 py-4 rounded-2xl shadow-[0_12px_25px_-5px_rgba(16,185,129,0.45)] border border-brand-400/40 transition-all transform hover:-translate-y-1"
                 >
@@ -710,7 +710,7 @@ export default function LandingPagesServiceClient({
                   <a
                     href={getWhatsappLink(c.t299)}
                     target="_blank"
-                    rel="noopener noreferrer"
+                    rel="noopener noreferrer nofollow"
                     title={c.t300}
                     className="text-xs md:text-sm font-bold text-brand-300 hover:text-brand-300 underline"
                   >
@@ -827,7 +827,7 @@ export default function LandingPagesServiceClient({
                   <a
                     href={getWhatsappLink(c.t322)}
                     target="_blank"
-                    rel="noopener noreferrer"
+                    rel="noopener noreferrer nofollow"
                     title={c.t323}
                     className="bg-white/[0.03] hover:bg-brand-400/10 text-white font-bold text-xs md:text-sm px-6 py-3.5 rounded-xl whitespace-nowrap transition-colors flex items-center gap-2 shadow-md"
                   >
@@ -946,7 +946,7 @@ export default function LandingPagesServiceClient({
                 <a
                   href={getWhatsappLink(fmt(c.t338, lp.title))}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="noopener noreferrer nofollow"
                   title={fmt(c.t339, lp.title)}
                   className="w-full bg-brand-400 hover:bg-brand-300 text-night-950 font-bold text-sm md:text-base py-3.5 px-4 rounded-xl flex items-center justify-center gap-2 shadow-md transition-colors"
                 >
@@ -1041,7 +1041,7 @@ export default function LandingPagesServiceClient({
                   <a
                     href={getWhatsappLink(fmt(c.t348, adPlatforms[activePlatformTab].platformName))}
                     target="_blank"
-                    rel="noopener noreferrer"
+                    rel="noopener noreferrer nofollow"
                     title={c.t349}
                     className="w-full bg-brand-400 hover:bg-brand-300 text-night-950 font-bold py-3.5 px-6 rounded-xl flex items-center justify-center gap-2 transition-colors shadow-lg"
                   >
@@ -1262,7 +1262,7 @@ export default function LandingPagesServiceClient({
                   fmt(c.t376, pageTypeOptions[calcPageType].label, visitorOptions[calcVisitors].label, techChoiceOptions[calcTechChoice].label)
                 )}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="noopener noreferrer nofollow"
                 title={c.t377}
                 className="w-full bg-brand-400 hover:bg-brand-300 text-night-950 font-bold py-4 px-6 rounded-2xl flex items-center justify-center gap-2 transition-all shadow-lg text-sm md:text-base"
               >
@@ -1327,7 +1327,7 @@ export default function LandingPagesServiceClient({
             <a
               href={getWhatsappLink(fmt(c.t383, trackingEcosystem[activeTrackingTab].tabName))}
               target="_blank"
-              rel="noopener noreferrer"
+              rel="noopener noreferrer nofollow"
               title={c.t384}
               className="inline-flex items-center gap-2 bg-brand-400 hover:bg-brand-300 text-night-950 font-bold px-7 py-3.5 rounded-xl transition-colors shadow-md text-sm md:text-base"
             >
@@ -1392,7 +1392,7 @@ export default function LandingPagesServiceClient({
                 <a
                   href={getWhatsappLink(fmt(c.t394, adLeaks[activeLeakTab].leakTitle))}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="noopener noreferrer nofollow"
                   title={c.t395}
                   className="w-full bg-white/[0.03] hover:bg-brand-400/10 text-white font-bold py-3 px-4 rounded-xl inline-flex items-center justify-center gap-2 text-xs md:text-sm transition-colors"
                 >
@@ -1463,7 +1463,7 @@ export default function LandingPagesServiceClient({
               <a
                 href={getWhatsappLink(fmt(c.t402, industrySolutions[activeIndustryTab].sectorName))}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="noopener noreferrer nofollow"
                 title={c.t403}
                 className="inline-flex items-center gap-2 bg-night-900 hover:bg-night-800 text-white font-bold px-7 py-4 rounded-xl border border-white/10 transition-all shadow-md"
               >
@@ -1637,7 +1637,7 @@ export default function LandingPagesServiceClient({
                 <a
                   href={getWhatsappLink(fmt(c.t420, pkg.name))}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="noopener noreferrer nofollow"
                   title={pkg.cta}
                   className={`w-full py-4 px-6 rounded-2xl font-bold text-center flex items-center justify-center gap-2 transition-all shadow-md ${
                     pkg.featured
@@ -1744,7 +1744,7 @@ export default function LandingPagesServiceClient({
             <a
               href={getWhatsappLink(c.t441)}
               target="_blank"
-              rel="noopener noreferrer"
+              rel="noopener noreferrer nofollow"
               title={c.t442}
               className="w-full sm:w-auto bg-white/[0.03] hover:bg-brand-400/10 text-white font-bold text-lg md:text-xl px-10 py-5 rounded-2xl shadow-xl flex items-center justify-center gap-3 transition-transform hover:scale-105"
             >

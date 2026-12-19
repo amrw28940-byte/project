@@ -540,7 +540,7 @@ export default function ProjectsShowcaseClient({
                 <a
                   href={selectedProject.url}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="noopener noreferrer nofollow"
                   title={selectedProject.titleAr}
                   className="flex-1 bg-night-900 hover:bg-brand-400/20 text-white font-bold text-xs sm:text-sm py-3.5 px-5 rounded-xl flex items-center justify-center gap-2 transition-colors shadow-md"
                 >
@@ -551,7 +551,7 @@ export default function ProjectsShowcaseClient({
                 <a
                   href={buildWhatsappLink(selectedProject.name)}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="noopener noreferrer nofollow"
                   className="flex-1 bg-brand-400 hover:bg-brand-300 text-night-950 font-bold text-xs sm:text-sm py-3.5 px-5 rounded-xl flex items-center justify-center gap-2 transition-colors shadow-md"
                 >
                   <FaWhatsapp className="w-4 h-4" />
@@ -742,7 +742,7 @@ export default function ProjectsShowcaseClient({
                         <a
                           href={proj.url}
                           target="_blank"
-                          rel="noopener noreferrer"
+                          rel="noopener noreferrer nofollow"
                           title={proj.titleAr}
                           className="bg-night-900 hover:bg-brand-400/20 text-white font-bold text-xs py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 transition-colors"
                         >
@@ -773,7 +773,7 @@ export default function ProjectsShowcaseClient({
           <a
             href={buildWhatsappLink()}
             target="_blank"
-            rel="noopener noreferrer"
+            rel="noopener noreferrer nofollow"
             className="w-full md:w-auto bg-brand-400 hover:bg-brand-300 text-night-950 font-bold text-sm sm:text-base px-8 py-4 rounded-2xl shadow-lg flex items-center justify-center gap-2.5 whitespace-nowrap transition-transform hover:-translate-y-0.5"
           >
             <FaWhatsapp className="w-6 h-6" />

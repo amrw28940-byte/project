@@ -732,7 +732,7 @@ export default function SeoServiceClient({
                 <a
                   href={getWhatsappLink(c.t320)}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="noopener noreferrer nofollow"
                   title={c.t321}
                   className="w-full sm:w-auto flex items-center justify-center gap-2 bg-night-900 hover:bg-night-800 text-white font-bold text-base md:text-lg px-7 py-4 rounded-2xl border border-white/10 shadow-md transition-all"
                 >
@@ -807,7 +807,7 @@ export default function SeoServiceClient({
                   <a
                     href={getWhatsappLink(c.t332)}
                     target="_blank"
-                    rel="noopener noreferrer"
+                    rel="noopener noreferrer nofollow"
                     className="text-xs font-bold text-brand-300 hover:text-brand-200 underline"
                   >
                     {c.t333}
@@ -918,7 +918,7 @@ export default function SeoServiceClient({
                   <a
                     href={getWhatsappLink(c.t353)}
                     target="_blank"
-                    rel="noopener noreferrer"
+                    rel="noopener noreferrer nofollow"
                     className="bg-white/[0.03] hover:bg-brand-400/10 text-white font-bold text-xs md:text-sm px-6 py-3.5 rounded-xl whitespace-nowrap transition-colors flex items-center gap-2 shadow-md"
                   >
                     <FaWhatsapp className="w-5 h-5 text-brand-300" />
@@ -1036,7 +1036,7 @@ export default function SeoServiceClient({
                 <a
                   href={getWhatsappLink(fmt(c.t366, srv.title))}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="noopener noreferrer nofollow"
                   title={fmt(c.t367, srv.title)}
                   className="w-full bg-brand-400 hover:bg-brand-300 text-night-950 font-bold text-xs md:text-sm py-3 px-4 rounded-xl flex items-center justify-center gap-2 shadow-md transition-colors"
                 >
@@ -1108,7 +1108,7 @@ export default function SeoServiceClient({
                 <a
                   href={getWhatsappLink(fmt(c.t374, schemaExamples[activeSchemaType].typeLabel))}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="noopener noreferrer nofollow"
                   className="bg-brand-400 hover:bg-brand-300 text-night-950 font-bold text-xs px-5 py-2.5 rounded-xl transition-colors whitespace-nowrap"
                 >
                   {c.t375}
@@ -1265,7 +1265,7 @@ export default function SeoServiceClient({
                   fmt(c.t392, simIndustries[simIndustry].name, simCountries[simTargetCountry].name, simPackages[simPackageLevel].label)
                 )}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="noopener noreferrer nofollow"
                 className="w-full bg-brand-400 hover:bg-brand-300 text-night-950 font-bold py-4 px-6 rounded-2xl flex items-center justify-center gap-2 transition-all shadow-lg text-sm md:text-base"
               >
                 <FaWhatsapp className="w-6 h-6" />
@@ -1330,7 +1330,7 @@ export default function SeoServiceClient({
             <a
               href={getWhatsappLink(fmt(c.t398, platformSeoMatrix[activePlatformSeoTab].platform))}
               target="_blank"
-              rel="noopener noreferrer"
+              rel="noopener noreferrer nofollow"
               className="inline-flex items-center gap-2 bg-brand-400 hover:bg-brand-300 text-night-950 font-bold px-7 py-3.5 rounded-xl transition-colors shadow-md text-sm md:text-base"
             >
               <FaWhatsapp className="w-5 h-5" />
@@ -1391,7 +1391,7 @@ export default function SeoServiceClient({
             <a
               href={getWhatsappLink(fmt(c.t404, regionalSeoStrategies[activeMarketTab].market))}
               target="_blank"
-              rel="noopener noreferrer"
+              rel="noopener noreferrer nofollow"
               className="inline-flex items-center gap-2 bg-night-900 hover:bg-night-800 text-white font-bold px-7 py-3.5 rounded-xl border border-white/10 transition-colors shadow-md text-sm md:text-base"
             >
               <FaWhatsapp className="w-5 h-5 text-brand-300" />
@@ -1455,7 +1455,7 @@ export default function SeoServiceClient({
                 <a
                   href={getWhatsappLink(fmt(c.t413, seoDiagnostics[activeDiagnosticTab].problem))}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="noopener noreferrer nofollow"
                   className="w-full bg-white/[0.03] hover:bg-brand-400/10 text-white font-bold py-3 px-4 rounded-xl inline-flex items-center justify-center gap-2 text-xs md:text-sm transition-colors"
                 >
                   <FaWhatsapp className="w-4 h-4 text-brand-300" />
@@ -1574,7 +1574,7 @@ export default function SeoServiceClient({
               <a
                 href={getWhatsappLink(fmt(c.t425, seoIndustries[activeIndustrySeoTab].sector))}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="noopener noreferrer nofollow"
                 className="inline-flex items-center gap-2 bg-night-900 hover:bg-night-800 text-white font-bold px-7 py-4 rounded-xl border border-white/10 transition-all shadow-md"
               >
                 <FaWhatsapp className="w-5 h-5 text-brand-300" />
@@ -1705,7 +1705,7 @@ export default function SeoServiceClient({
                 <a
                   href={getWhatsappLink(fmt(c.t439, pkg.name))}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="noopener noreferrer nofollow"
                   title={pkg.cta}
                   className={`w-full py-4 px-6 rounded-2xl font-bold text-center flex items-center justify-center gap-2 transition-all shadow-md ${
                     pkg.featured
@@ -1944,7 +1944,7 @@ export default function SeoServiceClient({
             <a
               href={getWhatsappLink(c.t474)}
               target="_blank"
-              rel="noopener noreferrer"
+              rel="noopener noreferrer nofollow"
               title={c.t475}
               className="w-full sm:w-auto bg-white/[0.03] hover:bg-brand-400/10 text-white font-bold text-lg md:text-xl px-10 py-5 rounded-2xl shadow-xl flex items-center justify-center gap-3 transition-transform hover:scale-105"
             >

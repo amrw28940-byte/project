@@ -530,7 +530,7 @@ export default function RiyadhDesignClient() {
                 <a
                   href={getWhatsappLink("مرحباً م. عمرو، أريد الاستفسار عن تصميم موقع إلكتروني في الرياض")}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="noopener noreferrer nofollow"
                   title="تواصل عبر واتساب لتصميم موقعك في الرياض"
                   className="w-full sm:w-auto flex items-center justify-center gap-3 bg-emerald-600 hover:bg-emerald-700 text-white font-black text-base md:text-lg px-8 py-4 rounded-2xl shadow-[0_12px_25px_-5px_rgba(16,185,129,0.45)] border-2 border-emerald-700 transition-all transform hover:-translate-y-1"
                 >
@@ -589,7 +589,7 @@ export default function RiyadhDesignClient() {
                   <a
                     href={getWhatsappLink("مرحباً، شاهدت فيديو تصميم المواقع في الرياض وأرغب في عرض سعر")}
                     target="_blank"
-                    rel="noopener noreferrer"
+                    rel="noopener noreferrer nofollow"
                     title="اطلب عرض سعر فوري"
                     className="text-xs md:text-sm font-black text-emerald-700 hover:text-emerald-900 underline"
                   >
@@ -685,7 +685,7 @@ export default function RiyadhDesignClient() {
                   <a
                     href={getWhatsappLink("مرحباً م. عمرو، أرغب في استشارة مجانية لتصميم موقع شركتي في الرياض")}
                     target="_blank"
-                    rel="noopener noreferrer"
+                    rel="noopener noreferrer nofollow"
                     title="استشارة مجانية عبر واتساب"
                     className="bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs md:text-sm px-5 py-3 rounded-xl whitespace-nowrap transition-colors flex items-center gap-2"
                   >
@@ -804,7 +804,7 @@ export default function RiyadhDesignClient() {
                 <a
                   href={getWhatsappLink(`مرحباً م. عمرو، أرغب في طلب خدمة (${srv.title}) لشركتي في الرياض`)}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="noopener noreferrer nofollow"
                   title={`اطلب خدمة ${srv.title}`}
                   className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm md:text-base py-3.5 px-4 rounded-xl flex items-center justify-center gap-2 shadow-md transition-colors"
                 >
@@ -906,7 +906,7 @@ export default function RiyadhDesignClient() {
                   <a
                     href={getWhatsappLink(`مرحباً م. عمرو، شركتي في (${riyadhZones[activeZone].zoneName}) بالرياض وأريد تصميم موقع إلكتروني احترافي`)}
                     target="_blank"
-                    rel="noopener noreferrer"
+                    rel="noopener noreferrer nofollow"
                     title="اطلب استشارة لمنطقتك في الرياض"
                     className="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black py-3.5 px-6 rounded-xl flex items-center justify-center gap-2 transition-colors shadow-lg"
                   >
@@ -1014,7 +1014,7 @@ export default function RiyadhDesignClient() {
               <a
                 href={getWhatsappLink(`مرحباً م. عمرو، أريد تصميم موقع في الرياض باستخدام (${techStackDetails[activeTech].title})`)}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="noopener noreferrer nofollow"
                 title="اطلب هذه التقنية لموقعك"
                 className="bg-white text-slate-900 hover:bg-emerald-100 font-black px-6 py-3 rounded-xl text-sm whitespace-nowrap transition-colors"
               >
@@ -1132,7 +1132,7 @@ export default function RiyadhDesignClient() {
               <a
                 href={getWhatsappLink(`مرحباً م. عمرو، أعمل في قطاع (${riyadhSectors[activeSector].name}) بالرياض وأريد تصميم موقع احترافي`)}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="noopener noreferrer nofollow"
                 title="اطلب عرض سعر لقطاعك في الرياض"
                 className="inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-black px-7 py-4 rounded-xl border-2 border-emerald-500 transition-all shadow-md"
               >
@@ -1251,7 +1251,7 @@ export default function RiyadhDesignClient() {
                 <a
                   href={getWhatsappLink(`مرحباً م. عمرو، أرغب في طلب (${pkg.name}) في الرياض`)}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="noopener noreferrer nofollow"
                   title={pkg.cta}
                   className={`w-full py-4 px-6 rounded-2xl font-black text-center flex items-center justify-center gap-2 transition-all shadow-md ${
                     pkg.featured
@@ -1363,7 +1363,7 @@ export default function RiyadhDesignClient() {
             <a
               href={getWhatsappLink("مرحباً م. عمرو، أريد البدء في تصميم موقعي الإلكتروني في الرياض")}
               target="_blank"
-              rel="noopener noreferrer"
+              rel="noopener noreferrer nofollow"
               title="تواصل عبر واتساب الآن"
               className="w-full sm:w-auto bg-white hover:bg-emerald-50 text-slate-900 font-black text-lg md:text-xl px-10 py-5 rounded-2xl shadow-xl flex items-center justify-center gap-3 transition-transform hover:scale-105"
             >

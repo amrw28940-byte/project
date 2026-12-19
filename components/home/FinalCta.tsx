@@ -51,7 +51,7 @@ export default function FinalCta() {
                 </ButtonLink>
               ) : null}
             </div>
-            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="font-mono text-sm text-white/50 transition hover:text-brand-300" dir="ltr">
+            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer nofollow" className="font-mono text-sm text-white/50 transition hover:text-brand-300" dir="ltr">
               {DISPLAY_PHONE}
             </a>
           </div>

@@ -3,7 +3,8 @@ import { client } from "@/sanity/lib/client";
 import { LANG_FILTER, POST_DATE, PUBLISHED, postPath } from "@/lib/blog";
 import type { Locale } from "@/i18n/routing";
 
-const SERVICE_URL = "https://amrsalm.com";
+// A bare root URL 302s to /en; keep the link on the reader's own locale.
+const serviceUrl = (locale: Locale) => `/${locale}`;
 
 type PromoStrings = { sentence: string; linkPhrase: string; heading: string };
 
@@ -82,7 +83,7 @@ export default async function InArticlePromo({ locale, currentId }: { locale: Lo
           <>
             {before}
             <a
-              href={SERVICE_URL}
+              href={serviceUrl(locale)}
               className="text-emerald-800 font-black underline decoration-emerald-500 decoration-2 underline-offset-4 hover:text-emerald-600"
             >
               {strings.linkPhrase}

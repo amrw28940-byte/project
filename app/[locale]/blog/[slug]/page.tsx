@@ -33,6 +33,22 @@ import {
 
 // Article bodies carry a bare https://amrsalm.com link, which 302s to /en and reads as an
 // internal redirect to a crawler. Point it at the current locale's home instead.
+// Ten post titles run past the width Google shows in a result. These are the same
+// titles, shortened at a word boundary, kept here so the change is reviewable in git
+// and the Sanity record keeps the full editorial title.
+const SHORT_SEO_TITLES: Record<string, string> = {
+  "de/menschliche-aufsicht-agenten-forschung": "Menschliche Aufsicht über Agentenforschung",
+  "de/chatgpt-anzeigen-werbung": "ChatGPT-Anzeigen: So funktionieren sie im Chat",
+  "ru/vercel-yadro-linux-kesh-sborki-dve-sekundy-kak-ispravili": "Ошибка в ядре Linux замедлила сборки: как исправили",
+  "ru/otravlennye-rezultaty-poiska-kak-oni-vliyayut-na-dannye-rejtinga-sajta": "Отравленные результаты поиска: чем это грозит SEO",
+  "ru/zapusk-wordpress-7-2-rc1-novye-osobennosti-oficialnaya-data-vypuska": "WordPress 7.2 RC1: что нового и когда выйдет",
+  "ru/geo-seo-aeo-i-llmo-v-chem-raznica-kak-vybrat": "GEO, SEO, AEO и LLMO: в чём разница",
+  "ru/gemini-live-duplex-1-golosovoj-pomoshchnik-govorit-i-slushaet": "Gemini Live Duplex 1: что меняется в голосе",
+  "en/poisoned-serps-how-do-they-affect-site-ranking-data-in": "Poisoned SERPs: how they affect SEO",
+  "es/serp-envenenadas-como-afectan-los-datos-de-clasificacion-del-sitio": "SERP envenenadas: cómo afectan al SEO",
+  "it/wordpress-7-2-vince-release-it": "WordPress 7.2: tema Ipsum e reazioni",
+};
+
 const localizeRootLinks = (html: string, locale: string) =>
   html.replace(/href="https:\/\/amrsalm\.com\/?"/g, `href="/${locale}"`);
 
@@ -178,7 +194,9 @@ export async function generateMetadata({
     };
   }
 
-  const metaTitle = stripBrandSuffix(post.seoTitle || post.title);
+  const metaTitle = stripBrandSuffix(
+    SHORT_SEO_TITLES[`${locale}/${post.slug}`] || post.seoTitle || post.title
+  );
   const { canonical: canonicalPath, languages, versions } = postAlternates(locale, post.slug, post.translations as PostTranslation[]);
   // Hard cap: the meta tag never exceeds what Google shows, whatever is stored.
   const metaDescription = clampDescription(post.seoDescription || post.excerpt || "");

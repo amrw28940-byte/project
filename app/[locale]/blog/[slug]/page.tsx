@@ -96,7 +96,7 @@ const demoteH1 = (html?: string) => {
 const stripEmptyHeadings = (html: string) =>
   html.replace(/<h([2-6])\b[^>]*>(?:\s|&nbsp;|<br\s*\/?>)*<\/h\1>/gi, "");
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 type T = Awaited<ReturnType<typeof getTranslations<"BlogPost">>>;
 

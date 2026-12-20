@@ -18,7 +18,7 @@ import {
   FaWhatsapp,
 } from "react-icons/fa";
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/blog">): Promise<Metadata> {
   const locale = (await params).locale as Locale;

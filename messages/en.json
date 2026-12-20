@@ -487,6 +487,17 @@
       "learn": "To learn how Google uses data, see",
       "learnLink": "Google's policy for partner sites"
     },
+    "gsc": {
+      "title": "Search analytics from Google Search Console (optional)",
+      "body": [
+        "The audit tool on this website can show how a site performs in Google Search, but only if you choose to connect your own Google account. When you do, the tool asks Google for permission to read your Search Console data and nothing more (the webmasters.readonly scope). It never asks for permission to change anything in your account.",
+        "The tool reads the list of properties in your Search Console account and, for the site you asked us to audit only, its search performance: the queries it appeared for, the pages that appeared, impressions, clicks and average position, over the last 28 days of available data and the 28 days before that for comparison. Nothing else in your account is read, and no other property in your account is read.",
+        "That permission is not stored on our servers or in any database. The refresh token Google issues is encrypted and kept in a cookie in your own browser, it cannot be read by JavaScript, and it expires after seven days. On each request the tool exchanges that cookie for a short-lived access token from Google, uses it for that request, and discards it.",
+        "You can disconnect at any time by choosing “Disconnect account” in the tool, which deletes the cookie from your browser, or by removing the app's access from your Google account at myaccount.google.com/permissions. Either one ends access immediately, and the rest of the audit keeps working without it.",
+        "Numbers that come from Google appear on your report page and in the PDF you download. We do not sell them, share them, or use them for advertising or to train any model.",
+        "Amr Salem Site Audit's use of information received from Google APIs will adhere to the Google API Services User Data Policy, including the Limited Use requirements."
+      ]
+    },
     "rightsTitle": "Your rights",
     "rights": "You have the right to access, rectify and erase your data, to restrict processing, to data portability, and to object to processing based on legitimate interest. To exercise these rights, write to {email}. You also have the right to lodge a complaint with a data protection supervisory authority, in particular in the country where you live.",
     "retentionTitle": "Storage period",

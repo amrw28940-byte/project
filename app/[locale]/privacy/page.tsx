@@ -96,6 +96,12 @@ export default async function PrivacyPage({ params }: PageProps<"/[locale]/priva
         </p>
       </section>
       <section>
+        <h2>{t("gsc.title")}</h2>
+        {(t.raw("gsc.body") as string[]).map((text) => (
+          <p key={text}>{text}</p>
+        ))}
+      </section>
+      <section>
         <h2>{t("rightsTitle")}</h2>
         <p>{t("rights", { email: CONTACT_EMAIL })}</p>
       </section>

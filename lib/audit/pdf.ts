@@ -26,9 +26,9 @@ function band(score: number | null): string {
 function severity(issue: Issue): { word: string; fill: string } {
   const heavy = issue.status === "fail" ? issue.weight >= 8 : false;
   if (heavy) return { word: "حرج", fill: NAVY };
-  if (issue.status === "fail") return { word: "مرتفع", fill: "rgba(16,60,95,0.6)" };
-  if (issue.weight >= 6) return { word: "متوسط", fill: "rgba(16,60,95,0.3)" };
-  return { word: "منخفض", fill: "transparent" };
+  if (issue.status === "fail") return { word: "مرتفع", fill: TEAL };
+  if (issue.weight >= 6) return { word: "متوسط", fill: "#6B8296" };
+  return { word: "منخفض", fill: "#C9D8E2" };
 }
 
 function scoreBar(score: number | null): string {
@@ -366,7 +366,7 @@ export function buildReportHtml(
   .page:last-child { break-after: auto; }
   h2.sect { font-family: "Noto Kufi Arabic", sans-serif; font-weight: 900; font-size: 20pt; line-height: 28pt; margin: 0 0 8mm; border-top: 0.75pt solid ${NAVY}; padding-top: 4mm; }
   .secno { display: block; font-family: "Noto Sans Display", sans-serif; font-weight: 600; font-size: 7pt; color: ${TEAL}; margin-bottom: 2mm; }
-  .contword { font-family: "Noto Sans Arabic", sans-serif; font-weight: 400; font-size: 9pt; color: ${TEAL}; }
+  .contword { font-family: "Noto Kufi Arabic", sans-serif; font-weight: 700; font-size: 9.5pt; color: ${TEAL}; }
   h3.sub { font-size: 12.5pt; line-height: 18pt; margin: 9mm 0 3mm; }
   h4 { font-size: 12.5pt; line-height: 18pt; margin: 0 0 2mm; }
   p { margin: 0 0 3mm; max-width: 166mm; }

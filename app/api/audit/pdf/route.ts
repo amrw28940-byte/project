@@ -75,39 +75,50 @@ export async function POST(request: NextRequest) {
     shotTarget = null;
   }
 
-  const [phoneShot, desktopShot] = shotTarget && !(await assertPublicUrl(shotTarget))
-    ? await Promise.all([
-        renderShot(shotTarget.toString(), 390, 844, "png"),
-        renderShot(shotTarget.toString(), 1280, 800, "png"),
-      ])
-    : [null, null];
-
-  const shots = {
-    phone: phoneShot?.ok ? `data:image/png;base64,${phoneShot.buffer.toString("base64")}` : null,
-    desktop: desktopShot?.ok ? `data:image/png;base64,${desktopShot.buffer.toString("base64")}` : null,
-  };
-
   // The visitor's own Search Console, when they connected one in this browser. The
-  // connection lives in their cookie, so this read adds no storage on our side.
-  let gsc: GscData | null = null;
-  const session = openSession(request.cookies.get(GSC_COOKIE)?.value);
-  if (session) {
+  // connection lives in their cookie, so this read adds no storage on our side. It runs
+  // alongside the screenshots: both wait on the network and neither needs the other.
+  const gscPromise = (async (): Promise<GscData | null> => {
+    const session = openSession(request.cookies.get(GSC_COOKIE)?.value);
+    if (!session) return null;
     try {
       const token = await Promise.race([
         accessToken(session.refreshToken),
         new Promise<null>((resolve) => setTimeout(() => resolve(null), 4000)),
       ]);
-      if (token) {
-        const result = await Promise.race([
-          fetchGscData(token, report.host),
-          new Promise<null>((resolve) => setTimeout(() => resolve(null), 6000)),
-        ]);
-        gsc = result?.data ?? null;
-      }
+      if (!token) return null;
+      const result = await Promise.race([
+        fetchGscData(token, report.host),
+        new Promise<null>((resolve) => setTimeout(() => resolve(null), 6000)),
+      ]);
+      return result?.data ?? null;
     } catch {
-      gsc = null;
+      return null;
     }
+  })();
+
+  // One page at a time: two heavy renders inside a single 60-second call is what lost the
+  // phone frame in production, and a report without the phone is not the report. The phone
+  // goes first and gets one retry if it loses the race with the browser's warm-up.
+  const shoot = async (width: number, height: number): Promise<string | null> => {
+    if (!shotTarget) return null;
+    for (let attempt = 1; attempt <= 2; attempt += 1) {
+      const shot = await renderShot(shotTarget.toString(), width, height, "png");
+      if (shot.ok) return `data:image/png;base64,${shot.buffer.toString("base64")}`;
+      console.error(`[audit-pdf] ${width}px screenshot failed (attempt ${attempt}): ${shot.reason} ${shot.detail ?? ""}`);
+    }
+    return null;
+  };
+
+  let phone: string | null = null;
+  let desktop: string | null = null;
+  if (shotTarget && !(await assertPublicUrl(shotTarget))) {
+    phone = await shoot(390, 844);
+    desktop = await shoot(1280, 800);
   }
+
+  const shots = { phone, desktop };
+  const gsc = await gscPromise;
 
   const pdf = await renderPdf(buildReportHtml(report, brand, shots, gsc));
   if (!pdf) {

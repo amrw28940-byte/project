@@ -487,6 +487,17 @@
       "learn": "Para saber cómo utiliza Google los datos, consulta la",
       "learnLink": "política de Google para sitios asociados"
     },
+    "gsc": {
+      "title": "Analíticas de búsqueda de Google Search Console (opcional)",
+      "body": [
+        "La herramienta de auditoría de este sitio puede mostrar cómo se posiciona un sitio en la Búsqueda de Google, pero solo si decides conectar tu propia cuenta de Google. Si lo haces, la herramienta pide a Google permiso para leer tus datos de Search Console y nada más (el ámbito webmasters.readonly). Nunca pide permiso para modificar nada en tu cuenta.",
+        "La herramienta lee la lista de propiedades de tu cuenta de Search Console y, solo del sitio cuya auditoría has solicitado: las búsquedas en las que apareció, las páginas que aparecieron, las impresiones, los clics y la posición media, durante los últimos 28 días de datos disponibles y los 28 días anteriores para comparar. No se lee nada más de tu cuenta, ni ninguna otra propiedad de tu cuenta.",
+        "Ese permiso no se guarda en nuestros servidores ni en ninguna base de datos. El token de actualización que emite Google se cifra y se guarda en una cookie en tu propio navegador; no se puede leer desde JavaScript y caduca a los siete días. En cada solicitud, la herramienta canjea esa cookie por un token de acceso de corta duración de Google, lo usa para esa solicitud y lo descarta.",
+        "Puedes desconectar la cuenta en cualquier momento eligiendo «Desconectar cuenta» en la herramienta, lo que borra la cookie de tu navegador, o retirando el acceso de la aplicación desde tu cuenta de Google en myaccount.google.com/permissions. Cualquiera de las dos cosas corta el acceso de inmediato, y el resto de la auditoría sigue funcionando sin conexión.",
+        "Las cifras que proceden de Google aparecen en la página del informe y en el PDF que descargas. No las vendemos, no las compartimos y no las usamos para publicidad ni para entrenar ningún modelo.",
+        "El uso por parte de Amr Salem Site Audit de la información recibida de las API de Google, y su transferencia a cualquier otra aplicación, se ajusta a la Google API Services User Data Policy, incluidos los requisitos de uso limitado (Limited Use)."
+      ]
+    },
     "rightsTitle": "Tus derechos",
     "rights": "Tienes derecho de acceso, rectificación, supresión, limitación del tratamiento, portabilidad y oposición al tratamiento basado en el interés legítimo. Para ejercerlos, escríbenos a {email}. También puedes presentar una reclamación ante una autoridad de protección de datos, como la AEPD si resides en España.",
     "retentionTitle": "Plazo de conservación",

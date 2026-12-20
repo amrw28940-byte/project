@@ -496,6 +496,17 @@
       "learn": "Wie Google Daten verwendet, erfahren Sie hier:",
       "learnLink": "Google-Richtlinie für Partnerwebsites"
     },
+    "gsc": {
+      "title": "Suchanalysen aus der Google Search Console (optional)",
+      "body": [
+        "Das Audit-Tool auf dieser Website kann zeigen, wie eine Website in der Google Suche abschneidet, aber nur, wenn Sie Ihr eigenes Google-Konto verbinden. In diesem Fall fragt das Tool Google nach der Berechtigung, Ihre Search-Console-Daten zu lesen, und nach nichts weiter (der Bereich webmasters.readonly). Es fragt nie nach der Berechtigung, etwas in Ihrem Konto zu ändern.",
+        "Das Tool liest die Liste der Properties in Ihrem Search-Console-Konto und, ausschließlich für die Website, deren Prüfung Sie angefordert haben: die Suchanfragen, für die sie erschienen ist, die erschienenen Seiten, Impressionen, Klicks und die durchschnittliche Position, für die letzten 28 Tage verfügbarer Daten und für die 28 Tage davor zum Vergleich. Nichts anderes in Ihrem Konto wird gelesen, und keine andere Property Ihres Kontos wird gelesen.",
+        "Diese Berechtigung wird weder auf unseren Servern noch in einer Datenbank gespeichert. Das von Google ausgestellte Refresh-Token wird verschlüsselt und in einem Cookie in Ihrem eigenen Browser aufbewahrt; es kann nicht per JavaScript gelesen werden und läuft nach sieben Tagen ab. Bei jeder Anfrage tauscht das Tool dieses Cookie bei Google gegen ein kurzlebiges Zugriffstoken, verwendet es für diese Anfrage und verwirft es danach.",
+        "Sie können die Verbindung jederzeit trennen, indem Sie im Tool „Konto trennen“ wählen, wodurch das Cookie aus Ihrem Browser gelöscht wird, oder indem Sie den Zugriff der App in Ihrem Google-Konto unter myaccount.google.com/permissions entfernen. Beides beendet den Zugriff sofort, und der übrige Audit funktioniert ohne Verbindung unverändert weiter.",
+        "Zahlen, die von Google stammen, erscheinen auf Ihrer Berichtsseite und in dem PDF, das Sie herunterladen. Wir verkaufen sie nicht, geben sie nicht weiter und nutzen sie weder für Werbung noch zum Trainieren eines Modells.",
+        "Die Verwendung der von Google-APIs erhaltenen Informationen durch Amr Salem Site Audit und deren Weitergabe an andere Anwendungen richtet sich nach der Google API Services User Data Policy, einschließlich der Anforderungen zur eingeschränkten Verwendung (Limited Use)."
+      ]
+    },
     "rightsTitle": "Ihre Rechte",
     "rights": "Sie haben das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung Ihrer Daten, auf Datenübertragbarkeit sowie auf Widerspruch gegen Verarbeitungen auf Grundlage berechtigter Interessen. Schreiben Sie uns dazu an {email}. Außerdem haben Sie das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren, insbesondere in dem Land, in dem Sie wohnen.",
     "retentionTitle": "Speicherdauer",

@@ -492,6 +492,17 @@
       "learn": "Pour savoir comment Google utilise les données, consultez les",
       "learnLink": "règles de Google pour les sites partenaires"
     },
+    "gsc": {
+      "title": "Analyses de recherche de Google Search Console (facultatif)",
+      "body": [
+        "L'outil d'audit de ce site peut afficher le positionnement d'un site dans la recherche Google, mais uniquement si vous choisissez de connecter votre propre compte Google. Dans ce cas, l'outil demande à Google l'autorisation de lire vos données Search Console, et rien de plus (portée webmasters.readonly). Il ne demande jamais l'autorisation de modifier quoi que ce soit dans votre compte.",
+        "L'outil lit la liste des propriétés de votre compte Search Console et, pour le seul site dont vous avez demandé l'audit : les requêtes sur lesquelles il est apparu, les pages apparues, les impressions, les clics et la position moyenne, sur les 28 derniers jours de données disponibles et sur les 28 jours précédents à des fins de comparaison. Rien d'autre dans votre compte n'est lu, et aucune autre propriété de votre compte n'est lue.",
+        "Cette autorisation n'est stockée ni sur nos serveurs ni dans une base de données. Le jeton d'actualisation (refresh token) délivré par Google est chiffré et conservé dans un cookie dans votre propre navigateur ; il ne peut pas être lu par JavaScript et il expire au bout de sept jours. À chaque requête, l'outil échange ce cookie contre un jeton d'accès de courte durée auprès de Google, l'utilise pour cette requête, puis le supprime.",
+        "Vous pouvez déconnecter votre compte à tout moment en choisissant « Déconnecter le compte » dans l'outil, ce qui supprime le cookie de votre navigateur, ou en retirant l'accès de l'application depuis votre compte Google à l'adresse myaccount.google.com/permissions. Dans les deux cas, l'accès cesse immédiatement, et le reste de l'audit continue de fonctionner sans connexion.",
+        "Les chiffres provenant de Google apparaissent sur la page du rapport et dans le PDF que vous téléchargez. Nous ne les vendons pas, ne les partageons pas et ne les utilisons ni pour la publicité ni pour entraîner un modèle.",
+        "L'utilisation par Amr Salem Site Audit des informations reçues des API Google, et leur transfert à toute autre application, sont conformes à la Google API Services User Data Policy, y compris aux exigences d'utilisation limitée (Limited Use)."
+      ]
+    },
     "rightsTitle": "Vos droits",
     "rights": "Vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation du traitement, de portabilité de vos données et d'opposition aux traitements fondés sur l'intérêt légitime. Pour exercer ces droits, écrivez à {email}. Vous pouvez également introduire une réclamation auprès d'une autorité de contrôle, notamment la CNIL si vous résidez en France.",
     "retentionTitle": "Durée de conservation",

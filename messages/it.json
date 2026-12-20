@@ -487,6 +487,17 @@
       "learn": "Per sapere come Google usa i dati, consulta le",
       "learnLink": "norme di Google per i siti partner"
     },
+    "gsc": {
+      "title": "Analisi di ricerca da Google Search Console (facoltativo)",
+      "body": [
+        "Lo strumento di audit di questo sito può mostrare come un sito si posiziona nella Ricerca Google, ma solo se scegli di collegare il tuo account Google. In quel caso lo strumento chiede a Google il permesso di leggere i tuoi dati di Search Console e nulla di più (l'ambito webmasters.readonly). Non chiede mai il permesso di modificare qualcosa nel tuo account.",
+        "Lo strumento legge l'elenco delle proprietà del tuo account Search Console e, solo per il sito di cui hai chiesto l'audit: le query per cui è comparso, le pagine comparse, le impressioni, i clic e la posizione media, negli ultimi 28 giorni di dati disponibili e nei 28 giorni precedenti per il confronto. Nient'altro del tuo account viene letto, e nessun'altra proprietà del tuo account viene letta.",
+        "Questa autorizzazione non viene salvata sui nostri server né in alcun database. Il token di aggiornamento emesso da Google viene cifrato e conservato in un cookie nel tuo browser; non è leggibile da JavaScript e scade dopo sette giorni. A ogni richiesta lo strumento scambia quel cookie con un token di accesso di breve durata di Google, lo usa per quella richiesta e poi lo elimina.",
+        "Puoi scollegare l'account in qualsiasi momento scegliendo «Scollega account» nello strumento, che cancella il cookie dal tuo browser, oppure rimuovendo l'accesso dell'app dal tuo account Google su myaccount.google.com/permissions. In entrambi i casi l'accesso cessa subito, e il resto dell'audit continua a funzionare senza collegamento.",
+        "I numeri che provengono da Google compaiono nella pagina del report e nel PDF che scarichi. Non li vendiamo, non li condividiamo e non li usiamo per la pubblicità né per addestrare alcun modello.",
+        "L'uso da parte di Amr Salem Site Audit delle informazioni ricevute dalle API di Google, e il loro trasferimento a qualsiasi altra applicazione, sono conformi alla Google API Services User Data Policy, compresi i requisiti di utilizzo limitato (Limited Use)."
+      ]
+    },
     "rightsTitle": "I tuoi diritti",
     "rights": "Hai il diritto di accesso, rettifica, cancellazione, limitazione del trattamento, portabilità dei dati e opposizione ai trattamenti basati sul legittimo interesse. Per esercitarli scrivi a {email}. Hai inoltre il diritto di proporre reclamo a un'autorità di controllo, come il Garante per la protezione dei dati personali se risiedi in Italia.",
     "retentionTitle": "Periodo di conservazione",

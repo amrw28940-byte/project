@@ -14,7 +14,12 @@ async function getBrowser(): Promise<Browser> {
     // loader at the folder it will unpack into.
     if (!process.env.AWS_LAMBDA_JS_RUNTIME && !process.env.AWS_EXECUTION_ENV) {
       process.env.AWS_LAMBDA_JS_RUNTIME = "nodejs22.x";
-      process.env.LD_LIBRARY_PATH ??= "/tmp/al2023/lib";
+      // Prepend rather than default: the platform already sets LD_LIBRARY_PATH, and the
+      // browser only finds libnss3 in the folder the package unpacks when that folder
+      // comes first.
+      const libPath = "/tmp/al2023/lib";
+      const existing = process.env.LD_LIBRARY_PATH;
+      process.env.LD_LIBRARY_PATH = existing && existing.includes(libPath) ? existing : [libPath, existing].filter(Boolean).join(":");
       process.env.FONTCONFIG_PATH ??= "/tmp/fonts";
     }
     // Local runs point CHROME_PATH at an installed Chrome, whose flags differ from the
@@ -86,7 +91,20 @@ export async function renderShot(
     browserPromise = null;
     const detail = error instanceof Error ? error.message : String(error);
     console.error("[audit-render] browser launch failed:", detail);
-    return { ok: false, reason: "متصفح الرسم مش متاح على السيرفر دلوقتي.", detail: detail.slice(0, 400) };
+    const probe = (() => {
+      try {
+        const fs = require("node:fs") as typeof import("node:fs");
+        return [
+          `ld=${process.env.LD_LIBRARY_PATH ?? "unset"}`,
+          `al2023=${fs.existsSync("/tmp/al2023/lib") ? "yes" : "no"}`,
+          `libs=${fs.existsSync("/tmp/al2023/lib") ? fs.readdirSync("/tmp/al2023/lib").slice(0, 5).join(",") : "-"}`,
+          `tmp=${fs.readdirSync("/tmp").slice(0, 8).join(",")}`,
+        ].join(" | ");
+      } catch {
+        return "probe failed";
+      }
+    })();
+    return { ok: false, reason: "متصفح الرسم مش متاح على السيرفر دلوقتي.", detail: `${detail.slice(0, 240)} :: ${probe}` };
   }
 
   const page = await browser.newPage().catch(() => null);

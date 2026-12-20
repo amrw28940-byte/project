@@ -1,3 +1,5 @@
+import type { SiteProfile } from "./profile";
+
 export type CheckStatus = "pass" | "warn" | "fail" | "skip";
 
 export type Category = "seo" | "speed" | "ai";
@@ -191,4 +193,6 @@ export type AuditReport = {
   priorities: { title: string; detail: string; fix?: string; category: Category; scope: string }[];
   limits: string[];
   headline: string;
+  /** Language, platform, host and registrar, each with the record it came from. */
+  profile?: SiteProfile;
 };

@@ -190,7 +190,7 @@ export function buildReportHtml(
     <div class="coverfoot"><span dir="ltr">amrsalm.com/ar/audit</span><span>${esc(date)}</span></div>
   </section>`;
 
-  const scorePage = `<h2 class="sect"><span class="secno">01</span>النتيجة</h2>
+  const scorePage = `<h2 class="sect"><span class="secno">%SECNO%</span>النتيجة</h2>
     <p class="subline" dir="auto"><span dir="ltr">${esc(domain)}</span> · ${esc(date)}</p>
     <div class="scorebody">
       <div class="scorerow"><div class="bignum navy">${score ?? "—"}<span class="of100">/100</span></div><div class="bandbig">${band(score)}</div></div>
@@ -199,24 +199,59 @@ export function buildReportHtml(
     </div>
     <p class="note">النتيجة من 100، ومبنية على الأوزان دي: السيو ${num("35")}%، السرعة ${num("25")}%، جاهزية الذكاء الاصطناعي ${num("40")}%. كل بند ليه وزن، والملاحظة بتاخد نص الوزن.</p>`;
 
+  const profile = report.profile?.items?.length
+    ? `<div class="profile">${report.profile.items
+        .map(
+          (item) => `<div class="prow">
+            <div class="pcell"><span class="label">${esc(item.label)}</span></div>
+            <div class="pbody">
+              <div class="pval${item.confirmed ? "" : " unknown"}">${esc(item.value)}</div>
+              <p class="pev">${esc(item.evidence.replace(/\.\s*$/, ""))}</p>
+            </div>
+          </div>`
+        )
+        .join("")}</div>
+      <div class="profilehow">
+        <span class="label">إزاي عرفنا ده</span>
+        <p>لغة الموقع من وسم lang في الصفحة. النظام من أثر حقيقي في الصفحة أو في رد السيرفر، زي مسار أصول أو وسم generator، مش من تخمين. الاستضافة والدومين من سجلات النت نفسها: بنسأل سيرفرات DNS عن الدومين، واسم الشركة من سجل RDAP الرسمي اللي بيشرف على النطاق أو على عنوان الشبكة.</p>
+      </div>
+      ${
+        report.profile.items.some((item) => !item.confirmed)
+          ? `<p class="note" style="position:static;margin-top:8mm">اللي جنبه «مش ظاهر» معناه إن السجل الرسمي مردّش بالاسم. سيبناها فاضية بدل ما نخمّن.</p>`
+          : ""
+      }`
+    : null;
+
   const findingsPages = chunk(findingBlocks, 203);
 
+  let sectionNo = 0;
+  const sec = (): string => String(++sectionNo).padStart(2, "0");
+  const scoreNo = sec();
+  const profileNo = profile ? sec() : null;
+  const methodNo = sec();
+  const findingsNo = sec();
+  const shotsNo = sec();
+  const nextNo = sec();
+
   const bodies: { section: string; inner: string }[] = [
-    { section: "النتيجة", inner: scorePage },
-    { section: "الطريقة والنطاق", inner: `<h2 class="sect"><span class="secno">02</span>الطريقة والنطاق</h2>${method}` },
+    { section: "النتيجة", inner: scorePage.replace("%SECNO%", scoreNo) },
+    ...(profileNo
+      ? [{ section: "الموقع نفسه", inner: `<h2 class="sect"><span class="secno">${profileNo}</span>الموقع نفسه</h2>${profile}` }]
+      : []),
+    { section: "الطريقة والنطاق", inner: `<h2 class="sect"><span class="secno">${methodNo}</span>الطريقة والنطاق</h2>${method}` },
     ...findingsPages.map((blocks, index) => ({
       section: "الملاحظات",
       inner:
         index === 0
-          ? `<h2 class="sect"><span class="secno">03</span>الملاحظات</h2>${blocks.map((block) => block.html).join("")}`
-          : `<h2 class="sect cont"><span class="secno">03</span>الملاحظات <span class="contword">تكملة</span></h2>${blocks
+          ? `<h2 class="sect"><span class="secno">${findingsNo}</span>الملاحظات</h2>${blocks.map((block) => block.html).join("")}`
+          : `<h2 class="sect cont"><span class="secno">${findingsNo}</span>الملاحظات <span class="contword">تكملة</span></h2>${blocks
               .map((block) => block.html)
               .join("")}`,
     })),
-    { section: "الشكل على الشاشات", inner: `<h2 class="sect"><span class="secno">04</span>الشكل على الشاشات</h2>${shotsPage}` },
+    { section: "الشكل على الشاشات", inner: `<h2 class="sect"><span class="secno">${shotsNo}</span>الشكل على الشاشات</h2>${shotsPage}` },
     {
       section: "الخطوات الجاية",
-      inner: `<h2 class="sect"><span class="secno">05</span>الخطوات الجاية والتواصل</h2>${nextSteps}
+      inner: `<h2 class="sect"><span class="secno">${nextNo}</span>الخطوات الجاية والتواصل</h2>${nextSteps}
         ${brand.notes?.trim() ? `<h3 class="sub">ملاحظات ${esc(brandName)}</h3><div class="notesblock">${esc(brand.notes.trim())}</div>` : ""}
         <div class="contact">${hasOwnBrand ? "" : "التقرير من أداة فحص الموقع في amrsalm.com/audit.<br>"}عمرو سالم · استوديو · <span dir="ltr">amrsalm.com</span></div>`,
     },
@@ -301,6 +336,17 @@ export function buildReportHtml(
   .ctx { font-size: 7.5pt; color: ${TEAL}; }
   .fix { color: ${NAVY}; }
   .fixtag { font-weight: 700; color: ${TEAL}; }
+
+  /* profile rows: label 1 column, value and evidence 4 columns */
+  .profile { margin-top: 2mm; }
+  .prow { display: grid; grid-template-columns: repeat(6, 22.67mm); column-gap: 6mm; padding: 7mm 0; border-bottom: 0.4pt solid rgba(68,141,130,0.4); }
+  .pcell { grid-column: 1; }
+  .pbody { grid-column: 2 / span 4; }
+  .pval { font-size: 12.5pt; line-height: 18pt; font-weight: 700; color: ${NAVY}; }
+  .pval.unknown { color: ${TEAL}; }
+  .pev { font-size: 8pt; line-height: 12pt; color: ${NAVY}; margin: 1.5mm 0 0; }
+  .profilehow { margin-top: 10mm; border-top: 0.4pt solid rgba(68,141,130,0.4); padding-top: 4mm; }
+  .profilehow p { font-size: 8pt; line-height: 12pt; margin: 2mm 0 0; max-width: 140mm; }
 
   /* score page */
   .subline { font-size: 8pt; color: ${TEAL}; margin: -4mm 0 0; }

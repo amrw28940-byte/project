@@ -1,3 +1,4 @@
+import { buildProfile } from "./profile";
 import type { AuditReport, CategoryScore, Issue, PageFacts, PageReport, SiteFacts, Snippet, Vitals } from "./types";
 import { assertPublicUrl, fetchPage, fetchText, normalizeUrl } from "./http";
 import { buildPageFacts } from "./facts";
@@ -75,7 +76,11 @@ export async function runAudit(input: string, options: AuditOptions = {}): Promi
   });
   pageFacts.push(...rest);
 
-  const [linkSample, heavyImages] = await Promise.all([checkLinks(homeFacts, home.finalUrl), probeImages(homeFacts)]);
+  const [linkSample, heavyImages, profile] = await Promise.all([
+    checkLinks(homeFacts, home.finalUrl),
+    probeImages(homeFacts),
+    buildProfile(home, pageFacts.map((page) => page.lang), finalUrl.hostname),
+  ]);
   const titles = pageFacts.map((page) => ({ url: page.finalUrl, title: page.title?.trim() ?? null }));
   const descriptions = pageFacts.map((page) => ({ url: page.finalUrl, description: page.metaDescription?.trim() ?? null }));
 
@@ -157,6 +162,7 @@ export async function runAudit(input: string, options: AuditOptions = {}): Promi
     siteIssues: siteLevelIssues,
     priorities: prioritiesOf(pages, siteLevelIssues),
     limits,
+    profile,
     headline: anyPageOk ? headlineOf(overall, counts) : "مقدرناش نفحص الموقع ده، والسبب مكتوب تحت.",
   };
 }

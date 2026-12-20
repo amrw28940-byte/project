@@ -4,6 +4,7 @@ import VisualSection from "./VisualSection";
 import PreviewSection from "./PreviewSection";
 import CodeSection from "./CodeSection";
 import PdfSection from "./PdfSection";
+import ProfileSection from "./ProfileSection";
 
 const CATEGORY_META: Record<"seo" | "speed" | "ai", { title: string; short: string; hint: string }> = {
   seo: { title: "السيو", short: "سيو", hint: "هل جوجل يفهم صفحتك ويظهرها للناس اللي بتدور عليها" },
@@ -152,6 +153,8 @@ export default function ReportView({ report }: { report: AuditReport }) {
           </div>
         )}
       </div>
+
+      <ProfileSection profile={report.profile} />
 
       <VisualSection report={report} />
 

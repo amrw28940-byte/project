@@ -1,7 +1,7 @@
 import chromium from "@sparticuz/chromium";
 import puppeteer, { type Browser } from "puppeteer-core";
 
-export type Shot = { ok: true; buffer: Buffer } | { ok: false; reason: string };
+export type Shot = { ok: true; buffer: Buffer } | { ok: false; reason: string; detail?: string };
 
 let browserPromise: Promise<Browser> | null = null;
 
@@ -32,9 +32,11 @@ export async function renderShot(url: string, width: number, height: number): Pr
   let browser: Browser;
   try {
     browser = await getBrowser();
-  } catch {
+  } catch (error) {
     browserPromise = null;
-    return { ok: false, reason: "متصفح الرسم مش متاح على السيرفر دلوقتي." };
+    const detail = error instanceof Error ? error.message : String(error);
+    console.error("[audit-render] browser launch failed:", detail);
+    return { ok: false, reason: "متصفح الرسم مش متاح على السيرفر دلوقتي.", detail: detail.slice(0, 400) };
   }
 
   const page = await browser.newPage().catch(() => null);
@@ -55,7 +57,11 @@ export async function renderShot(url: string, width: number, height: number): Pr
   } catch (error) {
     const message = error instanceof Error ? error.message : "";
     const timedOut = /timeout|timed out/i.test(message);
-    return { ok: false, reason: timedOut ? "الصفحة ماردّتش في الوقت المسموح للرسم." : "الصفحة مش راضية تترسم في المتصفح." };
+    return {
+      ok: false,
+      reason: timedOut ? "الصفحة ماردّتش في الوقت المسموح للرسم." : "الصفحة مش راضية تترسم في المتصفح.",
+      detail: message.slice(0, 400),
+    };
   } finally {
     await page.close().catch(() => undefined);
   }

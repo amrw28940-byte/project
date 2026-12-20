@@ -68,7 +68,7 @@ export async function GET(request: NextRequest) {
 
   const shot = await renderShot(target.toString(), size.width, size.height);
   if (!shot.ok) {
-    return NextResponse.json({ error: shot.reason }, { status: 502 });
+    return NextResponse.json({ error: shot.reason, detail: shot.detail ?? null }, { status: 502 });
   }
 
   return new NextResponse(new Uint8Array(shot.buffer), {

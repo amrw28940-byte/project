@@ -14,7 +14,15 @@ async function getBrowser(): Promise<Browser> {
     const args = custom
       ? ["--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu"]
       : [...chromium.args, "--no-sandbox", "--disable-dev-shm-usage"];
-    browserPromise = puppeteer.launch({ args, executablePath, headless: true, protocolTimeout: 25_000 });
+    // The serverless build ships chrome-headless-shell, so it must be launched in
+    // "shell" mode; asking for plain headless starts the full-Chrome code path and
+    // the launch fails. A local CHROME_PATH is a real Chrome, which wants true.
+    browserPromise = puppeteer.launch({
+      args,
+      executablePath,
+      headless: custom ? true : chromium.headless,
+      protocolTimeout: 25_000,
+    });
   }
   return browserPromise;
 }

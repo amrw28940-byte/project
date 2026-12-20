@@ -140,6 +140,8 @@ export type AuditReport = {
   requestedUrl: string;
   siteUrl: string;
   host: string;
+  /** Locale prefix the audited home page actually served, e.g. "/ar". */
+  auditedPrefix: string | null;
   fetchedAt: string;
   durationMs: number;
   scores: { overall: number | null; seo: CategoryScore; speed: CategoryScore; ai: CategoryScore };
@@ -147,7 +149,7 @@ export type AuditReport = {
   pages: PageReport[];
   site: SiteFacts;
   siteIssues: Issue[];
-  priorities: { title: string; detail: string; fix?: string; category: Category }[];
+  priorities: { title: string; detail: string; fix?: string; category: Category; scope: string }[];
   limits: string[];
   headline: string;
 };

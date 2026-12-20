@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { runAudit } from "@/lib/audit/audit";
+import { LOCALES } from "@/i18n/routing";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -40,14 +41,15 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const body = (await request.json().catch(() => null)) as { url?: unknown } | null;
+  const body = (await request.json().catch(() => null)) as { url?: unknown; locale?: unknown } | null;
   const raw = typeof body?.url === "string" ? body.url.trim() : "";
   if (!raw || raw.length > 300) {
     return NextResponse.json({ error: "اكتب رابط موقع صحيح، زي example.com" }, { status: 400 });
   }
+  const locale = typeof body?.locale === "string" && (LOCALES as readonly string[]).includes(body.locale) ? body.locale : undefined;
 
   try {
-    const report = await runAudit(raw);
+    const report = await runAudit(raw, { preferredLocale: locale });
     return NextResponse.json(report, { headers: { "cache-control": "no-store" } });
   } catch (error) {
     const message = error instanceof Error ? error.message : "حصلت مشكلة في الفحص.";

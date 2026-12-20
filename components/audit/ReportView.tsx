@@ -130,6 +130,7 @@ export default function ReportView({ report }: { report: AuditReport }) {
             <div className="text-xs font-semibold text-brand-300">تقرير فحص</div>
             <h2 className="mt-1 truncate text-2xl font-bold text-white" dir="ltr">
               {report.host}
+              {report.auditedPrefix ?? ""}
             </h2>
             <p className={`mt-2 text-lg font-semibold leading-relaxed ${t.text}`}>{report.headline}</p>
             <p className="mt-2 text-xs text-night-200">
@@ -161,6 +162,7 @@ export default function ReportView({ report }: { report: AuditReport }) {
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="text-sm font-semibold text-white">{item.title}</span>
                     <span className="rounded-full border border-white/10 px-2 py-0.5 text-[11px] text-night-200">{CATEGORY_META[item.category].short}</span>
+                    <span className="rounded-full border border-brand-400/25 bg-brand-400/10 px-2 py-0.5 text-[11px] text-brand-200">{item.scope}</span>
                   </div>
                   <p className="mt-1 text-[13px] leading-relaxed text-night-100">{item.detail}</p>
                   {item.fix ? <p className="mt-1 text-[13px] leading-relaxed text-night-200">إزاي تصلحه: {item.fix}</p> : null}

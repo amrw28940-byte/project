@@ -68,7 +68,7 @@ export default async function AuditPage({ params }: PageProps<"/[locale]/audit">
   return (
     <>
       <JsonLd data={jsonLd} />
-      <AuditTool contactHref={localizedPath(locale as Locale, "/contact")} />
+      <AuditTool locale={locale} contactHref={localizedPath(locale as Locale, "/contact")} />
     </>
   );
 }

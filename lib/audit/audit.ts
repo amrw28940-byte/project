@@ -2,7 +2,7 @@ import type { AuditReport, CategoryScore, Issue, PageFacts, PageReport, SiteFact
 import { assertPublicUrl, fetchPage, fetchText, normalizeUrl } from "./http";
 import { buildPageFacts } from "./facts";
 import { isAssetHref } from "./html";
-import { n, pageIssues, pl, siteIssues } from "./checks";
+import { n, pageIssues, pl, secs, siteIssues } from "./checks";
 
 const AI_BOTS = [
   "gptbot", "oai-searchbot", "chatgpt-user", "claudeBot".toLowerCase(), "claude-web", "anthropic-ai",
@@ -13,7 +13,7 @@ const AI_BOTS = [
 const PAGE_LIMIT = 6;
 const LINK_SAMPLE = 6;
 
-export type AuditOptions = { maxPages?: number; timeoutMs?: number };
+export type AuditOptions = { maxPages?: number; timeoutMs?: number; preferredLocale?: string };
 
 export async function runAudit(input: string, options: AuditOptions = {}): Promise<AuditReport> {
   const started = Date.now();
@@ -24,10 +24,18 @@ export async function runAudit(input: string, options: AuditOptions = {}): Promi
   const guard = await assertPublicUrl(url);
   if (guard) throw new Error(guard);
 
-  const home = await fetchPage(url, { timeoutMs: options.timeoutMs ?? 12_000 });
+  let home = await fetchPage(url, { timeoutMs: options.timeoutMs ?? 12_000 });
   if (!home.ok && !home.body) {
     const reason = home.error ?? `السيرفر رد بكود ${home.status ?? "غير معروف"}`;
     throw new Error(`${reason} اتأكد إن الموقع فاتح للزوار وإن الرابط صح.`);
+  }
+
+  // A bare domain often redirects by country or browser language, which can land on a
+  // different language than the visitor is reading. When the visitor asked for a bare
+  // domain and the site serves their language at a path, audit that version instead.
+  if (options.preferredLocale) {
+    const switched = await matchPreferredLocale(home, url, options.preferredLocale, options.timeoutMs ?? 12_000);
+    if (switched) home = switched;
   }
 
   const finalUrl = new URL(home.finalUrl);
@@ -113,6 +121,7 @@ export async function runAudit(input: string, options: AuditOptions = {}): Promi
     requestedUrl: url.toString(),
     siteUrl: home.finalUrl,
     host: siteHost,
+    auditedPrefix: localePrefixOf(home.finalUrl),
     fetchedAt: new Date().toISOString(),
     durationMs: Date.now() - started,
     scores: { overall, seo, speed, ai },
@@ -120,7 +129,7 @@ export async function runAudit(input: string, options: AuditOptions = {}): Promi
     pages,
     site,
     siteIssues: siteLevelIssues,
-    priorities: prioritiesOf(allIssues),
+    priorities: prioritiesOf(pages, siteLevelIssues),
     limits,
     headline: anyPageOk ? headlineOf(overall, counts) : "مقدرناش نفحص الموقع ده، والسبب مكتوب تحت.",
   };
@@ -376,18 +385,91 @@ function weightedOverall(scores: { seo: CategoryScore; speed: CategoryScore; ai:
   return Math.round(parts.reduce((sum, part) => sum + part.score * part.weight, 0) / total);
 }
 
-function prioritiesOf(issues: Issue[]): AuditReport["priorities"] {
-  const seen = new Set<string>();
-  return issues
-    .filter((issue) => issue.status === "fail" || issue.status === "warn")
-    .sort((a, b) => (b.status === "fail" ? b.weight : b.weight * 0.5) - (a.status === "fail" ? a.weight : a.weight * 0.5))
-    .filter((issue) => {
-      if (seen.has(issue.id)) return false;
-      seen.add(issue.id);
-      return true;
-    })
+function localePrefixOf(url: string): string | null {
+  try {
+    const match = /^\/([a-z]{2})(?:\/|$)/.exec(new URL(url).pathname);
+    return match ? `/${match[1]}` : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Follows the site's own language path when the root redirected somewhere else. */
+async function matchPreferredLocale(
+  home: Awaited<ReturnType<typeof fetchPage>>,
+  requested: URL,
+  preferredLocale: string,
+  timeoutMs: number
+): Promise<Awaited<ReturnType<typeof fetchPage>> | null> {
+  const requestedPath = requested.pathname.replace(/\/+$/, "");
+  if (requestedPath !== "") return null;
+  let finalUrl: URL;
+  try {
+    finalUrl = new URL(home.finalUrl);
+  } catch {
+    return null;
+  }
+  const current = localePrefixOf(home.finalUrl);
+  if (!current || current === `/${preferredLocale}`) return null;
+  const candidate = new URL(`/${preferredLocale}`, finalUrl.origin);
+  const result = await fetchPage(candidate, { timeoutMs });
+  return result.ok && result.body ? result : null;
+}
+
+function prioritiesOf(pages: PageReport[], siteLevel: Issue[]): AuditReport["priorities"] {
+  const grouped = new Map<string, { issue: Issue; pageLabels: string[]; siteWide: boolean }>();
+
+  for (const page of pages) {
+    for (const issue of page.issues) {
+      if (issue.status !== "fail" && issue.status !== "warn") continue;
+      const entry = grouped.get(issue.id) ?? { issue, pageLabels: [], siteWide: false };
+      if (issue.status === "fail" && entry.issue.status !== "fail") entry.issue = issue;
+      entry.pageLabels.push(page.label);
+      grouped.set(issue.id, entry);
+    }
+  }
+  for (const issue of siteLevel) {
+    if (issue.status !== "fail" && issue.status !== "warn") continue;
+    grouped.set(issue.id, { issue, pageLabels: [], siteWide: true });
+  }
+
+  const total = Math.max(pages.length, 1);
+  const ttfbValues = pages.map((page) => page.ttfbMs).filter((value): value is number => typeof value === "number");
+
+  const scored = [...grouped.values()].map(({ issue, pageLabels, siteWide }) => {
+    const base = issue.status === "fail" ? issue.weight : issue.weight * 0.5;
+    const single = pageLabels.length === 1;
+    // A problem on one page out of six is worth less than the same problem everywhere.
+    const score = siteWide ? base : single ? base * 0.7 : base * 1.15;
+    const scope = siteWide
+      ? "على الموقع كله"
+      : single
+        ? `في ${pageLabels[0]} بس`
+        : `في ${pageLabels.length} من ${total} صفحات`;
+
+    let detail = issue.detail;
+    if (issue.id === "speed.ttfb" && single && ttfbValues.length > 1) {
+      const others = ttfbValues.filter((value) => value !== Math.max(...ttfbValues));
+      if (others.length) {
+        const min = Math.min(...others);
+        const max = Math.max(...others);
+        detail += ` باقي الصفحات ردّت في ${secs(min)}${min === max ? "" : ` لـ ${secs(max)}`}، يعني البطء في الصفحة دي لوحدها.`;
+      }
+    }
+
+    return { issue, score, scope, detail };
+  });
+
+  return scored
+    .sort((a, b) => b.score - a.score)
     .slice(0, 6)
-    .map((issue) => ({ title: issue.title, detail: issue.detail, fix: issue.fix, category: issue.category }));
+    .map(({ issue, scope, detail }) => ({
+      title: issue.title,
+      detail,
+      fix: issue.fix,
+      category: issue.category,
+      scope,
+    }));
 }
 
 function headlineOf(overall: number | null, counts: AuditReport["counts"]): string {

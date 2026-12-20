@@ -26,7 +26,15 @@ const STEPS = [
   "بنفحص أهم الصفحات وبنرتّب التقرير",
 ];
 
-export default function AuditTool({ initialReport = null, contactHref = "/contact" }: { initialReport?: AuditReport | null; contactHref?: string }) {
+export default function AuditTool({
+  initialReport = null,
+  contactHref = "/contact",
+  locale = "ar",
+}: {
+  initialReport?: AuditReport | null;
+  contactHref?: string;
+  locale?: string;
+}) {
   const [url, setUrl] = useState("");
   const [report, setReport] = useState<AuditReport | null>(initialReport);
   const [error, setError] = useState<string | null>(null);
@@ -49,7 +57,7 @@ export default function AuditTool({ initialReport = null, contactHref = "/contac
       const response = await fetch("/api/audit", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ url: clean }),
+        body: JSON.stringify({ url: clean, locale }),
       });
       const data: unknown = await response.json();
       const failure = data as { error?: string };
@@ -64,7 +72,7 @@ export default function AuditTool({ initialReport = null, contactHref = "/contac
       clearInterval(timer);
       setLoading(false);
     }
-  }, []);
+  }, [locale]);
 
   // Lets a link like /ar/audit?url=example.com open straight on the report.
   useEffect(() => {

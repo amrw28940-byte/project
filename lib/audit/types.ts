@@ -136,6 +136,37 @@ export type SiteFacts = {
   hreflang: { lang: string; href: string }[];
 };
 
+export type PageMeta = {
+  url: string;
+  title: string | null;
+  description: string | null;
+  canonical: string | null;
+  ogTitle: string | null;
+  ogDescription: string | null;
+  ogImage: string | null;
+  twitterCard: string | null;
+  lang: string | null;
+  dir: string | null;
+  urlHasNonAscii: boolean;
+  arabicRatio: number;
+  imagesWithoutAlt: number;
+  imagesNotModern: number;
+  fontFiles: number;
+};
+
+export type Vitals = {
+  status: "ok" | "no_field_data" | "not_configured" | "error";
+  field: null | {
+    lcpMs: number | null;
+    inpMs: number | null;
+    cls: number | null;
+    period: { start: string | null; end: string | null };
+    formFactor: "PHONE";
+  };
+  lab: null | { performance: number; lcpMs: number; tbtMs: number; cls: number; fcpMs: number };
+  reason: string | null;
+};
+
 export type AuditReport = {
   requestedUrl: string;
   siteUrl: string;
@@ -148,6 +179,8 @@ export type AuditReport = {
   counts: { fail: number; warn: number; pass: number; skip: number };
   pages: PageReport[];
   site: SiteFacts;
+  vitals: Vitals;
+  meta: PageMeta;
   siteIssues: Issue[];
   priorities: { title: string; detail: string; fix?: string; category: Category; scope: string }[];
   limits: string[];

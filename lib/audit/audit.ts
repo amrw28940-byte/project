@@ -1,6 +1,7 @@
-import type { AuditReport, CategoryScore, Issue, PageFacts, PageReport, SiteFacts } from "./types";
+import type { AuditReport, CategoryScore, Issue, PageFacts, PageReport, SiteFacts, Vitals } from "./types";
 import { assertPublicUrl, fetchPage, fetchText, normalizeUrl } from "./http";
 import { buildPageFacts } from "./facts";
+import { loadVitals } from "./vitals";
 import { isAssetHref } from "./html";
 import { n, pageIssues, pl, secs, siteIssues } from "./checks";
 
@@ -43,6 +44,7 @@ export async function runAudit(input: string, options: AuditOptions = {}): Promi
   const siteHost = finalUrl.hostname.replace(/^www\./, "");
 
   const homeFacts = buildPageFacts(url.toString(), home);
+  const vitalsPromise = loadVitals(origin, home.finalUrl);
 
   const [robots, llms] = await Promise.all([loadRobots(origin), loadLlms(origin)]);
   const sitemap = await loadSitemap(origin, robots.sitemapLines);
@@ -114,7 +116,8 @@ export async function runAudit(input: string, options: AuditOptions = {}): Promi
     skip: allIssues.filter((i) => i.status === "skip").length,
   };
 
-  const limits = buildLimits(pages, site, pageFacts);
+  const vitals = await vitalsPromise;
+  const limits = buildLimits(pages, site, pageFacts, vitals);
   if (!anyPageOk) limits.unshift(blockedNote(pages[0]));
 
   return {
@@ -128,6 +131,24 @@ export async function runAudit(input: string, options: AuditOptions = {}): Promi
     counts,
     pages,
     site,
+    vitals,
+    meta: {
+      url: home.finalUrl,
+      title: homeFacts.title,
+      description: homeFacts.metaDescription,
+      canonical: homeFacts.canonical,
+      ogTitle: homeFacts.og["og:title"] ?? null,
+      ogDescription: homeFacts.og["og:description"] ?? null,
+      ogImage: homeFacts.og["og:image"] ?? null,
+      twitterCard: homeFacts.og["twitter:card"] ?? null,
+      lang: homeFacts.lang,
+      dir: (/<html\b[^>]*\bdir\s*=\s*["']([^"']+)/i.exec(home.body ?? "")?.[1] ?? null),
+      urlHasNonAscii: /[^\x00-\x7F]/.test(home.finalUrl),
+      arabicRatio: homeFacts.arabicRatio,
+      imagesWithoutAlt: homeFacts.imagesMissingAlt,
+      imagesNotModern: Math.max(homeFacts.images - homeFacts.modernImages, 0),
+      fontFiles: homeFacts.fontFiles,
+    },
     siteIssues: siteLevelIssues,
     priorities: prioritiesOf(pages, siteLevelIssues),
     limits,
@@ -482,10 +503,12 @@ function headlineOf(overall: number | null, counts: AuditReport["counts"]): stri
   return `الموقع بيخسر كتير (${n(overall)} من 100). فيه ${problems} أساسية لازم تتظبط الأول.`;
 }
 
-function buildLimits(pages: PageReport[], site: SiteFacts, facts: PageFacts[]): string[] {
+function buildLimits(pages: PageReport[], site: SiteFacts, facts: PageFacts[], vitals: Vitals): string[] {
   const limits = [
     "الفحص بيقرا الصفحة من غير ما ينفّذ جافاسكريبت، وده نفس اللي بيشوفه معظم زواحف الذكاء الاصطناعي. لو المحتوى بيظهر بعد التحميل، بنقول كده في التقرير.",
-    "قياسات السرعة من عند سيرفر الفحص، مش من جهاز زائر حقيقي. مفيش عندنا بيانات Core Web Vitals من مستخدمين فعليين.",
+    vitals.status === "ok"
+      ? "قياسات السرعة اللي تحت من سيرفر الفحص، و Core Web Vitals من بيانات مستخدمين حقيقيين في Chrome UX Report للهواتف."
+      : "قياسات السرعة من عند سيرفر الفحص، مش من جهاز زائر حقيقي. مفيش عندنا بيانات Core Web Vitals من مستخدمين فعليين.",
     "بنفحص الصفحة الرئيسية وخمس صفحات مهمة بس، مش الموقع كله.",
   ];
   const blocked = pages.filter((page) => !page.ok);

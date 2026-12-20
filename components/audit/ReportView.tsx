@@ -1,4 +1,6 @@
 import type { AuditReport, CategoryScore, Issue } from "@/lib/audit/types";
+import VitalsSection from "./VitalsSection";
+import PreviewSection from "./PreviewSection";
 
 const CATEGORY_META: Record<"seo" | "speed" | "ai", { title: string; short: string; hint: string }> = {
   seo: { title: "السيو", short: "سيو", hint: "هل جوجل يفهم صفحتك ويظهرها للناس اللي بتدور عليها" },
@@ -172,6 +174,10 @@ export default function ReportView({ report }: { report: AuditReport }) {
           </ol>
         </div>
       ) : null}
+
+      <VitalsSection report={report} />
+
+      <PreviewSection report={report} />
 
       <div className="space-y-5">
         <h3 className="text-xl font-bold text-white">الصفحات اللي فحصناها</h3>

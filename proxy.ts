@@ -18,6 +18,15 @@ export default function proxy(request: NextRequest) {
     return NextResponse.redirect(url, 308);
   }
 
+  // The audit tool exists in Arabic only. A guessed /en/audit (or any other locale)
+  // goes to the one real URL instead of a 404.
+  const auditMatch = /^\/([a-z]{2})\/audit\/?$/.exec(pathname);
+  if (auditMatch && auditMatch[1] !== "ar" && (routing.locales as readonly string[]).includes(auditMatch[1])) {
+    const url = request.nextUrl.clone();
+    url.pathname = "/ar/audit";
+    return NextResponse.redirect(url, 301);
+  }
+
   if (pathname === "/") {
     const locale = resolveLocale({
       cookie: request.cookies.get(LOCALE_COOKIE)?.value,

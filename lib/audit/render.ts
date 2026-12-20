@@ -37,8 +37,48 @@ async function getBrowser(): Promise<Browser> {
   return browserPromise;
 }
 
+/** Renders an HTML document to a real PDF (selectable text), in memory. */
+export async function renderPdf(html: string): Promise<Buffer | null> {
+  let browser: Browser;
+  try {
+    browser = await getBrowser();
+  } catch (error) {
+    browserPromise = null;
+    const detail = error instanceof Error ? error.message : String(error);
+    console.error("[audit-render] browser launch failed:", detail);
+    return null;
+  }
+  const page = await browser.newPage().catch(() => null);
+  if (!page) return null;
+  try {
+    await page.setContent(html, { waitUntil: "networkidle0", timeout: 20_000 });
+    // Wait for the Arabic webfont so the PDF is not laid out in a fallback face.
+    await page.evaluate(() => document.fonts?.ready).catch(() => undefined);
+    const buffer = await page.pdf({
+      format: "A4",
+      printBackground: true,
+      preferCSSPageSize: true,
+      displayHeaderFooter: false,
+      // Tagged output where the bundled Chromium supports it; older builds ignore it.
+      tagged: true,
+    } as Parameters<typeof page.pdf>[0]);
+    return Buffer.from(buffer);
+  } catch (error) {
+    const detail = error instanceof Error ? error.message : String(error);
+    console.error("[audit-render] pdf render failed:", detail);
+    return null;
+  } finally {
+    await page.close().catch(() => undefined);
+  }
+}
+
 /** Renders the live page above the fold at one width. Never stores the image. */
-export async function renderShot(url: string, width: number, height: number): Promise<Shot> {
+export async function renderShot(
+  url: string,
+  width: number,
+  height: number,
+  format: "jpeg" | "png" = "jpeg"
+): Promise<Shot> {
   let browser: Browser;
   try {
     browser = await getBrowser();
@@ -58,8 +98,8 @@ export async function renderShot(url: string, width: number, height: number): Pr
     // Let fonts and the hero image settle; the page is already interactive by now.
     await new Promise((resolve) => setTimeout(resolve, 1200));
     const buffer = await page.screenshot({
-      type: "jpeg",
-      quality: 72,
+      type: format,
+      ...(format === "jpeg" ? { quality: 72 } : {}),
       clip: { x: 0, y: 0, width, height },
       captureBeyondViewport: false,
     });

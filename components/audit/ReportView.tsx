@@ -3,6 +3,7 @@ import VitalsSection from "./VitalsSection";
 import VisualSection from "./VisualSection";
 import PreviewSection from "./PreviewSection";
 import CodeSection from "./CodeSection";
+import PdfSection from "./PdfSection";
 
 const CATEGORY_META: Record<"seo" | "speed" | "ai", { title: string; short: string; hint: string }> = {
   seo: { title: "السيو", short: "سيو", hint: "هل جوجل يفهم صفحتك ويظهرها للناس اللي بتدور عليها" },
@@ -242,6 +243,8 @@ export default function ReportView({ report }: { report: AuditReport }) {
       </div>
 
       <CodeSection report={report} />
+
+      <PdfSection report={report} />
 
       <div className="rounded-[2rem] border border-white/10 bg-night-900/60 p-6 sm:p-8">
         <h3 className="text-xl font-bold text-white">فحص الموقع ككل</h3>

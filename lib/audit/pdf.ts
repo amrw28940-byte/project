@@ -356,7 +356,7 @@ export function buildReportHtml(
   return `<!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <title>تدقيق موقع ${esc(domain)}</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700&family=Noto+Kufi+Arabic:wght@900&family=Noto+Sans+Display:wght@600;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700&family=Noto+Kufi+Arabic:wght@700;900&family=Noto+Sans+Display:wght@600;900&display=swap" rel="stylesheet">
 <style>
   @page { size: A4; margin: 0; }
   * { box-sizing: border-box; }
@@ -374,8 +374,8 @@ export function buildReportHtml(
   .teal { color: ${TEAL}; }
   .caption { font-size: 7.5pt; line-height: 11pt; color: ${TEAL}; }
   .label { font-family: "Noto Sans Arabic", sans-serif; font-weight: 700; font-size: 7.5pt; color: ${TEAL}; }
-  .value { font-family: "Noto Sans Display", sans-serif; font-weight: 600; font-size: 9.5pt; font-variant-numeric: tabular-nums; text-align: right; }
-  .value.small { font-family: "Noto Sans Arabic", font-size: 8pt; font-weight: 400; line-height: 11pt; max-width: 110mm; }
+  .value { font-family: "Noto Sans Display", "Noto Sans Arabic", sans-serif; font-weight: 600; font-size: 9.5pt; font-variant-numeric: tabular-nums; text-align: right; }
+  .value.small { font-family: "Noto Sans Arabic", sans-serif; font-size: 8pt; font-weight: 400; line-height: 11pt; max-width: 110mm; }
   .value .of { font-size: 7.5pt; color: ${TEAL}; }
 
   /* page furniture */

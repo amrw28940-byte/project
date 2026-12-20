@@ -7,6 +7,7 @@ import { hasLocale } from "next-intl";
 import { routing, type Locale } from "@/i18n/routing";
 import { i18nAlternates, localizedPath } from "@/i18n/seo";
 import JsonLd from "@/components/JsonLd";
+import AuditBanner from "@/components/AuditBanner";
 import FloatingSocials from "@/components/FloatingSocials";
 import Hero from "@/components/home/Hero";
 import ClientStrip from "@/components/home/ClientStrip";
@@ -76,7 +77,10 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   return (
     <div className="bg-night-950">
       <JsonLd data={homeJsonLd} />
-      <Hero />
+      <div className="relative">
+        <AuditBanner locale={locale} />
+        <Hero />
+      </div>
       <ClientStrip />
       <Services />
       <Work />

@@ -7,6 +7,16 @@ let browserPromise: Promise<Browser> | null = null;
 
 async function getBrowser(): Promise<Browser> {
   if (!browserPromise) {
+    // The serverless Chromium build only unpacks the shared libraries it needs
+    // (libnss3 and friends) when it believes it is running on Lambda, and Vercel does
+    // not set the variables it looks for. Without this the launch dies with
+    // "libnss3.so: cannot open shared object file". Tell it where it is, and point the
+    // loader at the folder it will unpack into.
+    if (!process.env.AWS_LAMBDA_JS_RUNTIME && !process.env.AWS_EXECUTION_ENV) {
+      process.env.AWS_LAMBDA_JS_RUNTIME = "nodejs22.x";
+      process.env.LD_LIBRARY_PATH ??= "/tmp/al2023/lib";
+      process.env.FONTCONFIG_PATH ??= "/tmp/fonts";
+    }
     // Local runs point CHROME_PATH at an installed Chrome, whose flags differ from the
     // serverless build; in production the bundled binary supplies its own args.
     const custom = process.env.CHROME_PATH?.trim();

@@ -1,4 +1,5 @@
 import type { AuditReport, Issue } from "./types";
+import type { GscData } from "./gsc";
 
 export type Brand = { name: string | null; notes: string | null; logoDataUrl: string | null };
 
@@ -75,7 +76,8 @@ function chunk(blocks: Block[], capacity: number): Block[][] {
 export function buildReportHtml(
   report: AuditReport,
   brand: Brand,
-  shots: { phone: string | null; desktop: string | null }
+  shots: { phone: string | null; desktop: string | null },
+  gsc: GscData | null = null
 ): string {
   const domain = `${report.host}${report.auditedPrefix ?? ""}`;
   const score = report.scores.overall;
@@ -222,6 +224,68 @@ export function buildReportHtml(
       }`
     : null;
 
+  const gscRow = (label: string, value: string, evidence?: string): string =>
+    `<div class="prow compact">
+      <div class="pcell"><span class="label">${esc(label)}</span></div>
+      <div class="pbody">
+        <div class="pval">${esc(value)}</div>
+        ${evidence ? `<p class="pev">${esc(evidence.replace(/\.\s*$/, ""))}</p>` : ""}
+      </div>
+    </div>`;
+
+  const gscPage = !gsc
+    ? `<p>القسم ده بيقرا من حسابك إنت في Search Console: الصفحات دي بتظهر على أي كلمات، وفي أي ترتيب، وبتاخد كام ظهور وكام ضغطة. الأرقام بتيجي من جوجل نفسها، مش من تقديرات.</p>
+       <p>التقرير ده اتعمل من غير ربط، فمفيش أرقام ترتيب فيه.</p>
+       <div class="profilehow"><span class="label">إزاي تربط</span><p>١. من صفحة التقرير على amrsalm.com/ar/audit اضغط «اربط Search Console».<br>٢. اختار حساب جوجل اللي الموقع متأكد عليه في Search Console، ووافق على القراءة بس.<br>٣. ارجع للتقرير، هتلاقي الأرقام، وتقدر تنزّل نسخة PDF فيها الترتيب.</p></div>
+       <div class="profilehow"><span class="label">إيه اللي هيظهر لما تربط</span><p>أعلى الكلمات اللي موقعك بيظهر عليها وترتيبك في كل واحدة، وأهم الصفحات وترتيبها، وكلمات إنت قريب منها (بين 11 و20) وبتاخد ظهور من غير نقرات. ولو جوجل مفيش عندها بيانات للموقع، السطر بيقول كده صريح بدل ما يبان إن ترتيبك وحش.</p></div>
+       <p class="note" style="position:static;margin-top:8mm">الربط مجاني، وقراءة بس، والصلاحية بتفضل في متصفح صاحب الموقع مش عندنا.</p>`
+    : `<div class="profile">
+        ${
+          gsc.totals
+            ? gscRow("النقرات", String(gsc.totals.clicks), gsc.previous ? `الفترة اللي قبلها ${gsc.previous.clicks} نقرة و${gsc.previous.impressions} ظهور` : undefined) +
+              gscRow("الظهور", String(gsc.totals.impressions)) +
+              gscRow("متوسط الترتيب", String(Math.round(gsc.totals.position * 10) / 10))
+            : ""
+        }
+      </div>
+      ${
+        gsc.queries.length
+          ? `<h3 class="sub">أعلى الكلمات</h3>
+             <table class="gtable">
+               <thead><tr><th class="q">الكلمة</th><th class="n">الترتيب</th><th class="n">ظهور</th><th class="n">نقرات</th></tr></thead>
+               <tbody>${gsc.queries
+                 .slice(0, 8)
+                 .map(
+                   (row) =>
+                     `<tr><td class="q">${esc(row.query)}</td><td class="n">${row.position}</td><td class="n">${row.impressions}</td><td class="n">${row.clicks}</td></tr>`
+                 )
+                 .join("")}</tbody>
+             </table>`
+          : ""
+      }
+      ${
+        gsc.pages.length
+          ? `<h3 class="sub">أهم الصفحات</h3>
+             <table class="gtable">
+               <thead><tr><th class="q">الصفحة</th><th class="n">الترتيب</th><th class="n">ظهور</th><th class="n">نقرات</th></tr></thead>
+               <tbody>${gsc.pages
+                 .slice(0, 5)
+                 .map((row) => {
+                   let path = row.page;
+                   try {
+                     path = decodeURIComponent(new URL(row.page).pathname) || "/";
+                   } catch {
+                     path = row.page;
+                   }
+                   return `<tr><td class="q" dir="ltr">${esc(path)}</td><td class="n">${row.position}</td><td class="n">${row.impressions}</td><td class="n">${row.clicks}</td></tr>`;
+                 })
+                 .join("")}</tbody>
+             </table>`
+          : ""
+      }
+      ${gsc.note ? `<p class="note" style="position:static;margin-top:6mm">${esc(gsc.note)}</p>` : ""}
+      <p class="note" style="position:static;margin-top:6mm">المصدر: Search Console من حساب صاحب الموقع${gsc.property ? `، خاصية ${gsc.property}` : ""}${gsc.period ? `، من ${gsc.period.start} إلى ${gsc.period.end}` : ""}. قراءة بس، ومفيش تقديرات.</p>`;
+
   const findingsPages = chunk(findingBlocks, 203);
 
   let sectionNo = 0;
@@ -230,6 +294,7 @@ export function buildReportHtml(
   const profileNo = profile ? sec() : null;
   const methodNo = sec();
   const findingsNo = sec();
+  const gscNo = sec();
   const shotsNo = sec();
   const nextNo = sec();
 
@@ -248,6 +313,7 @@ export function buildReportHtml(
               .map((block) => block.html)
               .join("")}`,
     })),
+    { section: "الترتيب في جوجل", inner: `<h2 class="sect"><span class="secno">${gscNo}</span>الترتيب في جوجل</h2>${gscPage}` },
     { section: "الشكل على الشاشات", inner: `<h2 class="sect"><span class="secno">${shotsNo}</span>الشكل على الشاشات</h2>${shotsPage}` },
     {
       section: "الخطوات الجاية",
@@ -345,6 +411,13 @@ export function buildReportHtml(
   .pval { font-size: 12.5pt; line-height: 18pt; font-weight: 700; color: ${NAVY}; }
   .pval.unknown { color: ${TEAL}; }
   .pev { font-size: 8pt; line-height: 12pt; color: ${NAVY}; margin: 1.5mm 0 0; }
+  .gtable { width: 100%; border-collapse: collapse; font-size: 8.5pt; line-height: 12pt; }
+  .gtable th { font-family: "Noto Sans Arabic", sans-serif; font-weight: 700; font-size: 7pt; color: ${TEAL}; text-align: right; padding: 2mm 0; border-bottom: 0.75pt solid ${NAVY}; }
+  .gtable td { padding: 2.2mm 0; border-bottom: 0.4pt solid rgba(68,141,130,0.4); vertical-align: top; }
+  .gtable .n { font-family: "Noto Sans Display", sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; text-align: left; width: 22mm; }
+  .gtable .q { padding-inline-end: 6mm; }
+  .prow.compact { padding: 3.5mm 0; }
+  .prow.compact .pval { font-size: 10pt; line-height: 14pt; }
   .profilehow { margin-top: 10mm; border-top: 0.4pt solid rgba(68,141,130,0.4); padding-top: 4mm; }
   .profilehow p { font-size: 8pt; line-height: 12pt; margin: 2mm 0 0; max-width: 140mm; }
 

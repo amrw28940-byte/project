@@ -3,6 +3,8 @@ import type { AuditReport } from "@/lib/audit/types";
 import { assertPublicUrl } from "@/lib/audit/http";
 import { buildReportHtml, type Brand } from "@/lib/audit/pdf";
 import { renderPdf, renderShot } from "@/lib/audit/render";
+import { GSC_COOKIE, accessToken, fetchGscData, openSession } from "@/lib/audit/gsc";
+import type { GscData } from "@/lib/audit/gsc";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -85,7 +87,29 @@ export async function POST(request: NextRequest) {
     desktop: desktopShot?.ok ? `data:image/png;base64,${desktopShot.buffer.toString("base64")}` : null,
   };
 
-  const pdf = await renderPdf(buildReportHtml(report, brand, shots));
+  // The visitor's own Search Console, when they connected one in this browser. The
+  // connection lives in their cookie, so this read adds no storage on our side.
+  let gsc: GscData | null = null;
+  const session = openSession(request.cookies.get(GSC_COOKIE)?.value);
+  if (session) {
+    try {
+      const token = await Promise.race([
+        accessToken(session.refreshToken),
+        new Promise<null>((resolve) => setTimeout(() => resolve(null), 4000)),
+      ]);
+      if (token) {
+        const result = await Promise.race([
+          fetchGscData(token, report.host),
+          new Promise<null>((resolve) => setTimeout(() => resolve(null), 6000)),
+        ]);
+        gsc = result?.data ?? null;
+      }
+    } catch {
+      gsc = null;
+    }
+  }
+
+  const pdf = await renderPdf(buildReportHtml(report, brand, shots, gsc));
   if (!pdf) {
     return NextResponse.json({ error: "مقدرناش نجهّز ملف PDF دلوقتي. جرّب تاني." }, { status: 502 });
   }

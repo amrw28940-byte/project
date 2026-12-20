@@ -75,7 +75,7 @@ export async function runAudit(input: string, options: AuditOptions = {}): Promi
   });
   pageFacts.push(...rest);
 
-  const linkSample = await checkLinks(homeFacts, home.finalUrl);
+  const [linkSample, heavyImages] = await Promise.all([checkLinks(homeFacts, home.finalUrl), probeImages(homeFacts)]);
   const titles = pageFacts.map((page) => ({ url: page.finalUrl, title: page.title?.trim() ?? null }));
   const descriptions = pageFacts.map((page) => ({ url: page.finalUrl, description: page.metaDescription?.trim() ?? null }));
 
@@ -88,6 +88,7 @@ export async function runAudit(input: string, options: AuditOptions = {}): Promi
       linksChecked: index === 0 ? linkSample.checked : 0,
       linkRedirects: index === 0 ? linkSample.redirects : [],
       canonicalStatus: index === 0 ? linkSample.canonicalStatus : null,
+      heavyImages: index === 0 ? heavyImages : [],
     });
     return {
       url: facts.requestedUrl,
@@ -526,6 +527,35 @@ function buildSnippets(home: PageFacts, site: SiteFacts, host: string): Snippet[
     ),
   });
 
+  if (home.phoneOnPage) {
+    snippets.push({
+      id: "localbusiness",
+      label: "بيانات النشاط المحلي (LocalBusiness) — املأ العنوان والرقم",
+      language: "json",
+      code: JSON.stringify(
+        {
+          "@context": "https://schema.org",
+          "@type": "LocalBusiness",
+          name: siteName,
+          url: origin,
+          image: logo,
+          telephone: "+20 1XX XXX XXXX",
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: "اسم الشارع والرقم",
+            addressLocality: "المدينة",
+            addressCountry: "EG",
+          },
+          openingHoursSpecification: [
+            { "@type": "OpeningHoursSpecification", dayOfWeek: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"], opens: "10:00", closes: "18:00" },
+          ],
+        },
+        null,
+        2
+      ),
+    });
+  }
+
   snippets.push({
     id: "faq",
     label: "الأسئلة الشائعة (FAQPage) — املأ الأسئلة",
@@ -600,6 +630,29 @@ function buildSnippets(home: PageFacts, site: SiteFacts, host: string): Snippet[
   snippets.push({ id: "robots", label: "ملف robots.txt", language: "text", code: robots });
 
   return snippets;
+}
+
+/** HEADs a handful of images to find the ones that are genuinely heavy. */
+async function probeImages(facts: PageFacts): Promise<{ url: string; bytes: number }[]> {
+  const targets = [...new Set(facts.imageUrls)].slice(0, 8);
+  const heavy: { url: string; bytes: number }[] = [];
+  await mapLimit(targets, 4, async (target) => {
+    const guard = await assertPublicUrl(new URL(target));
+    if (guard) return null;
+    try {
+      const response = await fetch(target, {
+        method: "HEAD",
+        signal: AbortSignal.timeout(5_000),
+        headers: { "user-agent": "Mozilla/5.0 (compatible; AmrSalemAudit/1.0)" },
+      });
+      const size = Number(response.headers.get("content-length") ?? 0);
+      if (size > 250_000) heavy.push({ url: target, bytes: size });
+    } catch {
+      /* a missing image is already reported by the alt check */
+    }
+    return null;
+  });
+  return heavy.sort((a, b) => b.bytes - a.bytes).slice(0, 3);
 }
 
 function localePrefixOf(url: string): string | null {

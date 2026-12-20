@@ -38,6 +38,7 @@ type PageContext = {
   linksChecked: number;
   linkRedirects: { url: string; status: number }[];
   canonicalStatus: number | null;
+  heavyImages: { url: string; bytes: number }[];
 };
 
 export function pageIssues(facts: PageFacts, ctx: PageContext): Issue[] {
@@ -670,6 +671,21 @@ export function pageIssues(facts: PageFacts, ctx: PageContext): Issue[] {
     }
   }
 
+  if (ctx.heavyImages.length) {
+    const worst = ctx.heavyImages[0];
+    issues.push(
+      warn({
+        id: "speed.imageWeight",
+        category: "speed",
+        weight: 4,
+        title: `${pl(ctx.heavyImages.length, { one: "صورة واحدة تقيلة", two: "صورتين تقيلين", few: "صور تقيلة", many: "صورة تقيلة" })} على الصفحة`,
+        detail: ctx.heavyImages.map((image) => `${image.url.split("/").pop() || image.url} (${kb(image.bytes)})`).join("، ") + `. أكبر واحدة ${kb(worst.bytes)} وده بيتحمّل على موبايل قبل ما حد يشوف حاجة.`,
+        fix: "اضغط الصور وحدّد أبعادها على المقاس اللي بتظهر بيه، واستخدم WebP أو AVIF.",
+        source: "HEAD على الصور",
+      })
+    );
+  }
+
   if (facts.scripts.inlineBytes > 250_000) {
     issues.push(warn({ id: "speed.inlineScripts", category: "speed", weight: 3, title: `${kb(facts.scripts.inlineBytes)} جافاسكريبت جوّه الصفحة`, detail: "الكود المضمّن بيكبّر الصفحة وبيتحمّل مع كل زيارة.", fix: "انقل الأكواد الكبيرة لملفات منفصلة تتكاش.", source: "HTML <script>" }));
   }
@@ -734,6 +750,38 @@ export function pageIssues(facts: PageFacts, ctx: PageContext): Issue[] {
     issues.push(warn({ id: "ai.landmarks", category: "ai", weight: 3, title: "الصفحة مش محددة البنية", detail: "مفيش main ولا article، فالزاحف مش عارف فين المحتوى الأساسي وسط القوائم والإعلانات.", fix: "غلّف المحتوى الأساسي في <main> والمقالات في <article>.", source: "HTML" }));
   } else {
     issues.push(ok({ id: "ai.landmarks", category: "ai", weight: 3, title: "بنية الصفحة واضحة", detail: `${facts.hasMain ? "main " : ""}${facts.hasArticle ? "article " : ""}${facts.hasNav ? "nav" : ""}`.trim(), source: "HTML" }));
+  }
+
+  const nosniff = (facts.headers["x-content-type-options"] ?? "").toLowerCase().includes("nosniff");
+  const csp = facts.headers["content-security-policy"] ?? "";
+  if (!nosniff || !csp) {
+    const missing = [!nosniff ? "X-Content-Type-Options" : null, !csp ? "Content-Security-Policy" : null].filter(Boolean).join(" و ");
+    issues.push(
+      warn({
+        id: "speed.securityHeaders",
+        category: "speed",
+        weight: 2,
+        title: `هيدر أمان ناقص: ${missing}`,
+        detail: "الهيدرات دي بتمنع المتصفح من تنفيذ محتوى غريب لو حصل اختراق، ومش بتأثر على السرعة لكن بتأثر على ثقة المتصفح.",
+        fix: "ضيف X-Content-Type-Options: nosniff، و Content-Security-Policy مناسبة لموقعك.",
+        source: "هيدرات الرد",
+      })
+    );
+  }
+
+  const hasLocalBusiness = facts.jsonLd.some((block) => block.types.includes("LocalBusiness"));
+  if (facts.phoneOnPage && !hasLocalBusiness) {
+    issues.push(
+      warn({
+        id: "ai.localBusiness",
+        category: "ai",
+        weight: 4,
+        title: "في رقم تواصل من غير بيانات LocalBusiness",
+        detail: "الصفحة فيها رقم تليفون، بس مفيش LocalBusiness في البيانات المنظمة، فجوجل والمساعدات مش عارفين المكان والعنوان والساعات.",
+        fix: "ضيف LocalBusiness فيه name و address و telephone و openingHours، أو استخدم الكود الجاهز في آخر التقرير.",
+        source: "HTML / JSON-LD",
+      })
+    );
   }
 
   if (facts.phoneOnPage || facts.sameAsLinks.length > 0) {

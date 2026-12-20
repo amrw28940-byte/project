@@ -139,6 +139,17 @@ export function buildPageFacts(requestedUrl: string, result: FetchResult): PageF
     headingOutline: headingList,
     jsonLd,
     images: imgList.length,
+    imageUrls: imgList
+      .map((img) => img.src || (img.srcset ? img.srcset.split(",")[0]?.trim().split(" ")[0] : "") || "")
+      .filter(Boolean)
+      .map((src) => {
+        try {
+          return new URL(src, finalUrl).toString();
+        } catch {
+          return "";
+        }
+      })
+      .filter((src) => src.startsWith("http")),
     imagesMissingAlt: imgList.filter((img) => !("alt" in img)).length,
     imagesNoDimensions: imgList.filter((img) => !(img.width && img.height)).length,
     imagesLazy: imgList.filter((img) => (img.loading ?? "").toLowerCase() === "lazy").length,

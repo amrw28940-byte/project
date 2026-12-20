@@ -47,6 +47,7 @@ export type PageFacts = {
   jsonLd: { ok: boolean; types: string[]; raw: string }[];
   images: number;
   imagesMissingAlt: number;
+  imageUrls: string[];
   imagesNoDimensions: number;
   imagesLazy: number;
   modernImages: number;

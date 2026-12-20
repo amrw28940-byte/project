@@ -1,0 +1,54 @@
+import chromium from "@sparticuz/chromium";
+import puppeteer, { type Browser } from "puppeteer-core";
+
+export type Shot = { ok: true; buffer: Buffer } | { ok: false; reason: string };
+
+let browserPromise: Promise<Browser> | null = null;
+
+async function getBrowser(): Promise<Browser> {
+  if (!browserPromise) {
+    // Local runs point CHROME_PATH at an installed Chrome, whose flags differ from the
+    // serverless build; in production the bundled binary supplies its own args.
+    const custom = process.env.CHROME_PATH?.trim();
+    const executablePath = custom || (await chromium.executablePath());
+    const args = custom
+      ? ["--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu"]
+      : [...chromium.args, "--no-sandbox", "--disable-dev-shm-usage"];
+    browserPromise = puppeteer.launch({ args, executablePath, headless: true, protocolTimeout: 25_000 });
+  }
+  return browserPromise;
+}
+
+/** Renders the live page above the fold at one width. Never stores the image. */
+export async function renderShot(url: string, width: number, height: number): Promise<Shot> {
+  let browser: Browser;
+  try {
+    browser = await getBrowser();
+  } catch {
+    browserPromise = null;
+    return { ok: false, reason: "متصفح الرسم مش متاح على السيرفر دلوقتي." };
+  }
+
+  const page = await browser.newPage().catch(() => null);
+  if (!page) return { ok: false, reason: "مقدرناش نفتح صفحة جديدة في المتصفح." };
+
+  try {
+    await page.setViewport({ width, height, deviceScaleFactor: 1, isMobile: width < 500, hasTouch: width < 500 });
+    await page.goto(url, { waitUntil: "domcontentloaded", timeout: 12_000 });
+    // Let fonts and the hero image settle; the page is already interactive by now.
+    await new Promise((resolve) => setTimeout(resolve, 1200));
+    const buffer = await page.screenshot({
+      type: "jpeg",
+      quality: 72,
+      clip: { x: 0, y: 0, width, height },
+      captureBeyondViewport: false,
+    });
+    return { ok: true, buffer: Buffer.from(buffer) };
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "";
+    const timedOut = /timeout|timed out/i.test(message);
+    return { ok: false, reason: timedOut ? "الصفحة ماردّتش في الوقت المسموح للرسم." : "الصفحة مش راضية تترسم في المتصفح." };
+  } finally {
+    await page.close().catch(() => undefined);
+  }
+}

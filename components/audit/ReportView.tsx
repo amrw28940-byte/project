@@ -1,5 +1,6 @@
 import type { AuditReport, CategoryScore, Issue } from "@/lib/audit/types";
 import VitalsSection from "./VitalsSection";
+import VisualSection from "./VisualSection";
 import PreviewSection from "./PreviewSection";
 import CodeSection from "./CodeSection";
 
@@ -150,6 +151,8 @@ export default function ReportView({ report }: { report: AuditReport }) {
           </div>
         )}
       </div>
+
+      <VisualSection report={report} />
 
       {report.scores.overall !== null && report.priorities.length ? (
         <div className="rounded-[2rem] border border-white/10 bg-night-900/60 p-6 sm:p-8">

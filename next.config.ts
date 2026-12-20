@@ -65,6 +65,10 @@ const nextConfig: NextConfig = {
 
   compress: true,
 
+  // The screenshot route launches a headless browser at runtime; these packages must
+  // stay outside the bundle so the serverless binary is found where it is extracted.
+  serverExternalPackages: ["@sparticuz/chromium", "puppeteer-core"],
+
   async redirects() {
     const redirects = [...LEGACY_REDIRECTS];
     if (process.env.VERCEL_ENV === "production") {

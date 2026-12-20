@@ -36,6 +36,8 @@ type PageContext = {
   auditedDescriptions: { url: string; description: string | null }[];
   brokenLinks: { url: string; status: number | null }[];
   linksChecked: number;
+  linkRedirects: { url: string; status: number }[];
+  canonicalStatus: number | null;
 };
 
 export function pageIssues(facts: PageFacts, ctx: PageContext): Issue[] {
@@ -534,6 +536,81 @@ export function pageIssues(facts: PageFacts, ctx: PageContext): Issue[] {
     }
   }
 
+  const looksArabic = facts.arabicRatio > 0.3;
+  if (looksArabic) {
+    issues.push(
+      facts.dir === "rtl"
+        ? ok({
+            id: "seo.dir",
+            category: "seo",
+            weight: 3,
+            title: "اتجاه الصفحة مضبوط للعربي",
+            detail: 'الصفحة معلنة dir="rtl".',
+            source: "HTML <html dir>",
+          })
+        : warn({
+            id: "seo.dir",
+            category: "seo",
+            weight: 3,
+            title: "الصفحة عربية من غير اتجاه معلن",
+            detail: facts.dir ? `الاتجاه المعلن "${facts.dir}" والنص عربي.` : "مفيش dir على وسم html، فالمتصفح ممكن يعرض النص من الشمال.",
+            fix: 'حط dir="rtl" على وسم html في الصفحات العربية.',
+            source: "HTML <html dir>",
+          })
+    );
+  }
+
+  if (/[^\x00-\x7F]/.test(facts.finalUrl)) {
+    issues.push(
+      warn({
+        id: "seo.arabicUrl",
+        category: "seo",
+        weight: 3,
+        title: "رابط الصفحة فيه حروف عربية",
+        detail: "المتصفح بيحوّل الحروف دي لرموز %، والرابط بيطول ويصعب مشاركته أو كتابته.",
+        fix: "استخدم كلمات إنجليزية قصيرة في الروابط (transliteration) وسيب العربي للعنوان والمحتوى.",
+        source: "رابط الصفحة",
+      })
+    );
+  }
+
+  if (ctx.linkRedirects.length) {
+    issues.push(
+      warn({
+        id: "seo.linkRedirects",
+        category: "seo",
+        weight: 3,
+        title: `${pl(ctx.linkRedirects.length, { one: "رابط داخلي واحد بيحوّل", two: "رابطين داخليين بيحوّلوا", few: "روابط داخلية بتحوّل", many: "رابط داخلي بيحوّل" })}`,
+        detail: ctx.linkRedirects.slice(0, 4).map((link) => `${link.url} (${link.status})`).join("، ") + ". كل تحويل بيضيّع جزء من قوة الرابط ووقت الزائر.",
+        fix: "خلّي الروابط الداخلية تشاور على العنوان النهائي مباشرة.",
+        source: `فحص ${n(ctx.linksChecked)} روابط`,
+      })
+    );
+  }
+
+  if (ctx.canonicalStatus !== null) {
+    issues.push(
+      ctx.canonicalStatus >= 200 && ctx.canonicalStatus < 300
+        ? ok({
+            id: "seo.canonicalStatus",
+            category: "seo",
+            weight: 4,
+            title: "الرابط الأساسي بيفتح فعلاً",
+            detail: `canonical رد بكود ${ctx.canonicalStatus}.`,
+            source: "canonical",
+          })
+        : fail({
+            id: "seo.canonicalStatus",
+            category: "seo",
+            weight: 4,
+            title: `الرابط الأساسي بيرد بكود ${ctx.canonicalStatus}`,
+            detail: "الصفحة بتقول لجوجل إن النسخة الأصلية على رابط مش شغال، وساعتها جوجل ممكن يتجاهل الإشارة كلها.",
+            fix: "خلّي canonical يشاور على رابط بيرد 200.",
+            source: "canonical",
+          })
+    );
+  }
+
   // ---- Speed ----
   if (facts.ttfbMs !== null) {
     const issue = { id: "speed.ttfb", category: "speed" as const, weight: 10, source: "قياس من سيرفر الفحص" };
@@ -673,7 +750,7 @@ function ogMeta(facts: PageFacts, key: string): string | null {
   return value ? value : null;
 }
 
-export function siteIssues(site: SiteFacts): Issue[] {
+export function siteIssues(site: SiteFacts, fonts: { faces: number; withoutDisplay: number; subsetted: number; files: number } | null = null): Issue[] {
   const issues: Issue[] = [];
   if (!site.https) {
     issues.push(fail({ id: "seo.https", category: "seo", weight: 12, title: "الموقع مش شغال على HTTPS", detail: "المتصفح بيحذّر الزائر إن الاتصال مش آمن، وجودل بيفضّل المواقع الآمنة.", fix: "شغّل شهادة SSL وحوّل كل http لـ https.", source: "رابط الموقع" }));
@@ -725,6 +802,38 @@ export function siteIssues(site: SiteFacts): Issue[] {
     issues.push(warn({ ...llmsIssue, title: "llms.txt موجود بس ناقص", detail: `الحجم ${kb(site.llmsTxt.bytes)}، ${site.llmsTxt.hasTitle ? "فيه عنوان" : "مفيش عنوان"}، و${n(site.llmsTxt.linkCount)} رابط.`, fix: "ابدأ بعنوان H1، سطر تعريف، وبعدين روابط الصفحات المهمة بوصف قصير لكل واحدة." }));
   } else {
     issues.push(ok({ ...llmsIssue, title: "ملف llms.txt موجود", detail: `${site.llmsTxt.url} فيه عنوان و${n(site.llmsTxt.linkCount)} رابط.` }));
+  }
+
+  if (fonts && fonts.faces > 0) {
+    const fontIssue = { id: "speed.fonts", category: "speed" as const, weight: 5, source: "ملفات CSS الموقع" };
+    if (fonts.withoutDisplay > 0) {
+      issues.push(
+        warn({
+          ...fontIssue,
+          title: `${pl(fonts.withoutDisplay, { one: "خط واحد من غير font-display", two: "خطين من غير font-display", few: "خطوط من غير font-display", many: "خط من غير font-display" })}`,
+          detail: `${pl(fonts.faces, { one: "خط واحد", two: "خطين", few: "خطوط", many: "خط" })} معرّفة في CSS، و${n(fonts.withoutDisplay)} منهم من غير font-display. المتصفح بيفضل يخفي النص لحد ما الخط يوصل، وده بيخلي الصفحة تبان فاضية لحظة.`,
+          fix: "حط font-display: swap أو optional على كل @font-face.",
+        })
+      );
+    } else {
+      issues.push(
+        ok({
+          ...fontIssue,
+          title: "الخطوط بتتحمّل من غير ما تخفي النص",
+          detail: `كل الخطوط (${n(fonts.faces)}) معرّفة font-display، فالنص بيظهر بخط النظام لحد ما خطك يوصل.`,
+        })
+      );
+    }
+    if (fonts.faces >= 2 && fonts.subsetted === 0) {
+      issues.push(
+        warn({
+          ...fontIssue,
+          title: "الخطوط من غير تقسيم unicode-range",
+          detail: "مفيش unicode-range في @font-face، يعني المتصفح بيحمّل نطاق الحروف كله حتى لو الصفحة عربية بس.",
+          fix: "استخدم خطوط مقسّمة بنطاقات (العربي وحده، اللاتيني وحده) عشان تحمّل أقل.",
+        })
+      );
+    }
   }
 
   if (site.hreflang.length >= 2) {

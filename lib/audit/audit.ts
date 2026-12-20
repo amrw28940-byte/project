@@ -1,4 +1,4 @@
-import type { AuditReport, CategoryScore, Issue, PageFacts, PageReport, SiteFacts, Vitals } from "./types";
+import type { AuditReport, CategoryScore, Issue, PageFacts, PageReport, SiteFacts, Snippet, Vitals } from "./types";
 import { assertPublicUrl, fetchPage, fetchText, normalizeUrl } from "./http";
 import { buildPageFacts } from "./facts";
 import { loadVitals } from "./vitals";
@@ -12,7 +12,7 @@ const AI_BOTS = [
 ];
 
 const PAGE_LIMIT = 6;
-const LINK_SAMPLE = 6;
+const LINK_SAMPLE = 24;
 
 export type AuditOptions = { maxPages?: number; timeoutMs?: number; preferredLocale?: string };
 
@@ -45,6 +45,7 @@ export async function runAudit(input: string, options: AuditOptions = {}): Promi
 
   const homeFacts = buildPageFacts(url.toString(), home);
   const vitalsPromise = loadVitals(origin, home.finalUrl);
+  const fontsPromise = analyzeFonts(homeFacts);
 
   const [robots, llms] = await Promise.all([loadRobots(origin), loadLlms(origin)]);
   const sitemap = await loadSitemap(origin, robots.sitemapLines);
@@ -85,6 +86,8 @@ export async function runAudit(input: string, options: AuditOptions = {}): Promi
       auditedDescriptions: descriptions,
       brokenLinks: index === 0 ? linkSample.broken : [],
       linksChecked: index === 0 ? linkSample.checked : 0,
+      linkRedirects: index === 0 ? linkSample.redirects : [],
+      canonicalStatus: index === 0 ? linkSample.canonicalStatus : null,
     });
     return {
       url: facts.requestedUrl,
@@ -101,7 +104,7 @@ export async function runAudit(input: string, options: AuditOptions = {}): Promi
   });
 
   const anyPageOk = pages.some((page) => page.ok);
-  const siteLevelIssues = siteIssues(site);
+  const siteLevelIssues = siteIssues(site, await fontsPromise);
   const allIssues = [...pages.flatMap((page) => page.issues), ...siteLevelIssues];
   const empty: CategoryScore = { score: null, pass: 0, warn: 0, fail: 0, skip: 0, checked: 0 };
   const seo = anyPageOk ? scoreOf(allIssues.filter((i) => i.category === "seo")) : empty;
@@ -132,6 +135,7 @@ export async function runAudit(input: string, options: AuditOptions = {}): Promi
     pages,
     site,
     vitals,
+    snippets: buildSnippets(homeFacts, site, siteHost),
     meta: {
       url: home.finalUrl,
       title: homeFacts.title,
@@ -345,7 +349,10 @@ function pageLabel(facts: PageFacts, index: number): string {
   }
 }
 
-async function checkLinks(home: PageFacts, homeUrl: string): Promise<{ checked: number; broken: { url: string; status: number | null }[] }> {
+async function checkLinks(
+  home: PageFacts,
+  homeUrl: string
+): Promise<{ checked: number; broken: { url: string; status: number | null }[]; redirects: { url: string; status: number }[]; canonicalStatus: number | null }> {
   const host = new URL(homeUrl).hostname.replace(/^www\./, "");
   const targets: string[] = [];
   for (const anchor of home.internalLinkList) {
@@ -357,17 +364,55 @@ async function checkLinks(home: PageFacts, homeUrl: string): Promise<{ checked: 
     }
     if (parsed.hostname.replace(/^www\./, "") !== host) continue;
     if (isAssetHref(parsed.pathname)) continue;
+    parsed.hash = "";
     const href = parsed.toString();
+    if (href === homeUrl) continue;
     if (!targets.includes(href)) targets.push(href);
     if (targets.length >= LINK_SAMPLE) break;
   }
+
   const broken: { url: string; status: number | null }[] = [];
-  await mapLimit(targets, 3, async (target) => {
-    const result = await fetchPage(new URL(target), { timeoutMs: 6_000 });
-    if (!result.ok) broken.push({ url: target, status: result.status });
+  const redirects: { url: string; status: number }[] = [];
+
+  await mapLimit(targets, 6, async (target) => {
+    const result = await probe(new URL(target));
+    if (result.status === null || result.status >= 400) broken.push({ url: target, status: result.status });
+    else if (result.status >= 300 && result.status < 400) redirects.push({ url: target, status: result.status });
     return null;
   });
-  return { checked: targets.length, broken };
+
+  let canonicalStatus: number | null = null;
+  if (home.canonical) {
+    try {
+      const result = await probe(new URL(home.canonical, homeUrl));
+      canonicalStatus = result.status;
+    } catch {
+      canonicalStatus = null;
+    }
+  }
+
+  return { checked: targets.length, broken, redirects, canonicalStatus };
+}
+
+/** HEAD first, then GET when the server does not answer HEAD properly. */
+async function probe(url: URL): Promise<{ status: number | null }> {
+  const guard = await assertPublicUrl(url);
+  if (guard) return { status: null };
+  for (const method of ["HEAD", "GET"] as const) {
+    try {
+      const response = await fetch(url, {
+        method,
+        redirect: "manual",
+        signal: AbortSignal.timeout(6_000),
+        headers: { "user-agent": "Mozilla/5.0 (compatible; AmrSalemAudit/1.0; +https://amrsalm.com/audit)" },
+      });
+      if (method === "HEAD" && (response.status === 405 || response.status === 501)) continue;
+      return { status: response.status };
+    } catch {
+      if (method === "GET") return { status: null };
+    }
+  }
+  return { status: null };
 }
 
 async function mapLimit<T, R>(items: T[], limit: number, worker: (item: T) => Promise<R>): Promise<R[]> {
@@ -404,6 +449,157 @@ function weightedOverall(scores: { seo: CategoryScore; speed: CategoryScore; ai:
   if (!parts.length) return null;
   const total = parts.reduce((sum, part) => sum + part.weight, 0);
   return Math.round(parts.reduce((sum, part) => sum + part.score * part.weight, 0) / total);
+}
+
+type FontFacts = { faces: number; withoutDisplay: number; subsetted: number; files: number };
+
+/** Reads the site's own stylesheets to see how the webfonts are declared. */
+async function analyzeFonts(facts: PageFacts): Promise<FontFacts | null> {
+  const host = new URL(facts.finalUrl).hostname.replace(/^www\./, "");
+  const hrefs = facts.stylesheetHrefs.filter((href) => {
+    try {
+      return new URL(href).hostname.replace(/^www\./, "") === host;
+    } catch {
+      return false;
+    }
+  });
+  if (!hrefs.length) return null;
+
+  let css = "";
+  for (const href of hrefs.slice(0, 2)) {
+    const result = await fetchText(new URL(href), 6_000);
+    if (result.ok) css += result.body;
+  }
+  if (!css.includes("@font-face")) return null;
+
+  const faces = css.match(/@font-face\s*{[^}]*}/gi) ?? [];
+  return {
+    faces: faces.length,
+    withoutDisplay: faces.filter((face) => !/font-display\s*:/i.test(face)).length,
+    subsetted: faces.filter((face) => /unicode-range\s*:/i.test(face)).length,
+    files: facts.fontFiles,
+  };
+}
+
+function buildSnippets(home: PageFacts, site: SiteFacts, host: string): Snippet[] {
+  const origin = site.origin;
+  const titleParts = (home.title ?? "").split(/[|·–—]/).map((part) => part.trim()).filter(Boolean);
+  const brandPart = titleParts.length > 1 ? titleParts[titleParts.length - 1] : "";
+  const siteName = home.og["og:site_name"] || (brandPart && brandPart.length <= 40 ? brandPart : host);
+  const logo = home.og["og:image"] || `${origin}/logo.png`;
+  const sameAs = home.sameAsLinks.slice(0, 5);
+  const snippets: Snippet[] = [];
+
+  const organization = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: siteName,
+    url: origin,
+    logo,
+    ...(sameAs.length ? { sameAs } : {}),
+  };
+  snippets.push({
+    id: "organization",
+    label: "بيانات المؤسسة (Organization) — عدّل الاسم واللوجو",
+    language: "json",
+    code: JSON.stringify(organization, null, 2),
+  });
+
+  const published = home.timeTags.map((tag) => tag.datetime).find(Boolean) ?? "2026-01-01";
+  snippets.push({
+    id: "article",
+    label: "بيانات المقال (Article) — لو الصفحة مقال",
+    language: "json",
+    code: JSON.stringify(
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        headline: home.title ?? "عنوان المقال",
+        datePublished: published,
+        dateModified: published,
+        author: { "@type": "Person", name: "اسم الكاتب", url: `${origin}/about` },
+        publisher: { "@type": "Organization", name: siteName, logo: { "@type": "ImageObject", url: logo } },
+        mainEntityOfPage: home.canonical ?? home.finalUrl,
+      },
+      null,
+      2
+    ),
+  });
+
+  snippets.push({
+    id: "faq",
+    label: "الأسئلة الشائعة (FAQPage) — املأ الأسئلة",
+    language: "json",
+    code: JSON.stringify(
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: [
+          {
+            "@type": "Question",
+            name: "السؤال الأول؟",
+            acceptedAnswer: { "@type": "Answer", text: "الجواب في سطرين." },
+          },
+          {
+            "@type": "Question",
+            name: "السؤال الثاني؟",
+            acceptedAnswer: { "@type": "Answer", text: "الجواب في سطرين." },
+          },
+        ],
+      },
+      null,
+      2
+    ),
+  });
+
+  const homePrefix = (localePrefixOf(home.finalUrl) ?? "").replace("/", "");
+  const seenPaths = new Set<string>();
+  const sameLocale: string[] = [];
+  const otherLocale: string[] = [];
+  for (const url of site.sitemap.urls ?? []) {
+    let parsed: URL;
+    try {
+      parsed = new URL(url);
+    } catch {
+      continue;
+    }
+    if (parsed.hostname.replace(/^www\./, "") !== host) continue;
+    const segments = parsed.pathname.split("/").filter(Boolean);
+    const locale = /^[a-z]{2}$/.test(segments[0] ?? "") ? segments[0] : "";
+    const path = (locale ? `/${segments.slice(1).join("/")}` : parsed.pathname).replace(/\/+$/, "") || "/";
+    if (path === "/") continue;
+    if (seenPaths.has(path)) continue;
+    seenPaths.add(path);
+    if (!locale || locale === homePrefix) sameLocale.push(url);
+    else if (!otherLocale.some((other) => other.startsWith(`${parsed.origin}/${locale}/`))) otherLocale.push(url);
+  }
+  const topPages = [...sameLocale, ...otherLocale].slice(0, 8);
+
+  const llms = [
+    `# ${siteName}`,
+    "",
+    `> ${home.metaDescription ?? "سطر واحد بيقول الموقع بيعمل إيه ولمين."}`,
+    "",
+    "## الصفحات المهمة",
+    ...(topPages.length ? topPages.map((url) => `- [${new URL(url).pathname}](${url})`) : ["- [الرئيسية](" + origin + ")"]),
+    "",
+    "## ملاحظات",
+    "- المصدر الرسمي للمحتوى هو الموقع نفسه.",
+  ].join("\n");
+  snippets.push({ id: "llms", label: "ملف llms.txt", language: "text", code: llms });
+
+  const robots = [
+    "User-agent: *",
+    "Allow: /",
+    "",
+    "# زواحف الذكاء الاصطناعي: اسمح لها لو عايز محتواك يظهر في إجاباتها",
+    ...["GPTBot", "OAI-SearchBot", "ClaudeBot", "PerplexityBot", "Google-Extended"].map((bot) => `User-agent: ${bot}\nAllow: /`),
+    "",
+    `Sitemap: ${site.sitemap.found ? site.sitemap.url : `${origin}/sitemap.xml`}`,
+  ].join("\n");
+  snippets.push({ id: "robots", label: "ملف robots.txt", language: "text", code: robots });
+
+  return snippets;
 }
 
 function localePrefixOf(url: string): string | null {

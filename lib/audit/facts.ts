@@ -79,7 +79,20 @@ export function buildPageFacts(requestedUrl: string, result: FetchResult): PageF
   }).length;
   const httpResources = (html.match(/<(?:img|script|link|iframe)\b[^>]*(?:src|href)\s*=\s*["']http:\/\/[^"']+/gi) ?? []).length;
   const fontFiles = links.filter((l) => /\.(?:woff2?|ttf|otf)(?:[?#]|$)/i.test(l.href)).length;
-  const lang = attrs(html.match(/<html\b[^>]*>/i)?.[0] ?? "").lang ?? null;
+  const htmlTag = attrs(html.match(/<html\b[^>]*>/i)?.[0] ?? "");
+  const lang = htmlTag.lang ?? null;
+  const dir = htmlTag.dir ?? null;
+  const stylesheetHrefs = links
+    .filter((link) => link.rel.includes("stylesheet") && link.href)
+    .map((link) => {
+      try {
+        return new URL(link.href, finalUrl).toString();
+      } catch {
+        return "";
+      }
+    })
+    .filter(Boolean)
+    .slice(0, 3);
   const wordCount = countWords(text);
   const hasFaqSchema = jsonLd.some((block) => block.types.includes("FAQPage"));
   const sameAs: string[] = [];
@@ -119,6 +132,8 @@ export function buildPageFacts(requestedUrl: string, result: FetchResult): PageF
     canonical: links.find((l) => l.rel === "canonical")?.href ?? null,
     robotsMeta: metaContent(html, "name", "robots") ?? result.headers["x-robots-tag"] ?? null,
     lang,
+    dir,
+    stylesheetHrefs,
     viewport: metaContent(html, "name", "viewport"),
     h1: headingList.filter((h) => h.level === 1).map((h) => h.text),
     headingOutline: headingList,

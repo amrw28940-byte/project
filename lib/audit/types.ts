@@ -39,6 +39,8 @@ export type PageFacts = {
   canonical: string | null;
   robotsMeta: string | null;
   lang: string | null;
+  dir: string | null;
+  stylesheetHrefs: string[];
   viewport: string | null;
   h1: string[];
   headingOutline: { level: number; text: string }[];
@@ -136,6 +138,8 @@ export type SiteFacts = {
   hreflang: { lang: string; href: string }[];
 };
 
+export type Snippet = { id: string; label: string; language: "json" | "text"; code: string };
+
 export type PageMeta = {
   url: string;
   title: string | null;
@@ -181,6 +185,7 @@ export type AuditReport = {
   site: SiteFacts;
   vitals: Vitals;
   meta: PageMeta;
+  snippets: Snippet[];
   siteIssues: Issue[];
   priorities: { title: string; detail: string; fix?: string; category: Category; scope: string }[];
   limits: string[];

@@ -38,6 +38,31 @@ function scoreBar(score: number | null): string {
   ).join("")}</div>`;
 }
 
+const NUM = new Intl.NumberFormat("en-US");
+
+const MONTHS_AR = [
+  "يناير",
+  "فبراير",
+  "مارس",
+  "أبريل",
+  "مايو",
+  "يونيو",
+  "يوليو",
+  "أغسطس",
+  "سبتمبر",
+  "أكتوبر",
+  "نوفمبر",
+  "ديسمبر",
+];
+
+/** 2026-11-19 becomes 19 نوفمبر 2026, so nobody has to guess day from month. */
+const dayAr = (iso: string | null | undefined): string => {
+  if (!iso) return "—";
+  const date = new Date(`${iso}T00:00:00Z`);
+  if (Number.isNaN(date.getTime())) return iso;
+  return `${date.getUTCDate()} ${MONTHS_AR[date.getUTCMonth()]} ${date.getUTCFullYear()}`;
+};
+
 const DATE_AR = (iso: string): string =>
   new Date(iso).toLocaleDateString("ar-EG-u-nu-latn", { day: "numeric", month: "long", year: "numeric" });
 
@@ -236,14 +261,14 @@ export function buildReportHtml(
   const gscPage = !gsc
     ? `<p>القسم ده بيقرا من حسابك إنت في Search Console: الصفحات دي بتظهر على أي كلمات، وفي أي ترتيب، وبتاخد كام ظهور وكام ضغطة. الأرقام بتيجي من جوجل نفسها، مش من تقديرات.</p>
        <p>التقرير ده اتعمل من غير ربط، فمفيش أرقام ترتيب فيه.</p>
-       <div class="profilehow"><span class="label">إزاي تربط</span><p>١. من صفحة التقرير على amrsalm.com/ar/audit اضغط «اربط Search Console».<br>٢. اختار حساب جوجل اللي الموقع متأكد عليه في Search Console، ووافق على القراءة بس.<br>٣. ارجع للتقرير، هتلاقي الأرقام، وتقدر تنزّل نسخة PDF فيها الترتيب.</p></div>
-       <div class="profilehow"><span class="label">إيه اللي هيظهر لما تربط</span><p>أعلى الكلمات اللي موقعك بيظهر عليها وترتيبك في كل واحدة، وأهم الصفحات وترتيبها، وكلمات إنت قريب منها (بين 11 و20) وبتاخد ظهور من غير نقرات. ولو جوجل مفيش عندها بيانات للموقع، السطر بيقول كده صريح بدل ما يبان إن ترتيبك وحش.</p></div>
-       <p class="note" style="position:static;margin-top:8mm">الربط مجاني، وقراءة بس، والصلاحية بتفضل في متصفح صاحب الموقع مش عندنا.</p>`
+       <div class="profilehow"><span class="label">إزاي تربط</span><p>١. من صفحة التقرير على amrsalm.com/ar/audit اضغط «اربط Search Console».<br>٢. اختار حساب جوجل اللي الموقع متوثّق عليه في Search Console، ووافق على القراءة فقط.<br>٣. ارجع للتقرير، هتلاقي الأرقام، وتقدر تنزّل نسخة PDF فيها الترتيب.</p></div>
+       <div class="profilehow"><span class="label">إيه اللي هيظهر لما تربط</span><p>أعلى الكلمات اللي موقعك بيظهر عليها وترتيبك في كل واحدة، وأهم الصفحات وترتيبها، وكلمات ترتيبك فيها بين 11 و20 وبتاخد ظهور من غير نقرات. ولو مفيش عند جوجل بيانات للموقع، السطر بيقول كده صريح بدل ما يبان إن ترتيبك وحش.</p></div>
+       <p class="note" style="position:static;margin-top:8mm">الربط مجاني، والقراءة فقط من حساب صاحب الموقع، والصلاحية بتفضل في متصفحه هو مش عندنا.</p>`
     : `<div class="profile">
         ${
           gsc.totals
-            ? gscRow("النقرات", String(gsc.totals.clicks), gsc.previous ? `الفترة اللي قبلها ${gsc.previous.clicks} نقرة و${gsc.previous.impressions} ظهور` : undefined) +
-              gscRow("الظهور", String(gsc.totals.impressions)) +
+            ? gscRow("النقرات", NUM.format(gsc.totals.clicks), gsc.previous ? `الفترة اللي قبلها ${NUM.format(gsc.previous.clicks)} نقرة و${NUM.format(gsc.previous.impressions)} ظهور` : undefined) +
+              gscRow("الظهور", NUM.format(gsc.totals.impressions)) +
               gscRow("متوسط الترتيب", String(Math.round(gsc.totals.position * 10) / 10))
             : ""
         }
@@ -257,7 +282,7 @@ export function buildReportHtml(
                  .slice(0, 8)
                  .map(
                    (row) =>
-                     `<tr><td class="q">${esc(row.query)}</td><td class="n">${row.position}</td><td class="n">${row.impressions}</td><td class="n">${row.clicks}</td></tr>`
+                     `<tr><td class="q">${esc(row.query)}</td><td class="n">${row.position}</td><td class="n">${NUM.format(row.impressions)}</td><td class="n">${NUM.format(row.clicks)}</td></tr>`
                  )
                  .join("")}</tbody>
              </table>`
@@ -277,14 +302,14 @@ export function buildReportHtml(
                    } catch {
                      path = row.page;
                    }
-                   return `<tr><td class="q" dir="ltr">${esc(path)}</td><td class="n">${row.position}</td><td class="n">${row.impressions}</td><td class="n">${row.clicks}</td></tr>`;
+                   return `<tr><td class="q" dir="ltr">${esc(path)}</td><td class="n">${row.position}</td><td class="n">${NUM.format(row.impressions)}</td><td class="n">${NUM.format(row.clicks)}</td></tr>`;
                  })
                  .join("")}</tbody>
              </table>`
           : ""
       }
       ${gsc.note ? `<p class="note" style="position:static;margin-top:6mm">${esc(gsc.note)}</p>` : ""}
-      <p class="note" style="position:static;margin-top:6mm">المصدر: Search Console من حساب صاحب الموقع${gsc.property ? `، خاصية ${gsc.property}` : ""}${gsc.period ? `، من ${gsc.period.start} إلى ${gsc.period.end}` : ""}. قراءة بس، ومفيش تقديرات.</p>`;
+      <p class="note" style="position:static;margin-top:6mm">المصدر: Search Console من حساب صاحب الموقع${gsc.property ? `، خاصية ${gsc.property}` : ""}${gsc.period ? `، من ${dayAr(gsc.period.start)} إلى ${dayAr(gsc.period.end)}` : ""}. قراءة مباشرة من جوجل، ومفيش أي تقديرات.</p>`;
 
   const findingsPages = chunk(findingBlocks, 203);
 

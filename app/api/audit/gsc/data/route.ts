@@ -8,7 +8,8 @@ export const dynamic = "force-dynamic";
 export async function GET(request: NextRequest) {
   const host = new URL(request.url).searchParams.get("host")?.trim() ?? "";
   if (!isConfigured()) {
-    return NextResponse.json({ connected: false, configured: false, reason: "مفيش إعدادات ربط لجوجل على السيرفر." });
+    console.error("[audit-gsc] GSC_CLIENT_ID / GSC_CLIENT_SECRET are not set, so the connect flow is off");
+    return NextResponse.json({ connected: false, configured: false });
   }
   const session = openSession(request.cookies.get(GSC_COOKIE)?.value);
   if (!session) return NextResponse.json({ connected: false, configured: true });

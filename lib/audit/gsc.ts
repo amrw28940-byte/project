@@ -215,14 +215,17 @@ async function analytics(
 export async function fetchGscData(token: string, host: string): Promise<{ data: GscData; error: string | null }> {
   const { sites, status } = await listSites(token);
   if (status === 401 || status === 403) {
+    console.error(
+      `[audit-gsc] Google refused /sites with ${status}: the Search Console API is probably not enabled on the project, or the granted scope was revoked`
+    );
     return {
-      data: empty("no_data", null, "جوجل رفضت القراءة. ممكن تكون صلاحية الربط اتلغت من حسابك، أو الـ Search Console API مش مفعّل في المشروع."),
+      data: empty("no_data", null, "جوجل رفضت القراءة. افصل الحساب واربطه تاني؛ ولو فضلت مرفوضة، الصلاحية بتكون اتلغت من حساب جوجل نفسه."),
       error: "auth",
     };
   }
   if (!sites.length) {
     return {
-      data: empty("no_data", null, "الحساب اللي ربطته مش فيه أي property في Search Console. ضيف الموقع عند جوجل الأول، وبعدين اربط تاني."),
+      data: empty("no_data", null, "الحساب اللي ربطته مش فيه أي خاصية في Search Console. ضيف الموقع عند جوجل الأول، وبعدين اربط تاني."),
       error: null,
     };
   }
@@ -232,7 +235,7 @@ export async function fetchGscData(token: string, host: string): Promise<{ data:
       data: empty(
         "no_data",
         null,
-        `الحساب مربوط، بس مفيش فيه property للموقع ${host}. الـ properties الموجودة في حسابك: ${sites.slice(0, 4).join("، ")}.`
+        `الحساب مربوط، بس مفيش فيه خاصية للموقع ${host}. الخواص الموجودة في حسابك: ${sites.slice(0, 4).join("، ")}.`
       ),
       error: null,
     };
@@ -274,7 +277,7 @@ export async function fetchGscData(token: string, host: string): Promise<{ data:
         queries: [],
         pages: [],
         striking: [],
-        note: "جوجل مفيش عندها ظهور للموقع في الفترة دي. ده مش ترتيب وحش، ده معناه إن الصفحات لسه مش بتظهر في نتائج البحث أو الظهور قليل جدًا.",
+        note: "مفيش عند جوجل ظهور للموقع في الفترة دي. ده مش ترتيب وحش، ده معناه إن الصفحات لسه مش بتظهر في نتائج البحث أو الظهور قليل جدًا.",
       },
       error: null,
     };

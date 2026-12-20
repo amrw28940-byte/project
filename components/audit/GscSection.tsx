@@ -10,6 +10,27 @@ type State =
 
 const arNum = (value: number): string => value.toLocaleString("en-US");
 
+const MONTHS_AR = [
+  "يناير",
+  "فبراير",
+  "مارس",
+  "أبريل",
+  "مايو",
+  "يونيو",
+  "يوليو",
+  "أغسطس",
+  "سبتمبر",
+  "أكتوبر",
+  "نوفمبر",
+  "ديسمبر",
+];
+
+const dayAr = (iso: string): string => {
+  const date = new Date(`${iso}T00:00:00Z`);
+  if (Number.isNaN(date.getTime())) return iso;
+  return `${date.getUTCDate()} ${MONTHS_AR[date.getUTCMonth()]} ${date.getUTCFullYear()}`;
+};
+
 /**
  * Search Console, read only, from the visitor's own account. The connection lives in their
  * browser cookie, and every number here is Google's own row, never an estimate.
@@ -70,7 +91,7 @@ export default function GscSection({ host }: { host: string }) {
           <ul className="mt-3 space-y-1.5 text-[13px] text-night-200">
             <li>– أعلى الكلمات اللي موقعك بيظهر عليها، وترتيبك في كل واحدة.</li>
             <li>– أهم الصفحات عندك وترتيبها ومتوسط ظهورها.</li>
-            <li>– كلمات إنت قريب منها (الترتيب 11 إلى 20) وبتاخد ظهور من غير نقرات.</li>
+            <li>– كلمات ترتيبك فيها بين 11 و20: بتظهر للناس بس لسه مش بتاخد نقرات.</li>
           </ul>
           {state.configured ? (
             <a
@@ -80,11 +101,11 @@ export default function GscSection({ host }: { host: string }) {
               اربط Search Console
             </a>
           ) : (
-            <p className="mt-4 text-[13px] text-amber-200">{state.reason ?? "الربط مش متاح على السيرفر دلوقتي."}</p>
+            <p className="mt-4 text-[13px] text-amber-200">الربط مش متاح دلوقتي. جرّب تاني بعد شوية.</p>
           )}
           {state.configured ? (
             <p className="mt-3 text-[12px] leading-relaxed text-night-300">
-              الربط بيقرأ بس، ومابنخزّنش حاجة على السيرفر: الصلاحية بتفضل في المتصفح بتاعك، وتقدر تفصلها في أي وقت من هنا.
+              الربط للقراءة فقط، ومابنخزّنش حاجة على السيرفر: الصلاحية بتفضل في المتصفح بتاعك، وتقدر تفصلها في أي وقت من هنا.
             </p>
           ) : null}
         </div>
@@ -94,7 +115,7 @@ export default function GscSection({ host }: { host: string }) {
         <div className="mt-6 space-y-6">
           {state.data.status === "no_data" ? (
             <p className="rounded-2xl border border-amber-300/20 bg-amber-300/5 p-4 text-[13px] leading-relaxed text-amber-100">
-              {state.data.note ?? "جوجل مفيش عندها بيانات للموقع في الفترة دي."}
+              {state.data.note ?? "مفيش عند جوجل بيانات للموقع في الفترة دي."}
             </p>
           ) : null}
 
@@ -169,7 +190,7 @@ export default function GscSection({ host }: { host: string }) {
 
           <p className="text-[11px] text-night-300">
             المصدر: Search Console، خاصية {state.data.property ?? "—"}
-            {state.data.period ? ` · من ${state.data.period.start} إلى ${state.data.period.end}` : ""}
+            {state.data.period ? ` · من ${dayAr(state.data.period.start)} إلى ${dayAr(state.data.period.end)}` : ""}
           </p>
         </div>
       ) : null}

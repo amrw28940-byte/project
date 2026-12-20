@@ -9,7 +9,7 @@ import { getMessages, getTranslations, setRequestLocale } from "next-intl/server
 import { clampDescription } from "@/lib/seoText";
 import { SITE_NAME, absoluteUrl, stripBrandSuffix } from "@/lib/site";
 import { LOCALES, OG_LOCALE, type Locale } from "@/i18n/routing";
-import { CATEGORY_FIELD, DATE_FIELD, LANG_FILTER, POST_DATE, TRANSLATIONS_PROJECTION, categoryLabel, formatDate, postAlternates, postPath, DATE_LOCALE, youtubeIdFrom, type PostTranslation } from "@/lib/blog";
+import { CATEGORY_FIELD, DATE_FIELD, LANG_FILTER, POST_DATE, PUBLISHED, TRANSLATIONS_PROJECTION, categoryLabel, formatDate, postAlternates, postPath, DATE_LOCALE, youtubeIdFrom, type PostTranslation } from "@/lib/blog";
 import { ORG_ID, PERSON_ID, organizationNode, personNode, breadcrumbNode } from "@/lib/schema";
 import JsonLd from "@/components/JsonLd";
 import { shortAlt } from "@/lib/alt";
@@ -96,7 +96,10 @@ const demoteH1 = (html?: string) => {
 const stripEmptyHeadings = (html: string) =>
   html.replace(/<h([2-6])\b[^>]*>(?:\s|&nbsp;|<br\s*\/?>)*<\/h\1>/gi, "");
 
-export const revalidate = 3600;
+export const revalidate = 86400;
+
+// Same window as the page, so the fetch cache and the ISR cache expire together.
+const POST_CACHE = { next: { revalidate: 86400 } };
 
 type T = Awaited<ReturnType<typeof getTranslations<"BlogPost">>>;
 
@@ -179,7 +182,25 @@ async function getPostData(slug: string, lang: Locale) {
     }
   }`;
 
-  return await client.fetch(query, { slug: decodedSlug, lang });
+  return await client.fetch(query, { slug: decodedSlug, lang }, POST_CACHE);
+}
+
+/**
+ * Prerender every article per locale. Without this the route has no static shell,
+ * every request runs the page function, and the response is uncached: that is what
+ * produced a MISS on every article view and the origin transfer bill to match.
+ */
+export async function generateStaticParams() {
+  const rows = await client.fetch<{ locale: string | null; slug: string | null }[]>(
+    `*[_type == "post" && defined(slug.current) && ${PUBLISHED}]{ "locale": coalesce(language, "ar"), "slug": slug.current }`,
+    {},
+    POST_CACHE
+  );
+  return rows
+    .filter((row): row is { locale: string; slug: string } =>
+      Boolean(row.slug && row.locale && (LOCALES as readonly string[]).includes(row.locale))
+    )
+    .map((row) => ({ locale: row.locale, slug: row.slug }));
 }
 
 export async function generateMetadata({

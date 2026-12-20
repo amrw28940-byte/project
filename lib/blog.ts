@@ -55,7 +55,7 @@ export async function blogLocales(): Promise<Locale[]> {
     const langs = await client.fetch<(string | null)[]>(
       `array::unique(*[_type == "post" && defined(slug.current) && ${PUBLISHED}].language)`,
       {},
-      { next: { revalidate: 3600 } }
+      { next: { revalidate: 21600 } }
     );
     const set = new Set(langs.map((l) => l ?? "ar"));
     return LOCALES.filter((l) => set.has(l));

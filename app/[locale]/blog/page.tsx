@@ -18,7 +18,7 @@ import {
   FaWhatsapp,
 } from "react-icons/fa";
 
-export const revalidate = 3600;
+export const revalidate = 21600;
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/blog">): Promise<Metadata> {
   const locale = (await params).locale as Locale;
@@ -59,7 +59,7 @@ async function getPosts(lang: Locale) {
       readingTime,
       ${DATE_FIELD}
     }`;
-    return await client.fetch(query, { lang });
+    return await client.fetch(query, { lang }, { next: { revalidate: 21600 } });
   } catch (error) {
     console.error("Error fetching posts:", error);
     return [];

@@ -2,7 +2,7 @@ import type { PageFacts } from "./types";
 import type { FetchResult } from "./http";
 import {
   anchors, arabicRatio, attrs, collectJsonLdTypes, countWords, decodeEntities, firstParagraph,
-  headings, images, isAssetHref, jsonLdBlocks, linkRels, looksLikeQuestion, metaContent,
+  headings, images, jsonLdBlocks, linkRels, looksLikeQuestion, metaContent,
   scripts, stripTags, tagText, timeTags, visibleText,
 } from "./html";
 
